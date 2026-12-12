@@ -29,7 +29,7 @@ namespace Lab
             if(job=="base") Base(dir,start,count,actor);
             else if(job=="capacity" && start<1100000) Diagnostics.Capacity(dir,start,count,actor);
             else if(job=="middle" && actor!=null && start>=2000000) Diagnostics.Middle(dir,start,count,actor);
-            else if(job=="replay" && count==1) Diagnostics.Replay(dir,start,actor);
+            else if(job=="replay") Diagnostics.Replay(dir,start,actor);
             else if(job=="audit") Audit.Check(dir);
             else if(job=="calibrate" && actor!=null) Gate.Calibration(dir,start,count,actor);
             else if(job=="align" && actor!=null) Alignment(dir,start,count,actor);
@@ -54,6 +54,10 @@ namespace Lab
         }
         public static void Base(string dir,int start,int count,Actor actor)
         {
+            bool shared=Arg("wire")=="shared";
+            int capacity=Number("capacity",16);
+            using var details=shared?File.CreateText(Path.Combine(dir,"decisions.csv")):null;
+            details?.WriteLine("group,train_seed,scenario,opponent,tick,active,switched,blue_hp,red_hp,micro_count,red_mode,blue_live,red_live,control,trace");
             using var summary=File.CreateText(Path.Combine(dir,"matches.csv"));
             using var changes=File.CreateText(Path.Combine(dir,"switches.csv"));
             using var trace=File.CreateText(Path.Combine(dir,"trace.csv"));
@@ -67,7 +71,8 @@ namespace Lab
             for(int seed=start-1;seed<start+count;seed++)
             {
                 bool warm=seed<start;
-                var w=new World(warm?1000999:seed,style);
+                var w=new World(warm?1000999:seed,style,Setup.Match,capacity);
+                var views=new List<View>();
                 var times=new List<long>(100);
                 string key=$"{group},{actor?.seed??0},{seed},{style}";
                 Z z=Z.Push;
@@ -75,14 +80,24 @@ namespace Lab
                 while(!w.Done)
                 {
                     long t=Stopwatch.GetTimestamp();
-                    if(group=="B3") z=Rule(w);
+                    if(group=="B3")
+                    {
+                        if(shared)
+                        {
+                            var current=new View(w);views.Add(current);
+                            z=View.Rule(View.CommonPrecision(current.ToQuery("rule",1,z,views[Math.Max(0,views.Count-5)],true)));
+                        }
+                        else z=Rule(w);
+                    }
                     w.BlueStep(pick);
                     long elapsed=Stopwatch.GetTimestamp()-t;
                     times.Add(elapsed);
                     float b=w.blue,r=w.red;
+                    int eligible=w.blueLive-w.emergency.Count(x=>x);
                     if(!warm) ticks.WriteLine($"{key},{w.tick},{elapsed*1000.0/Stopwatch.Frequency:R}");
                     w.Advance(true);
                     if(warm) continue;
+                    details?.WriteLine($"{key},{w.tick-5},{(actor==null?"BT":z.ToString())},{(w.reason==""?0:1)},{w.blue:R},{w.red:R},{eligible},{w.mode},{w.blueLive},{w.redLive},{w.control:R},{w.hash:x16}");
                     if(w.reason!="") changes.WriteLine($"{key},{w.lastSwitch},{w.reason},{w.mode},{b:R},{r:R}");
                     if(seed==start) trace.WriteLine($"{key},{w.tick},{(group=="B1"?"BT":z.ToString())},{w.mode},{w.blue:R},{w.red:R},{w.control:R},{string.Join("",w.picked)},{w.emergency.Count(x=>x)},{w.hash:x16}");
                 }

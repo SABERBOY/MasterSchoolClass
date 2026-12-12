@@ -1,0 +1,13 @@
+group,train_seed,scenario,opponent,tick,reason,mode,blue_hp,red_hp
+B2,17,1003000,Balanced,45,hp,Kite,368.25,344
+B2,17,1003001,Balanced,45,hp,Kite,355,341.25
+B2,17,1003000,Counter,40,two_losses,Kite,398.25,365
+B2,17,1003001,Counter,90,two_losses,Kite,170.7,145
+B2,17,1003001,Counter,140,two_losses,Chase,90.7,39.5500031
+B3,17,1003000,Balanced,55,hp,Kite,351.15,330
+B3,17,1003001,Balanced,45,hp,Kite,375.9,324.25
+B3,17,1003000,Counter,40,two_losses,Kite,418.65,365
+B3,17,1003000,Counter,80,two_losses,Chase,289.699982,217
+B3,17,1003000,Counter,120,two_losses,Kite,184.699982,79
+B3,17,1003001,Counter,40,two_losses,Kite,398.65,360
+B3,17,1003001,Counter,90,two_losses,Chase,257.599976,167.7

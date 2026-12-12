@@ -1,0 +1,22 @@
+{
+  "backend": "fixture",
+  "version": "v4",
+  "seed": 1003000,
+  "n": 2,
+  "capacities": [
+    16,
+    4
+  ],
+  "scenarios": [
+    1003000,
+    1003001
+  ],
+  "models": [
+    17,
+    43,
+    97
+  ],
+  "bridge": "8c6fa846f2d5692bb8b1eb13af20b881bf2ec881d2caebcfaed4e0f35770d5e3",
+  "dll": "d186f23728d39c8b35eacb9b9c67e066c2e1757ed7dbb5c2d03ae23b533a16c7",
+  "theta": 0.266
+}

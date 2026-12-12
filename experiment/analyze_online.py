@@ -52,8 +52,9 @@ def audit(path,partial=False):
         need(set(calls)==set(steps)==set(frames)==ids,"unmatched logs")
         need(sum(len(rows) for rows in calls.values())==len(logs),"RPC count")
     if plan and not partial:
-        want={(g,o,l) for g in plan["arms"] for o in plan["styles"] for l in plan["lags"]}
-        need(want=={(r["group"],r["opponent"],int(r["lag"])) for r in matches} and len(want)==len(matches),"unpaired conditions")
+        scenarios=range(plan["scenario"],plan["scenario"]+plan.get("count",1))
+        want={(s,g,o,l) for s in scenarios for g in plan["arms"] for o in plan["styles"] for l in plan["lags"]}
+        need(want=={(int(r["scenario"]),r["group"],r["opponent"],int(r["lag"])) for r in matches} and len(want)==len(matches),"unpaired conditions")
     for m in matches:
         k=m["episode"];group=m["group"];lag=int(m["lag"]);end=int(m["ticks"])
         cs=calls[k];ts=steps[k]
@@ -76,11 +77,16 @@ def audit(path,partial=False):
             record=logs[(k,j)];q=record["query"];r=record["reply"]
             need(not record["error"] and c["proposed"] in POSTURES and c["proposed"]==r["tag"],"model reply")
             need(r["backend"]==c["backend"]==m["backend"],"backend")
-            if plan:need(m["backend"]==plan["backend"] and int(m["train_seed"])==plan["seed"] and int(m["scenario"])==plan["scenario"],"plan mismatch")
+            if plan:need(m["backend"]==plan["backend"] and int(m["train_seed"])==plan["seed"] and plan["scenario"]<=int(m["scenario"])<plan["scenario"]+plan.get("count",1),"plan mismatch")
             need(q["snapshot_tick"]==snap==r["snapshot_tick"] and r["request_id"]==j and r["episode"]==k,"routing")
             need(q["history"]==(group!="A2"),"history flag")
             if group=="A2":need(q["closing"]==0 and q["hp_swing"]==0 and "trend" not in record["wire"]["messages"][-1]["content"],"A2 leakage")
-            if plan and plan["prompt"]=="v3" and group!="A2":need("trend" in record["wire"]["messages"][-1]["content"],"missing history")
+            if plan and plan["prompt"] in ("v3","v4") and group!="A2":need("trend" in record["wire"]["messages"][-1]["content"],"missing history")
+            if plan and plan.get("wire")=="shared":
+                for key in ["closing","distance","pad_distance"]:
+                    need(abs(q[key]-round(q[key],1))<0.0001,"inconsistent precision")
+                prompt=record["wire"]["messages"][-1]["content"]
+                need(not any(secret in prompt for secret in [q["episode"],m["opponent"],m["scenario"],"snapshot_tick"]),"private state leak")
             need(total(r)==total(c) and (total(c)>0)==(m["backend"]=="vllm"),"unmeasured tokens")
             if act==-1:
                 need(v=="ended" and j==len(cs) and not c["executed"],"ended flag")

@@ -1,0 +1,27 @@
+{
+  "seed": 17,
+  "scenario": 1003000,
+  "count": 2,
+  "capacity": 4,
+  "backend": "fixture",
+  "clock": "controlled",
+  "arms": [
+    "Full",
+    "B4",
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "styles": [
+    "Counter"
+  ],
+  "theta": 0.266,
+  "prompt": "v4",
+  "wire": "shared",
+  "bridge_sha256": "8c6fa846f2d5692bb8b1eb13af20b881bf2ec881d2caebcfaed4e0f35770d5e3",
+  "lags": [
+    5,
+    15,
+    30
+  ]
+}

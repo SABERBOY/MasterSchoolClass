@@ -29,13 +29,13 @@ def read(folder,file):
 def write(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
 
-def launch(path,job,start,count,actor=None,extra=()):
+def launch(path,job,start,count,actor=None,extra=(),binary=None):
     path=path.resolve()
     need(not path.exists(),f"Refuse to overwrite {path}")
     path.parent.mkdir(parents=True,exist_ok=True)
-    log=ROOT/"logs"/(path.parent.name+"-"+path.name+".log")
+    log=ROOT/"logs"/("-".join(path.parts[-4:])+".log")
     log.parent.mkdir(exist_ok=True)
-    binary=ROOT/("build/diagnostic/Probe.exe" if job in ["middle","capacity","replay"] else "build/Arena.exe")
+    binary=binary or ROOT/("build/diagnostic/Probe.exe" if job in ["middle","capacity","replay"] else "build/Arena.exe")
     cmd=[str(binary),"-batchmode","-nographics","-logFile",str(log),"--out",str(path),
          "--job",job,"--start",str(start),"--count",str(count)]
     if actor:cmd+=["--actor",str(actor.resolve())]

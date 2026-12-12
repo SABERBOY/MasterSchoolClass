@@ -43,7 +43,8 @@ namespace Lab
         readonly Stopwatch batch=Stopwatch.StartNew(),clock=new Stopwatch();
         readonly float theta;
         readonly int first,n;
-        readonly bool realtime;
+        readonly bool realtime,shared;
+        readonly int capacity;
         readonly Task ready;
         Task closing;
         World w;
@@ -65,6 +66,8 @@ namespace Lab
             theta=float.Parse(Arg("theta"));expectedBackend=Arg("backend","vllm");
             if(expectedBackend!="fixture" && expectedBackend!="vllm")throw new ArgumentException("backend");
             realtime=Arg("clock","controlled")=="wall";
+            shared=Arg("wire")=="shared";
+            capacity=Number("capacity",16);
             actor=new Actor(Arg("actor"));actor.Check(Arg("actor")+".check");
             if(Directory.Exists(dir))throw new IOException("existing output");
             Directory.CreateDirectory(dir);
@@ -93,7 +96,7 @@ namespace Lab
         void Begin()
         {
             var row=schedule.Dequeue();group=row.Item1;lag=row.Item3;
-            w=new World(row.Item4,row.Item2);gate=new Gate(theta);
+            w=new World(row.Item4,row.Item2,Setup.Match,capacity);gate=new Gate(theta);
             id=issued=accepted=rejected=invalid=activations=bootTicks=fallbackTicks=changes=unapplied=frame=0;
             input=output=0;active=Z.Push;fallback=false;boot=true;
             episode=$"e{actor.seed}_{row.Item4}_{(int)w.style}_{lag}_{group}";
@@ -178,7 +181,9 @@ namespace Lab
                 if(fallback)rejected++;
                 else {accepted++;active=proposal;verdict="accepted";}
             }
-            if(fallback || boot)active=Experiment.Rule(w);
+            if(fallback || boot)active=shared
+                ?View.Rule(View.CommonPrecision(current.ToQuery("rule",1,active,prior,true)))
+                :Experiment.Rule(w);
             if(active!=before){changes++;gate.lastChange=w.tick;}
             if(boot)bootTicks+=5;
             if(fallback)fallbackTicks+=5;
@@ -194,6 +199,7 @@ namespace Lab
             {
                 id++;issued++;snapshot=current;
                 var q=current.ToQuery(episode,id,active,prior,group!="A2");
+                if(shared) q=View.CommonPrecision(q);
                 pending=rpc.Request(JsonUtility.ToJson(q));
             }
             double ai=(Stopwatch.GetTimestamp()-t)*1000.0/Stopwatch.Frequency;

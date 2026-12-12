@@ -51,9 +51,18 @@ namespace Lab
                 distance=range,pad_distance=padDistance,history=history,active=active.ToString(),
                 hp_swing=history?Mathf.RoundToInt(blue-red-prior.blue+prior.red):0,closing=history?prior.range-range:0};
         }
+        public static Query CommonPrecision(Query input)
+        {
+            // Round before serialization so both selectors receive the same numbers.
+            static float One(float x) => (float)(Math.Round((double)x*10,MidpointRounding.AwayFromZero)/10);
+            input.distance=One(input.distance);
+            input.pad_distance=One(input.pad_distance);
+            input.closing=One(input.closing);
+            return input;
+        }
         public static Z Rule(Query v)
         {
-            if(v.blue_hp<v.red_hp*.65f && v.distance<5)return Z.Retreat;
+            if(v.blue_hp*100<v.red_hp*65 && v.distance<5)return Z.Retreat;
             if(v.distance>10 || v.blue_hp>v.red_hp+70)return Z.Push;
             if(v.pad_distance>=0 && v.pad_distance<3.6f)return Z.Hold;
             if(v.distance<5)return Z.Surround;

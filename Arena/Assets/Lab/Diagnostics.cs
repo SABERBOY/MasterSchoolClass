@@ -86,6 +86,8 @@ namespace Lab
 
         public static void Replay(string dir,int seed,Actor actor)
         {
+            int capacity=LabEntry.Number("capacity",16);
+            bool shared=LabEntry.Arg("wire")=="shared";
             using var csv=File.CreateText(Path.Combine(dir,"replay.csv"));
             csv.WriteLine("episode,tick,active,mode,control,pads,pawns,trace");
             void Record(World w,string key,string z)
@@ -100,8 +102,9 @@ namespace Lab
                 foreach(var series in File.ReadLines(file).Skip(1).Select(r=>r.Split(',')).GroupBy(r=>r[0]))
                 {
                     var f=series.First();
-                    if(int.Parse(f[2])!=actor.seed || seed!=int.Parse(f[3]))throw new InvalidDataException("wrong actor or scenario");
-                    var w=new World(seed,(Style)Enum.Parse(typeof(Style),f[4]));
+                    int scenario=int.Parse(f[3]);
+                    if(int.Parse(f[2])!=actor.seed || scenario<seed || scenario>=seed+LabEntry.Number("count",1))throw new InvalidDataException("wrong actor or scenario");
+                    var w=new World(scenario,(Style)Enum.Parse(typeof(Style),f[4]),Setup.Match,capacity);
                     Record(w,series.Key,"initial");
                     foreach(var row in series)
                     {
@@ -115,15 +118,21 @@ namespace Lab
                     if(!w.Done)throw new InvalidDataException("truncated replay");
                 }
             }
-            else foreach(Style o in Enum.GetValues(typeof(Style)))
+            else for(int scenario=seed;scenario<seed+LabEntry.Number("count",1);scenario++)
+            foreach(Style o in Enum.GetValues(typeof(Style)))
             foreach(string g in actor==null?new[]{"B1"}:new[]{"B2","B3"})
             {
-                var w=new World(seed,o);
-                string key=$"e{actor?.seed??0}_{seed}_{(int)o}_0_{g}";
+                var w=new World(scenario,o,Setup.Match,capacity);
+                string key=$"e{actor?.seed??0}_{scenario}_{(int)o}_0_{g}";
                 Record(w,key,"initial");
                 while(!w.Done)
                 {
                     Z z=g=="B3"?Experiment.Rule(w):Z.Push;
+                    if(g=="B3" && shared)
+                    {
+                        var v=new View(w);
+                        z=View.Rule(View.CommonPrecision(v.ToQuery("rule",1,z,v,true)));
+                    }
                     if(actor==null)w.BlueStep(null);else w.BlueStep(i=>actor.Pick(w,i,z));
                     w.Advance(true);Record(w,key,actor==null?"BT":z.ToString());
                 }

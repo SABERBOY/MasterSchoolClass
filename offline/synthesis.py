@@ -30,14 +30,40 @@ def messages(task):
     user="Game behavior, highest priority first: "+" then ".join(DESC[i] for i in task["order"])+"."
     return [{"role":"system","content":system},{"role":"user","content":user}]
 
-def request(task,mode):
-    return dict(model="lab-qwen",messages=messages(task),seed=17,temperature=0,max_tokens=140,
+def shuffled(task):
+    import random
+    definitions=[
+        "With no active character or no remaining rival, perform no movement.",
+        "When HP is critical with a nearby rival, use emergency disengagement.",
+        "Give control to the learned movement policy if available.",
+        "Remain on a functioning protective pad when already sheltered in range.",
+        "Move towards a usable nearby protective pad.",
+        "Approach a rival beyond the preferred interaction distance.",
+        "Create space when weakened and a rival is close.",
+        "Default to waiting if none of the other conditions matches."
+    ]
+    system=("Write a reactive behavior tree for a simulated arena character. Output only JSON "
+            'with exactly one field bt, an array of "guard:Action" strings. Each string is a '
+            "Sequence of one guard and one immediate leaf. The parent Selector runs the first true guard, "
+            "without a memory cursor. Use only the rules in the input, arranged from smallest priority number "
+            "to largest. Each number is unique. Never output priorities or explanations. Vocabulary follows. "+
+            ". ".join(f"{g} means {d}, action {a}" for g,d,a in zip(G,DESC,A)))
+    rng=random.Random(60613+task["id"])
+    numbers=sorted(rng.sample(range(10,100),len(task["order"])))
+    items=[(n,definitions[i]) for n,i in zip(numbers,task["order"])]
+    rng.shuffle(items)
+    if items==sorted(items):items.reverse()
+    user="Here are the unsorted game rules.\n"+"\n".join(f"Priority {n}. {s}" for n,s in items)
+    return [{"role":"system","content":system},{"role":"user","content":user}]
+
+def request(task,mode,challenge=False):
+    return dict(model="lab-qwen",messages=(shuffled if challenge else messages)(task),seed=17,temperature=0,max_tokens=140,
                 **({"structured_outputs":{"json":SCHEMA}} if mode=="schema" else {}))
 
 def dump(p,obj):
     p.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
-def generate(out,limit=25):
+def generate(out,limit=25,challenge=False):
     out.mkdir(parents=True,exist_ok=True)
     plan=tasks()
     for name,obj in [("tasks",plan),("schema",SCHEMA)]:
@@ -48,7 +74,7 @@ def generate(out,limit=25):
         for mode in (("schema","free") if t["id"]%2 else ("free","schema")):
             name=f"{t['id']:02d}-{mode}"
             file=out/(name+".json")
-            body=request(t,mode)
+            body=request(t,mode,challenge)
             if file.exists():
                 if json.loads(file.read_text(encoding="utf-8"))["request"]!=body:raise RuntimeError("prompt changed: use a new directory")
                 continue
@@ -66,4 +92,5 @@ def generate(out,limit=25):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("out",type=Path);p.add_argument("--limit",type=int,default=25)
-    a=p.parse_args();generate(a.out,a.limit)
+    p.add_argument("--shuffled",action="store_true")
+    a=p.parse_args();generate(a.out,a.limit,a.shuffled)

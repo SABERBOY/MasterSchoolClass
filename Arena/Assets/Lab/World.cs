@@ -53,11 +53,12 @@ namespace Lab
         {
             unchecked { return (Mix((uint)seed*0x9e3779b1U ^ (uint)(at+1)*0x85ebca6bU ^ (uint)(slot*32+channel))>>8) * (1f/16777216); }
         }
-        public World(int seed, Style style, Setup setup=Setup.Match)
+        public World(int seed, Style style, Setup setup=Setup.Match, int capacity=16)
         {
             this.seed=seed; this.style=style;
             mode=style==Style.Evasive?RedMode.Kite:style==Style.Balanced?RedMode.Pressure:RedMode.Chase;
-            for(int k=0;k<6;k++) charge[k]=16;
+            if(capacity!=16 && capacity!=4) throw new ArgumentOutOfRangeException(nameof(capacity));
+            for(int k=0;k<6;k++) charge[k]=capacity;
             float x=setup==Setup.Probe?5.8f:setup==Setup.Train?2.5f+8*Draw(-1,12,1):10;
             float y=setup==Setup.Train?4*Draw(-1,13,2)-2:0;
             for(int i=0;i<10;i++)
