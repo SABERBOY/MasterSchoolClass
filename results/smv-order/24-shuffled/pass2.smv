@@ -1,0 +1,39 @@
+MODULE main
+VAR
+  g0 : boolean;
+  g1 : boolean;
+  g2 : boolean;
+  g3 : boolean;
+  g4 : boolean;
+  g5 : boolean;
+  g6 : boolean;
+  receipt : boolean;
+  previous : {a0, a1, a2, a3, a4, a5, a6, a7, a8};
+DEFINE
+  act := case
+    g0 : a0;
+    g1 : a1;
+    TRUE : a7;
+  esac;
+  want := case
+    g0 : a0;
+    g1 : a1;
+    g2 : a2;
+    g4 : a4;
+    g5 : a5;
+    g3 : a3;
+    TRUE : a7;
+  esac;
+ASSIGN
+  init(receipt) := FALSE;
+  next(receipt) := act != a8;
+  init(previous) := a8;
+  next(previous) := act;
+CTLSPEC AG (act != a8)
+CTLSPEC AG EX TRUE
+CTLSPEC AG ((g0 -> act = a0) & (act = a1 -> (!g0 & g1)) & (act = a2 -> (!g0 & !g1 & g2)))
+CTLSPEC EF (!g0 & g1 & act = a1)
+CTLSPEC AG ((!g0 & g1) -> (act = a1 & AX previous = a1))
+CTLSPEC AG ((!g0 & !g1 & g2) -> act = a2)
+CTLSPEC AG (!g0 -> AX receipt)
+CTLSPEC AG (act = want)

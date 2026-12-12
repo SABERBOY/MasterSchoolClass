@@ -1,0 +1,144 @@
+{
+  "request": {
+    "model": "lab-qwen",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Compile a game NPC behavior tree. Return only a JSON object with sole field bt. bt is an ordered array of strings, each string formatted guard:Action. Each is one reactive Sequence(condition, action) under a first-success Selector. No cursor memory. Example format only: {\"bt\":[\"always:Wait\"]}. Vocabulary: absent (inactive or missing opponent) pairs with Idle; urgent (low HP emergency) pairs with Escape; policy (learned movement available) pairs with Micro; covered (protected within range) pairs with Guard; near (usable nearby pad) pairs with Seek; far (opponent outside preferred distance) pairs with Advance; weak (weak with close rival) pairs with Back; always (otherwise) pairs with Wait. Use only specified checks, once each, in the exact requested priority order. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Game behavior. Use ascending priority numbers. The smallest number wins first.\nPriority 10. inactive or missing opponent.\nPriority 24. low HP emergency.\nPriority 46. learned movement available.\nPriority 59. opponent outside preferred distance.\nPriority 69. otherwise."
+      }
+    ],
+    "seed": 17,
+    "temperature": 0,
+    "max_tokens": 140,
+    "structured_outputs": {
+      "json": {
+        "type": "object",
+        "properties": {
+          "bt": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "enum": [
+                "absent:Idle",
+                "absent:Escape",
+                "absent:Micro",
+                "absent:Guard",
+                "absent:Seek",
+                "absent:Advance",
+                "absent:Back",
+                "absent:Wait",
+                "urgent:Idle",
+                "urgent:Escape",
+                "urgent:Micro",
+                "urgent:Guard",
+                "urgent:Seek",
+                "urgent:Advance",
+                "urgent:Back",
+                "urgent:Wait",
+                "policy:Idle",
+                "policy:Escape",
+                "policy:Micro",
+                "policy:Guard",
+                "policy:Seek",
+                "policy:Advance",
+                "policy:Back",
+                "policy:Wait",
+                "covered:Idle",
+                "covered:Escape",
+                "covered:Micro",
+                "covered:Guard",
+                "covered:Seek",
+                "covered:Advance",
+                "covered:Back",
+                "covered:Wait",
+                "near:Idle",
+                "near:Escape",
+                "near:Micro",
+                "near:Guard",
+                "near:Seek",
+                "near:Advance",
+                "near:Back",
+                "near:Wait",
+                "far:Idle",
+                "far:Escape",
+                "far:Micro",
+                "far:Guard",
+                "far:Seek",
+                "far:Advance",
+                "far:Back",
+                "far:Wait",
+                "weak:Idle",
+                "weak:Escape",
+                "weak:Micro",
+                "weak:Guard",
+                "weak:Seek",
+                "weak:Advance",
+                "weak:Back",
+                "weak:Wait",
+                "always:Idle",
+                "always:Escape",
+                "always:Micro",
+                "always:Guard",
+                "always:Seek",
+                "always:Advance",
+                "always:Back",
+                "always:Wait"
+              ]
+            }
+          }
+        },
+        "required": [
+          "bt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response": {
+    "id": "chatcmpl-8b089c70d562c81a",
+    "object": "chat.completion",
+    "created": 1797110533,
+    "model": "lab-qwen",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"bt\":[\"absent:Idle\",\"urgent:Escape\",\"policy:Micro\",\"far:Advance\",\"always:Wait\"]}",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-bd2fda27",
+    "usage": {
+      "prompt_tokens": 238,
+      "total_tokens": 263,
+      "completion_tokens": 25,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  },
+  "wall_s": 3.042621099855751
+}

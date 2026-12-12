@@ -1,0 +1,100 @@
+{
+  "raw": [
+    "weak:Back",
+    "urgent:Escape",
+    "absent:Idle",
+    "always:Wait",
+    "covered:Guard",
+    "far:Advance",
+    "policy:Micro",
+    "near:Seek"
+  ],
+  "pruned": [
+    "weak:Back",
+    "urgent:Escape",
+    "absent:Idle",
+    "always:Wait"
+  ],
+  "n_before": 25,
+  "n_after": 13,
+  "valuations": 128,
+  "repairs": [
+    {
+      "witness": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 1,
+      "expected": 0,
+      "edited": [
+        "weak:Back",
+        "absent:Idle",
+        "urgent:Escape",
+        "always:Wait"
+      ]
+    },
+    {
+      "witness": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "actual": 6,
+      "expected": 0,
+      "edited": [
+        "absent:Idle",
+        "weak:Back",
+        "urgent:Escape",
+        "always:Wait"
+      ]
+    }
+  ],
+  "raw_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": false,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "pruned_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": false,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "final": [
+    "absent:Idle",
+    "weak:Back",
+    "urgent:Escape",
+    "always:Wait"
+  ],
+  "final_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": true,
+    "retreat_reachable": true,
+    "retreat_required": false,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "n_final": 13
+}

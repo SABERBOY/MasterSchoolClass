@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>延迟决策实验室 · NPC 协同研究</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>延迟决策实验室</div>
+<nav aria-label="实验内容"><button data-panel="match" aria-current="page">对局回放</button><button data-panel="gate">延迟与门控</button><button data-panel="policy">姿态与基线</button><button data-panel="bt">离线行为树</button></nav>
+<span class="stage">预实验 · 本地数据</span></div></header>
+<main class="wrap">
+<noscript>请在支持 JavaScript 的浏览器中打开本地页面。</noscript>
+<div id="error" role="alert" hidden></div>
+<section id="match">
+<div class="intro"><div><p class="eyebrow">01　/　REPLAY</p><h1>追踪一条决策</h1>
+<p>从快照、返回到首次执行。每一步为 0.5 秒模拟时间，位置来自 Unity 对局重放。</p></div>
+<label class="example">跳转到一个案例<select id="example" aria-label="案例"></select></label></div>
+<div class="filters" id="choose">
+<label>实验批次<select id="dataset"></select></label>
+<label>场景<select id="scene"></select></label>
+<label>训练种子<select id="seed"></select></label>
+<label>对手<select id="opp"></select></label>
+<label>组别<select id="arm"></select></label>
+<label>延迟<select id="lag"></select></label>
+</div>
+<div class="columns">
+<article class="arena"><div class="score"><div class="team"><span class="name blue">●　蓝队</span><strong id="bluehp"></strong><span id="bluealive"></span></div>
+<div class="clock"><b id="time"></b><span id="point"></span></div><div class="team right"><span class="name red">红队　◆</span><strong id="redhp"></strong><span id="redalive"></span></div></div>
+<svg id="field" role="img" aria-label="蓝队为圆形，红队为菱形。棋盘上的数字为单位编号和保护区剩余容量。" viewBox="-336 -262 672 524"></svg>
+<div class="stateline"><div><span>蓝队姿态</span><b id="posture"></b></div><div><span>控制来源</span><b id="source"></b></div><div><span>对手模式</span><b id="redmode"></b></div><div><span>当前步骤</span><b id="step"></b></div></div>
+<div class="play"><button id="play">播放</button><button id="previous" aria-label="后退半秒">−</button>
+<input id="seek" type="range" aria-label="回放时间" min="0" max="1" value="0" step="1"><button id="next" aria-label="前进半秒">＋</button>
+<select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div></article>
+<aside class="panel trace">
+<div class="tracehead"><div><p class="eyebrow">EVENT LOG</p><h2>指令时间线</h2></div><b id="outcome" class="outcome"></b></div>
+<p class="small" id="desc"></p>
+<div id="counters"></div>
+<div id="events" aria-label="请求事件，选择可跳转到该时刻"></div>
+<div id="explain" aria-live="polite"></div>
+</aside></div>
+<div class="inspect"><label>定位角色<select id="member" aria-label="高亮单个角色"></select></label><span id="memberinfo"></span></div>
+<div class="below"><p><b>读图</b>　圆盘数字为保护区剩余容量。中心圆按队员数量差累计控制分。白条为 HP，白色虚线圈表示紧急避险。金色圈标记指令的参考对象，叉号表示该对象已退场。</p>
+<p id="identifier"></p><p id="files"></p></div>
+</section>
+<section id="gate" hidden>
+<div class="intro"><div><p class="eyebrow">02　/　LATENCY</p><h1>门控拦下了什么</h1>
+<p>按首次实际执行复算。切换批次和延迟，观察退回规则的时间和推理开销。</p></div></div>
+<div class="filters short"><label>批次<select id="cohort"></select></label><label>延迟<select id="tier"></select></label>
+<label>失效判据<select id="criterion"><option value="strict">沿用快照绑定</option><option value="loose">允许重新选择对象</option></select></label></div>
+<div id="gatebody"></div>
+</section>
+<section id="policy" hidden>
+<div class="intro"><div><p class="eyebrow">03　/　POLICY</p><h1>同一执行器，五个姿态</h1>
+<p>保持初始局面不变，只改变姿态输入。先看运动是否符合定义，再看基线对局。</p></div>
+<label class="example">训练种子<select id="training"><option>17</option><option>43</option><option>97</option></select></label></div>
+<div id="policybody"></div>
+</section>
+<section id="bt" hidden>
+<div class="intro"><div><p class="eyebrow">04　/　VERIFICATION</p><h1>从生成到形式验证</h1><p>将真实模型输出与人工注错对照分开。当前抽象为反应式优先选择器，包含 7 个独立布尔条件和一个兜底分支。</p></div></div>
+<div id="btbody"></div>
+</section>
+</main>
+<footer class="wrap"><span id="foot"></span><span>开发与验证数据　·　未启用封存测试集</span></footer>
+</body>
+</html>

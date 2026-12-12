@@ -22,6 +22,7 @@ namespace Lab
         int phase=0;
         Camera cam;
         Material mat;
+        RenderTexture target;
         Z z;
         static Vector3 At(Vector2 p,float y)=>new Vector3(p.x,y,p.y);
 
@@ -75,6 +76,11 @@ namespace Lab
             ResetWorld();
             if(capture!="")
             {
+                if(Application.isBatchMode || Number("offscreen",0)==1)
+                {
+                    target=new RenderTexture(1280,800,24,RenderTextureFormat.ARGB32);
+                    target.Create();cam.targetTexture=target;
+                }
                 while(!w.Done && w.tick<Number("capture-tick",45))Step();
                 pause=true;
             }
@@ -146,13 +152,33 @@ namespace Lab
                 health[i].localScale=new Vector3(a.hp*.012f,.11f,.085f);
             }
             for(int k=0;k<6;k++)pads[k].gameObject.SetActive(w.charge[k]>0);
-            if(capture!="" && Time.realtimeSinceStartup>3f && UnityEngine.Rendering.SplashScreen.isFinished && ++phase==10)
+            if(capture!="" && (target!=null || (Time.realtimeSinceStartup>3f && UnityEngine.Rendering.SplashScreen.isFinished)) && ++phase==15)
             {
                 Debug.Log($"VIEWER B{group} {w.tick} {w.hash:x16} {cam.pixelWidth}x{cam.pixelHeight}");
-                ScreenCapture.CaptureScreenshot(capture);
+                if(!target)ScreenCapture.CaptureScreenshot(capture);
+                else
+                {
+                    var old=RenderTexture.active;
+                    // A hidden Windows player may omit presentation. Render explicitly into
+                    // an offscreen target even when there is no swap chain to present to.
+                    cam.Render();
+                    RenderTexture.active=target;
+                    var frame=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+                    frame.ReadPixels(new Rect(0,0,target.width,target.height),0,0);
+                    frame.Apply();
+                    var pixels=frame.GetPixels32();
+                    int lit=0;
+                    for(int i=0;i<pixels.Length;i+=23)
+                        if(pixels[i].r>60 || pixels[i].g>60 || pixels[i].b>60) lit++;
+                    Debug.Log($"VIEWER_RENDER samples={lit} material={mat.shader.name} pipeline={UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline}");
+                    File.WriteAllBytes(capture,frame.EncodeToPNG());
+                    RenderTexture.active=old;
+                    Destroy(frame);
+                    if(lit<100){Debug.LogError("Scene capture has no visible surfaces");Application.Quit(5);enabled=false;return;}
+                }
             }
             if(capture!="" && phase>=24 && File.Exists(capture))Application.Quit(0);
-            if(capture!="" && (phase>300 || Time.realtimeSinceStartup>30f))Application.Quit(4);
+            else if(capture!="" && (phase>300 || Time.realtimeSinceStartup>30f))Application.Quit(4);
         }
         GUIStyle label;
         void Text(string value,float x,float y,float wide,int size,Color color,TextAnchor align=TextAnchor.MiddleCenter)

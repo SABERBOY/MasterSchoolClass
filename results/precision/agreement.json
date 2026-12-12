@@ -1,0 +1,32 @@
+{
+  "n": 957,
+  "agree": 414,
+  "rule": {
+    "Push": 394,
+    "Hold": 348,
+    "Surround": 77,
+    "Flank": 138
+  },
+  "model": {
+    "Push": 869,
+    "Hold": 47,
+    "Retreat": 39,
+    "Surround": 2
+  },
+  "pairs": {
+    "Push-Push": 384,
+    "Hold-Push": 308,
+    "Hold-Hold": 30,
+    "Surround-Hold": 9,
+    "Surround-Push": 61,
+    "Hold-Retreat": 9,
+    "Push-Surround": 1,
+    "Flank-Retreat": 21,
+    "Flank-Push": 116,
+    "Hold-Surround": 1,
+    "Push-Hold": 7,
+    "Push-Retreat": 2,
+    "Surround-Retreat": 7,
+    "Flank-Hold": 1
+  }
+}

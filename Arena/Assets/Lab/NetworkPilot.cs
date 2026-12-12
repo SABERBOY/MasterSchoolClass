@@ -105,13 +105,7 @@ namespace Lab
         }
         bool Need(View v)
         {
-            if(pending!=null)return false;
-            if(id==0)return true;
-            if(group=="B4")return v.tick%50==0;
-            int age=v.tick-snapshot.tick;
-            if(age<20)return false;
-            return age>=80 || v.allyCount!=snapshot.allyCount || v.rivalCount!=snapshot.rivalCount ||
-                Math.Abs(v.range-snapshot.range)>=4 || Math.Abs(v.blue-v.red-snapshot.blue+snapshot.red)>=50;
+            return pending==null && Gate.Trigger(v,snapshot,id==0,group=="B4");
         }
         void CompleteRequest(View origin,int request,bool ended,View v,string verdict,Reply r,int micro,Z? executed)
         {

@@ -35,7 +35,7 @@ def launch(path,job,start,count,actor=None,extra=(),binary=None):
     path.parent.mkdir(parents=True,exist_ok=True)
     log=ROOT/"logs"/("-".join(path.parts[-4:])+".log")
     log.parent.mkdir(exist_ok=True)
-    binary=binary or ROOT/("build/diagnostic/Probe.exe" if job in ["middle","capacity","replay"] else "build/Arena.exe")
+    binary=binary or ROOT/("build/diagnostic/Probe.exe" if job in ["middle","capacity","replay","timing-controls","consequences"] else "build/Arena.exe")
     cmd=[str(binary),"-batchmode","-nographics","-logFile",str(log),"--out",str(path),
          "--job",job,"--start",str(start),"--count",str(count)]
     if actor:cmd+=["--actor",str(actor.resolve())]
@@ -63,7 +63,7 @@ def interval(d):
     means=rng.choice(x,(4000,len(x)),replace=True).mean(axis=1)
     return list(np.quantile(means,[.025,.975]))
 
-def assess_alignment(path,start=2000000,n=32):
+def assess_alignment(path,start=2000000,n=32,save=True):
     data=read(path,"alignment")
     need(len(data)==n*4*5,"incomplete probes")
     need(len(set(x["train_seed"] for x in data))==1,"mixed policies")
@@ -85,11 +85,11 @@ def assess_alignment(path,start=2000000,n=32):
     table["passed"]=all(v["passed"] for v in table.values())
     table["any_casualty_states"]=int((~no_loss).sum())
     table["distinct_first_actions"]=float(np.mean([len({pairs[s,o,z]["first_actions"] for z in POSTURES}) for s,o in ids]))
-    write(path/"readout.json",table)
+    if save:write(path/"readout.json",table)
     print("alignment",table["passed"],{k:round(table[k]["difference"],4) for k in POSTURES})
     return table
 
-def audit_base(path,groups,start=1000000,n=32):
+def audit_base(path,groups,start=1000000,n=32,save=True):
     data=read(path,"matches")
     key=lambda x:(x["group"],int(x["scenario"]),x["opponent"])
     matches={key(x):x for x in data}
@@ -144,7 +144,7 @@ def audit_base(path,groups,start=1000000,n=32):
                           maximum=max(times))
         tab[g]=table
         print(g,table["All"])
-    write(path/"readout.json",tab)
+    if save:write(path/"readout.json",tab)
     return tab
 
 def compare(p,q):

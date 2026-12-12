@@ -90,6 +90,15 @@ namespace Lab
     public sealed class Gate
     {
         public const int TTL=15,Timeout=35,Cooldown=15;
+        public static bool Trigger(View v,View previous,bool first,bool periodic=false)
+        {
+            if(first)return true;
+            if(periodic)return v.tick%50==0;
+            int age=v.tick-previous.tick;
+            if(age<20)return false;
+            return age>=80 || v.allyCount!=previous.allyCount || v.rivalCount!=previous.rivalCount ||
+                Math.Abs(v.range-previous.range)>=4 || Math.Abs(v.blue-v.red-previous.blue+previous.red)>=50;
+        }
         public readonly float theta;
         public int lastSeen, lastChange=-100;
         public Gate(float threshold)

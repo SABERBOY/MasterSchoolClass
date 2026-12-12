@@ -1,0 +1,21 @@
+{
+  "unity": "6000.6.4f1",
+  "assembly": "ed5bef76ae3afde4a8c08056e45744b8a8576b2815eb1c1815e2d42a02002bb7",
+  "assertions": 25,
+  "guard_cases": 128,
+  "matches": 896,
+  "probes": 1920,
+  "parity": {
+    "17": [
+      "ACTOR_PARITY seed=17 n=256 max_logit_delta=7.62939453E-06"
+    ],
+    "43": [
+      "ACTOR_PARITY seed=43 n=256 max_logit_delta=7.62939453E-06"
+    ],
+    "97": [
+      "ACTOR_PARITY seed=97 n=256 max_logit_delta=1.52587891E-05"
+    ]
+  },
+  "fixture_matches": 15,
+  "fixture_requests": 89
+}

@@ -1,0 +1,14 @@
+{
+  "job": "timing-controls",
+  "start": 1002000,
+  "n": 32,
+  "seed": 43,
+  "player_seconds": 6.1984115,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 9.281098800012842,
+  "parity": [
+    "ACTOR_PARITY seed=43 n=256 max_logit_delta=7.62939453E-06"
+  ],
+  "assembly": "7d83d5fd39fdb227e182b0d0d775e9d819e1a0dada0a060876cfe5c728c62491",
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3"
+}

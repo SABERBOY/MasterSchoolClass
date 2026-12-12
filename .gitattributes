@@ -6,3 +6,6 @@
 *.pt binary
 *.gz binary
 *.zip binary
+*.bin binary
+*.bin.check binary
+*.pdf binary

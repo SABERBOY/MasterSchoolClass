@@ -29,7 +29,7 @@ if($Part -eq "model"){
     }
 } else {
     $asset=(Invoke-RestMethod 'https://api.github.com/repos/SystemPanic/vllm-windows/releases/tags/v0.32.0').assets | Where-Object {$_.name -eq "vllm-0.32.0+cu132-cp312-cp312-win_amd64.whl"}
-    if (!$asset.digest.StartsWith('sha256:')) {throw "Missing digest"}
+    if ($asset.digest -ne 'sha256:a5b91bcbce16ab4b0fa8c84852fc76c921d641b2e11091a8f7be269ef983cf38') {throw "Unexpected Windows wheel digest"}
     $whl=".tools/"+$asset.name
     Get-CheckedFile $asset.browser_download_url $whl $asset.digest.Substring(7)
     $env:UV_PYTHON_INSTALL_DIR="$PWD\.tools\python"
@@ -38,6 +38,6 @@ if($Part -eq "model"){
     $env:UV_CONCURRENT_DOWNLOADS="3"
     if(!(Test-Path ".venv-llm/Scripts/python.exe")){uv venv .venv-llm --python 3.12.14}
     if($LASTEXITCODE){throw "python"}
-    uv pip install --python .venv-llm/Scripts/python.exe $whl "torch==2.11.0+cu130" "torchaudio==2.11.0+cu130" "torchvision==0.26.0+cu130" --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
+    uv pip install --python .venv-llm/Scripts/python.exe -r requirements-vllm-win.lock --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
     if($LASTEXITCODE){throw "Failed to provision Windows port"}
 }

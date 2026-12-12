@@ -1,0 +1,31 @@
+{
+  "ordered": {
+    "syntax": 25,
+    "raw_pass": 21,
+    "pruned_pass": 21,
+    "final_pass": 25,
+    "before": 493,
+    "after": 493,
+    "final_nodes": 496,
+    "edits": 8,
+    "tokens": 7225
+  },
+  "shuffled": {
+    "syntax": 25,
+    "raw_pass": 0,
+    "pruned_pass": 0,
+    "final_pass": 0,
+    "before": 523,
+    "after": 241,
+    "final_nodes": 325,
+    "edits": 50,
+    "tokens": 7316
+  },
+  "raw_pass": {
+    "10": 21,
+    "00": 4
+  },
+  "final_pass": {
+    "10": 25
+  }
+}

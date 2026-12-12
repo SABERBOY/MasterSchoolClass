@@ -32,7 +32,7 @@ def capacity(folder,execute=True):
                     rows.append(dict(group=g,seed=s,opponent=o,capacity=cap,n=len(keys),won=int(wins.sum()),
                                      draws=sum(x["result"]=="0" for x in take),win_rate=float(wins.mean()),delta=float(d.mean()),
                                      lower=low,upper=high,protected=np.mean([float(x["protected_fraction"]) for x in take])))
-    save_table(folder/"comparison.csv",rows)
+    if execute:save_table(folder/"comparison.csv",rows)
     report={}
     for g in ["B1","B2","B3"]:
         report[g]={}
@@ -40,8 +40,9 @@ def capacity(folder,execute=True):
             r=[x for x in rows if x["opponent"]=="All" and x["capacity"]==cap and x["group"]==g]
             report[g][cap]=dict(n=sum(x["n"] for x in r),wins=sum(x["won"] for x in r),draws=sum(x["draws"] for x in r),
                                 rate=np.mean([x["win_rate"] for x in r]),protected=np.mean([x["protected"] for x in r]))
-    write(folder/"summary.json",report)
-    print(report,flush=True)
+    if execute:write(folder/"summary.json",report)
+    if __name__=="__main__":print(report,flush=True)
+    return rows,report
 
 def mid(folder,execute=True):
     result=[]
@@ -64,8 +65,9 @@ def mid(folder,execute=True):
                     return float(np.mean([float(by[(*k,z)][metric])-float(by[(*k,ref)][metric]) for k in pairs]))
                 result.append(dict(train_seed=seed,origin_s=t/10,z=z,metric=metric,reference=ref,eligible=len(valid),
                                    excluded=len(keys)-len(valid),no_early_end=len(full),diff=avg(valid),sensitivity=avg(full),probe_threshold=cut))
-    save_table(folder/"comparison.csv",result)
-    print("middle contrasts",len(result),flush=True)
+    if execute:save_table(folder/"comparison.csv",result)
+    if __name__=="__main__":print("middle contrasts",len(result),flush=True)
+    return result
 
 def replay(folder,kind,seed,execute=True):
     target=folder/f"{kind}-{seed}"
@@ -98,8 +100,8 @@ if __name__=="__main__":
     p.add_argument("--audit-only",action="store_true")
     p.add_argument("--folder",type=Path,default=ROOT/"results/replay")
     a=p.parse_args();go=not a.audit_only
-    if a.job=="capacity":capacity(ROOT/"results/capacity",go)
-    elif a.job=="middle":mid(ROOT/"results/midgame",go)
+    if a.job=="capacity":capacity(a.folder if a.folder!=ROOT/"results/replay" else ROOT/"results/capacity",go)
+    elif a.job=="middle":mid(a.folder if a.folder!=ROOT/"results/replay" else ROOT/"results/midgame",go)
     else:
         for seed in (a.seed or ([0]+SEEDS if a.job=="base" else SEEDS)):
             replay(a.folder,a.job,seed,go)

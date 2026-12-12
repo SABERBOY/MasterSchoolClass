@@ -31,6 +31,7 @@ namespace Lab
             else if(job=="middle" && actor!=null && start>=2000000) Diagnostics.Middle(dir,start,count,actor);
             else if(job=="replay") Diagnostics.Replay(dir,start,actor);
             else if(job=="consequences" && actor!=null && start<1100000) Consequences.Run(dir,start,count,actor);
+            else if(job=="timing-controls" && actor!=null && start<1100000) SelectorControls.Run(dir,start,count,actor);
             else if(job=="audit") Audit.Check(dir);
             else if(job=="calibrate" && actor!=null) Gate.Calibration(dir,start,count,actor);
             else if(job=="align" && actor!=null) Alignment(dir,start,count,actor);
@@ -57,7 +58,7 @@ namespace Lab
         {
             bool shared=Arg("wire")=="shared";
             int capacity=Number("capacity",16);
-            using var details=shared?File.CreateText(Path.Combine(dir,"decisions.csv")):null;
+            using var details=(shared || Number("details",0)==1)?File.CreateText(Path.Combine(dir,"decisions.csv")):null;
             details?.WriteLine("group,train_seed,scenario,opponent,tick,active,switched,blue_hp,red_hp,micro_count,red_mode,blue_live,red_live,control,trace");
             using var summary=File.CreateText(Path.Combine(dir,"matches.csv"));
             using var changes=File.CreateText(Path.Combine(dir,"switches.csv"));
@@ -94,7 +95,7 @@ namespace Lab
                     long elapsed=Stopwatch.GetTimestamp()-t;
                     times.Add(elapsed);
                     float b=w.blue,r=w.red;
-                    int eligible=w.blueLive-w.emergency.Count(x=>x);
+                    int eligible=actor==null?0:w.blueLive-w.emergency.Count(x=>x);
                     if(!warm) ticks.WriteLine($"{key},{w.tick},{elapsed*1000.0/Stopwatch.Frequency:R}");
                     w.Advance(true);
                     if(warm) continue;

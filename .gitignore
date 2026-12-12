@@ -27,3 +27,5 @@ Arena/Assets/StreamingAssets/aa*
 *.tmp
 *.bak
 *.docx
+tmp/
+output/*.zip
