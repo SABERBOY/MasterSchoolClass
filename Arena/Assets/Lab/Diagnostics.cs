@@ -89,12 +89,16 @@ namespace Lab
             int capacity=LabEntry.Number("capacity",16);
             bool shared=LabEntry.Arg("wire")=="shared";
             using var csv=File.CreateText(Path.Combine(dir,"replay.csv"));
-            csv.WriteLine("episode,tick,active,mode,control,pads,pawns,trace");
+            csv.WriteLine("episode,tick,active,mode,control,pads,pawns,trace,eligible,policy_actions,emergency");
+            int available=0;
             void Record(World w,string key,string z)
             {
                 string pads=string.Join(" ",w.charge);
-                string pawns=string.Join(" ",w.a.Select(p=>$"{p.pos.x:F3} {p.pos.y:F3} {p.hp:F2}"));
-                csv.WriteLine($"{key},{w.tick},{z},{w.mode},{w.control:R},{pads},{pawns},{w.hash:x16}");
+                string pawns=string.Join(" ",w.a.Select(p=>$"{p.pos.x:R} {p.pos.y:R} {p.hp:R}"));
+                string actions=w.tick>0?string.Join("",w.picked):"";
+                string emergency=w.tick>0?string.Join("",w.emergency.Select(x=>x?"1":"0")):"";
+                string eligible=w.tick>0?available.ToString():"";
+                csv.WriteLine($"{key},{w.tick},{z},{w.mode},{w.control:R},{pads},{pawns},{w.hash:x16},{eligible},{actions},{emergency}");
             }
             string file=LabEntry.Arg("trace");
             if(file!="")
@@ -110,7 +114,8 @@ namespace Lab
                     {
                         Z z=(Z)Enum.Parse(typeof(Z),row[8]);
                         if(w.tick!=int.Parse(row[7]))throw new InvalidDataException("misaligned replay clock");
-                        w.BlueStep(i=>actor.Pick(w,i,z));w.Advance(true);
+                        available=0;
+                        w.BlueStep(i=>{available++;return actor.Pick(w,i,z);});w.Advance(true);
                         if(Math.Abs(w.blue-float.Parse(row[12]))>.0001f || Math.Abs(w.red-float.Parse(row[13]))>.0001f || w.mode.ToString()!=row[10])
                             throw new InvalidDataException("diverging replay");
                         Record(w,series.Key,row[8]);
@@ -133,7 +138,8 @@ namespace Lab
                         var v=new View(w);
                         z=View.Rule(View.CommonPrecision(v.ToQuery("rule",1,z,v,true)));
                     }
-                    if(actor==null)w.BlueStep(null);else w.BlueStep(i=>actor.Pick(w,i,z));
+                    available=0;
+                    if(actor==null)w.BlueStep(null);else w.BlueStep(i=>{available++; return actor.Pick(w,i,z);});
                     w.Advance(true);Record(w,key,actor==null?"BT":z.ToString());
                 }
             }

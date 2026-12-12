@@ -96,9 +96,10 @@ if __name__=="__main__":
     p.add_argument("job",choices=["capacity","middle","base","network","wall"])
     p.add_argument("--seed",nargs="+",type=int)
     p.add_argument("--audit-only",action="store_true")
+    p.add_argument("--folder",type=Path,default=ROOT/"results/replay")
     a=p.parse_args();go=not a.audit_only
     if a.job=="capacity":capacity(ROOT/"results/capacity",go)
     elif a.job=="middle":mid(ROOT/"results/midgame",go)
     else:
         for seed in (a.seed or ([0]+SEEDS if a.job=="base" else SEEDS)):
-            replay(ROOT/"results/replay",a.job,seed,go)
+            replay(a.folder,a.job,seed,go)
