@@ -1,0 +1,111 @@
+{
+  "raw": [
+    "urgent:Escape",
+    "near:Seek",
+    "policy:Micro",
+    "absent:Wait",
+    "far:Advance",
+    "covered:Guard",
+    "always:Wait"
+  ],
+  "pruned": [
+    "urgent:Escape",
+    "near:Seek",
+    "policy:Micro",
+    "absent:Wait",
+    "far:Advance",
+    "covered:Guard",
+    "always:Wait"
+  ],
+  "n_before": 22,
+  "n_after": 22,
+  "valuations": 128,
+  "repairs": [
+    {
+      "witness": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 7,
+      "expected": 0,
+      "edited": [
+        "urgent:Escape",
+        "near:Seek",
+        "policy:Micro",
+        "absent:Idle",
+        "far:Advance",
+        "covered:Guard",
+        "always:Wait"
+      ]
+    },
+    {
+      "witness": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 1,
+      "expected": 0,
+      "edited": [
+        "absent:Idle",
+        "urgent:Escape",
+        "near:Seek",
+        "policy:Micro",
+        "far:Advance",
+        "covered:Guard",
+        "always:Wait"
+      ]
+    }
+  ],
+  "raw_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "pruned_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "final": [
+    "absent:Idle",
+    "urgent:Escape",
+    "near:Seek",
+    "policy:Micro",
+    "far:Advance",
+    "covered:Guard",
+    "always:Wait"
+  ],
+  "final_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": true,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "n_final": 22
+}

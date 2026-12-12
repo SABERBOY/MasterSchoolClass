@@ -59,6 +59,9 @@ try {
         Confirm-ExitCode 'Sidecar'
         Copy-Item -LiteralPath "../.tools/bridge-v4.exe" -Destination "../.tools/bridge.exe"
         Copy-Item -LiteralPath "../.tools/bridge-v4.exe" -Destination "../.tools/bridge-v5.exe"
+        foreach ($v in 'v6c','v6d','v6e') {
+            Copy-Item -LiteralPath "../.tools/bridge-v4.exe" -Destination "../.tools/bridge-$v.exe"
+        }
     }
     foreach ($file in 'bridge.exe','bridge-v4.exe') {
         if(!(Test-Path "$root\.tools\$file")) { throw "Missing $file" }

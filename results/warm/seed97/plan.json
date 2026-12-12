@@ -1,0 +1,20 @@
+{
+  "seed": 97,
+  "scenario": 1000000,
+  "backend": "vllm",
+  "clock": "wall",
+  "arms": [
+    "Full"
+  ],
+  "styles": [
+    "Aggressive",
+    "Balanced",
+    "Counter"
+  ],
+  "theta": 0.266,
+  "prompt": "v3",
+  "bridge_sha256": "0987a2a954e66662e0452c760c947a68821cf01bba8fa397ca653f8e32455a95",
+  "lags": [
+    -1
+  ]
+}

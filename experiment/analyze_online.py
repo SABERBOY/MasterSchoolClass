@@ -81,7 +81,7 @@ def audit(path,partial=False):
             need(q["snapshot_tick"]==snap==r["snapshot_tick"] and r["request_id"]==j and r["episode"]==k,"routing")
             need(q["history"]==(group!="A2"),"history flag")
             if group=="A2":need(q["closing"]==0 and q["hp_swing"]==0 and "trend" not in record["wire"]["messages"][-1]["content"],"A2 leakage")
-            if plan and plan["prompt"] in ("v3","v4","v5") and group!="A2":need("trend" in record["wire"]["messages"][-1]["content"],"missing history")
+            if plan and plan["prompt"] not in ("v1","v2") and group!="A2":need("trend" in record["wire"]["messages"][-1]["content"],"missing history")
             if plan and plan.get("wire")=="shared":
                 for key in ["closing","distance","pad_distance"]:
                     need(abs(q[key]-round(q[key],1))<0.0001,"inconsistent precision")

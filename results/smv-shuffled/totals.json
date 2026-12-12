@@ -1,0 +1,30 @@
+{
+  "free": {
+    "syntax": 0,
+    "raw_pass": 0,
+    "pruned_pass": 0,
+    "repaired_pass": 0,
+    "tokens": 9921,
+    "seconds": 377.0197950992733,
+    "edits": 0,
+    "trace_n": 0,
+    "nodes_before": 0,
+    "nodes_pruned": 0,
+    "nodes_final": 0,
+    "n": 25
+  },
+  "schema": {
+    "syntax": 25,
+    "raw_pass": 0,
+    "pruned_pass": 0,
+    "repaired_pass": 2,
+    "tokens": 8585,
+    "seconds": 203.08302740030922,
+    "edits": 49,
+    "trace_n": 3200,
+    "nodes_before": 637,
+    "nodes_pruned": 517,
+    "nodes_final": 544,
+    "n": 25
+  }
+}

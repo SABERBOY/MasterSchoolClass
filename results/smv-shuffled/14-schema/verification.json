@@ -1,0 +1,111 @@
+{
+  "raw": [
+    "absent:Wait",
+    "urgent:Escape",
+    "weak:Back",
+    "near:Seek",
+    "far:Advance",
+    "policy:Micro",
+    "always:Wait"
+  ],
+  "pruned": [
+    "absent:Wait",
+    "urgent:Escape",
+    "weak:Back",
+    "near:Seek",
+    "far:Advance",
+    "policy:Micro",
+    "always:Wait"
+  ],
+  "n_before": 22,
+  "n_after": 22,
+  "valuations": 128,
+  "repairs": [
+    {
+      "witness": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 7,
+      "expected": 0,
+      "edited": [
+        "absent:Idle",
+        "urgent:Escape",
+        "weak:Back",
+        "near:Seek",
+        "far:Advance",
+        "policy:Micro",
+        "always:Wait"
+      ]
+    },
+    {
+      "witness": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "actual": 4,
+      "expected": 2,
+      "edited": [
+        "absent:Idle",
+        "urgent:Escape",
+        "weak:Back",
+        "policy:Micro",
+        "near:Seek",
+        "far:Advance",
+        "always:Wait"
+      ]
+    }
+  ],
+  "raw_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "pruned_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "final": [
+    "absent:Idle",
+    "urgent:Escape",
+    "weak:Back",
+    "policy:Micro",
+    "near:Seek",
+    "far:Advance",
+    "always:Wait"
+  ],
+  "final_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": true,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "n_final": 22
+}

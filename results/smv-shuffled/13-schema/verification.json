@@ -1,0 +1,115 @@
+{
+  "raw": [
+    "urgent:Escape",
+    "far:Advance",
+    "absent:Wait",
+    "near:Seek",
+    "covered:Guard",
+    "policy:Micro",
+    "urgent:Escape",
+    "far:Advance",
+    "absent:Wait",
+    "near:Seek",
+    "covered:Guard",
+    "policy:Micro"
+  ],
+  "pruned": [
+    "urgent:Escape",
+    "far:Advance",
+    "absent:Wait",
+    "near:Seek",
+    "covered:Guard",
+    "policy:Micro"
+  ],
+  "n_before": 37,
+  "n_after": 19,
+  "valuations": 128,
+  "repairs": [
+    {
+      "witness": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 8,
+      "expected": 7,
+      "edited": [
+        "urgent:Escape",
+        "far:Advance",
+        "absent:Wait",
+        "near:Seek",
+        "covered:Guard",
+        "policy:Micro",
+        "always:Wait"
+      ]
+    },
+    {
+      "witness": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 7,
+      "expected": 0,
+      "edited": [
+        "urgent:Escape",
+        "far:Advance",
+        "absent:Idle",
+        "near:Seek",
+        "covered:Guard",
+        "policy:Micro",
+        "always:Wait"
+      ]
+    }
+  ],
+  "raw_checks": {
+    "total": false,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": false,
+    "task": false
+  },
+  "pruned_checks": {
+    "total": false,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": false,
+    "task": false
+  },
+  "final": [
+    "urgent:Escape",
+    "far:Advance",
+    "absent:Idle",
+    "near:Seek",
+    "covered:Guard",
+    "policy:Micro",
+    "always:Wait"
+  ],
+  "final_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "n_final": 22
+}

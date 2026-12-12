@@ -1,0 +1,146 @@
+{
+  "task": 22,
+  "mode": "schema",
+  "request": {
+    "model": "lab-qwen",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a reactive behavior tree for a simulated arena character. Output only JSON with exactly one field bt, an array of \"guard:Action\" strings. Each string is a Sequence of one guard and one immediate leaf. The parent Selector runs the first true guard, without a memory cursor. Use only the rules in the input, arranged from smallest priority number to largest. Each number is unique. Never output priorities or explanations. Vocabulary follows. absent means inactive or missing opponent, action Idle. urgent means low HP emergency, action Escape. policy means learned movement available, action Micro. covered means protected within range, action Guard. near means usable nearby pad, action Seek. far means opponent outside preferred distance, action Advance. weak means weak with close rival, action Back. always means otherwise, action Wait"
+      },
+      {
+        "role": "user",
+        "content": "Here are the unsorted game rules.\nPriority 19. With no active character or no remaining rival, perform no movement.\nPriority 93. Default to waiting if none of the other conditions matches.\nPriority 43. Move towards a usable nearby protective pad.\nPriority 53. Remain on a functioning protective pad when already sheltered in range.\nPriority 25. Give control to the learned movement policy if available.\nPriority 82. Approach a rival beyond the preferred interaction distance.\nPriority 24. When HP is critical with a nearby rival, use emergency disengagement."
+      }
+    ],
+    "seed": 17,
+    "temperature": 0,
+    "max_tokens": 140,
+    "structured_outputs": {
+      "json": {
+        "type": "object",
+        "properties": {
+          "bt": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "enum": [
+                "absent:Idle",
+                "absent:Escape",
+                "absent:Micro",
+                "absent:Guard",
+                "absent:Seek",
+                "absent:Advance",
+                "absent:Back",
+                "absent:Wait",
+                "urgent:Idle",
+                "urgent:Escape",
+                "urgent:Micro",
+                "urgent:Guard",
+                "urgent:Seek",
+                "urgent:Advance",
+                "urgent:Back",
+                "urgent:Wait",
+                "policy:Idle",
+                "policy:Escape",
+                "policy:Micro",
+                "policy:Guard",
+                "policy:Seek",
+                "policy:Advance",
+                "policy:Back",
+                "policy:Wait",
+                "covered:Idle",
+                "covered:Escape",
+                "covered:Micro",
+                "covered:Guard",
+                "covered:Seek",
+                "covered:Advance",
+                "covered:Back",
+                "covered:Wait",
+                "near:Idle",
+                "near:Escape",
+                "near:Micro",
+                "near:Guard",
+                "near:Seek",
+                "near:Advance",
+                "near:Back",
+                "near:Wait",
+                "far:Idle",
+                "far:Escape",
+                "far:Micro",
+                "far:Guard",
+                "far:Seek",
+                "far:Advance",
+                "far:Back",
+                "far:Wait",
+                "weak:Idle",
+                "weak:Escape",
+                "weak:Micro",
+                "weak:Guard",
+                "weak:Seek",
+                "weak:Advance",
+                "weak:Back",
+                "weak:Wait",
+                "always:Idle",
+                "always:Escape",
+                "always:Micro",
+                "always:Guard",
+                "always:Seek",
+                "always:Advance",
+                "always:Back",
+                "always:Wait"
+              ]
+            }
+          }
+        },
+        "required": [
+          "bt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response": {
+    "id": "chatcmpl-b0d157e354ff2ba9",
+    "object": "chat.completion",
+    "created": 1797109900,
+    "model": "lab-qwen",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"bt\": [\n    \"absent:Wait\",\n    \"urgent:Escape\",\n    \"covered:Guard\",\n    \"near:Seek\",\n    \"far:Advance\",\n    \"weak:Back\",\n    \"policy:Micro\",\n    \"always:Wait\"\n  ]\n}",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-bd2fda27",
+    "usage": {
+      "prompt_tokens": 294,
+      "total_tokens": 353,
+      "completion_tokens": 59,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  },
+  "wall_s": 9.097833500010893
+}

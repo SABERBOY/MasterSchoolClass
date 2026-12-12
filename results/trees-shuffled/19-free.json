@@ -1,0 +1,61 @@
+{
+  "task": 19,
+  "mode": "free",
+  "request": {
+    "model": "lab-qwen",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a reactive behavior tree for a simulated arena character. Output only JSON with exactly one field bt, an array of \"guard:Action\" strings. Each string is a Sequence of one guard and one immediate leaf. The parent Selector runs the first true guard, without a memory cursor. Use only the rules in the input, arranged from smallest priority number to largest. Each number is unique. Never output priorities or explanations. Vocabulary follows. absent means inactive or missing opponent, action Idle. urgent means low HP emergency, action Escape. policy means learned movement available, action Micro. covered means protected within range, action Guard. near means usable nearby pad, action Seek. far means opponent outside preferred distance, action Advance. weak means weak with close rival, action Back. always means otherwise, action Wait"
+      },
+      {
+        "role": "user",
+        "content": "Here are the unsorted game rules.\nPriority 36. When HP is critical with a nearby rival, use emergency disengagement.\nPriority 62. Remain on a functioning protective pad when already sheltered in range.\nPriority 74. Move towards a usable nearby protective pad.\nPriority 81. Default to waiting if none of the other conditions matches.\nPriority 50. Give control to the learned movement policy if available.\nPriority 69. Approach a rival beyond the preferred interaction distance.\nPriority 22. With no active character or no remaining rival, perform no movement."
+      }
+    ],
+    "seed": 17,
+    "temperature": 0,
+    "max_tokens": 140
+  },
+  "response": {
+    "id": "chatcmpl-8f44e489eb2f554b",
+    "object": "chat.completion",
+    "created": 1797109809,
+    "model": "lab-qwen",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"bt\": [\n    \"guard:Sequence[urgent:Escape, covered:Guard]\",\n    \"guard:Sequence[absent:Idle, covered:Guard]\",\n    \"guard:Sequence[near:Seek, covered:Guard]\",\n    \"guard:Sequence[far:Advance, covered:Guard]\",\n    \"guard:Sequence[weak:Back, covered:Guard]\",\n    \"guard:Sequence[policy:Micro, covered:Guard]\",\n    \"guard:Sequence[absent:Idle, near:Seek]\",\n    \"guard:Sequence[absent:Idle, far:Advance]\",\n    \"guard:Sequence[absent:Idle, weak:Back]\",\n   ",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "length",
+        "stop_reason": null,
+        "token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-bd2fda27",
+    "usage": {
+      "prompt_tokens": 294,
+      "total_tokens": 434,
+      "completion_tokens": 140,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  },
+  "wall_s": 17.950473699951544
+}

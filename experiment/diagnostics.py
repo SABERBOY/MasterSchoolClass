@@ -93,7 +93,7 @@ def replay(folder,kind,seed,execute=True):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("job",choices=["capacity","middle","base","network","wall"])
+    p.add_argument("job",choices=["capacity","middle","base","network","wall","warm"])
     p.add_argument("--seed",nargs="+",type=int)
     p.add_argument("--audit-only",action="store_true")
     p.add_argument("--folder",type=Path,default=ROOT/"results/replay")

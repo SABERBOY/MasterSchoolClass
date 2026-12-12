@@ -115,6 +115,13 @@ func fewShot(q Query) []byte {
 	return b
 }
 func body(q Query) []byte {
+	if template == "v6c" || template == "v6d" || template == "v6e" {
+		system, user := screenText(q, template)
+		b, _ := json.Marshal(map[string]any{"model": "lab-qwen", "temperature": 0, "seed": 17, "max_tokens": 8,
+			"messages":           []map[string]string{{"role": "system", "content": system}, {"role": "user", "content": user}},
+			"structured_outputs": map[string]any{"choice": tags}})
+		return b
+	}
 	if template == "v5" {
 		return exampleCards(q)
 	}
@@ -239,9 +246,9 @@ func main() {
 	httpPort := flag.Int("llm", 18471, "loopback vLLM port")
 	mock := flag.Bool("fixture", false, "mark all outputs as a deterministic transport fixture")
 	path := flag.String("audit", "", "new JSONL audit file")
-	flag.StringVar(&template, "prompt", "v1", "v1 through v5")
+	flag.StringVar(&template, "prompt", "v1", "v1 through v5, v6c, v6d, v6e")
 	flag.Parse()
-	if template != "v1" && template != "v2" && template != "v3" && template != "v4" && template != "v5" {
+	if template != "v1" && template != "v2" && template != "v3" && template != "v4" && template != "v5" && template != "v6c" && template != "v6d" && template != "v6e" {
 		log.Fatal("unknown prompt")
 	}
 	f, err := os.OpenFile(*path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)

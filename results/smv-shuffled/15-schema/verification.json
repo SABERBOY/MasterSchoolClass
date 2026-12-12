@@ -1,0 +1,111 @@
+{
+  "raw": [
+    "covered:Guard",
+    "urgent:Escape",
+    "weak:Back",
+    "near:Seek",
+    "absent:Wait",
+    "policy:Micro",
+    "always:Wait"
+  ],
+  "pruned": [
+    "covered:Guard",
+    "urgent:Escape",
+    "weak:Back",
+    "near:Seek",
+    "absent:Wait",
+    "policy:Micro",
+    "always:Wait"
+  ],
+  "n_before": 22,
+  "n_after": 22,
+  "valuations": 128,
+  "repairs": [
+    {
+      "witness": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 7,
+      "expected": 0,
+      "edited": [
+        "covered:Guard",
+        "urgent:Escape",
+        "weak:Back",
+        "near:Seek",
+        "absent:Idle",
+        "policy:Micro",
+        "always:Wait"
+      ]
+    },
+    {
+      "witness": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": 1,
+      "expected": 0,
+      "edited": [
+        "covered:Guard",
+        "absent:Idle",
+        "urgent:Escape",
+        "weak:Back",
+        "near:Seek",
+        "policy:Micro",
+        "always:Wait"
+      ]
+    }
+  ],
+  "raw_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": false,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "pruned_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": false,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "final": [
+    "covered:Guard",
+    "absent:Idle",
+    "urgent:Escape",
+    "weak:Back",
+    "near:Seek",
+    "policy:Micro",
+    "always:Wait"
+  ],
+  "final_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": false,
+    "retreat_reachable": true,
+    "retreat_required": false,
+    "resume": false,
+    "bounded_progress": true,
+    "task": false
+  },
+  "n_final": 22
+}
