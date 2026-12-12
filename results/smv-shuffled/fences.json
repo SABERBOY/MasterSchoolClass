@@ -1,0 +1,210 @@
+{
+  "rows": [
+    {
+      "task": 1,
+      "finish": "length",
+      "fenced": 0,
+      "json": 0,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 2,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 3,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 4,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 5,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 6,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 7,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 8,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 9,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 10,
+      "finish": "length",
+      "fenced": 0,
+      "json": 0,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 11,
+      "finish": "length",
+      "fenced": 0,
+      "json": 0,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 12,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 13,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 14,
+      "finish": "length",
+      "fenced": 0,
+      "json": 0,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 15,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 16,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 17,
+      "finish": "length",
+      "fenced": 0,
+      "json": 0,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 18,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 19,
+      "finish": "length",
+      "fenced": 0,
+      "json": 0,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 20,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 21,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 22,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 23,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 24,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    },
+    {
+      "task": 25,
+      "finish": "stop",
+      "fenced": 1,
+      "json": 1,
+      "schema": 0,
+      "correct": 0
+    }
+  ],
+  "totals": {
+    "fenced": 19,
+    "json": 19,
+    "schema": 0,
+    "correct": 0
+  }
+}

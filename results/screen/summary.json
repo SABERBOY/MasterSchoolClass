@@ -1,0 +1,146 @@
+{
+  "comparison": {
+    "v6c": {
+      "correct": 2,
+      "tags": 1,
+      "tokens": 2383,
+      "expected_and_actual": [
+        [
+          "Push",
+          "Push"
+        ],
+        [
+          "Push",
+          "Push"
+        ],
+        [
+          "Retreat",
+          "Push"
+        ],
+        [
+          "Retreat",
+          "Push"
+        ],
+        [
+          "Hold",
+          "Push"
+        ],
+        [
+          "Hold",
+          "Push"
+        ],
+        [
+          "Flank",
+          "Push"
+        ],
+        [
+          "Flank",
+          "Push"
+        ],
+        [
+          "Surround",
+          "Push"
+        ],
+        [
+          "Surround",
+          "Push"
+        ]
+      ]
+    },
+    "v6d": {
+      "correct": 7,
+      "tags": 4,
+      "tokens": 1945,
+      "expected_and_actual": [
+        [
+          "Push",
+          "Surround"
+        ],
+        [
+          "Push",
+          "Push"
+        ],
+        [
+          "Retreat",
+          "Retreat"
+        ],
+        [
+          "Retreat",
+          "Retreat"
+        ],
+        [
+          "Hold",
+          "Hold"
+        ],
+        [
+          "Hold",
+          "Hold"
+        ],
+        [
+          "Flank",
+          "Hold"
+        ],
+        [
+          "Flank",
+          "Hold"
+        ],
+        [
+          "Surround",
+          "Surround"
+        ],
+        [
+          "Surround",
+          "Surround"
+        ]
+      ]
+    },
+    "v6e": {
+      "correct": 5,
+      "tags": 4,
+      "tokens": 1979,
+      "expected_and_actual": [
+        [
+          "Push",
+          "Push"
+        ],
+        [
+          "Push",
+          "Surround"
+        ],
+        [
+          "Retreat",
+          "Surround"
+        ],
+        [
+          "Retreat",
+          "Retreat"
+        ],
+        [
+          "Hold",
+          "Surround"
+        ],
+        [
+          "Hold",
+          "Surround"
+        ],
+        [
+          "Flank",
+          "Surround"
+        ],
+        [
+          "Flank",
+          "Flank"
+        ],
+        [
+          "Surround",
+          "Surround"
+        ],
+        [
+          "Surround",
+          "Surround"
+        ]
+      ]
+    }
+  },
+  "choice": "v6d"
+}

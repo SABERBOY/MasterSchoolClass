@@ -1,0 +1,111 @@
+{
+  "n": 16,
+  "before": {
+    "Push": 13,
+    "Retreat": 3
+  },
+  "after": {
+    "Flank": 9,
+    "Retreat": 5,
+    "Push": 2
+  },
+  "changed": 11,
+  "pairs": [
+    {
+      "index": 195,
+      "distance": 0.3434585928916931,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 32,
+      "distance": 0.4571813941001892,
+      "before": "Retreat",
+      "after": "Retreat"
+    },
+    {
+      "index": 16,
+      "distance": 0.5930176377296448,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 353,
+      "distance": 0.6546048521995544,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 227,
+      "distance": 0.747740626335144,
+      "before": "Push",
+      "after": "Push"
+    },
+    {
+      "index": 938,
+      "distance": 0.7602107524871826,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 906,
+      "distance": 0.8214160203933716,
+      "before": "Push",
+      "after": "Push"
+    },
+    {
+      "index": 82,
+      "distance": 0.9803588390350342,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 731,
+      "distance": 1.0172585248947144,
+      "before": "Retreat",
+      "after": "Retreat"
+    },
+    {
+      "index": 98,
+      "distance": 1.1371639966964722,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 810,
+      "distance": 1.2003538608551025,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 858,
+      "distance": 1.3658146858215332,
+      "before": "Push",
+      "after": "Retreat"
+    },
+    {
+      "index": 416,
+      "distance": 1.3719813823699951,
+      "before": "Push",
+      "after": "Retreat"
+    },
+    {
+      "index": 384,
+      "distance": 1.5795860290527344,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 622,
+      "distance": 1.583848237991333,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 794,
+      "distance": 1.5923281908035278,
+      "before": "Retreat",
+      "after": "Retreat"
+    }
+  ]
+}

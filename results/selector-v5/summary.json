@@ -1,0 +1,29 @@
+{
+  "history": {
+    "n": 64,
+    "tags": {
+      "Push": 55,
+      "Retreat": 5,
+      "Flank": 1,
+      "Surround": 3
+    },
+    "dominant": 0.859375,
+    "no_pad": 0,
+    "no_pad_hold": 0,
+    "tokens": 40297
+  },
+  "current": {
+    "n": 64,
+    "tags": {
+      "Push": 60,
+      "Retreat": 3,
+      "Hold": 1
+    },
+    "dominant": 0.9375,
+    "no_pad": 0,
+    "no_pad_hold": 0,
+    "tokens": 39088
+  },
+  "changed": 8,
+  "passed": false
+}

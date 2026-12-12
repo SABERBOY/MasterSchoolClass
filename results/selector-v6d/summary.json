@@ -1,0 +1,28 @@
+{
+  "history": {
+    "n": 64,
+    "tags": {
+      "Hold": 47,
+      "Push": 15,
+      "Retreat": 2
+    },
+    "dominant": 0.734375,
+    "no_pad": 0,
+    "no_pad_hold": 0,
+    "tokens": 12412
+  },
+  "current": {
+    "n": 64,
+    "tags": {
+      "Hold": 48,
+      "Push": 14,
+      "Retreat": 2
+    },
+    "dominant": 0.75,
+    "no_pad": 0,
+    "no_pad_hold": 0,
+    "tokens": 11015
+  },
+  "changed": 2,
+  "passed": false
+}

@@ -1,0 +1,113 @@
+{
+  "n": 16,
+  "before": {
+    "Hold": 14,
+    "Retreat": 1,
+    "Push": 1
+  },
+  "after": {
+    "Flank": 3,
+    "Hold": 4,
+    "Surround": 8,
+    "Push": 1
+  },
+  "changed": 12,
+  "pairs": [
+    {
+      "index": 235,
+      "distance": 0.29594796895980835,
+      "before": "Hold",
+      "after": "Flank"
+    },
+    {
+      "index": 413,
+      "distance": 0.4667567312717438,
+      "before": "Retreat",
+      "after": "Flank"
+    },
+    {
+      "index": 558,
+      "distance": 0.5354233384132385,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 768,
+      "distance": 0.7276117205619812,
+      "before": "Push",
+      "after": "Flank"
+    },
+    {
+      "index": 67,
+      "distance": 0.883094310760498,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 17,
+      "distance": 1.0025460720062256,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 117,
+      "distance": 1.0184974670410156,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 918,
+      "distance": 1.0184974670410156,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 575,
+      "distance": 1.1243075132369995,
+      "before": "Hold",
+      "after": "Push"
+    },
+    {
+      "index": 802,
+      "distance": 1.3193299770355225,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 185,
+      "distance": 1.3997596502304077,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 689,
+      "distance": 1.4531234502792358,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 1001,
+      "distance": 1.4575146436691284,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 201,
+      "distance": 1.6163438558578491,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 283,
+      "distance": 1.6629842519760132,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 299,
+      "distance": 1.6868345737457275,
+      "before": "Hold",
+      "after": "Hold"
+    }
+  ]
+}
