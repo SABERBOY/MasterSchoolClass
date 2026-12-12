@@ -1,0 +1,26 @@
+{
+  "selector": "recorded",
+  "seed": 97,
+  "scenario": 1000000,
+  "arms": [
+    "Full"
+  ],
+  "styles": [
+    "Aggressive",
+    "Evasive",
+    "Balanced",
+    "Counter"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "theta": 0.266,
+  "prompt": "v3",
+  "backend": "fixture",
+  "clock": "controlled",
+  "capacity": 16,
+  "service": "local Python gRPC, scripted, zero LLM calls",
+  "actor_sha256": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba"
+}

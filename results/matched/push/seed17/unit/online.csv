@@ -1,0 +1,13 @@
+episode,group,train_seed,scenario,opponent,lag,backend,result,end,ticks,changes,switches,first_switch,issued,accepted,rejected,unapplied,activations,invalid,startup_ticks,fallback_ticks,prompt_tokens,completion_tokens,wall_ms,digest
+e17_1000000_0_5_Full,Full,17,1000000,Aggressive,5,fixture,1,elimination,130,0,0,-1,7,7,0,0,7,0,5,0,0,0,431.343,4c3891d8638e1ed3
+e17_1000000_0_15_Full,Full,17,1000000,Aggressive,15,fixture,1,elimination,135,7,0,-1,7,2,4,1,2,0,15,70,0,0,450.021,19f6d540bbb78262
+e17_1000000_0_30_Full,Full,17,1000000,Aggressive,30,fixture,1,elimination,140,6,0,-1,5,1,3,1,1,0,30,80,0,0,466.677,4b70621838acdc35
+e17_1000000_1_5_Full,Full,17,1000000,Evasive,5,fixture,-1,elimination,180,0,0,-1,6,5,0,1,5,0,5,0,0,0,600.021,3e30e7688d3eba00
+e17_1000000_1_15_Full,Full,17,1000000,Evasive,15,fixture,-1,elimination,170,2,0,-1,6,4,1,1,4,0,15,20,0,0,566.654,96c3bc59d12ee341
+e17_1000000_1_30_Full,Full,17,1000000,Evasive,30,fixture,1,elimination,170,8,0,-1,5,1,3,1,1,0,30,110,0,0,566.628,994dac88f9b69a90
+e17_1000000_2_5_Full,Full,17,1000000,Balanced,5,fixture,1,elimination,165,0,1,50,7,7,0,0,7,0,5,0,0,0,549.975,7ab20c7000afbb6a
+e17_1000000_2_15_Full,Full,17,1000000,Balanced,15,fixture,1,elimination,140,2,1,50,5,3,1,1,3,0,15,20,0,0,466.689,f47d704d0ab125e1
+e17_1000000_2_30_Full,Full,17,1000000,Balanced,30,fixture,1,elimination,155,4,1,50,5,0,4,1,0,0,30,125,0,0,516.619,fc49fc4e87044e71
+e17_1000000_3_5_Full,Full,17,1000000,Counter,5,fixture,1,elimination,145,3,3,30,7,5,1,1,5,0,5,20,0,0,483.371,c2a565421af68d6e
+e17_1000000_3_15_Full,Full,17,1000000,Counter,15,fixture,1,elimination,135,4,3,30,5,2,2,1,2,0,15,35,0,0,449.968,9e526101928653e5
+e17_1000000_3_30_Full,Full,17,1000000,Counter,30,fixture,1,elimination,130,2,2,30,5,2,2,1,2,0,30,60,0,0,433.287,18c48c1b26ecdbac
