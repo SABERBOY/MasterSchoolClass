@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "episodes": 180,
+  "frames": 5561,
+  "matched_archive": true,
+  "includes_new_inference": false,
+  "counterfactual_pairs": 852,
+  "tables_matched": 10
+}

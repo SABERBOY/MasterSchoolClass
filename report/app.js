@@ -71,7 +71,7 @@
  }
  function seek(f,i=-1){pause();frame=Math.max(0,Math.min(active.frames.length-1,f));focus=i;draw();pause()}
  function changePanel(id){
-  pause();
+  pause();stopDuo();
   document.querySelectorAll('nav button').forEach(b=>{
     const k=b.dataset.panel;$(k).hidden=k!==id;
     if(k===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
@@ -119,7 +119,7 @@
  $('seek').oninput=()=>seek(+$('seek').value);
  $('previous').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('play').onclick=play;
  $('speed').onchange=()=>{if(timer){pause();play()}};
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopDuo()}});
  document.addEventListener('keydown',e=>{
   if($('match').hidden||['SELECT','INPUT','BUTTON','A'].includes(e.target.tagName))return;
   if(e.key===' '){e.preventDefault();play()}
@@ -127,7 +127,7 @@
  });
  options('member',[[-1,'全部角色'],...Array.from({length:10},(_,j)=>[j,(j<5?'蓝队 ':'红队 ')+(j%5+1)])],-1);
  $('member').onchange=()=>draw();
- function pitch(g,i,event){
+ function pitch(g,i,event,destination='field'){
   const cur=g.frames[i],p=cur[5],pads=cur[4],emergency=g.frames[i+1]?.[7]||'';
   let svg=`<defs><pattern id="grid" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M0 60 V0 H60" stroke="#314b5b" stroke-width="1" fill="none"/></pattern></defs>
    <rect x="-300" y="-240" width="600" height="480" rx="3" fill="#152d3e" stroke="#678593" stroke-width="2"/>
@@ -159,6 +159,10 @@
     if(isPad && event.pad>=0){x=event.pad<3?-120:120;y=120-(event.pad%3)*120;gone=pads[event.pad]===0}
     else if(!isPad&&event.focus>=0){x=20*p[3*event.focus];y=-20*p[3*event.focus+1];gone=!p[3*event.focus+2]}
     if(x!=null)svg+=`<g transform="translate(${x} ${y})" stroke="#ffe39b" fill="none" stroke-width="2.5"><circle r="${isPad?43:20}" stroke-dasharray="7 5"/>${gone?'<path d="M-9 -9L9 9M-9 9L9 -9" stroke-width="4"/>':''}</g>`;
+  }
+  if(destination!=='field'){
+    put(destination,svg.replace('id="grid"','id="'+destination+'grid"').replace('url(#grid)','url(#'+destination+'grid)'));
+    return;
   }
   if(sel>=0){
     const [x,y,hp]=p.slice(sel*3,sel*3+3);
@@ -201,7 +205,7 @@
   const jump=(t,title)=>t==null?'':`<button data-i="${idx}" data-t="${t}">${title} ${fmt(t/10)} s</button>`;
   if(e){
    const state=e.verdict!=='accepted'?reasons[e.verdict]:e.execute==null?'已接受，未激活':e.cause?'实际激活时'+reasons[e.cause]:'实际激活时前提有效';
-   const branch=e.delta!=null?`<p>短时分支比规则回退（${pp[e.rule]}）${Math.abs(e.delta)<.0001?'得分相同':(e.delta>0?'高 ':'低 ')+fmt(Math.abs(e.delta),2)+' 分'}。</p>`:'';
+   const branch=e.delta!=null?`<p>保持建议 2.5 秒，比逐步规则（起步${pp[e.rule]}）${Math.abs(e.delta)<.0001?'得分相同':(e.delta>0?'高 ':'低 ')+fmt(Math.abs(e.delta),2)+' 分'}。</p>`:'';
    const bind=e.proposal==='Retreat'?'无绑定对象':e.proposal==='Hold'?(e.pad>=0?'保护区 '+(e.pad+1):'无保护区'):'参考红队 '+(e.focus-4)+' 号';
    put('explain',`<strong>#${e.id}　${pp[e.proposal]} · ${state}</strong>
      <p>${bind}${e.receipt!=null&&e.execute>e.receipt?'　·　避险延后 '+secs(e.execute-e.receipt):''}</p>
@@ -210,6 +214,82 @@
   }else put('explain',`<strong>${title}</strong><p>${g.requests.length?'首条请求已经发出，等待返回时按规则选择姿态。':'此组不调用大模型。点击上方事件，或用左右方向键查看相邻决策。'}</p>`);
  }
 
+ let duo=[],di=0,dl=0,dd=-1,dt=null;
+ const gameById=new Map(D.cases.filter(g=>g.dataset==='dev').map(g=>[g.id,g]));
+ const duoOptions=[
+  [97,'Balanced',15,'B3','规则组先恢复，最终获胜'],
+  [97,'Aggressive',15,'B3','换一个对手，Full 获胜'],
+  [17,'Aggressive',30,'B3','两组的轨迹最终相同'],
+  [17,'Balanced',30,'A1','TTL 忽略所有迟到建议'],
+  [97,'Counter',5,'A3','对照移除门控的结果']
+ ];
+ options('duocase',[['','自选配对'],...duoOptions.map((x,i)=>[i,x[4]])],0,false);
+ options('duoref',['B3','B2','B4','A1','A2','A3'].map(x=>[x,labels.arm(x)]),'B3');
+ options('duoseed',[17,43,97].map(x=>[x,x]),97);
+ options('duoopp',Object.entries(opponent),'Balanced');
+ options('duolag',[5,15,30].map(x=>[x,lagName(x)]),15);
+ function stopDuo(){
+  clearInterval(dt);dt=null;set('duoplay',di===dl?'重播':'播放')
+ }
+ function duoDraw(){
+   $('duoseek').value=di;
+   set('duotime',secs(di*5));
+   $('duoseek').setAttribute('aria-valuetext',secs(di*5));
+   $('duoprev').disabled=!di;$('duonext').disabled=di===dl;
+   set('duohash',duo.some(g=>di>=g.frames.length)?'一局已结束':dd<0||di<dd?'轨迹摘要相同':'轨迹已分歧');
+   for(const [j,g] of duo.entries()){
+      const side=j?'right':'left',i=Math.min(di,g.frames.length-1),d=g.decisions[i],p=g.frames[i][5];
+      const hp=team=>p.slice(team*15,team*15+15).filter((x,i)=>i%3===2).reduce((a,b)=>a+b,0);
+      const e=g.requests.filter(x=>x.receipt!=null&&x.receipt<=i*5).at(-1);
+      pitch(g,i,e,side+'field');
+      put(side+'stats','<div class="stateline">'+[
+       ['蓝方 HP',fmt(hp(0))],['红方 HP',fmt(hp(1))],['执行姿态',!d?'已结束':d[3]?pp[d[0]]:'全部抢占'],['来源',!d?tname(g.result):d[3]?origin[d[1]]:'安全树']
+      ].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div><p>'+(!d?secs(i*5)+' 终局，保留最后一帧。':'对手'+modes[d[2]]+(d[4]?'，刚刚换挡':'')+'　·　'+d[3]+' 名成员由 PPO 控制')+'</p>');
+   }
+ }
+ function duoSeek(t){di=Math.min(dl,Math.max(0,t));stopDuo();duoDraw()}
+ function duoLoad(){
+   stopDuo();
+   const r=D.duels.find(x=>x.train_seed===+$('duoseed').value&&x.opponent===$('duoopp').value&&x.reference===$('duoref').value&&x.lag===+$('duolag').value);
+   if(!r)throw Error('找不到对应的两局');
+   duo=[gameById.get(r.full),gameById.get(r.control)];
+   dl=Math.max(...duo.map(g=>g.frames.length))-1;
+   dd=duo[0].frames.findIndex((f,i)=>f[6]!==duo[1].frames[i]?.[6]);
+   if(dd<0&&duo[1].frames.length>duo[0].frames.length)dd=duo[0].frames.length;
+   if((dd===-1)!==!!r.same_path)throw Error('配对轨迹摘要不一致');
+   $('duoseek').max=dl;
+   $('duosplit').disabled=dd<0;
+   set('duosplit',dd<0?'全程轨迹相同':'首次分歧 '+secs(5*dd));
+   set('duotitle',labels.arm(r.reference));
+   const val=(key,name)=>r[key+'_'+name+'_event']==null?'不适用':fmt(r[key+'_'+name+'_time_s'])+(r[key+'_'+name+'_event']?' 秒':' 秒 · 删失');
+   const descTime=dd<0?'两局的状态摘要全程相同，调用成本与姿态来源仍可能不同。':'在 '+secs(5*dd)+' 首次记录到不同的状态摘要。回退一步可查看这段运动开始时的选择。';
+   put('duodata',block('这两局有哪些差异',note(descTime)+table(['组别','结果','时长','首次换挡','响应耗时','恢复耗时','激活 / 请求','总 tokens'],duo.map((g,j)=>{
+     const k=j?'control':'full';
+     return [g.arm,tname(g.result),secs(g.frames.at(-1)[0]),r[k+'_switch_s']==null?'未换挡':fmt(r[k+'_switch_s'])+' 秒',val(k,'response'),val(k,'recovery'),g.requests.length?g.requests.filter(x=>x.execute!=null).length+' / '+g.requests.length:'不调用',nfmt(g.tokens)]
+   }))+'<p>同步显示每 0.5 秒决策点的起始状态和本步控制。先结束的一方停在最后一帧。响应与恢复分别从各自的第一次换挡起计。仅观察一对结果无法估计总体收益。</p><p>'+esc(desc[r.reference])+(r.reference==='B3'?' 此处为原生精度规则。首次实验中的模型使用整数距离。':'')+'</p>'+link('results/endpoints/paired_games.csv','全部 216 个配对引用')));
+   duoSeek(Math.max(0,dd-1));
+ }
+ $('duocase').onchange=()=>{
+   if($('duocase').value==='')return;
+   const x=duoOptions[+$('duocase').value];
+   ['duoseed','duoopp','duolag','duoref'].forEach((k,i)=>{$(k).value=x[i]});
+   duoLoad();
+ };
+ for(const id of ['duoseed','duoopp','duolag','duoref'])$(id).onchange=()=>{$('duocase').value='';duoLoad()};
+ $('duoplay').onclick=()=>{
+   if(dt){stopDuo();return}
+   if(di===dl)di=0;
+   set('duoplay','暂停');duoDraw();
+   dt=setInterval(()=>{di++;duoDraw();if(di>=dl)stopDuo()},500);
+ };
+ $('duoseek').oninput=()=>duoSeek(+$('duoseek').value);
+ $('duoprev').onclick=()=>duoSeek(di-1);
+ $('duonext').onclick=()=>duoSeek(di+1);
+ $('duosplit').onclick=()=>duoSeek(dd);
+ ['duoleft','duoright'].forEach((id,j)=>$(id).onclick=()=>{
+   const g=duo[j];changePanel('match');$('example').value='';load(g,Math.min(di,g.frames.length-1)*5);
+   $('match').scrollIntoView({block:'start'});
+ });
  function renderGate(changed=false){
    const k=$('cohort').value,src=D.suites[k],s=src.summary;
    const ls=unique(src.arms.map(x=>x.lag)).sort((a,b)=>a-b);
@@ -246,6 +326,12 @@
    html+=block('漂移阈值的外推检查','<p>在验证轨迹中，只统计仍具备客观前提、却被漂移分数拦下的候选。校准与复查分别使用不重叠的 16 个场景。统一阈值为 '+th.theta+'。</p>'+
      table(['模拟延迟','校准额外拒绝率','复查额外拒绝率','复查拒绝 / 条件有效'],[5,15,30].map(l=>{const r=th.results[l];return [lagName(l),pct(D.calibration.results[l].additional_rejection_fraction,2),pct(r.additional_rejection_fraction,2),nfmt(r.drift_rejected)+' / '+nfmt(r.valid)]})));
    if(k==='dev'){
+     const ps=D.pairs.filter(x=>x.lag===lag&&x.seed==='All');
+     const frontier=D.cost.filter(x=>x.lag===lag&&!x.dominated_by);
+     html+=block('相同场景的配对胜负 · '+lagName(lag),'<p>每行是训练种子和对手都相同的 12 对。B2 与 B3 跨延迟复用。相同胜负可以来自不同路径。</p>'+
+       table(['对照','Full 胜','对照胜','仅 Full 胜','仅对照胜','胜利状态相同','轨迹摘要相同'],ps.map(x=>[x.reference,x.full,x.control,x.gain,x.loss,x.same_win,x.same_path]))+
+       note('若只比较胜局数与平均每局 token，在这档延迟的模型组内，没有被其他组同时比下去的有 '+frontier.map(x=>x.group).join('、')+'。这里没有权衡失效、回退或运行时间。')+
+       link('results/endpoints/paired_games.csv','查看逐对记录')+'　'+link('results/endpoints/cost.csv','查看成本与胜局'));
      const r=D.recovery.filter(x=>x.opponent==='All');
      html+=block('换挡后的响应与恢复 · 全部延迟','<p>从对手首次换挡开始。首次有效姿态改变按控制来源分开。局末仍无改变的记录在响应时间分析中右删失。</p>'+
       table(['组别','换挡局','改变姿态','来自模型','来自回退','响应中位数 (s)','表现恢复','恢复时仍未改变¹'],
@@ -271,6 +357,11 @@
    const groups={...D.baseline['0'],...D.baseline[seed]};
    html+=block('开发基线 · 每组 32 个场景 × 4 个对手','<p>表中按胜局数显示。B1 与训练种子无关。B2、B3 采用上方选中的同一模型。</p>'+
     table(['组别','持续接近','拉开距离','阈值切换','反应式切换','胜 / 平 / 负','胜率','AI P99 (ms)'],Object.entries(groups).map(([g,r])=>[g,...Object.keys(opponent).map(o=>r[o].win+' / 32'),[r.All.win,r.All.draw,r.All.loss].join(' / '),pct(r.All.win_fraction),fmt(r.All.p99,4)])));
+   const ep=D.endpoints.filter(x=>x.opponent==='All'&&x.seed==='All');
+   html+=block('在场与恢复时间 · 汇总所有训练种子','<p>原始 896 局按轨迹摘要匹配补录。用初始 5 名成员计算平均在场时间，每 0.5 秒取一次人数。分位数由遇到换挡的局估计，未达到条件的局保留至局末。</p>'+
+     table(['组别','胜率及探索性 95% 区间','每人平均在场 (s)','全队退场','换挡局','响应中位数 (s)','恢复中位数 (s)','恢复删失'],ep.map(x=>[x.group,pct(x.win_rate)+' 〔'+pct(x.lo)+'–'+pct(x.hi)+'〕',fmt(x.member_seconds,2),x.blue_zero,x.switched,fmt(x.response_median),fmt(x.recovery_median),x.recovery_censored]))+
+     '<p>B1 没有姿态层，B2 姿态固定。获胜也会终止计时。这里的胜率区间按 32 个场景成组重采样，不能用于仅有一个场景的模型组。</p>'+
+     link('results/endpoints/summary.csv','基线分层读数')+'　'+link('results/endpoints/baselines.csv','逐局终点'));
    html+=block('场景敏感性 · 另一批开发场景','<p>仅改变双方保护区容量。B1 每个容量 128 局，B2、B3 每个容量 384 局。此表固定汇总所有训练种子。</p>'+
     table(['保护区容量','B1 胜率','B2 胜率','B3 胜率','B3 在保护区时间占比'],[0,4,16,32].map(cap=>[cap===16?'16 · 原设置':cap,...['B1','B2','B3'].map(g=>pct(D.capacity[g][cap].rate)),pct(D.capacity.B3[cap].protected)]))+
     note('保护区容量改变了规则组的表现。原场景的胜率接近上限，很难再用胜率区分强策略。')+link('results/capacity/comparison.csv','查看按模型及对手拆分的结果'));
@@ -315,7 +406,7 @@
  }
  $('training').onchange=renderPolicy;
  set('foot',nfmt(D.cases.length)+' 局可回放 · 日志与终局摘要已核对');
- renderGate(true);renderPolicy();renderBT();
+ renderGate(true);renderPolicy();renderBT();duoLoad();
  const initial=D.cases.find(g=>g.dataset==='dev'&&g.seed===17&&g.arm==='Full'&&g.opp==='Balanced'&&g.lag===15);
  load(initial,15);
  window.addEventListener('beforeunload',pause);

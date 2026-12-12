@@ -63,18 +63,21 @@ def verify(t,tree,base):
     res=subprocess.run([str(EXE),"-ctt",p.name],cwd=p.parent,capture_output=True,text=True,timeout=25)
     raw=res.stdout+"\n"+res.stderr
     base.with_suffix(".txt").write_text(raw,encoding="utf-8")
+    return parse_output(t,tree,raw,res.returncode),raw
+
+def parse_output(t,tree,raw,returncode=0):
     # NuSMV reorders CTL properties. Identify the normalized formula, never the output position.
     keys=["AGact!=a8","AGEXTRUE","AGg0->act=a0&act=a1->!g0&g1&act=a2->!g0&!g1&g2",
           "EF!g0&g1&act=a1","AG!g0&g1->act=a1&AXprevious=a1","AG!g0&!g1&g2->act=a2",
           "AG!g0->AXreceipt","AGact=want"]
     verdicts=re.findall(r"^-- specification (.*?) is (true|false)\s*$",raw,re.M)
     by_formula={re.sub(r"[\s()]","",k):v=="true" for k,v in verdicts}
-    if res.returncode or len(verdicts)!=len(PROPS) or set(by_formula)!=set(keys) or "transition relation is total" not in raw.lower():
+    if returncode or len(verdicts)!=len(PROPS) or set(by_formula)!=set(keys) or "transition relation is total" not in raw.lower():
         raise RuntimeError(str(by_formula)+"\n"+raw[-800:])
     checks={k:by_formula[f] for k,f in zip(PROPS,keys)}
     if checks["task"]!=all(run(tree,v)==expected(t,v) for v in VALS):
         raise ValueError("NuSMV and Python differ")
-    return checks,raw
+    return checks
 
 def counterexample(t,tree,raw):
     # Read only real state assignments emitted by NuSMV. Fill omitted don't-care bits

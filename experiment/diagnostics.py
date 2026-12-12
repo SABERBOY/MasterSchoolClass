@@ -98,10 +98,10 @@ if __name__=="__main__":
     p.add_argument("job",choices=["capacity","middle","base","network","wall","warm"])
     p.add_argument("--seed",nargs="+",type=int)
     p.add_argument("--audit-only",action="store_true")
-    p.add_argument("--folder",type=Path,default=ROOT/"results/replay")
+    p.add_argument("--folder",type=Path,help="fresh output directory or archive to check")
     a=p.parse_args();go=not a.audit_only
-    if a.job=="capacity":capacity(a.folder if a.folder!=ROOT/"results/replay" else ROOT/"results/capacity",go)
-    elif a.job=="middle":mid(a.folder if a.folder!=ROOT/"results/replay" else ROOT/"results/midgame",go)
+    if a.job=="capacity":capacity(a.folder or ROOT/"results/capacity",go)
+    elif a.job=="middle":mid(a.folder or ROOT/"results/midgame",go)
     else:
         for seed in (a.seed or ([0]+SEEDS if a.job=="base" else SEEDS)):
-            replay(a.folder,a.job,seed,go)
+            replay(a.folder or ROOT/"results/verified-replay",a.job,seed,go)

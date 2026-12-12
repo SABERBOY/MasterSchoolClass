@@ -54,6 +54,7 @@ const url=pathToFileURL(path.join(root,'report','index.html')).href;
   const strict=await text('gatebody');
   assert.ok(strict.includes('12 / 47'));
   assert.match(strict,/换挡后的响应/);
+  assert.match(strict,/仅 Full 胜/);
   await select('criterion','loose');assert.ok((await text('gatebody')).includes('0 / 47'));
   if((await page.locator('#cohort option[value="warm"]').count())){
    await select('cohort','warm');assert.match(await text('gatebody'),/0.2137/);
@@ -62,13 +63,46 @@ const url=pathToFileURL(path.join(root,'report','index.html')).href;
   await page.click('[data-panel="policy"]');await select('training',97);
   assert.match(await text('policybody'),/1,200,210/);
   assert.match(await text('policybody'),/5,376/);
+  assert.match(await text('policybody'),/13.55/);
   assert.match(await text('policybody'),/v6d/);
   await page.click('[data-panel="bt"]');
   assert.match(await text('btbody'),/21 \/ 25/);
   assert.match(await text('btbody'),/19 次去掉/);
+  await page.click('[data-panel="pair"]');
+  assert.match(await text('duodata'),/216 个配对/);
+  await page.click('#duosplit');
+  assert.equal(await text('duohash'),'轨迹已分歧');
+  await page.click('#duoprev');
+  assert.equal(await text('duohash'),'轨迹摘要相同');
+  await select('duocase',2);
+  assert.ok(await page.locator('#duosplit').isDisabled());
+  await select('duocase',0);
+  await page.click('#duoright');
+  assert.equal(await value('arm'),'B3');
+  assert.equal(await value('seed'),'97');
+  assert.equal(await value('opp'),'Balanced');
+  await page.click('[data-panel="pair"]');
+  const checked=await page.evaluate(()=>{
+   const id=k=>document.getElementById(k);
+   let count=0;
+   for(const r of window.ARENA.duels){
+    id('duoseed').value=r.train_seed;id('duoopp').value=r.opponent;
+    id('duolag').value=r.lag;id('duoref').value=r.reference;
+    id('duoref').dispatchEvent(new Event('change'));
+    if(id('duosplit').disabled!==Boolean(r.same_path))throw Error('wrong pairs');
+    const text=id('duodata').textContent;
+    if(!text.includes(r.reference)||text.includes('undefined')||text.includes('NaN'))throw Error('bad pair text');
+    count++;
+   }
+   return count;
+  });
+  assert.equal(checked,216);
+  await select('duocase',0);await page.click('#duosplit');
+  await page.click('#duoplay');await page.waitForFunction(()=>document.getElementById('duoplay').textContent==='暂停');
+  await page.click('#duoplay');
   for(const w of [1440,1024,820,768,430,390,360,320]){
     await page.setViewportSize({width:w,height:900});
-    for(const key of ['match','gate','policy','bt']){
+    for(const key of ['match','pair','gate','policy','bt']){
       await page.click('[data-panel="'+key+'"]');
       const report=await page.evaluate(()=>({
        overflow:document.documentElement.scrollWidth-innerWidth,
@@ -83,7 +117,9 @@ const url=pathToFileURL(path.join(root,'report','index.html')).href;
     }
   }
   assert.deepEqual(errors,[]);
-  const summary={browser:browser.version(),verified_pages:logs.length,recordings:n,layouts:logs,errors};
+  const hrefs=await page.locator('a').evaluateAll(nodes=>nodes.map(n=>n.href));
+  for(const href of hrefs)assert.ok(fs.existsSync(require('node:url').fileURLToPath(href)),href);
+  const summary={browser:browser.version(),verified_pages:logs.length,recordings:n,pairs:checked,links:hrefs.length,layouts:logs,errors};
   fs.writeFileSync(path.join(out,'status.json'),JSON.stringify(summary,null,2));
   console.log('playwright ok',n,'replays',logs.length,'layouts');
  }finally{await browser.close()}

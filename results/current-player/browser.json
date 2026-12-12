@@ -1,0 +1,330 @@
+{
+  "browser": "158.0.8127.108",
+  "verified_pages": 40,
+  "recordings": 220,
+  "pairs": 216,
+  "links": 22,
+  "layouts": [
+    {
+      "width": 1440,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1440,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1440,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1440,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1440,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1024,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1024,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1024,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1024,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1024,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 820,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 820,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 820,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 820,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 820,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 768,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 768,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 768,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 768,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 768,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 430,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 430,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 430,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 430,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 430,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 390,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 390,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 390,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 390,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 390,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 360,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 360,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 360,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 360,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 360,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 320,
+      "page": "match",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 320,
+      "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 320,
+      "page": "gate",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 320,
+      "page": "policy",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 320,
+      "page": "bt",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    }
+  ],
+  "errors": []
+}

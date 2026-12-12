@@ -1,0 +1,130 @@
+{
+  "os": "Windows 11 Pro 10.0.26300",
+  "cpu": "AMD Ryzen 9 9950X3D 16 cores / 32 threads",
+  "ram_visible_GiB": 93.61,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "vram_MiB": 16303,
+  "nvidia_driver": "610.88",
+  "usage": "Shared workstation. No fixed GPU load or isolation.",
+  "player": {
+    "version": "6000.6.4f1",
+    "platform": "Windows x64",
+    "scene": "Assets/Scenes/DelayArena.unity",
+    "main": {
+      "bytes": 76800,
+      "sha256": "4fbb8ab2880fcc73cc5d9584814ddbdd9091cdcaaa73d118d5284b56975b78e2"
+    },
+    "diagnostic": {
+      "bytes": 76800,
+      "sha256": "4fbb8ab2880fcc73cc5d9584814ddbdd9091cdcaaa73d118d5284b56975b78e2"
+    },
+    "build": "LAB_BUILD_OK warnings=490 errors=0",
+    "csharp_warnings": 0,
+    "shader_warning_lines": 488,
+    "sentis_warning_lines": 28
+  },
+  "tools": {
+    "go": "1.27.5",
+    "NuSMV": "2.7.1",
+    "python": "3.10.12",
+    "packages": {
+      "torch": "2.2.2",
+      "mlagents": "1.1.0",
+      "mlagents-envs": "1.1.0",
+      "numpy": "1.23.5",
+      "scipy": "1.10.1",
+      "onnx": "1.15.0",
+      "grpcio": "1.48.2",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "server": {
+    "python": "3.12.14",
+    "torch": "2.11.0+cu130",
+    "vllm": "0.32.0+cu132",
+    "host": "Windows community build",
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "parameters": {
+      "cpu_offload_gb": 4,
+      "dtype": "float16",
+      "attention": "TRITON_ATTN",
+      "kv_bytes": 134217728,
+      "max_len": 1024,
+      "seed": 17
+    },
+    "files": {
+      "config.json": {
+        "bytes": 841,
+        "sha256": "ec0c1f5f875ad8bc1f78c5140c22dbdde1b55478442ad358e7a4d9ecf947a327"
+      },
+      "generation_config.json": {
+        "bytes": 243,
+        "sha256": "9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59"
+      },
+      "LICENSE": {
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "merges.txt": {
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 3996422976,
+        "sha256": "4ad6e70f93823a9228931615e04b5e9293854c236fb4bd5f85e27f3b600605ad"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 1574406784,
+        "sha256": "920a8cc9d3c81668f18014a69bb041ab8bab22a31640a713f90f5e7580e2f126"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 62662,
+        "sha256": "559b6859f37625080bf49eea80806ecc2f859a13b316b7fae2ff4432b6308e36"
+      },
+      "README.md": {
+        "bytes": 6368,
+        "sha256": "0d578d3f0fc880ccaea80fcbfd49161b7c9b98e20e235b0a03608b9958c622af"
+      },
+      "tokenizer.json": {
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "tokenizer_config.json": {
+        "bytes": 7305,
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  },
+  "sidecar": {
+    "bridge-v4.exe": {
+      "bytes": 18469376,
+      "sha256": "8c6fa846f2d5692bb8b1eb13af20b881bf2ec881d2caebcfaed4e0f35770d5e3"
+    },
+    "bridge-v5.exe": {
+      "bytes": 18477056,
+      "sha256": "bc100988b890dfd17f0c6cfc0bfd509f40604ebaf52bb621c57173efcb7cf42a"
+    },
+    "bridge-v6c.exe": {
+      "bytes": 18486272,
+      "sha256": "385c10975813b4c309c7d38532ec8d9fab729b571816255f2fd8ee3973da4eda"
+    },
+    "bridge-v6d.exe": {
+      "bytes": 18486272,
+      "sha256": "385c10975813b4c309c7d38532ec8d9fab729b571816255f2fd8ee3973da4eda"
+    },
+    "bridge-v6e.exe": {
+      "bytes": 18486272,
+      "sha256": "385c10975813b4c309c7d38532ec8d9fab729b571816255f2fd8ee3973da4eda"
+    },
+    "bridge.exe": {
+      "bytes": 18546688,
+      "sha256": "0987a2a954e66662e0452c760c947a68821cf01bba8fa397ca653f8e32455a95"
+    }
+  },
+  "note": "Binary hashes above are for the final local build. Per-record assembly and bridge identifiers in runtime.json and plan.json take precedence for historical trials."
+}

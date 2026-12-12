@@ -1,0 +1,8 @@
+{
+  "kind": "warm",
+  "episodes": 9,
+  "frames": 272,
+  "matched_archive": true,
+  "includes_new_inference": false,
+  "tables_matched": 6
+}

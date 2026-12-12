@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<title>实时 NPC 协同研究 · 第一轮预实验手册</title>
+<link rel="stylesheet" href="handbook.css"><script defer src="data.js"></script><script defer src="handbook.js"></script>
+</head>
+<body>
+<section class="page cover">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>阅读路线　/　2026.12.13</span></header>
+<main>
+<div class="section">FIELD NOTES  /  01</div>
+<h1>异步大模型如何影响<br>游戏 NPC 的实时决策</h1>
+<p class="lead">硕士论文实验手册　·　第一轮开发与验证数据</p>
+<figure class="hero">
+  <img alt="Unity 实际渲染的五对五灰盒实验场" src="../results/current-player/arena-b3.png">
+  <div><div class="section">UNITY　/　5 + 5</div><h3>同一个起点，换一种选择</h3>
+  <p>蓝队五名角色共用一份移动策略。红队可能在局中改变行为。大模型在后台选择姿态，等待时仍由本地策略推进。</p>
+  <p>如果建议到达时局势已变，接受它还值得吗？</p></div>
+</figure>
+<p class="caption">图 1　Windows Player 直接离屏渲染。B3，训练种子 17，Balanced，模拟第 1.5 秒。绿色圆盘为有限容量的保护区。此图不包含屏幕操作栏。</p>
+<div class="row">
+ <div class="tile"><small>条件策略训练</small><strong>3,600,737</strong>三个独立种子的智能体步数</div>
+ <div class="tile"><small>固定延迟预实验</small><strong>180 局</strong>957 次真实本地模型请求</div>
+ <div class="tile"><small>离线任务</small><strong>25 项</strong>同一组规格做三种配对测试</div>
+</div>
+<h2>建议先做三件事</h2>
+<div class="check"><span>02–03</span><div><b>打开回放，跟踪第一条指令。</b>用一个被延后执行的请求，学会区分快照、接收与真正激活。</div></div>
+<div class="check"><span>04–08</span><div><b>复查三个研究问题。</b>从姿态是否有效开始，逐一检查行为树、门控、回退和同场景胜负。</div></div>
+<div class="check"><span>09–11</span><div><b>判断能否扩大实验。</b>复核单标签偏好、实时预算和场景上限，确定下一轮只改哪一个因素。</div></div>
+<div class="note"><b>本轮结论边界</b>　真实模型对局共享一个开发场景。现阶段可以核对运行机制和代价，仍缺少足够的独立场景来判断总体胜率。正式测试数据保持封存。</div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>01 / 11</b></footer>
+</section>
+<section class="page ">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>上手操作　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 01  /  REPLAY</div>
+<h1>拿一条请求，先算清楚它何时执行</h1>
+<p class="lead">先打开项目中的 report/index.html。以下操作全部离线完成，无需安装 Unity、启动推理服务或连接网络。</p>
+<h2>01　定位已发生的事件</h2>
+<ol>
+<li>在「对局回放」的案例菜单选择「接受之后，延后半秒执行」。</li>
+<li>检查组别为 Full，训练种子为 97，对手为反应式切换，延迟为 0.5 秒。在右侧选中第 5 条 Retreat 建议。</li>
+<li>依次点「快照」「接收」「执行」。观察蓝方白色虚线圈和控制权。角色重叠时用「定位角色」逐个查看。</li>
+</ol>
+<div class="tick">
+ <div><strong>12.0 秒</strong><b>发起请求</b><br>tick 120。按此时可见状态形成模型输入。</div>
+ <div><strong>12.5 秒</strong><b>接受建议</b><br>tick 125。全部在场成员均被安全树接管。</div>
+ <div><strong>13.0 秒</strong><b>第一次执行</b><br>tick 130。两名成员实际获得 PPO 控制权。</div>
+</div>
+<div class="eq">实际快照年龄 = (130 − 120) / 10 = 1.0 秒</div>
+<p>收到了返回，执行器仍可能没有机会使用它。原始记录只计到达当步的执行，漏掉 4 个类似事件。逐步重放后，实际激活从 638 次修正为 642 次。</p>
+<h2>02　用日志复算一次</h2>
+<p>在项目根目录打开 PowerShell 7。用局号和请求号同时定位，避免混入其他对局的第 5 条记录。</p>
+<pre><span>$id = 'e97_1000000_3_5_Full'</span>
+Import-Csv results/network/verified/calls.csv |
+  Where-Object { $_.episode -eq $id -and $_.request_id -eq '5' } |
+  Format-List snapshot_tick,receive_tick,first_execution,tokens</pre>
+<h2>03　再看没有分母的情况</h2>
+<p>选择「3 秒延迟，TTL 拦下所有返回」。A1 只接受年龄不超过 1.5 秒的建议。这档 12 局没有一次激活。表中失效率应留空，同时查看拒绝次数与规则回退时间。</p>
+<div class="note"><b>自检</b>　你应能在 CSV 中找到 120、125、130 和 272 tokens。没有返回的请求仍可能有推理成本，原始表的 apply_tick = −1 表示局末未交付。</div>
+<div class="src"><span>查证</span><code>results/network/seed97/unit/steps.csv</code><code>docs/05-激活统计修订.md</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>02 / 11</b></footer>
+</section>
+<section class="page ">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>搭建对照　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 02  /  DESIGN</div>
+<h1>在同一份游戏状态上比较决策</h1>
+<p class="lead">五名蓝方 NPC 对五名脚本对手。把训练随机性、初始状态、对手类型和推理延迟分开，才能解释组间差异。</p>
+<div class="flow">
+<div><b>观测</b><small>HP、人数、距离<br>至多 2 秒可见变化</small></div>
+<div><b>选择姿态</b><small>规则或本地模型<br>最多一条在途请求</small></div>
+<div><b>接收与审查</b><small>顺序、客观前提<br>漂移及切换冷却</small></div>
+<div><b>实际移动</b><small>安全树可以抢占<br>PPO 输出九选一</small></div>
+</div>
+<h2>在 Unity 里做一次控制变量练习</h2>
+<p>双击 <code>build/Arena.exe</code>。按 3 选 B3，用空格暂停，右方向键走一步。每步为 0.5 秒，包含 5 个仿真 tick。按 R 回到同一初态，按 2 改为固定 Push。先保持种子和对手不变，再单独用 Q 换模型或 Tab 换对手。</p>
+<table><thead><tr><th>对手</th><th>可观察的变化</th><th>分析时特别注意</th></tr></thead><tbody>
+<tr><td>Aggressive</td><td>持续接近</td><td>无换挡事件</td></tr>
+<tr><td>Evasive</td><td>主动拉开距离</td><td>无换挡事件</td></tr>
+<tr><td>Balanced</td><td>先争夺中心，后拉开</td><td>10 秒或红方总 HP ≤350，首次触发后不再切换</td></tr>
+<tr><td>Counter</td><td>持续处于劣势才换挡</td><td>连续两个 1 秒窗不利，每次至少 3 点，切换间隔 ≥4 秒</td></tr>
+</tbody></table>
+<h2>读懂开题报告中的八个组别</h2>
+<table class="dense"><thead><tr><th>组别</th><th>高层行为</th><th>用它回答什么</th></tr></thead><tbody>
+<tr><td>B1</td><td>手工行为树</td><td>确定性和耗时基准</td></tr>
+<tr><td>B2</td><td>固定 Push，交给条件 PPO</td><td>需要改变姿态吗</td></tr>
+<tr><td>B3</td><td>每半秒即时规则选择</td><td>复杂方案能否优于原生规则</td></tr>
+<tr><td>Full</td><td>事件、历史、三级门控</td><td>完整系统的收益与成本</td></tr>
+<tr><td>A1 / A3</td><td>仅 TTL / 无时效门控</td><td>验证过期指令的价值</td></tr>
+<tr><td>A2 / B4</td><td>移除历史 / 每 5 秒请求</td><td>历史与触发方式各自的影响</td></tr>
+</tbody></table>
+<div class="note"><b>配对规则</b>　同一训练种子共享同一份策略。B2 和 B3 只跑一次供三档延迟共同引用。B1 与训练种子无关。最长 45 秒，先全员退场的一方失利，双方同时退场记平局。</div>
+<div class="src"><span>查证</span><code>Arena/Assets/Lab/World.cs</code><code>docs/01-实验协议.md</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>03 / 11</b></footer>
+</section>
+<section class="page ">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>执行器准入　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 03  /  PPO</div>
+<h1>给它不同的姿态，它真的会改变吗</h1>
+<p class="lead">如果条件策略忽略姿态输入，比较高层选择器就失去了意义。先冻结同一个起点，只改变姿态，观察随后 2.5 秒的运动。</p>
+<h2>01　先验证训练和导出</h2>
+<p>24 个训练场共用策略。每名成员接收 18 个观测量和 5 维姿态编码，经两层 64 单元网络输出静止或八向移动。评估时只输入实时状态和姿态。</p>
+<div data-table="training"></div>
+<p class="caption">每个模型另用 256 组输入核对 PyTorch 与 C# 的九个原始输出。短程 17,029 步的联调模型仅 2/5 项过线，未用于后续对局。</p>
+<h2>02　重做姿态探针</h2>
+<pre><span>$py = '.\.venv\Scripts\python.exe'</span>
+&amp; $py experiment/evaluate.py runs/probe-demo-17 --align-only --actor results/ppo17/policy.bin</pre>
+<p>32 个场景 × 4 个对手 × 5 种姿态 × 3 个种子，共 1,920 条分支。下表取相同初态下，目标姿态减去参照姿态的平均差值。</p>
+<div data-table="alignment"></div>
+<p class="caption">五行依次衡量圆方差、径向进展、侧向位移、保护区占比、离开对手质心的距离增量。圆方差与占比无量纲，三种位移以场景单位计。</p>
+<h2>03　换成已在进行的对局</h2>
+<p>另取 32 个验证场景，从 B1 第 4 秒和第 8 秒分支。3,840 条分支的 30 项比较均过线。初版因成员退场中断，残表排除。修订后保留最后坐标，另报全员在场的敏感性结果。</p>
+<div class="note"><b>通过意味着什么</b>　三个模型都能产生与姿态定义相符的动作。选择器是否在合适的时刻选择了合适的姿态，要由下一组实验回答。</div>
+<div class="src"><span>查证</span><code>results/checked/admission.json</code><code>results/midgame/comparison.csv</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>04 / 11</b></footer>
+</section>
+<section class="page ">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>离线行为树　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 04  /  RQ3</div>
+<h1>格式正确，执行顺序也正确吗</h1>
+<p class="lead">25 个带优先级的任务共享八个动作。对每份回答依次检查严格 JSON 结构、剪枝前后语义、形式性质和最多两步的反例修复。</p>
+<h2>先拆一棵错误的树</h2>
+<p>打开 <code>results/smv-order/01-shuffled/verification.json</code>。第一条是 <code>always:Wait</code>。根节点从上到下选择第一个满足条件的分支。兜底放在第一位会屏蔽其余七条规则。</p>
+<div class="flow">
+<div><b>25 节点</b><small>原始树有 8 条分支<br>优先级错误</small></div>
+<div><b>4 节点</b><small>剪去不可达分支<br>依然总在等待</small></div>
+<div><b>7 节点</b><small>第一个反例<br>补回 absent</small></div>
+<div><b>10 节点</b><small>再补回 urgent<br>仍未全部通过</small></div>
+</div>
+<h2>用三个配对版本避免混淆</h2>
+<div data-table="trees"></div>
+<p class="caption">每行分母均为 25。原始和修复列要求全部强制性质通过。节点列只统计可解析的树，显示剪枝前后总数，未把修复新增的分支混入压缩量。</p>
+<p>原清单有明显上限。改写乱序组的自由回答有 6 次截断，另 19 次去掉围栏后可读成一般 JSON，仍不符合树结构。最后两行只改变带编号条目的排列顺序，提供了更干净的比较。</p>
+<h2>再跑一次实际检查器</h2>
+<pre>&amp; $py experiment/audit_trees.py --nusmv</pre>
+<p>每棵可解析树用 128 个布尔条件组合比对原始与剪枝动作。125 棵模型树和另造的 125 棵压力测试树各有 16,000 次比较，剪枝均保持原行为。100 个已知错误全部识别，75 个在两次编辑内修好。</p>
+<div class="note rust"><b>验证边界</b>　在线只部署通过全部检查的任务 01 顺序树。NuSMV 验证的是反应式优先级、一步动作与回执的有限抽象，无法推出整个 3D 游戏在所有情形下都安全。</div>
+<div class="src"><span>查证</span><code>results/smv-order/summary.csv</code><code>results/checked/audit/cases.csv</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>05 / 11</b></footer>
+</section>
+<section class="page ">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>延迟门控　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 05  /  RQ1</div>
+<h1>让模型慢下来，观察门控的代价</h1>
+<p class="lead">首轮把真实模型输出放在固定的模拟时刻交付。0.5、1.5、3 秒分别对应 5、15、30 个 tick。实际墙钟另测，见第 10 页。</p>
+<h2>01　每次返回依次判断什么</h2>
+<div class="check"><span>1</span><div><b>次序与年龄</b>请求必须属于当前对局。完整门控拒绝重复、乱序和超过 3.5 秒的建议。A1 只按 1.5 秒的 TTL 判断是否过期。</div></div>
+<div class="check"><span>2</span><div><b>对象与位置条件</b>参考成员还在吗？原保护区仍然有效吗？侧移点还在场内吗？无障碍地图只检查几何边界。</div></div>
+<div class="check"><span>3</span><div><b>漂移与冷却</b>归一化 HP、人数、质心移动和队距变化，权重依次为 0.30、0.25、0.25、0.20。分数必须小于 θ。改变姿态还要通过 1.5 秒冷却。</div></div>
+<h2>02　在验证场景上固定阈值</h2>
+<p>在 55,940 个枚举候选中保留 48,377 个前提仍成立的候选。取漂移分数第 90 百分位，再取严格更大的下一千分位，得到 <b>θ = 0.266</b>。另用 16 个不重叠场景检查额外拒绝。</p>
+<div class="chart" id="driftchart"></div>
+<p class="caption">图 2　另一段验证数据中，因为漂移被拦下的前提有效候选占比。条形以 30% 为满刻度。候选是轨迹上的枚举输入，不能计入实际推理次数。</p>
+<h2>03　三档的 Full 组</h2>
+<div data-table="full"></div>
+<p>每档 12 局。3 秒时仅 15 次激活，2 局从未使用模型输出。超过一半时间由拒绝后的规则回退控制，另有约五分之一用于首个返回之前的启动等待。</p>
+<div class="note"><b>读数提示</b>　恢复到本地规则可能维持胜率。门控失效次数低，需要同时核对模型究竟有多少次真正参与控制。</div>
+<div class="src"><span>查证</span><code>results/checked/transfer/threshold.json</code><code>results/network/verified/by_arm.csv</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>06 / 11</b></footer>
+</section>
+<section class="page ">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>失效与后果　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 06  /  RQ1</div>
+<h1>参考对象消失，指令还能用吗</h1>
+<p class="lead">把「原快照对象是否有效」和「允许重新选择对象后能否继续执行」分开计算。两个问题在这批数据中给出不同答案。</p>
+<div class="row">
+<div class="tile"><small>沿用原快照对象</small><strong>40 / 642</strong>39 次参考成员退场，1 次原保护区失效。</div>
+<div class="tile white"><small>允许重新选择对象</small><strong>0 / 642</strong>实时观测仍允许执行姿态。当前策略没有接收硬绑定 ID。</div>
+</div>
+<h2>检查一次原对象失效</h2>
+<p>选择「目标已退场，原建议仍执行」。种子 17、Evasive、3 秒、A3 的第 3 条请求在 11 秒快照上选 Push。14 秒时红队 1 号已退场，仍有三名红方成员在场，三名蓝方成员执行姿态。</p>
+<div class="eq">invalid = 1　　cause = target　　relaxed_invalid = 0</div>
+<p>该次漂移只有 0.216，小于 0.266。仅看漂移会漏掉原对象变化。反过来，原对象变化本身也不足以证明动作产生了实际损失。</p>
+<h2>把失效、执行机会和回退放在同一张表</h2>
+<div data-table="gates"></div>
+<p class="caption">每行合并三档延迟，共 36 局。A1 的 12 个零激活局都在 3 秒档。三级门控在接收时检查与严格口径相同的前提，解释时须考虑这种机制约束。</p>
+<h2>从同一状态分成两条 2.5 秒路径</h2>
+<p>对 852 个已送达请求，分别保持建议和每半秒按规则重选。按起点与提议等字段去重后有 420 组。Full 的 57 个拒绝中，规则分支得分更高 36 次、持平 16 次，提议更高 5 次。</p>
+<div class="note rust"><b>亲手查看反例</b>　回放里选「反例 · 采用建议高 17.45 分」。这是 HP 差与中心分的短时结果。分支改变了后续选择计划，无法代表整局胜负。</div>
+<div class="src"><span>查证</span><code>results/network/verified/calls.csv</code><code>results/network/branches/contrasts.csv</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>07 / 11</b></footer>
+</section>
+<section class="page ">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>配对与恢复　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 07  /  RQ2</div>
+<h1>两边都赢了，表现就一样吗</h1>
+<p class="lead">在「配对比较」中，先看原生 B3 与 Full。固定训练种子、场景和对手，让两局时钟同步前进。</p>
+<h2>01　先看会改变判断的相反例子</h2>
+<p>选择种子 97、阈值切换对手、1.5 秒。点「首次分歧」，观察第 4 秒的状态，再后退一步比较姿态。两个对手都在 5 秒换挡。以下时长从这次换挡开始计算。</p>
+<table class="numeric"><thead><tr><th>方案</th><th>姿态首次改变</th><th>表现恢复</th><th>整局时长</th><th>蓝队结果</th></tr></thead><tbody>
+<tr><td>Full</td><td>6.5 秒</td><td>3.5 秒</td><td>27.0 秒</td><td>负</td></tr>
+<tr><td>B3</td><td>1.0 秒</td><td>2.0 秒</td><td>19.5 秒</td><td>胜</td></tr>
+</tbody></table>
+<p>保留种子与延迟，改为持续接近对手，这次 Full 赢、B3 输。两个例子都保留，避免只看对某一方案有利的对局。</p>
+<h2>02　逐对统计，而非比较不同分母</h2>
+<div data-table="pairs"></div>
+<p class="caption">每行是 12 对，来自 3 个训练种子和 4 个对手。各行引用同一份 B3。三档在胜局数上的净差为 0、−1、0。仅一个开发场景，无法据此给出总体胜率的统计结论。</p>
+<h2>03　把响应与恢复分开记录</h2>
+<div class="row">
+<div class="tile"><h3>响应看动作</h3>首次实际改变姿态。Full 中有 18 局出现对手换挡，13 局随后改变姿态，7 次先由规则回退改变，6 次先由模型控制改变。</div>
+<div class="tile white"><h3>恢复看一段时间</h3>连续两个 1 秒窗口的 HP 差变化各自非负。Full 的 18 局都达到该标准，包括始终未改变姿态的 5 局。</div>
+</div>
+<p>全部模型组共 90 局发生换挡。51 局观察到姿态响应，39 局到终局仍未响应。保留后者的观察时长，以右删失参与时间分析。没有换挡的另 90 局不进入该分母。</p>
+<div class="note"><b>思考</b>　表现恢复可以发生在模型改变姿态之前。若要研究适应性，还应检查换挡后新采集的输入何时第一次真正影响执行。</div>
+<div class="src"><span>查证</span><code>results/endpoints/paired_games.csv</code><code>results/network/verified/recovery.csv</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>08 / 11</b></footer>
+</section>
+<section class="page compact">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>选择器与场景　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 08  /  RQ2</div>
+<h1>为什么先暂停扩大采集</h1>
+<p class="lead">强规则、单标签偏好和输入精度都能影响比较。先把三个原因分开，避免把一个已有偏差放大成更多对局。</p>
+<h2>问题一　原场景还剩多少提升空间</h2>
+<div data-table="baselines"></div>
+<p>原生基线包含 32 个开发场景。B3 距离满分约 1.3 个百分点。换一批场景，保持其他条件不变，单独改变双方保护区容量，得到下图。</p>
+<div class="chart" id="capacitychart"></div>
+<p class="caption">图 3　每个容量各 384 局 B3。条形从 0 到 100%。容量 0 直接取消保护区，不应将其与容量 16 当成同一任务的同质样本。</p>
+<h2>问题二　模型是否总选同一种姿态</h2>
+<p>初轮 v3 的 957 次提议中有 869 次 Push，占 90.8%。后续版本各在独立验证场景抽 64 个快照。逐对移除历史，其余输入不变。另取 16 个构造的无保护区输入单独检查。</p>
+<div data-table="prompt"></div>
+<p>扩大前要求覆盖至少 4 种标签、主导项不超过 80% 且历史改变过决策等。v4、v5 主导项过高，v6d 只覆盖 3 种标签。自然样本没有保护区完全耗尽的场景，构造检查不能替代这一缺口。</p>
+<h2>问题三　两边拿到的数字精度是否相同</h2>
+<p>初轮 B3 用浮点距离，v3 提示用整数。在额外的纯规则对照中，容量 16 的 384 局只改变取整方式就有 239 条轨迹改变，少了 8 胜。后续应并列原生规则和同精度、同调度的规则。</p>
+<div class="note rust"><b>当前决定</b>　保留失败记录。候选 720 局的条件未满足，未进入这一批次。不能靠反复更换验证段寻找偶然过线的版本。</div>
+<div class="src"><span>查证</span><code>results/precision/summary.csv</code><code>results/selector-v6d/summary.json</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>09 / 11</b></footer>
+</section>
+<section class="page compact">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>实时与成本　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 09  /  PERFORMANCE</div>
+<h1>0.5 毫秒和 0.5 秒是两个预算</h1>
+<p class="lead">前者约束 Unity 主线程每队 AI 决策区段的 P99，后者是实验中的一档模拟推理延迟。两者要用两套时钟验证。</p>
+<div class="row">
+<div class="tile"><small>24 次合成观测的本地往返</small><strong>864 ms</strong>中位数。没有一次在 500 ms 内完成，均在 1.5 秒内完成。</div>
+<div class="tile white"><small>固定延迟模型组的总用量</small><strong>259,575</strong>包括被拒 56,921 tokens 和终局未交付 28,381 tokens。</div>
+</div>
+<h2>01　单独跑真实时钟</h2>
+<p>在真实墙钟下，Unity 按 0.5 秒决策点检查后台返回，不为等待模型而停止模拟。Full 在两个会换挡的对手上各测三种子。另起进程再测一次，每份模型先运行一局 Aggressive 作为预热。</p>
+<div data-table="performance"></div>
+<p class="caption">冷启动指 Player 进程刚启动，此时模型服务已经运行。预热后行不含 3 局热身，两批各 6 局可配对数据的轨迹摘要相同。AI 计时不含后台推理、仿真推进、写盘与渲染。</p>
+<h2>02　检查总体分位数会不会掩盖尖峰</h2>
+<p>固定延迟 5,381 个决策点的 P99 是 0.2618 ms，但单看 Full 的 0.5 秒档是 1.6952 ms。冷启动的 186 个点中有 8 次达到或超过 0.5 ms。预热后复测的 186 个点均低于该值。</p>
+<h2>03　把成本写到每局和每分钟</h2>
+<div data-table="cost"></div>
+<p>这批数据中 B4 调用次数更少，平均用量也更低。其 36 局中有 8 局没有实际模型激活。讨论节省成本时需同时写明回退比例和激活机会。</p>
+<div class="note rust"><b>仍需验证</b>　这批结果来自共享的 Windows 工作站与无图形 Player。预热复测的样本有限。下一轮需开启渲染、多次重启进程，并保留每次启动开销。</div>
+<div class="src"><span>查证</span><code>results/wall/verified/summary.json</code><code>results/warm/verified/summary.json</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>10 / 11</b></footer>
+</section>
+<section class="page compact">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>复现与下一轮　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 10  /  REPRODUCE</div>
+<h1>今天先复跑什么，下一轮再改什么</h1>
+<p class="lead">以下命令用于已配置好的 Windows 电脑。在项目根目录打开 PowerShell 7。建议先核对旧数据，再运行新一轮。</p>
+<h2>第一步　离线核对数据与模型</h2>
+<pre><span>$py = '.\.venv\Scripts\python.exe'</span>
+&amp; $py experiment/fingerprints.py
+.\experiment\accept.ps1</pre>
+<p>检查 1,792 个归档文件，复算基线、姿态、门控、短分支与行为树。若有不一致，先查看路径和版本。把每次新增结果单独放在 <code>runs/</code>。</p>
+<h2>第二步　重建原轨迹与形式验证</h2>
+<pre>.\experiment\accept.ps1 -NuSMV -Player
+&amp; $py experiment/reconstruct.py network</pre>
+<p>第一条重跑 NuSMV、Unity 基线和脚本联调。第二条只取已记录的决策，期望复现 180 局、5,561 帧、852 对分支和 10 张表。无需再次向模型提问。</p>
+<h2>第三步　缩小下一轮的问题</h2>
+<div class="check"><span>A</span><div><b>先确定失效的定义。</b>如果姿态允许替换参考对象，主终点应反映当前仍能否执行，另报对象变化。若指令要求绑定，需让所有组和执行器共享这个明确契约。</div></div>
+<div class="check"><span>B</span><div><b>恢复比较空间。</b>保留原生 B3，另设同一输入精度、触发和等待条件的规则对照。在查看新模型成败前固定场景分布。</div></div>
+<div class="check"><span>C</span><div><b>再估算样本与时间。</b>本轮固定延迟 180 局的三个进程合计约 824 秒。按独立场景预算，不能将 957 次请求当成 957 个独立样本。</div></div>
+<div class="check"><span>D</span><div><b>最后才进入正式测试。</b>先冻结模型、门控、提示、主比较族、删失和缺失处理。按场景配对，报告每个种子、95% 区间与 Holm 校正。封存场景迄今未启用。</div></div>
+<div class="note"><b>继续操作</b>　在项目中读 docs/13-复现实验.md。若要核对每一列的含义、计算资源预算或复制实验记录模板，打开 docs/14-数据字典与下一轮.md。</div>
+<div class="src"><span>项目入口</span><code>README.md</code><code>report/index.html</code><code>docs/12-阶段报告.md</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>11 / 11</b></footer>
+</section>
+</body></html>

@@ -1,0 +1,107 @@
+{
+  "models": {
+    "runtimes": 68,
+    "development_and_validation_only": true,
+    "steps": [
+      1200083,
+      1200444,
+      1200210
+    ],
+    "all_steps": 3600737,
+    "max_logit_error": 1.52587891e-05
+  },
+  "policies": {
+    "assertions": 25,
+    "guard_cases": 128,
+    "baseline_repeated": 896,
+    "alignment": 1920,
+    "midgame_branches": 3840,
+    "comparisons": 30,
+    "pass_descriptive": 30,
+    "capacity": 3584,
+    "rule_controls": 5376,
+    "threshold": 0.266,
+    "calibration": 55940,
+    "transfer": 52175
+  },
+  "clocks": {
+    "network": {
+      "games": 180,
+      "issued": 957,
+      "ended": 105,
+      "rejected": 210,
+      "activated": 642,
+      "deferred": 4,
+      "invalid": 40,
+      "zero_activation": 25,
+      "tokens": 259575
+    },
+    "wall": {
+      "games": 6,
+      "issued": 39,
+      "ended": 3,
+      "rejected": 6,
+      "activated": 30,
+      "deferred": 0,
+      "invalid": 0,
+      "zero_activation": 0,
+      "tokens": 10632
+    },
+    "warm": {
+      "games": 9,
+      "issued": 60,
+      "ended": 6,
+      "rejected": 10,
+      "activated": 44,
+      "deferred": 0,
+      "invalid": 0,
+      "zero_activation": 0,
+      "tokens": 16357
+    },
+    "fixtures": 45,
+    "branches": 852,
+    "first_switches": 90,
+    "wall_digest_pairs": 6
+  },
+  "prompts": {
+    "v4": {
+      "passed": false,
+      "history_changes": 1,
+      "constructed_no_pad_hold": 14
+    },
+    "v5": {
+      "passed": false,
+      "history_changes": 8,
+      "constructed_no_pad_hold": 0
+    },
+    "v6d": {
+      "passed": false,
+      "history_changes": 2,
+      "constructed_no_pad_hold": 4
+    }
+  },
+  "trees": {
+    "v1": {
+      "responses": 50,
+      "trees": 50,
+      "pruning_pairs": 6400
+    },
+    "shuffled": {
+      "responses": 50,
+      "trees": 25,
+      "pruning_pairs": 3200
+    },
+    "order": {
+      "responses": 50,
+      "trees": 50,
+      "pruning_pairs": 6400
+    },
+    "stress": {
+      "trees": 125,
+      "pruning_pairs": 16000,
+      "negative_detected": 100,
+      "negative_repaired": 75
+    }
+  },
+  "dashboard": 220
+}
