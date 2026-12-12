@@ -4,8 +4,11 @@ Set-Location (Split-Path $PSScriptRoot)
 New-Item -ItemType Directory -Path ".tools","weights","logs" -Force | Out-Null
 function Get-CheckedFile([string]$Uri, [string]$FilePath, [string]$Expected) {
     if (!(Test-Path $FilePath)) {
-        curl.exe --connect-timeout 25 --retry 3 --retry-delay 3 -fsSL -C - -o "$FilePath.part" $Uri
-        if($LASTEXITCODE -ne 0){ throw "Download failed for $FilePath" }
+        $complete=$Expected -and (Test-Path -LiteralPath "$FilePath.part") -and (Get-FileHash -LiteralPath "$FilePath.part").Hash -eq $Expected
+        if(!$complete) {
+            curl.exe --connect-timeout 25 --retry 3 --retry-delay 3 -fsSL -C - -o "$FilePath.part" $Uri
+            if($LASTEXITCODE -ne 0){ throw "Download failed for $FilePath" }
+        }
         if($Expected -and (Get-FileHash "$FilePath.part").Hash -ne $Expected){ throw "Bad hash $FilePath" }
         Move-Item -LiteralPath "$FilePath.part" -Destination $FilePath
     }
@@ -33,7 +36,7 @@ if($Part -eq "model"){
     $env:UV_SYSTEM_CERTS="1"
     $env:UV_HTTP_TIMEOUT="600"
     $env:UV_CONCURRENT_DOWNLOADS="3"
-    if(!(Test-Path ".venv-llm/Scripts/python.exe")){uv venv .venv-llm --python 3.12}
+    if(!(Test-Path ".venv-llm/Scripts/python.exe")){uv venv .venv-llm --python 3.12.14}
     if($LASTEXITCODE){throw "python"}
     uv pip install --python .venv-llm/Scripts/python.exe $whl "torch==2.11.0+cu130" "torchaudio==2.11.0+cu130" "torchvision==0.26.0+cu130" --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
     if($LASTEXITCODE){throw "Failed to provision Windows port"}

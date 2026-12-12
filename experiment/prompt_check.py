@@ -12,8 +12,8 @@ def compare_prompts(folder,out):
     out.mkdir(exist_ok=False,parents=True)
     write(out/"indices.json",ix)
     results={}
-    for name in ["v1","v2"]:
-        dest=out/name;dest.mkdir()
+    for name in ["v1","v2","v3"]:
+        dest=out/("fewshot" if name=="v3" else name);dest.mkdir()
         rows=[]
         with bridge(dest,prompt=name) as call:
             for j,i in enumerate(ix):
@@ -27,7 +27,8 @@ def compare_prompts(folder,out):
                   no_pad_hold=sum(allq[i]["pad_distance"]<0 and x["tag"]=="Hold" for i,x in zip(ix,rows)),
                   tokens=sum(x["prompt_tokens"]+x["completion_tokens"] for x in rows))
         print(name,info,flush=True)
-        results[name]=info
+        if name=="v3":write(dest/"summary.json",info)
+        else:results[name]=info
     winner=min(results,key=lambda name:(results[name]["no_pad_hold"],results[name]["dominant"],results[name]["tokens"]))
     results["choice"]=winner
     write(out/"summary.json",results)
