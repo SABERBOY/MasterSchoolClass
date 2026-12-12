@@ -1,0 +1,437 @@
+[
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Surround"
+      }
+    ],
+    "mode": "free",
+    "text": "Surround",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 47,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Surround",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Push"
+      }
+    ],
+    "mode": "free",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Push",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Flank"
+      }
+    ],
+    "mode": "free",
+    "text": "Flank",
+    "usage": {
+      "prompt_tokens": 45,
+      "total_tokens": 48,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Flank",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Hold"
+      }
+    ],
+    "mode": "free",
+    "text": "Hold",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Hold",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Retreat"
+      }
+    ],
+    "mode": "free",
+    "text": "Retreat",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 47,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Retreat",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Surround"
+      }
+    ],
+    "mode": "choice",
+    "text": "Surround",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 47,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Surround",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Push"
+      }
+    ],
+    "mode": "choice",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Push",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Flank"
+      }
+    ],
+    "mode": "choice",
+    "text": "Flank",
+    "usage": {
+      "prompt_tokens": 45,
+      "total_tokens": 48,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Flank",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Hold"
+      }
+    ],
+    "mode": "choice",
+    "text": "Hold",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Hold",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: Retreat"
+      }
+    ],
+    "mode": "choice",
+    "text": "Retreat",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 47,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "Retreat",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: A"
+      }
+    ],
+    "mode": "short",
+    "text": "A",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "A",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: B"
+      }
+    ],
+    "mode": "short",
+    "text": "B",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "B",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: C"
+      }
+    ],
+    "mode": "short",
+    "text": "C",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "C",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: D"
+      }
+    ],
+    "mode": "short",
+    "text": "D",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "D",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Return only the following word with exactly this spelling and no other text: E"
+      }
+    ],
+    "mode": "short",
+    "text": "E",
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 46,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "expected": "E",
+    "pass": true
+  },
+  {
+    "prompt": [
+      {
+        "content": "Select one posture for BLUE in an abstract 5 vs 5 arena game. Score is remaining HP difference plus center control. Push closes distance. Surround spreads out around red. Flank moves to the side. Hold protects on a live pad. Retreat increases separation. The central circle rewards presence. Pressure is possible within 10 game units. A negative HP swing means blue has been losing more points. A positive closing value means the teams are getting closer. Choose the posture best for the current game state.",
+        "role": "system"
+      },
+      {
+        "content": "Blue HP 500 (5 active), red HP 500 (5 active). Distance 19.0. Nearest active pad 4.0 (-1 means none). Currently Push. Latest visible window up to 2s: HP swing +0, closing +3.0.",
+        "role": "user"
+      },
+      {
+        "role": "user",
+        "content": "Choose one of Surround, Push, Flank, Hold, Retreat. Output only its name."
+      }
+    ],
+    "mode": "free",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 204,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "prompt": [
+      {
+        "content": "Select one posture for BLUE in an abstract 5 vs 5 arena game. Score is remaining HP difference plus center control. Push closes distance. Surround spreads out around red. Flank moves to the side. Hold protects on a live pad. Retreat increases separation. The central circle rewards presence. Pressure is possible within 10 game units. A negative HP swing means blue has been losing more points. A positive closing value means the teams are getting closer. Choose the posture best for the current game state.",
+        "role": "system"
+      },
+      {
+        "content": "Blue HP 320 (4 active), red HP 360 (4 active). Distance 6.0. Nearest active pad 1.0 (-1 means none). Currently Push. Latest visible window up to 2s: HP swing -25, closing +2.0.",
+        "role": "user"
+      },
+      {
+        "role": "user",
+        "content": "Choose one of Surround, Push, Flank, Hold, Retreat. Output only its name."
+      }
+    ],
+    "mode": "free",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 204,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "prompt": [
+      {
+        "content": "Select one posture for BLUE in an abstract 5 vs 5 arena game. Score is remaining HP difference plus center control. Push closes distance. Surround spreads out around red. Flank moves to the side. Hold protects on a live pad. Retreat increases separation. The central circle rewards presence. Pressure is possible within 10 game units. A negative HP swing means blue has been losing more points. A positive closing value means the teams are getting closer. Choose the posture best for the current game state.",
+        "role": "system"
+      },
+      {
+        "content": "Blue HP 143 (2 active), red HP 380 (4 active). Distance 3.0. Nearest active pad 4.0 (-1 means none). Currently Push. Latest visible window up to 2s: HP swing -50, closing +1.0.",
+        "role": "user"
+      },
+      {
+        "role": "user",
+        "content": "Choose one of Surround, Push, Flank, Hold, Retreat. Output only its name."
+      }
+    ],
+    "mode": "free",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 204,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "prompt": [
+      {
+        "content": "Select one posture for BLUE in an abstract 5 vs 5 arena game. Score is remaining HP difference plus center control. Push closes distance. Surround spreads out around red. Flank moves to the side. Hold protects on a live pad. Retreat increases separation. The central circle rewards presence. Pressure is possible within 10 game units. A negative HP swing means blue has been losing more points. A positive closing value means the teams are getting closer. Choose the posture best for the current game state.",
+        "role": "system"
+      },
+      {
+        "content": "Blue HP 420 (5 active), red HP 248 (3 active). Distance 8.0. Nearest active pad 4.0 (-1 means none). Currently Push. Latest visible window up to 2s: HP swing +30, closing -1.0.",
+        "role": "user"
+      },
+      {
+        "role": "user",
+        "content": "Choose one of Surround, Push, Flank, Hold, Retreat. Output only its name."
+      }
+    ],
+    "mode": "free",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 204,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "prompt": [
+      {
+        "content": "Select one posture for BLUE in an abstract 5 vs 5 arena game. Score is remaining HP difference plus center control. Push closes distance. Surround spreads out around red. Flank moves to the side. Hold protects on a live pad. Retreat increases separation. The central circle rewards presence. Pressure is possible within 10 game units. A negative HP swing means blue has been losing more points. A positive closing value means the teams are getting closer. Choose the posture best for the current game state.",
+        "role": "system"
+      },
+      {
+        "content": "Blue HP 240 (3 active), red HP 238 (3 active). Distance 10.0. Nearest active pad 2.0 (-1 means none). Currently Push. Latest visible window up to 2s: HP swing +5, closing -2.0.",
+        "role": "user"
+      },
+      {
+        "role": "user",
+        "content": "Choose one of Surround, Push, Flank, Hold, Retreat. Output only its name."
+      }
+    ],
+    "mode": "free",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 204,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "prompt": [
+      {
+        "content": "Select one posture for BLUE in an abstract 5 vs 5 arena game. Score is remaining HP difference plus center control. Push closes distance. Surround spreads out around red. Flank moves to the side. Hold protects on a live pad. Retreat increases separation. The central circle rewards presence. Pressure is possible within 10 game units. A negative HP swing means blue has been losing more points. A positive closing value means the teams are getting closer. Choose the posture best for the current game state.",
+        "role": "system"
+      },
+      {
+        "content": "Blue HP 300 (3 active), red HP 390 (4 active). Distance 6.0. Nearest active pad -1.0 (-1 means none). Currently Push. Latest visible window up to 2s: HP swing -12, closing -1.0.",
+        "role": "user"
+      },
+      {
+        "role": "user",
+        "content": "Choose one of Surround, Push, Flank, Hold, Retreat. Output only its name."
+      }
+    ],
+    "mode": "free",
+    "text": "Push",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 204,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  }
+]

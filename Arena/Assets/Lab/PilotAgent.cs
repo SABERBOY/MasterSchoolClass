@@ -10,7 +10,7 @@ namespace Lab
 {
     public sealed class PilotAgent:Agent
     {
-        public TrainingArena arena;
+        [NonSerialized] public TrainingArena arena;
         public int slot, action;
         readonly float[] obs=new float[World.Inputs];
         public override void CollectObservations(VectorSensor sensor)

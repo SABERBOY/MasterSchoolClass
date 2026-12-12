@@ -133,12 +133,7 @@ namespace Lab
                 if(urgent!=emergency[i]){if(urgent) preemptions++; else if(a[i].Alive) releases++;}
                 emergency[i]=urgent;
                 if(urgent) preemptSteps++;
-                int action=0;
-                if(a[i].Alive && j>=0)
-                {
-                    if(urgent) action=Safety.Escape(this,i,j);
-                    else action=policy==null?Safety.Reference(this,i,j):policy(i);
-                }
+                int action=Safety.Resolve(this,i,j,policy);
                 picked[i]=Allowed(i,action)?action:0;
                 move[i]=Moves[picked[i]];
             }
