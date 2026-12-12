@@ -1,0 +1,14 @@
+{
+  "job": "align",
+  "start": 1001000,
+  "n": 8,
+  "seed": 17,
+  "player_seconds": 0.11302709999999999,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 3.1779343001544476,
+  "parity": [
+    "ACTOR_PARITY seed=17 n=256 max_logit_delta=1.1920929E-07"
+  ],
+  "assembly": "da1299e1cea63be60f197435114c18c1cd784fd0297c2282bd62739d8bbe5f33",
+  "actor": "5c25a25352fcc2bd608f084e2ca33437933cb4e7658f8c7a9d8e847a7515611e"
+}

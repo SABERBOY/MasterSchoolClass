@@ -1,0 +1,45 @@
+{
+  "vllm_version": {
+    "version": "0.32.0"
+  },
+  "host": "Windows community build",
+  "before": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 3455 MiB, 53 %",
+  "warmup": 2,
+  "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "config_sha256": "885c50038701f35b4bf847364577efae4b655780d2ba43061a2a36332115b68b",
+  "bridge_sha256": "04863779140a4f8fcfb01b8e720bb0bc058be2385db2539c8fc4d8ba9c395ceb",
+  "server": {
+    "cpu_offload_gb": 4,
+    "dtype": "float16",
+    "attention": "TRITON_ATTN",
+    "kv_bytes": 134217728,
+    "max_len": 1024,
+    "seed": 17
+  },
+  "note": "Synthetic observations. Single outstanding request, no prompt caching. Includes local RPC. Not win-rate observations.",
+  "after": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 3587 MiB, 97 %",
+  "n": 24,
+  "counts": {
+    "Hold": 24
+  },
+  "prompt_tokens": 4272,
+  "completion_tokens": 72,
+  "wall_ms": {
+    "min": 805.0666,
+    "p50": 863.5578,
+    "p95": 892.7288,
+    "max": 898.7957
+  },
+  "inference_ms": {
+    "min": 804.43,
+    "p50": 862.851,
+    "p95": 891.915,
+    "max": 898.063
+  },
+  "within_ms": {
+    "500": 0,
+    "1500": 24,
+    "3000": 24
+  }
+}

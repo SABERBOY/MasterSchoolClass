@@ -1,0 +1,104 @@
+{
+  "Surround": {
+    "metric": "spread",
+    "reference": "Push",
+    "threshold": 0.04,
+    "mean": 0.220961069690625,
+    "reference_mean": 0.2691040054875,
+    "difference": -0.04814293579687501,
+    "positive": 0.4375,
+    "ci95": [
+      -0.10456481723984375,
+      0.002364874031249999
+    ],
+    "by_opponent": {
+      "Aggressive": -0.10959739766250001,
+      "Evasive": -0.00039734724999999915,
+      "Balanced": 0.014970906637499996,
+      "Counter": -0.0975479049125
+    },
+    "passed": false
+  },
+  "Push": {
+    "metric": "progress",
+    "reference": "Hold",
+    "threshold": 1.0,
+    "mean": 0.757463312875,
+    "reference_mean": -0.20300234902159398,
+    "difference": 0.960465661896594,
+    "positive": 0.96875,
+    "ci95": [
+      0.6820995413152509,
+      1.242603098443508
+    ],
+    "by_opponent": {
+      "Aggressive": 0.830602901652921,
+      "Evasive": 1.0460701405,
+      "Balanced": 1.1345867037805337,
+      "Counter": 0.830602901652921
+    },
+    "passed": false
+  },
+  "Flank": {
+    "metric": "lateral",
+    "reference": "Push",
+    "threshold": 1.0,
+    "mean": 6.84999883,
+    "reference_mean": 5.028098697499999,
+    "difference": 1.8219001324999997,
+    "positive": 1.0,
+    "ci95": [
+      1.4962137512109372,
+      2.1498610350703125
+    ],
+    "by_opponent": {
+      "Aggressive": 1.95520872,
+      "Evasive": 1.7776357562499998,
+      "Balanced": 1.59954733375,
+      "Counter": 1.95520872
+    },
+    "passed": true
+  },
+  "Hold": {
+    "metric": "cover",
+    "reference": "Push",
+    "threshold": 0.2,
+    "mean": 0.70125002896875,
+    "reference_mean": 0.2962499674375,
+    "difference": 0.40500006153125,
+    "positive": 1.0,
+    "ci95": [
+      0.3400000689585938,
+      0.4662500750726563
+    ],
+    "by_opponent": {
+      "Aggressive": 0.3900000815,
+      "Evasive": 0.38000001424999996,
+      "Balanced": 0.460000068875,
+      "Counter": 0.3900000815
+    },
+    "passed": true
+  },
+  "Retreat": {
+    "metric": "disengage",
+    "reference": "Hold",
+    "threshold": 1.0,
+    "mean": -2.6302591145000003,
+    "reference_mean": -3.589016249771875,
+    "difference": 0.9587571352718749,
+    "positive": 0.9375,
+    "ci95": [
+      0.850055634584375,
+      1.060749457245547
+    ],
+    "by_opponent": {
+      "Aggressive": 0.9948282937499999,
+      "Evasive": 0.23315357858749997,
+      "Balanced": 0.9782185225,
+      "Counter": 1.62882814625
+    },
+    "passed": false
+  },
+  "passed": false,
+  "distinct_first_actions": 4.375
+}

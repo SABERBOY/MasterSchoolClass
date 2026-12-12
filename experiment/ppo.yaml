@@ -1,0 +1,30 @@
+behaviors:
+  Posture:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 512
+      buffer_size: 8192
+      learning_rate: 0.0015
+      beta: 0.008
+      epsilon: 0.2
+      lambd: 0.92
+      num_epoch: 4
+      learning_rate_schedule: linear
+      beta_schedule: linear
+      epsilon_schedule: linear
+    network_settings:
+      normalize: false
+      hidden_units: 64
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.92
+        strength: 1.0
+    max_steps: 1200000
+    time_horizon: 32
+    summary_freq: 20000
+    checkpoint_interval: 300000
+    keep_checkpoints: 4
+    threaded: false
+torch_settings:
+  device: cpu
