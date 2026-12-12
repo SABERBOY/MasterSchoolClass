@@ -1,0 +1,110 @@
+{
+  "n": 16,
+  "before": {
+    "Hold": 16
+  },
+  "after": {
+    "Hold": 14,
+    "Surround": 1,
+    "Push": 1
+  },
+  "changed": 2,
+  "pairs": [
+    {
+      "index": 588,
+      "distance": 0.23723065853118896,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 84,
+      "distance": 0.30928555130958557,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 233,
+      "distance": 0.4601353704929352,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 652,
+      "distance": 0.6224675178527832,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 249,
+      "distance": 0.6316481232643127,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 411,
+      "distance": 0.710590124130249,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 540,
+      "distance": 0.8538782000541687,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 911,
+      "distance": 0.8554404377937317,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 282,
+      "distance": 0.9785579442977905,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 151,
+      "distance": 1.0232977867126465,
+      "before": "Hold",
+      "after": "Surround"
+    },
+    {
+      "index": 427,
+      "distance": 1.161319375038147,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 667,
+      "distance": 1.1622204780578613,
+      "before": "Hold",
+      "after": "Push"
+    },
+    {
+      "index": 476,
+      "distance": 1.18378484249115,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 492,
+      "distance": 1.275387167930603,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 395,
+      "distance": 1.370198369026184,
+      "before": "Hold",
+      "after": "Hold"
+    },
+    {
+      "index": 683,
+      "distance": 1.5157185792922974,
+      "before": "Hold",
+      "after": "Hold"
+    }
+  ]
+}

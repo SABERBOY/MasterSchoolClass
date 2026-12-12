@@ -58,6 +58,7 @@ try {
         go build -trimpath -o ../.tools/bridge-v4.exe .
         Confirm-ExitCode 'Sidecar'
         Copy-Item -LiteralPath "../.tools/bridge-v4.exe" -Destination "../.tools/bridge.exe"
+        Copy-Item -LiteralPath "../.tools/bridge-v4.exe" -Destination "../.tools/bridge-v5.exe"
     }
     foreach ($file in 'bridge.exe','bridge-v4.exe') {
         if(!(Test-Path "$root\.tools\$file")) { throw "Missing $file" }

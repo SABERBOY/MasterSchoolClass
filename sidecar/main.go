@@ -115,6 +115,9 @@ func fewShot(q Query) []byte {
 	return b
 }
 func body(q Query) []byte {
+	if template == "v5" {
+		return exampleCards(q)
+	}
 	if template == "v4" {
 		return annotated(q)
 	}
@@ -236,9 +239,9 @@ func main() {
 	httpPort := flag.Int("llm", 18471, "loopback vLLM port")
 	mock := flag.Bool("fixture", false, "mark all outputs as a deterministic transport fixture")
 	path := flag.String("audit", "", "new JSONL audit file")
-	flag.StringVar(&template, "prompt", "v1", "v1 through v4")
+	flag.StringVar(&template, "prompt", "v1", "v1 through v5")
 	flag.Parse()
-	if template != "v1" && template != "v2" && template != "v3" && template != "v4" {
+	if template != "v1" && template != "v2" && template != "v3" && template != "v4" && template != "v5" {
 		log.Fatal("unknown prompt")
 	}
 	f, err := os.OpenFile(*path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)

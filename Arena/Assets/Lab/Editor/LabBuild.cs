@@ -21,6 +21,14 @@ namespace Lab
                 if(!EditorSceneManager.SaveScene(s,scene)) throw new IOException(scene);
             }
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(scene,true)};
+            const string materialPath="Assets/Resources/LabSurface.mat";
+            if(!File.Exists(materialPath))
+            {
+                if(!AssetDatabase.IsValidFolder("Assets/Resources"))AssetDatabase.CreateFolder("Assets","Resources");
+                var material=new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                material.SetFloat("_Smoothness",.23f);
+                AssetDatabase.CreateAsset(material,materialPath);
+            }
             PlayerSettings.runInBackground=true;
             PlayerSettings.companyName="LocalResearch";
             PlayerSettings.productName="Delay Arena";

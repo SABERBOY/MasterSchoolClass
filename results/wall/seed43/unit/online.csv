@@ -1,0 +1,3 @@
+episode,group,train_seed,scenario,opponent,lag,backend,result,end,ticks,changes,switches,first_switch,issued,accepted,rejected,unapplied,activations,invalid,startup_ticks,fallback_ticks,prompt_tokens,completion_tokens,wall_ms,digest
+e43_1000000_2_-1_Full,Full,43,1000000,Balanced,-1,vllm,1,elimination,150,0,1,50,6,6,0,0,6,0,10,0,1626,12,14530.963,aa2782d5e97558ee
+e43_1000000_3_-1_Full,Full,43,1000000,Counter,-1,vllm,1,elimination,145,3,2,70,6,4,2,0,4,0,10,30,1624,12,14016.878,58d2ff55b24c20ab

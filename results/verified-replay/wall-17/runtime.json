@@ -1,0 +1,14 @@
+{
+  "job": "replay",
+  "start": 1000000,
+  "n": 1,
+  "seed": 17,
+  "player_seconds": 0.0261687,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 3.014671499840915,
+  "parity": [
+    "ACTOR_PARITY seed=17 n=256 max_logit_delta=7.62939453E-06"
+  ],
+  "assembly": "2e731281dbb386d7371b90ca220aac9d739d3e3915a61c114232c08c5c39e6e0",
+  "actor": "22798e2da50f5aacd7f4dc5d50ce07eb5a4e9df05dddd014fa4fd4e426794759"
+}

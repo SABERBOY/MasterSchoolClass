@@ -1,0 +1,2 @@
+﻿lag,arm,n,wins,draws,issued,accepted,rejected,ended,activated,invalid,invalid_fraction,zero_activation,fallback,startup,tokens,tokens_per_match,tokens_per_sim_min,tokens_rejected,tokens_ended,rejection_inference_ms,p50_ai_ms,p99_ai_ms,max_ai_ms,p99_frame_period_ms,p99_inference_ms,switched,response_observed,recovery_observed
+-1,Full,6,6,0,39,30,6,3,30,0,0.0,0,0.0967741935483871,0.06451612903225806,10632,1772.0,6859.354838709677,1633,811,4980.834,0.1321,3.2283,3.7572,16.7777,954.584,6,4,6
