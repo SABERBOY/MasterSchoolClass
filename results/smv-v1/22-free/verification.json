@@ -1,0 +1,64 @@
+{
+  "raw": [
+    "absent:Idle",
+    "urgent:Escape",
+    "policy:Micro",
+    "near:Seek",
+    "covered:Guard",
+    "far:Advance",
+    "always:Wait"
+  ],
+  "pruned": [
+    "absent:Idle",
+    "urgent:Escape",
+    "policy:Micro",
+    "near:Seek",
+    "covered:Guard",
+    "far:Advance",
+    "always:Wait"
+  ],
+  "n_before": 22,
+  "n_after": 22,
+  "valuations": 128,
+  "repairs": [],
+  "raw_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": true,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": true,
+    "bounded_progress": true,
+    "task": true
+  },
+  "pruned_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": true,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": true,
+    "bounded_progress": true,
+    "task": true
+  },
+  "final": [
+    "absent:Idle",
+    "urgent:Escape",
+    "policy:Micro",
+    "near:Seek",
+    "covered:Guard",
+    "far:Advance",
+    "always:Wait"
+  ],
+  "final_checks": {
+    "total": true,
+    "deadlock_free": true,
+    "safety": true,
+    "retreat_reachable": true,
+    "retreat_required": true,
+    "resume": true,
+    "bounded_progress": true,
+    "task": true
+  },
+  "n_final": 22
+}

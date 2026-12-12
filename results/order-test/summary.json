@@ -1,0 +1,92 @@
+{
+  "sets": {
+    "0": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "93": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "186": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "279": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "372": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "465": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "558": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "651": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "744": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "837": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "930": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ],
+    "1023": [
+      "Push",
+      "Push",
+      "Push",
+      "Push",
+      "Push"
+    ]
+  },
+  "modal_agreement": 1.0,
+  "decoded": {
+    "Push": 60
+  }
+}

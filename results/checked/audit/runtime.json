@@ -1,0 +1,12 @@
+{
+  "job": "audit",
+  "start": 1000000,
+  "n": 1,
+  "seed": 0,
+  "player_seconds": 0.0452012,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 2.9271184001117945,
+  "parity": [],
+  "assembly": "627efebf3eeb9ea37bd8d78e4dbdaa22bbb77c0091700cbc627013e7d94e016d",
+  "actor": null
+}

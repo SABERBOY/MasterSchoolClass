@@ -77,6 +77,10 @@ func valid(s string) bool {
 
 const instruction = "Select one posture for BLUE in an abstract 5 vs 5 arena game. Score is remaining HP difference plus center control. Push closes distance. Surround spreads out around red. Flank moves to the side. Hold protects on a live pad. Retreat increases separation. The central circle rewards presence. Pressure is possible within 10 game units. A negative HP swing means blue has been losing more points. A positive closing value means the teams are getting closer. Choose the posture best for the current game state."
 
+var template = "v1"
+
+const instructionV2 = "You direct blue in a five-unit arena game. Win on HP balance and center control. Select one immediate move based on the numbers, not a permanent style. Push closes a large gap to contest the center or exploits a clear advantage. Hold retains protection; it is useful on a live nearby pad with a rival in range, but wasteful far from the action or far from a pad. Retreat trades ground for separation if heavily outmatched at short distance. Surround spreads out against a close cluster. Flank changes the angle to avoid a direct contest. Engagement distance is 10. HP swing below zero is bad. Positive closing means the gap shrank. Which single move best fits now?"
+
 func prompt(q Query) string {
 	s := fmt.Sprintf("Blue HP %d (%d active), red HP %d (%d active). Distance %.1f. Nearest active pad %.1f (-1 means none). Currently %s.", q.Blue, q.Allies, q.Red, q.Rivals, q.Range, q.Pad, q.Active)
 	if q.History {
@@ -84,9 +88,42 @@ func prompt(q Query) string {
 	}
 	return s
 }
-func body(q Query) []byte {
+
+// Fixed, authored demonstrations. Only observable variables are shown to the model.
+const few = "In this game Blue wants to retain HP and occupy the middle. Read the state and classify the next Blue posture. Push closes distance. Hold stays on a nearby pad in reach of the other team. Retreat disengages. Flank changes angle. Surround spreads around a close group. Input columns: Blue HP, red HP, blue count, red count, distance, nearest live pad distance (-1 means absent). Optional observations: recent change in Blue HP advantage, decrease in team distance. Answer with one label."
+
+var examples = [][2]string{
+	{"500,500,5,5,18,4", "Push"},
+	{"94,285,2,4,3,6", "Retreat"},
+	{"355,338,5,5,7,0", "Hold"},
+	{"260,267,4,4,9,6", "Flank"},
+	{"210,180,4,3,2,5", "Surround"},
+}
+
+func fewShot(q Query) []byte {
+	messages := []map[string]string{{"role": "system", "content": few}}
+	for _, x := range examples {
+		messages = append(messages, map[string]string{"role": "user", "content": x[0]}, map[string]string{"role": "assistant", "content": x[1]})
+	}
+	obs := fmt.Sprintf("%d,%d,%d,%d,%.0f,%.0f", q.Blue, q.Red, q.Allies, q.Rivals, q.Range, q.Pad)
+	if q.History {
+		obs += fmt.Sprintf("; trend %+d,%+.0f", q.Net, q.Closing)
+	}
+	messages = append(messages, map[string]string{"role": "user", "content": obs})
 	b, _ := json.Marshal(map[string]any{"model": "lab-qwen", "temperature": 0, "seed": 17, "max_tokens": 8,
-		"messages":           []map[string]string{{"role": "system", "content": instruction}, {"role": "user", "content": prompt(q)}},
+		"messages": messages, "structured_outputs": map[string]any{"choice": tags}})
+	return b
+}
+func body(q Query) []byte {
+	if template == "v3" {
+		return fewShot(q)
+	}
+	system := instruction
+	if template == "v2" {
+		system = instructionV2
+	}
+	b, _ := json.Marshal(map[string]any{"model": "lab-qwen", "temperature": 0, "seed": 17, "max_tokens": 8,
+		"messages":           []map[string]string{{"role": "system", "content": system}, {"role": "user", "content": prompt(q)}},
 		"structured_outputs": map[string]any{"choice": tags}})
 	return b
 }
@@ -196,7 +233,11 @@ func main() {
 	httpPort := flag.Int("llm", 18471, "loopback vLLM port")
 	mock := flag.Bool("fixture", false, "mark all outputs as a deterministic transport fixture")
 	path := flag.String("audit", "", "new JSONL audit file")
+	flag.StringVar(&template, "prompt", "v1", "v1, v2 or v3")
 	flag.Parse()
+	if template != "v1" && template != "v2" && template != "v3" {
+		log.Fatal("unknown prompt")
+	}
 	f, err := os.OpenFile(*path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 	if err != nil {
 		log.Fatal(err)

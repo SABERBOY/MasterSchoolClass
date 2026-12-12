@@ -1,0 +1,14 @@
+{
+  "job": "base",
+  "start": 1000000,
+  "n": 32,
+  "seed": 17,
+  "player_seconds": 0.9202406999999999,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 3.853926599957049,
+  "parity": [
+    "ACTOR_PARITY seed=17 n=256 max_logit_delta=7.62939453E-06"
+  ],
+  "assembly": "627efebf3eeb9ea37bd8d78e4dbdaa22bbb77c0091700cbc627013e7d94e016d",
+  "actor": "22798e2da50f5aacd7f4dc5d50ce07eb5a4e9df05dddd014fa4fd4e426794759"
+}

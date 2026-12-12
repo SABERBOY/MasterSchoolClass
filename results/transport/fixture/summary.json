@@ -1,0 +1,49 @@
+{
+  "n": 15,
+  "wins": 15,
+  "draws": 0,
+  "issued": 89,
+  "accepted": 62,
+  "rejected": 19,
+  "ended": 8,
+  "activated": 62,
+  "invalid": 4,
+  "invalid_fraction": 0.06451612903225806,
+  "zero_activation": 4,
+  "fallback": 0.2423076923076923,
+  "startup": 0.09615384615384616,
+  "tokens": 0,
+  "tokens_per_match": 0.0,
+  "tokens_per_sim_min": 0.0,
+  "tokens_rejected": 0,
+  "tokens_ended": 0,
+  "rejection_inference_ms": 0.527,
+  "p50_ai_ms": 0.1251,
+  "p99_ai_ms": 0.246,
+  "max_ai_ms": 2.8245,
+  "p99_frame_period_ms": 16.7671,
+  "p99_inference_ms": 0.527,
+  "switched": 15,
+  "response_observed": 15,
+  "recovery_observed": 15,
+  "tags": {
+    "Surround": 23,
+    "Push": 23,
+    "Flank": 17,
+    "Hold": 15,
+    "Retreat": 11
+  },
+  "reasons": {
+    "accepted": 62,
+    "drift": 8,
+    "ended": 8,
+    "cooldown": 3,
+    "target": 4,
+    "ttl": 4
+  },
+  "delays": {
+    "5": 32,
+    "15": 31,
+    "30": 18
+  }
+}

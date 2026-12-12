@@ -1,0 +1,109 @@
+{
+  "B1": {
+    "Aggressive": {
+      "n": 32,
+      "win": 30,
+      "draw": 0,
+      "loss": 2,
+      "win_fraction": 0.9375,
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean_seconds": 13.0,
+      "clock": 0,
+      "changed": 0,
+      "changes": 0,
+      "preemptions": 98,
+      "releases": 44,
+      "ticks": 832,
+      "p50": 0.0013,
+      "p99": 0.0028,
+      "maximum": 0.0056
+    },
+    "Evasive": {
+      "n": 32,
+      "win": 26,
+      "draw": 0,
+      "loss": 6,
+      "win_fraction": 0.8125,
+      "ci95": [
+        0.65625,
+        0.9375
+      ],
+      "mean_seconds": 16.59375,
+      "clock": 0,
+      "changed": 0,
+      "changes": 0,
+      "preemptions": 48,
+      "releases": 41,
+      "ticks": 1062,
+      "p50": 0.0013,
+      "p99": 0.0024,
+      "maximum": 0.011
+    },
+    "Balanced": {
+      "n": 32,
+      "win": 13,
+      "draw": 0,
+      "loss": 19,
+      "win_fraction": 0.40625,
+      "ci95": [
+        0.25,
+        0.5625
+      ],
+      "mean_seconds": 17.28125,
+      "clock": 0,
+      "changed": 32,
+      "changes": 32,
+      "preemptions": 49,
+      "releases": 40,
+      "ticks": 1106,
+      "p50": 0.0012,
+      "p99": 0.0023,
+      "maximum": 0.0105
+    },
+    "Counter": {
+      "n": 32,
+      "win": 26,
+      "draw": 0,
+      "loss": 6,
+      "win_fraction": 0.8125,
+      "ci95": [
+        0.65625,
+        0.9375
+      ],
+      "mean_seconds": 15.421875,
+      "clock": 0,
+      "changed": 31,
+      "changes": 63,
+      "preemptions": 63,
+      "releases": 29,
+      "ticks": 987,
+      "p50": 0.0013,
+      "p99": 0.0027,
+      "maximum": 0.012
+    },
+    "All": {
+      "n": 128,
+      "win": 95,
+      "draw": 0,
+      "loss": 33,
+      "win_fraction": 0.7421875,
+      "ci95": [
+        0.65625,
+        0.828125
+      ],
+      "mean_seconds": 15.57421875,
+      "clock": 0,
+      "changed": 63,
+      "changes": 95,
+      "preemptions": 258,
+      "releases": 154,
+      "ticks": 3987,
+      "p50": 0.0013,
+      "p99": 0.0026,
+      "maximum": 0.012
+    }
+  }
+}

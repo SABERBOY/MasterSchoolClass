@@ -1,0 +1,11 @@
+{
+  "n": 24,
+  "tags": {
+    "Push": 21,
+    "Retreat": 2,
+    "Hold": 1
+  },
+  "dominant": 0.875,
+  "no_pad_hold": 0,
+  "tokens": 6545
+}

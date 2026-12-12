@@ -1,0 +1,1 @@
+Initial v1 probe halted on a casualty. Excluded from all analyses. See docs/02.

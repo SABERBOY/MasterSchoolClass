@@ -1,0 +1,25 @@
+PASS inactive priority
+PASS entry distance
+PASS HP boundary
+PASS release distance
+PASS BT owns emergency
+PASS clean actor resume
+PASS boundary mask
+PASS inactive cannot move
+PASS fixed clock one switch
+PASS fixed health switch
+PASS one loss not enough
+PASS two consecutive losses
+PASS switch refractory period
+PASS order and duplicate
+PASS TTL inclusive
+PASS TTL expiry
+PASS hard timeout
+PASS stale target versus TTL and no-gate
+PASS inactive pad
+PASS flank bounds
+PASS strict drift, not invalid
+PASS hysteresis
+PASS clock draw
+PASS simultaneous resolution
+PASS position and charge invariants in 6114 squad decisions

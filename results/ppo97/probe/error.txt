@@ -1,0 +1,5 @@
+ACTOR_PARITY seed=97 n=256 max_logit_delta=1.52587891E-05
+Exception: probe casualty
+  at Lab.Experiment.Alignment (System.String dir, System.Int32 start, System.Int32 count, Lab.Actor actor) [0x001e4] in <baf872c453f8432685757cd2d8f2a18a>:0 
+  at Lab.Experiment.Run () [0x0011d] in <baf872c453f8432685757cd2d8f2a18a>:0 
+  at Lab.LabEntry.Start () [0x00077] in <baf872c453f8432685757cd2d8f2a18a>:0 

@@ -1,0 +1,61 @@
+{
+  "task": 21,
+  "mode": "free",
+  "request": {
+    "model": "lab-qwen",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Compile a game NPC behavior tree. Return only a JSON object with sole field bt. bt is an ordered array of strings, each string formatted guard:Action. Each is one reactive Sequence(condition, action) under a first-success Selector. No cursor memory. Example format only: {\"bt\":[\"always:Wait\"]}. Vocabulary: absent (inactive or missing opponent) pairs with Idle; urgent (low HP emergency) pairs with Escape; policy (learned movement available) pairs with Micro; covered (protected within range) pairs with Guard; near (usable nearby pad) pairs with Seek; far (opponent outside preferred distance) pairs with Advance; weak (weak with close rival) pairs with Back; always (otherwise) pairs with Wait. Use only specified checks, once each, in the exact requested priority order. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Game behavior, highest priority first: inactive or missing opponent then low HP emergency then learned movement available then protected within range then weak with close rival then usable nearby pad then otherwise."
+      }
+    ],
+    "seed": 17,
+    "temperature": 0,
+    "max_tokens": 140
+  },
+  "response": {
+    "id": "chatcmpl-9cf2a4f48c2131bb",
+    "object": "chat.completion",
+    "created": 1797107909,
+    "model": "lab-qwen",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"bt\":[\"absent:Idle\",\"urgent:Escape\",\"policy:Micro\",\"covered:Guard\",\"weak:Back\",\"near:Seek\",\"always:Wait\"]}",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-bd2fda27",
+    "usage": {
+      "prompt_tokens": 214,
+      "total_tokens": 247,
+      "completion_tokens": 33,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  },
+  "wall_s": 4.127155099995434
+}

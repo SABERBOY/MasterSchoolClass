@@ -1,0 +1,216 @@
+{
+  "B2": {
+    "Aggressive": {
+      "n": 32,
+      "win": 26,
+      "draw": 0,
+      "loss": 6,
+      "win_fraction": 0.8125,
+      "ci95": [
+        0.65625,
+        0.9375
+      ],
+      "mean_seconds": 13.21875,
+      "clock": 0,
+      "changed": 0,
+      "changes": 0,
+      "preemptions": 243,
+      "releases": 169,
+      "ticks": 846,
+      "p50": 0.0948,
+      "p99": 0.1304,
+      "maximum": 0.2207
+    },
+    "Evasive": {
+      "n": 32,
+      "win": 26,
+      "draw": 0,
+      "loss": 6,
+      "win_fraction": 0.8125,
+      "ci95": [
+        0.65625,
+        0.9375
+      ],
+      "mean_seconds": 16.171875,
+      "clock": 0,
+      "changed": 0,
+      "changes": 0,
+      "preemptions": 10,
+      "releases": 6,
+      "ticks": 1035,
+      "p50": 0.118,
+      "p99": 0.1346,
+      "maximum": 0.1709
+    },
+    "Balanced": {
+      "n": 32,
+      "win": 26,
+      "draw": 0,
+      "loss": 6,
+      "win_fraction": 0.8125,
+      "ci95": [
+        0.65625,
+        0.9375
+      ],
+      "mean_seconds": 15.28125,
+      "clock": 0,
+      "changed": 32,
+      "changes": 32,
+      "preemptions": 75,
+      "releases": 56,
+      "ticks": 978,
+      "p50": 0.1181,
+      "p99": 0.1325,
+      "maximum": 0.1764
+    },
+    "Counter": {
+      "n": 32,
+      "win": 25,
+      "draw": 0,
+      "loss": 7,
+      "win_fraction": 0.78125,
+      "ci95": [
+        0.625,
+        0.90625
+      ],
+      "mean_seconds": 15.140625,
+      "clock": 0,
+      "changed": 31,
+      "changes": 61,
+      "preemptions": 159,
+      "releases": 97,
+      "ticks": 969,
+      "p50": 0.1173,
+      "p99": 0.1306,
+      "maximum": 0.1685
+    },
+    "All": {
+      "n": 128,
+      "win": 103,
+      "draw": 0,
+      "loss": 25,
+      "win_fraction": 0.8046875,
+      "ci95": [
+        0.71875,
+        0.8828125
+      ],
+      "mean_seconds": 14.953125,
+      "clock": 0,
+      "changed": 63,
+      "changes": 93,
+      "preemptions": 487,
+      "releases": 328,
+      "ticks": 3828,
+      "p50": 0.1177,
+      "p99": 0.1322,
+      "maximum": 0.2207
+    }
+  },
+  "B3": {
+    "Aggressive": {
+      "n": 32,
+      "win": 30,
+      "draw": 0,
+      "loss": 2,
+      "win_fraction": 0.9375,
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean_seconds": 13.0,
+      "clock": 0,
+      "changed": 0,
+      "changes": 0,
+      "preemptions": 82,
+      "releases": 33,
+      "ticks": 832,
+      "p50": 0.1177,
+      "p99": 0.1335,
+      "maximum": 0.2533
+    },
+    "Evasive": {
+      "n": 32,
+      "win": 32,
+      "draw": 0,
+      "loss": 0,
+      "win_fraction": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_seconds": 16.671875,
+      "clock": 0,
+      "changed": 0,
+      "changes": 0,
+      "preemptions": 6,
+      "releases": 4,
+      "ticks": 1067,
+      "p50": 0.1183,
+      "p99": 0.1378,
+      "maximum": 0.244
+    },
+    "Balanced": {
+      "n": 32,
+      "win": 32,
+      "draw": 0,
+      "loss": 0,
+      "win_fraction": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_seconds": 16.203125,
+      "clock": 0,
+      "changed": 32,
+      "changes": 32,
+      "preemptions": 16,
+      "releases": 11,
+      "ticks": 1037,
+      "p50": 0.1182,
+      "p99": 0.1503,
+      "maximum": 0.2749
+    },
+    "Counter": {
+      "n": 32,
+      "win": 32,
+      "draw": 0,
+      "loss": 0,
+      "win_fraction": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_seconds": 14.203125,
+      "clock": 0,
+      "changed": 32,
+      "changes": 70,
+      "preemptions": 46,
+      "releases": 19,
+      "ticks": 909,
+      "p50": 0.1182,
+      "p99": 0.1316,
+      "maximum": 0.1451
+    },
+    "All": {
+      "n": 128,
+      "win": 126,
+      "draw": 0,
+      "loss": 2,
+      "win_fraction": 0.984375,
+      "ci95": [
+        0.9609375,
+        1.0
+      ],
+      "mean_seconds": 15.01953125,
+      "clock": 0,
+      "changed": 64,
+      "changes": 102,
+      "preemptions": 150,
+      "releases": 67,
+      "ticks": 3845,
+      "p50": 0.1181,
+      "p99": 0.1392,
+      "maximum": 0.2749
+    }
+  }
+}

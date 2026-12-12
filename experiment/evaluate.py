@@ -39,7 +39,7 @@ def launch(path,job,start,count,actor=None,extra=()):
          "--job",job,"--start",str(start),"--count",str(count)]
     if actor:cmd+=["--actor",str(actor.resolve())]
     t=time.perf_counter()
-    res=subprocess.run(cmd+list(extra),timeout=600)
+    res=subprocess.run(cmd+list(extra),timeout=1800)
     elapsed=time.perf_counter()-t
     text=log.read_text(encoding="utf-8",errors="replace")
     need(res.returncode==0 and (path/"complete.txt").exists() and "Exception:" not in text,
@@ -71,6 +71,7 @@ def assess_alignment(path,start=2000000,n=32):
     ids=[(s,o) for s in range(start,start+n) for o in OPP]
     for s,o in ids:
         need(len({pairs[s,o,z]["first_state"] for z in POSTURES})==1,"state mismatch")
+    no_loss=np.array([all(int(pairs[s,o,z].get(k,5))==5 for k in ("blue_live","red_live") for z in POSTURES) for s,o in ids])
     table={}
     for z,ref,metric,cut in TESTS:
         vals=lambda tag:np.array([float(pairs[s,o,tag][metric]) for s,o in ids])
@@ -78,9 +79,10 @@ def assess_alignment(path,start=2000000,n=32):
         need(np.isfinite(d).all(),"invalid metric")
         table[z]=dict(metric=metric,reference=ref,threshold=cut,mean=float(vals(z).mean()),
                       reference_mean=float(vals(ref).mean()),difference=float(d.mean()),
-                      positive=float((d>0).mean()),ci95=interval(d.reshape(n,4).mean(axis=1)),
+                      positive=float((d>0).mean()),complete_team_difference=float(d[no_loss].mean()),ci95=interval(d.reshape(n,4).mean(axis=1)),
                       by_opponent=dict(zip(OPP,d.reshape(n,4).mean(axis=0))),passed=bool(d.mean()>=cut))
     table["passed"]=all(v["passed"] for v in table.values())
+    table["any_casualty_states"]=int((~no_loss).sum())
     table["distinct_first_actions"]=float(np.mean([len({pairs[s,o,z]["first_actions"] for z in POSTURES}) for s,o in ids]))
     write(path/"readout.json",table)
     print("alignment",table["passed"],{k:round(table[k]["difference"],4) for k in POSTURES})
@@ -172,3 +174,4 @@ def main():
         if a.repeat: compare(a.path/"base",a.path/"repeat")
 
 if __name__=="__main__":main()
+

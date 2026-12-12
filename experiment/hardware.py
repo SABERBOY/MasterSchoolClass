@@ -7,8 +7,8 @@ import urllib.request
 from evaluate import ROOT, write, need, np, sha
 
 @contextmanager
-def bridge(out,fixture=False,port=18472):
-    cmd=[str(ROOT/".tools/bridge.exe"),"-port",str(port),"-audit",str(out/"rpc.jsonl")]
+def bridge(out,fixture=False,port=18472,prompt='v1'):
+    cmd=[str(ROOT/".tools/bridge.exe"),"-port",str(port),"-prompt",prompt,"-audit",str(out/"rpc.jsonl")]
     if fixture:cmd.append("-fixture")
     with (out/"bridge.txt").open("w") as log:
         p=subprocess.Popen(cmd,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW)

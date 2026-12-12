@@ -27,6 +27,8 @@ namespace Lab
             }
             var sw=Stopwatch.StartNew();
             if(job=="base") Base(dir,start,count,actor);
+            else if(job=="audit") Audit.Check(dir);
+            else if(job=="calibrate" && actor!=null) Gate.Calibration(dir,start,count,actor);
             else if(job=="align" && actor!=null) Alignment(dir,start,count,actor);
             else throw new ArgumentException("Unknown job or actor missing");
             sw.Stop();
@@ -89,7 +91,7 @@ namespace Lab
         public static void Alignment(string dir,int start,int count,Actor actor)
         {
             using var output=File.CreateText(Path.Combine(dir,"alignment.csv"));
-            output.WriteLine("train_seed,scenario,opponent,z,spread,progress,lateral,cover,disengage,first_actions,trace,first_state");
+            output.WriteLine("train_seed,scenario,opponent,z,spread,progress,lateral,cover,disengage,first_actions,trace,blue_live,red_live,first_state");
             foreach(Style style in Enum.GetValues(typeof(Style)))
             for(int seed=start;seed<start+count;seed++)
             foreach(Z z in Enum.GetValues(typeof(Z)))
@@ -107,8 +109,8 @@ namespace Lab
                     w.BlueStep(i=>actor.Pick(w,i,z));
                     if(j==0) actions=string.Join("",w.picked);
                     w.Advance(true);
-                    if(w.blueLive!=5 || w.redLive!=5) throw new Exception("probe casualty");
-                    foreach(var p in w.a.Take(5)) if(w.Sheltered(p.pos,w.Pad(p.pos))) cover+=.04f;
+                    if(w.Done) throw new Exception("probe ended before measurement");
+                    foreach(var p in w.a.Take(5)) if(p.Alive && w.Sheltered(p.pos,w.Pad(p.pos))) cover+=.2f/w.blueLive;
                 }
                 V sum=V.zero, red=w.Center(5);
                 float progress=initial, retreat=-initial;
@@ -118,8 +120,8 @@ namespace Lab
                     sum+=(p-red).normalized/5; progress-=V.Distance(p,r)/5;
                     retreat+=V.Distance(p,red)/5;
                 }
-                float lat=Mathf.Abs(V.Dot(w.Center(0)-b,new V(-axis.y,axis.x)));
-                output.WriteLine($"{actor.seed},{seed},{style},{z},{1-sum.magnitude:R},{progress:R},{lat:R},{cover:R},{retreat:R},{actions},{w.hash:x16},{initialState}");
+                float lat=Mathf.Abs(V.Dot(w.a.Take(5).Aggregate(V.zero,(v,p)=>v+p.pos)/5-b,new V(-axis.y,axis.x)));
+                output.WriteLine($"{actor.seed},{seed},{style},{z},{1-sum.magnitude:R},{progress:R},{lat:R},{cover:R},{retreat:R},{actions},{w.hash:x16},{w.blueLive},{w.redLive},{initialState}");
             }
         }
     }

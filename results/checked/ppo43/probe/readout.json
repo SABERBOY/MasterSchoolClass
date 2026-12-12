@@ -1,0 +1,110 @@
+{
+  "Surround": {
+    "metric": "spread",
+    "reference": "Push",
+    "threshold": 0.04,
+    "mean": 0.483526050546875,
+    "reference_mean": 0.04101116785650781,
+    "difference": 0.4425148826903672,
+    "positive": 1.0,
+    "complete_team_difference": 0.43947132429973385,
+    "ci95": [
+      0.4268031933865899,
+      0.4582970762161049
+    ],
+    "by_opponent": {
+      "Aggressive": 0.5256703493109376,
+      "Evasive": 0.24404071520781256,
+      "Balanced": 0.4924821349192813,
+      "Counter": 0.5078663313234376
+    },
+    "passed": true
+  },
+  "Push": {
+    "metric": "progress",
+    "reference": "Hold",
+    "threshold": 1.0,
+    "mean": 4.74860221890625,
+    "reference_mean": -0.3875447541796875,
+    "difference": 5.136146973085937,
+    "positive": 1.0,
+    "complete_team_difference": 5.175465218879031,
+    "ci95": [
+      5.019197162838086,
+      5.252678965536914
+    ],
+    "by_opponent": {
+      "Aggressive": 4.203191979624999,
+      "Evasive": 6.535431272218748,
+      "Balanced": 5.602772660874999,
+      "Counter": 4.203191979624999
+    },
+    "passed": true
+  },
+  "Flank": {
+    "metric": "lateral",
+    "reference": "Push",
+    "threshold": 1.0,
+    "mean": 6.641625222421874,
+    "reference_mean": 0.514708634103125,
+    "difference": 6.12691658831875,
+    "positive": 1.0,
+    "complete_team_difference": 6.110682384700001,
+    "ci95": [
+      6.057074740506426,
+      6.200809293549434
+    ],
+    "by_opponent": {
+      "Aggressive": 6.3818229770625,
+      "Evasive": 5.789839467774998,
+      "Balanced": 5.954180931375001,
+      "Counter": 6.3818229770625
+    },
+    "passed": true
+  },
+  "Hold": {
+    "metric": "cover",
+    "reference": "Push",
+    "threshold": 0.2,
+    "mean": 0.9934377365625001,
+    "reference_mean": 0.06687500046875,
+    "difference": 0.9265627360937498,
+    "positive": 1.0,
+    "complete_team_difference": 0.9287099135483872,
+    "ci95": [
+      0.9087502334140626,
+      0.9431252386054688
+    ],
+    "by_opponent": {
+      "Aggressive": 0.9200002353124999,
+      "Evasive": 0.9412502387499999,
+      "Balanced": 0.9187502324999999,
+      "Counter": 0.9262502378124998
+    },
+    "passed": true
+  },
+  "Retreat": {
+    "metric": "disengage",
+    "reference": "Hold",
+    "threshold": 1.0,
+    "mean": 1.757096335484375,
+    "reference_mean": -3.6343440337500006,
+    "difference": 5.391440369234376,
+    "positive": 1.0,
+    "complete_team_difference": 5.358122554612902,
+    "ci95": [
+      5.2694040783925775,
+      5.512213737432032
+    ],
+    "by_opponent": {
+      "Aggressive": 6.858390235187501,
+      "Evasive": 4.428313025937499,
+      "Balanced": 4.574573660937501,
+      "Counter": 5.704484554874999
+    },
+    "passed": true
+  },
+  "passed": true,
+  "any_casualty_states": 4,
+  "distinct_first_actions": 5.0
+}

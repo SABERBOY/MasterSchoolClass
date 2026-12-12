@@ -1,0 +1,37 @@
+{
+  "theta": 0.266,
+  "results": {
+    "5": {
+      "n": 20140,
+      "valid": 18942,
+      "drift_rejected": 11,
+      "invalid": 1198,
+      "additional_rejection_fraction": 0.0005807200929152149,
+      "q90": 0.109820418
+    },
+    "15": {
+      "n": 18860,
+      "valid": 16261,
+      "drift_rejected": 1581,
+      "invalid": 2599,
+      "additional_rejection_fraction": 0.09722649283561896,
+      "q90": 0.257991165
+    },
+    "30": {
+      "n": 16940,
+      "valid": 13174,
+      "drift_rejected": 3237,
+      "invalid": 3766,
+      "additional_rejection_fraction": 0.24571124943069683,
+      "q90": 0.374004573
+    },
+    "all": {
+      "n": 55940,
+      "valid": 48377,
+      "drift_rejected": 4829,
+      "invalid": 7563,
+      "additional_rejection_fraction": 0.0998201624739029,
+      "q90": 0.265843064
+    }
+  }
+}

@@ -1,0 +1,9 @@
+order,guard,action,requires,ends,interrupts
+0,absent,Idle,inactive or no live rival,both available,reset only
+1,urgent,Escape,HP <= 18 and nearby rival,distance >= 9 or inactive,absence only
+2,policy,Micro,active actor and live rival,one action,emergency or absence
+3,covered,Guard,on live pad within 9.5 of rival,next decision,higher priority on reevaluation
+4,near,Seek,live pad nearer than 4.2 and within 9 of rival,next decision,higher priority on reevaluation
+5,far,Advance,rival farther than 7.5,next decision,higher priority on reevaluation
+6,weak,Back,HP < 45 and rival closer than 4,next decision,higher priority on reevaluation
+7,always,Wait,no higher guard selected,next decision,higher priority on reevaluation

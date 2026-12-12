@@ -1,0 +1,21 @@
+{
+  "v1": {
+    "n": 24,
+    "tags": {
+      "Hold": 24
+    },
+    "dominant": 1.0,
+    "no_pad_hold": 0,
+    "tokens": 4334
+  },
+  "v2": {
+    "n": 24,
+    "tags": {
+      "Hold": 24
+    },
+    "dominant": 1.0,
+    "no_pad_hold": 0,
+    "tokens": 5222
+  },
+  "choice": "v1"
+}
