@@ -28,7 +28,7 @@ namespace Lab
             PlayerSettings.defaultScreenWidth=1280;PlayerSettings.defaultScreenHeight=800;
             AssetDatabase.SaveAssets();
             var build=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
-                scenes=new[]{scene}, locationPathName=Path.GetFullPath("../build/Arena.exe"),
+                scenes=new[]{scene}, locationPathName=Path.GetFullPath(System.Environment.GetEnvironmentVariable("LAB_DIAGNOSTIC")=="1" ? "../build/diagnostic/Probe.exe" : "../build/Arena.exe"),
                 target=BuildTarget.StandaloneWindows64, options=BuildOptions.None});
             if(build.summary.result!=BuildResult.Succeeded) throw new System.Exception("Windows player build failed");
             Debug.Log($"LAB_BUILD_OK warnings={build.summary.totalWarnings} errors={build.summary.totalErrors}");

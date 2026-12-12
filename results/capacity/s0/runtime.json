@@ -1,0 +1,12 @@
+{
+  "job": "capacity",
+  "start": 1002000,
+  "n": 32,
+  "seed": 0,
+  "player_seconds": 0.09022709999999999,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 2.9441289000678807,
+  "parity": [],
+  "assembly": "94a0a9a1c9cb434769dce4ea583a169297aa51582290af6c93ab4ae87cf50562",
+  "actor": null
+}

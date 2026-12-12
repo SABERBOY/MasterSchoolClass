@@ -27,6 +27,9 @@ namespace Lab
             }
             var sw=Stopwatch.StartNew();
             if(job=="base") Base(dir,start,count,actor);
+            else if(job=="capacity" && start<1100000) Diagnostics.Capacity(dir,start,count,actor);
+            else if(job=="middle" && actor!=null && start>=2000000) Diagnostics.Middle(dir,start,count,actor);
+            else if(job=="replay" && count==1) Diagnostics.Replay(dir,start,actor);
             else if(job=="audit") Audit.Check(dir);
             else if(job=="calibrate" && actor!=null) Gate.Calibration(dir,start,count,actor);
             else if(job=="align" && actor!=null) Alignment(dir,start,count,actor);

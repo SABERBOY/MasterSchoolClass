@@ -35,7 +35,8 @@ def launch(path,job,start,count,actor=None,extra=()):
     path.parent.mkdir(parents=True,exist_ok=True)
     log=ROOT/"logs"/(path.parent.name+"-"+path.name+".log")
     log.parent.mkdir(exist_ok=True)
-    cmd=[str(ROOT/"build/Arena.exe"),"-batchmode","-nographics","-logFile",str(log),"--out",str(path),
+    binary=ROOT/("build/diagnostic/Probe.exe" if job in ["middle","capacity","replay"] else "build/Arena.exe")
+    cmd=[str(binary),"-batchmode","-nographics","-logFile",str(log),"--out",str(path),
          "--job",job,"--start",str(start),"--count",str(count)]
     if actor:cmd+=["--actor",str(actor.resolve())]
     t=time.perf_counter()
@@ -49,7 +50,7 @@ def launch(path,job,start,count,actor=None,extra=()):
     parity=[l for l in text.splitlines() if l.startswith("ACTOR_PARITY ")]
     if actor:need(len(parity)==1,"missing parity check")
     meta=dict(job=job,start=start,n=count,seed=int(info[3]),player_seconds=float(info[4]),unity=info[5],
-              wall_seconds=elapsed, parity=parity,assembly=sha(ROOT/"build/Arena_Data/Managed/Assembly-CSharp.dll"),
+              wall_seconds=elapsed, parity=parity,assembly=sha(binary.parent/(binary.stem+"_Data")/"Managed/Assembly-CSharp.dll"),
               actor=sha(actor) if actor else None)
     write(path/"runtime.json",meta)
     print(path.name,round(elapsed,3),"s",parity,flush=True)
