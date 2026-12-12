@@ -13,6 +13,12 @@
  const arms={Full:'完整方案',A1:'仅 TTL',A2:'移除历史',A3:'移除门控',B4:'定时轮询',B1:'手工行为树',B2:'固定推进',B3:'规则选择器'};
  const desc={Full:'事件触发，使用可见历史与三级门控。',B4:'每 5 秒请求一次，使用历史与三级门控。',A1:'事件触发，只按 1.5 秒的 TTL 决定去留。',A2:'事件触发，保留三级门控，移除近期趋势。',A3:'事件触发，直接接收路由正确的返回。',B1:'按优先级执行手工行为树，不调用模型。',B2:'保持推进姿态，PPO 执行移动。',B3:'每 0.5 秒按当前读数选择姿态，PPO 执行移动。'};
  const fmt=(n,d=1)=>n==null?'—':Number(n).toFixed(d);
+ Object.assign(arms,{rule:'同条件规则',push:'同条件固定推进'});
+ Object.assign(origin,{rule:'脚本规则',push:'脚本推进'});
+ Object.assign(desc,{
+  rule:'脚本对照。在与模型相同的整数输入上运行规则，沿用 Full 的事件、等待和门控，不调用模型。',
+  push:'脚本对照。每次都返回 Push，沿用 Full 的事件、等待和门控。被拒后仍可回退，与 B2 不同。'
+ });
  const signed=(n,d=1)=>n==null?'—':(n>0?'+':'')+fmt(n,d);
  const pct=(x,d=1)=>x==null?'—':fmt(100*x,d)+'%';
  const secs=t=>t==null?'—':fmt(t/10)+' 秒';
@@ -55,6 +61,8 @@
  if(good)sample('回退规则避免短时损失',good.g,good.e);
  sample('真实墙钟下的首次请求',D.cases.find(c=>c.dataset==='wall'));
  sample('人工行为树的控制轨迹',D.cases.find(c=>c.arm==='B1'&&c.opp==='Counter'));
+ const lateControl=D.cases.find(c=>c.arm==='push'&&c.requests.some(e=>e.cause&&e.execute>e.receipt));
+ if(lateControl)sample('脚本反例 · 接收时有效，执行时失效',lateControl,lateControl.requests.find(e=>e.cause&&e.execute>e.receipt));
  options("example",[['','选择一个案例'],...samples.map((x,i)=>[i,x.label])],'',false);
  $('example').onchange=()=>{
   if($('example').value==='')return;
@@ -209,22 +217,26 @@
    const bind=e.proposal==='Retreat'?'无绑定对象':e.proposal==='Hold'?(e.pad>=0?'保护区 '+(e.pad+1):'无保护区'):'参考红队 '+(e.focus-4)+' 号';
    put('explain',`<strong>#${e.id}　${pp[e.proposal]} · ${state}</strong>
      <p>${bind}${e.receipt!=null&&e.execute>e.receipt?'　·　避险延后 '+secs(e.execute-e.receipt):''}</p>
-     <p>推理 ${fmt(e.ms,0)} ms　·　${e.receipt==null?'终局未到达':'漂移 '+fmt(e.drift,3)}</p>${branch}
+     <p>${g.dataset==='matched'?'脚本回复，无模型推理':'推理 '+fmt(e.ms,0)+' ms'}　·　${e.receipt==null?'终局未到达':'漂移 '+fmt(e.drift,3)}</p>${branch}
      ${jump(e.snap,'快照')}${jump(e.receipt,'接收')}${jump(e.execute,'执行')}`);
   }else put('explain',`<strong>${title}</strong><p>${g.requests.length?'首条请求已经发出，等待返回时按规则选择姿态。':'此组不调用大模型。点击上方事件，或用左右方向键查看相邻决策。'}</p>`);
  }
 
  let duo=[],di=0,dl=0,dd=-1,dt=null;
- const gameById=new Map(D.cases.filter(g=>g.dataset==='dev').map(g=>[g.id,g]));
+ const gameById=new Map(D.cases.filter(g=>g.dataset==='dev'||g.dataset==='matched').map(g=>[g.id,g]));
  const duoOptions=[
   [97,'Balanced',15,'B3','规则组先恢复，最终获胜'],
   [97,'Aggressive',15,'B3','换一个对手，Full 获胜'],
   [17,'Aggressive',30,'B3','两组的轨迹最终相同'],
   [17,'Balanced',30,'A1','TTL 忽略所有迟到建议'],
-  [97,'Counter',5,'A3','对照移除门控的结果']
+  [97,'Counter',5,'A3','对照移除门控的结果'],
+  [97,'Counter',5,'push','接收时有效，执行时失效'],
+  [17,'Evasive',5,'push','同条件换为推进，Full 获胜'],
+  [97,'Balanced',15,'rule','同样等待，规则改变胜负'],
+  [17,'Evasive',30,'rule','建议不同，轨迹仍相同']
  ];
  options('duocase',[['','自选配对'],...duoOptions.map((x,i)=>[i,x[4]])],0,false);
- options('duoref',['B3','B2','B4','A1','A2','A3'].map(x=>[x,labels.arm(x)]),'B3');
+ options('duoref',['B3','rule','push','B2','B4','A1','A2','A3'].map(x=>[x,labels.arm(x)]),'B3');
  options('duoseed',[17,43,97].map(x=>[x,x]),97);
  options('duoopp',Object.entries(opponent),'Balanced');
  options('duolag',[5,15,30].map(x=>[x,lagName(x)]),15);
@@ -233,6 +245,7 @@
  }
  function duoDraw(){
    $('duoseek').value=di;
+   document.querySelectorAll('#duostages button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tick===di*5)));
    set('duotime',secs(di*5));
    $('duoseek').setAttribute('aria-valuetext',secs(di*5));
    $('duoprev').disabled=!di;$('duonext').disabled=di===dl;
@@ -248,6 +261,43 @@
    }
  }
  function duoSeek(t){di=Math.min(dl,Math.max(0,t));stopDuo();duoDraw()}
+ $('duostages').onclick=e=>{
+   const target=e.target.closest('button');
+   if(target)duoSeek(+target.dataset.tick/5);
+ };
+ function compareScript(r){
+   const d=r.detail;
+   $('duostages').hidden=!d;
+   if(!d){put('duostages','');return ''}
+   const special=r.reference==='push'&&r.full==='e97_1000000_3_5_Full';
+   const controls=[[d.first_proposal_tick,'快照'],[d.first_receive_tick,'接收'],[d.first_effective_difference,'姿态不同'],[d.first_state_difference,'轨迹分歧']];
+   const question=d.first_request==null?'本局所有提议相同':('建议首次不同　#'+d.first_request+'　'+d.full_tag+' / '+d.control_tag);
+   put('duostages','<b>'+question+'</b>'+controls.filter(([t])=>t!=null).map(([t,title])=>
+     '<button data-tick="'+t+'">'+title+' '+fmt(t/10)+' s</button>').join('')+'<span>'+
+     (d.first_request==null?'两组的选择结果逐条一致。':'Full '+reasons[d.full_verdict]+'，脚本'+reasons[d.control_verdict]+'。')+'</span>');
+   let extra='';
+   if(special){
+     extra+=block('参考角色从 13 HP 变为 0 HP',
+       '<p>第五次请求，左侧真实模型给出 Retreat，右侧固定脚本给出 Push。两侧都在 12.5 秒被安全树完全接管。到 13.0 秒有两名蓝队成员可执行，右侧原参考红队 4 号已退场。金色叉号标出该位置。</p>'+
+       table(['时间','红队 4 号 HP','红方在场','可执行 PPO','快照年龄','漂移分数'],D.dispatch.times.map(t=>
+         [secs(t.tick),t.focus_hp,t.red_alive,t.eligible,secs(t.age),fmt(t.drift,4)]))+
+       note('该反例来自固定脚本。180 局真实模型的 642 次激活中，没有出现接收有效、延后执行失效的转变。')+
+       '<h3>在 13.0 秒从同一状态再试五种姿态</h3><p>每种保持 2.5 秒或至终局。规则组每半秒重选，起始为 Flank，得 44 分。分数为双方 HP 差加控制净分。</p>'+
+       table(['姿态','沿用原对象','允许重选','停止时刻','终局','得分','减去规则'],D.dispatch.branches.map(x=>
+        [x.proposal,x.bound_130?reasons[x.bound_130]:'有效',x.retarget_130?'失效':'有效',secs(x.end_tick),x.ended?'是':'否',fmt(x.score,2),signed(x.difference,2)]))+
+       '<p>这里固定姿态，整局回放则允许接收新建议。两处结果可能不同。五条分支只来自一个起点。</p>'+
+       link('results/dispatch/branches.csv','查看分支表')+'　'+link('results/dispatch/transitions.csv','查看状态变化计数'));
+   }
+   return extra;
+ }
+ function matchedTable(lag){
+    return block('仅改变建议的来源 · '+lagName(lag),
+     '<p>用相同的整数输入、事件触发、等待时长、门控和回退。两种脚本分别和同一批 12 局 Full 配对。轨迹不同后，各自按新状态继续决策。</p>'+
+     table(['脚本','Full 胜','脚本胜','仅 Full 胜','仅脚本胜','建议不同','实际姿态不同','轨迹不同'],
+       D.matched.filter(x=>x.lag===lag).map(x=>[arms[x.control],x.full_wins,x.control_wins,x.only_full,x.only_control,x.n-x.same_advice,x.effective_difference,x.state_difference]))+
+     '<p>三档合计，Full 对固定推进有 29 / 36 对轨迹相同，另 7 对轨迹发生变化。脚本不消耗推理 tokens。全部对局共用一个开发场景。</p>'+
+     link('results/matched/pairs.csv','72 个补充配对')+'　'+link('results/matched/summary.csv','按延迟分组'));
+ }
  function duoLoad(){
    stopDuo();
    const r=D.duels.find(x=>x.train_seed===+$('duoseed').value&&x.opponent===$('duoopp').value&&x.reference===$('duoref').value&&x.lag===+$('duolag').value);
@@ -263,10 +313,11 @@
    set('duotitle',labels.arm(r.reference));
    const val=(key,name)=>r[key+'_'+name+'_event']==null?'不适用':fmt(r[key+'_'+name+'_time_s'])+(r[key+'_'+name+'_event']?' 秒':' 秒 · 删失');
    const descTime=dd<0?'两局的状态摘要全程相同，调用成本与姿态来源仍可能不同。':'在 '+secs(5*dd)+' 首次记录到不同的状态摘要。回退一步可查看这段运动开始时的选择。';
+   const extra=compareScript(r);
    put('duodata',block('这两局有哪些差异',note(descTime)+table(['组别','结果','时长','首次换挡','响应耗时','恢复耗时','激活 / 请求','总 tokens'],duo.map((g,j)=>{
      const k=j?'control':'full';
      return [g.arm,tname(g.result),secs(g.frames.at(-1)[0]),r[k+'_switch_s']==null?'未换挡':fmt(r[k+'_switch_s'])+' 秒',val(k,'response'),val(k,'recovery'),g.requests.length?g.requests.filter(x=>x.execute!=null).length+' / '+g.requests.length:'不调用',nfmt(g.tokens)]
-   }))+'<p>同步显示每 0.5 秒决策点的起始状态和本步控制。先结束的一方停在最后一帧。响应与恢复分别从各自的第一次换挡起计。仅观察一对结果无法估计总体收益。</p><p>'+esc(desc[r.reference])+(r.reference==='B3'?' 此处为原生精度规则。首次实验中的模型使用整数距离。':'')+'</p>'+link('results/endpoints/paired_games.csv','全部 216 个配对引用')));
+   }))+'<p>同步显示每 0.5 秒决策点的起始状态和本步控制。先结束的一方停在最后一帧。响应与恢复分别从各自的第一次换挡起计。仅观察一对结果无法估计总体收益。</p><p>'+esc(desc[r.reference])+(r.reference==='B3'?' 此处为原生精度规则。首次实验中的模型使用整数距离。':'')+'</p>'+link('results/endpoints/paired_games.csv','原始 216 个配对引用'))+extra+matchedTable(r.lag));
    duoSeek(Math.max(0,dd-1));
  }
  $('duocase').onchange=()=>{
@@ -333,6 +384,7 @@
        note('若只比较胜局数与平均每局 token，在这档延迟的模型组内，没有被其他组同时比下去的有 '+frontier.map(x=>x.group).join('、')+'。这里没有权衡失效、回退或运行时间。')+
        link('results/endpoints/paired_games.csv','查看逐对记录')+'　'+link('results/endpoints/cost.csv','查看成本与胜局'));
      const r=D.recovery.filter(x=>x.opponent==='All');
+     html+=matchedTable(lag);
      html+=block('换挡后的响应与恢复 · 全部延迟','<p>从对手首次换挡开始。首次有效姿态改变按控制来源分开。局末仍无改变的记录在响应时间分析中右删失。</p>'+
       table(['组别','换挡局','改变姿态','来自模型','来自回退','响应中位数 (s)','表现恢复','恢复时仍未改变¹'],
         r.map(x=>[x.group,x.switched,x.response_events,x.first_llm,x.first_fallback,fmt(x.response_median),x.recover_events,x.before_change]))+
@@ -341,7 +393,7 @@
    }
    put('gatebody',html);
  }
- options('cohort',Object.entries(D.suites).map(([k,v])=>[k,v.title]),'dev');
+ options('cohort',Object.entries(D.suites).filter(([,v])=>!v.scripted).map(([k,v])=>[k,v.title]),'dev');
  $('cohort').onchange=()=>renderGate(true);$('tier').onchange=()=>renderGate();$('criterion').onchange=()=>renderGate();
  function renderPolicy(){
    const seed=$('training').value,align=D.align[seed],training=D.training[seed];
@@ -409,5 +461,13 @@
  renderGate(true);renderPolicy();renderBT();duoLoad();
  const initial=D.cases.find(g=>g.dataset==='dev'&&g.seed===17&&g.arm==='Full'&&g.opp==='Balanced'&&g.lag===15);
  load(initial,15);
+ function openStory(){
+   if(location.hash==='#deferred'){
+     changePanel('match');$('example').value='0';$('example').onchange();
+   }else if(location.hash==='#counterexample'||location.hash==='#matched-rule'){
+     changePanel('pair');$('duocase').value=location.hash==='#counterexample'?'5':'7';$('duocase').onchange();
+   }
+ }
+ openStory();window.addEventListener('hashchange',openStory);
  window.addEventListener('beforeunload',pause);
 })();

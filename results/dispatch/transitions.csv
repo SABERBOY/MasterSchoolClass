@@ -1,0 +1,7 @@
+﻿source,criterion,activated,deferred,valid_valid,valid_invalid,invalid_valid,invalid_invalid
+vllm,strict,642,4,602,0,0,40
+vllm,retarget,642,4,642,0,0,0
+rule,strict,110,0,110,0,0,0
+rule,retarget,110,0,110,0,0,0
+push,strict,116,1,115,1,0,0
+push,retarget,116,1,116,0,0,0

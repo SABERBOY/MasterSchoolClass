@@ -3,6 +3,7 @@ import argparse, collections, contextlib, hashlib, io, json, math, re, sys
 from pathlib import Path
 from evaluate import ROOT,sha,read,write,need,compare,assess_alignment,audit_base,np
 import activation,controls,diagnostics,analyze_online,check,consequences,endpoints,report,selector,recovery
+import matched,dispatch_probe
 from diagnostics import SEEDS
 from audit_trees import verify_all as trees
 from inference import planning
@@ -165,20 +166,31 @@ def choices():
         exact(d/"no_pad/summary.json",totals)
         versions[name]=dict(passed=res["passed"],history_changes=res["changed"],constructed_no_pad_hold=totals["after"]["Hold"])
     return versions
+def supplement():
+    for mod,sub in [(matched,"matched"),(dispatch_probe,"dispatch")]:
+        tables=mod.analyze(R/sub)
+        for label,rows in tables.items():table(R/sub,label,rows)
+    pairs=read(R/"matched","pairs")
+    need(len(pairs)==72 and len({(p["episode"],p["control"]) for p in pairs})==72,"same-timing controls")
+    grid=read(R/"dispatch","transitions")
+    result={r["source"]:int(r["valid_invalid"]) for r in grid if r["criterion"]=="strict"}
+    need(result=={"vllm":0,"push":1,"rule":0},"delayed execution case")
+    return dict(reproduced=36,scripted=len(pairs),v3_texts=957,
+        dispatch_postures=len(tables["branches"]),delayed_bound_failure=result)
 def dashboard():
     expected=report.build()
     text=(ROOT/"report/data.js").read_text(encoding="utf-8")
     need(text=="window.ARENA = "+json.dumps(expected,separators=(",",":"),ensure_ascii=False,allow_nan=False)+";\n","rebuild report/data.js")
-    need(len(expected["cases"])==220,"replay count")
-    need(len(expected["duels"])==216,"paired references")
+    need(len(expected["cases"])==292 and sum(x["dataset"]=="matched" for x in expected["cases"])==72,"replay count")
+    need(len(expected["duels"])==288 and sum("detail" in x for x in expected["duels"])==72,"paired references")
     qa=load(R/"current-player/browser.json")
-    need(qa["recordings"]==220 and qa["pairs"]==216 and len(qa["layouts"])==qa["verified_pages"]==40
+    need(qa["recordings"]==292 and qa["pairs"]==288 and len(qa["layouts"])==qa["verified_pages"]==48
         and not qa["errors"] and not any(x["error"] or x["overflow"]>1 or x["empty"] for x in qa["layouts"]),"recorded browser regression")
     return len(expected["cases"])
 def verify_all(nusmv=False,record=False,verbose=False):
     if not record:need(LEDGER.read_text(encoding="utf-8")==ledger(),"manifest mismatch, review changes before updating the archive")
     stats={}
-    for k,f in [("models",models),("policies",policies),("clocks",clocks),("prompts",choices),("trees",lambda:trees(nusmv)),("dashboard",dashboard)]:
+    for k,f in [("models",models),("policies",policies),("clocks",clocks),("prompts",choices),("trees",lambda:trees(nusmv)),("supplement",supplement),("dashboard",dashboard)]:
         with (contextlib.nullcontext() if verbose else contextlib.redirect_stdout(io.StringIO())):
             stats[k]=f()
         print("OK",k,stats[k],flush=True)

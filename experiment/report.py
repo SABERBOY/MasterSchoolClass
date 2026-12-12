@@ -22,18 +22,25 @@ def compress_frames(rows):
         frames.append([int(r["tick"]),r["active"],r["mode"],float(r["control"]),chips,p,r["trace"],
                        r.get("emergency",""),r.get("policy_actions","")])
     return frames
-def network(source,replay,label,kind,capacity=16):
+def network(source,replay,label,kind,capacity=16,variant=None):
     case=[]
-    results=source/"verified"
-    games=read(results,"games")
-    calls=by_id(read(results,"calls"))
+    if variant:
+        results=source.parent
+        games=[r for r in read(results,"episodes") if r["selector"]==variant]
+        calls=by_id([r for r in read(results,"calls") if r["selector"]==variant])
+    else:
+        results=source/"verified"
+        games=read(results,"games")
+        calls=by_id(read(results,"calls"))
     forks=source/"branches/contrasts.csv"
     costs={(x["episode"],x["request_id"]):x for x in read(forks.parent,"contrasts")} if forks.exists() else {}
     for seed in SEEDS:
         loc=source/f"seed{seed}/unit"
         steps=by_id(read(loc,"steps"))
         raw={(c["episode"],c["request_id"]):c for c in read(loc,"calls")}
-        allframes=by_id(read(replay/f"{kind}-{seed}","replay"))
+        allframes=by_id(read(loc.parent/"replay" if variant else replay/f"{kind}-{seed}","replay"))
+        if variant:
+            ends={r["episode"]:r["end"] for r in read(loc,"online")}
         for row in games:
             if int(row["train_seed"])!=seed:continue
             key=row["episode"]
@@ -41,6 +48,11 @@ def network(source,replay,label,kind,capacity=16):
             fs=compress_frames(allframes[key])
             need(fs[-1][6]==row["digest"],"replay mismatch")
             controls=[[s["active"],s["source"],s["red_mode"],int(s["micro_count"]),int(s["switched"]),float(s["ai_ms"])] for s in steps[key]]
+            if variant:
+                for x in controls:
+                    if x[1]=="llm":x[1]=variant
+                row.update(group=variant,end=ends[key],tokens=0,
+                           switch_s=int(row["first_switch"])/10 if int(row["first_switch"])>=0 else "")
             need(len(controls)+1==len(fs),"incorrect number of steps")
             events=[]
             for c in calls[key]:
@@ -51,11 +63,35 @@ def network(source,replay,label,kind,capacity=16):
                      delta=round(float(b["delta"]),2) if b else None,rule=b["fallback"] if b else None,
                      focus=int(orig["focus"]),pad=int(orig["pad"]),condition=orig["objective_invalid"]))
             case.append(dict(dataset=label,seed=seed,scene=int(row["scenario"]),opp=row["opponent"],arm=row["group"],lag=int(row["lag"]),
-                result=int(row["result"]),end=row["end"],id=key,capacity=capacity,frames=fs,decisions=controls,requests=events,
+                result=int(row["result"]),end=row["end"],id=variant+"/"+key if variant else key,capacity=capacity,frames=fs,decisions=controls,requests=events,
                 source=loc.relative_to(ROOT).as_posix(),verified=results.relative_to(ROOT).as_posix(),tokens=int(row["tokens"]),
                 response=num(row["response_time_s"]),recovery=num(row["recovery_time_s"]),responseEvent=num(row["response_event"]),
                 recoveryEvent=num(row["recovery_event"]),switch=num(row["switch_s"])))
     return case
+
+def add_controls(results):
+    source=R/"matched"
+    results["suites"]["matched"]=dict(title="补充 · 同条件脚本",scripted=True)
+    for name in ("rule","push"):
+        results["cases"]+=network(source/name,None,"matched",None,variant=name)
+    games={x["id"]:x for x in results["cases"] if x["dataset"] in ("dev","matched")}
+    for row in data(read(source,"pairs")):
+        reference=row["control"]
+        full=games[row["episode"]]
+        control=games[reference+"/"+row["episode"]]
+        need(all(full[k]==control[k] for k in ("scene","seed","opp","lag")) and
+             full["result"]==row["full_result"] and control["result"]==row["control_result"],"wrong supplement")
+        item=dict(lag=full["lag"],reference=reference,train_seed=full["seed"],scenario=full["scene"],
+                  opponent=full["opp"],full=full["id"],control=control["id"],
+                  same_path=int(row["first_state_difference"] is None),detail=row)
+        for side,x in [("full",full),("control",control)]:
+            item[side+"_switch_s"]=x["switch"]
+            for label in ("response","recovery"):
+                item[side+"_"+label+"_time_s"]=x[label]
+                item[side+"_"+label+"_event"]=x[label+"Event"]
+        results["duels"].append(item)
+    results["matched"]=data(read(source,"differences"))
+    results["dispatch"]={k:data(read(R/"dispatch",k)) for k in ("times","branches","transitions")}
 
 def baselines(replay,label,cap=16,cohort=None):
     games=[]
@@ -119,6 +155,7 @@ def build(cohort=None):
     add("dev","第一轮 · 固定延迟",R/"network",replay,"network",16,True)
     add("wall","第一轮 · 冷启动墙钟",R/"wall",replay,"wall",16)
     if (R/"warm/verified/summary.json").exists():add("warm","第一轮 · 预热后墙钟",R/"warm",replay,"warm",16)
+    add_controls(results)
     if cohort:
         for cap in [16,4]:
             path=cohort/f"cap{cap}"

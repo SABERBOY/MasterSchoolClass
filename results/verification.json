@@ -1,6 +1,6 @@
 {
   "models": {
-    "runtimes": 68,
+    "runtimes": 88,
     "development_and_validation_only": true,
     "steps": [
       1200083,
@@ -103,5 +103,16 @@
       "negative_repaired": 75
     }
   },
-  "dashboard": 220
+  "supplement": {
+    "reproduced": 36,
+    "scripted": 72,
+    "v3_texts": 957,
+    "dispatch_postures": 5,
+    "delayed_bound_failure": {
+      "vllm": 0,
+      "rule": 0,
+      "push": 1
+    }
+  },
+  "dashboard": 292
 }

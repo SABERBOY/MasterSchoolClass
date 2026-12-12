@@ -29,10 +29,10 @@
 <h2>建议先做三件事</h2>
 <div class="check"><span>02–03</span><div><b>打开回放，跟踪第一条指令。</b>用一个被延后执行的请求，学会区分快照、接收与真正激活。</div></div>
 <div class="check"><span>04–08</span><div><b>复查三个研究问题。</b>从姿态是否有效开始，逐一检查行为树、门控、回退和同场景胜负。</div></div>
-<div class="check"><span>09–11</span><div><b>判断能否扩大实验。</b>复核单标签偏好、实时预算和场景上限，确定下一轮只改哪一个因素。</div></div>
+<div class="check"><span>09–12</span><div><b>判断能否扩大实验。</b>复核单标签偏好、实时预算和场景上限，确定下一轮只改哪一个因素。</div></div>
 <div class="note"><b>本轮结论边界</b>　真实模型对局共享一个开发场景。现阶段可以核对运行机制和代价，仍缺少足够的独立场景来判断总体胜率。正式测试数据保持封存。</div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>01 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>01 / 12</b></footer>
 </section>
 <section class="page ">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>上手操作　/　2026.12.13</span></header>
@@ -64,7 +64,7 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note"><b>自检</b>　你应能在 CSV 中找到 120、125、130 和 272 tokens。没有返回的请求仍可能有推理成本，原始表的 apply_tick = −1 表示局末未交付。</div>
 <div class="src"><span>查证</span><code>results/network/seed97/unit/steps.csv</code><code>docs/05-激活统计修订.md</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>02 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>02 / 12</b></footer>
 </section>
 <section class="page ">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>搭建对照　/　2026.12.13</span></header>
@@ -98,7 +98,7 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note"><b>配对规则</b>　同一训练种子共享同一份策略。B2 和 B3 只跑一次供三档延迟共同引用。B1 与训练种子无关。最长 45 秒，先全员退场的一方失利，双方同时退场记平局。</div>
 <div class="src"><span>查证</span><code>Arena/Assets/Lab/World.cs</code><code>docs/01-实验协议.md</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>03 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>03 / 12</b></footer>
 </section>
 <section class="page ">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>执行器准入　/　2026.12.13</span></header>
@@ -121,7 +121,7 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note"><b>通过意味着什么</b>　三个模型都能产生与姿态定义相符的动作。选择器是否在合适的时刻选择了合适的姿态，要由下一组实验回答。</div>
 <div class="src"><span>查证</span><code>results/checked/admission.json</code><code>results/midgame/comparison.csv</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>04 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>04 / 12</b></footer>
 </section>
 <section class="page ">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>离线行为树　/　2026.12.13</span></header>
@@ -147,7 +147,7 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note rust"><b>验证边界</b>　在线只部署通过全部检查的任务 01 顺序树。NuSMV 验证的是反应式优先级、一步动作与回执的有限抽象，无法推出整个 3D 游戏在所有情形下都安全。</div>
 <div class="src"><span>查证</span><code>results/smv-order/summary.csv</code><code>results/checked/audit/cases.csv</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>05 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>05 / 12</b></footer>
 </section>
 <section class="page ">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>延迟门控　/　2026.12.13</span></header>
@@ -169,7 +169,7 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note"><b>读数提示</b>　恢复到本地规则可能维持胜率。门控失效次数低，需要同时核对模型究竟有多少次真正参与控制。</div>
 <div class="src"><span>查证</span><code>results/checked/transfer/threshold.json</code><code>results/network/verified/by_arm.csv</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>06 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>06 / 12</b></footer>
 </section>
 <section class="page ">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>失效与后果　/　2026.12.13</span></header>
@@ -193,7 +193,7 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note rust"><b>亲手查看反例</b>　回放里选「反例 · 采用建议高 17.45 分」。这是 HP 差与中心分的短时结果。分支改变了后续选择计划，无法代表整局胜负。</div>
 <div class="src"><span>查证</span><code>results/network/verified/calls.csv</code><code>results/network/branches/contrasts.csv</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>07 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>07 / 12</b></footer>
 </section>
 <section class="page ">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>配对与恢复　/　2026.12.13</span></header>
@@ -220,7 +220,7 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note"><b>思考</b>　表现恢复可以发生在模型改变姿态之前。若要研究适应性，还应检查换挡后新采集的输入何时第一次真正影响执行。</div>
 <div class="src"><span>查证</span><code>results/endpoints/paired_games.csv</code><code>results/network/verified/recovery.csv</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>08 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>08 / 12</b></footer>
 </section>
 <section class="page compact">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>选择器与场景　/　2026.12.13</span></header>
@@ -238,11 +238,11 @@ Import-Csv results/network/verified/calls.csv |
 <div data-table="prompt"></div>
 <p>扩大前要求覆盖至少 4 种标签、主导项不超过 80% 且历史改变过决策等。v4、v5 主导项过高，v6d 只覆盖 3 种标签。自然样本没有保护区完全耗尽的场景，构造检查不能替代这一缺口。</p>
 <h2>问题三　两边拿到的数字精度是否相同</h2>
-<p>初轮 B3 用浮点距离，v3 提示用整数。在额外的纯规则对照中，容量 16 的 384 局只改变取整方式就有 239 条轨迹改变，少了 8 胜。后续应并列原生规则和同精度、同调度的规则。</p>
+<p>初轮 B3 用浮点距离，v3 提示用整数。在额外的纯规则对照中，容量 16 的 384 局只改变取整方式就有 239 条轨迹改变，少了 8 胜。第 11 页补做同精度、同调度的对照。</p>
 <div class="note rust"><b>当前决定</b>　保留失败记录。候选 720 局的条件未满足，未进入这一批次。不能靠反复更换验证段寻找偶然过线的版本。</div>
 <div class="src"><span>查证</span><code>results/precision/summary.csv</code><code>results/selector-v6d/summary.json</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>09 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>09 / 12</b></footer>
 </section>
 <section class="page compact">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>实时与成本　/　2026.12.13</span></header>
@@ -266,31 +266,52 @@ Import-Csv results/network/verified/calls.csv |
 <div class="note rust"><b>仍需验证</b>　这批结果来自共享的 Windows 工作站与无图形 Player。预热复测的样本有限。下一轮需开启渲染、多次重启进程，并保留每次启动开销。</div>
 <div class="src"><span>查证</span><code>results/wall/verified/summary.json</code><code>results/warm/verified/summary.json</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>10 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>10 / 12</b></footer>
+</section>
+<section class="page compact">
+<header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>同条件对照　/　2026.12.13</span></header>
+<main>
+<div class="section">LAB 10  /  MATCHED CONTROLS</div>
+<h1>同样等待，只换建议的来源</h1>
+<p class="lead">把开篇的第五条请求再看一遍。进入「配对比较」，选择「接收时有效，执行时失效」。左侧是真实 Full，右侧脚本每次都建议 Push。</p>
+<h2>01　先排除输入精度和时机的影响</h2>
+<p>先让脚本回送原来的答案。205 条请求与 36 局轨迹逐一吻合。再用同样的整数输入、触发条件、延迟、门控和回退，分别让规则与固定推进作答。脚本不消耗模型 tokens。</p>
+<div data-table="matched"></div>
+<p class="caption">Full 32 胜。两行共用同一批 Full，均来自一个开发场景。与固定推进相比，25 对提议始终相同，4 对建议不同却走出同样轨迹，余下 7 对改变轨迹。</p>
+<h2>02　跟着红队 4 号走过半秒</h2>
+<div data-table="ticks"></div>
+<p>在 12.5 秒，两条建议均被接受，蓝队全部由安全树接管。13 秒时，左侧首次执行 Retreat，右侧首次执行 Push。原参考角色已退场，金色叉号标出位置。13.5 秒才记录到轨迹分歧。</p>
+<h2>03　从 13 秒的共同状态再分五条路</h2>
+<div data-table="dispatch"></div>
+<p class="caption">强制保持姿态 2.5 秒，提前结束则保留终态。规则每半秒重选，得 44 分。得分是双方 HP 差加控制净分。五条路径各做两遍，一致。整局回放允许后续建议改变选择。</p>
+<div class="note rust"><b>解释边界</b>　原对象失效时，得分仍可高于规则。接收有效、执行失效仅见于固定推进脚本的 1 / 116 次激活。642 次真实模型激活没有这种转变。</div>
+<div class="src"><span>查证</span><code>results/matched/pairs.csv</code><code>results/dispatch/branches.csv</code><code>docs/17-同条件结果.md</code></div>
+</main>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>11 / 12</b></footer>
 </section>
 <section class="page compact">
 <header><span><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>实时 NPC 协同研究</span><span>复现与下一轮　/　2026.12.13</span></header>
 <main>
-<div class="section">LAB 10  /  REPRODUCE</div>
+<div class="section">LAB 11  /  REPRODUCE</div>
 <h1>今天先复跑什么，下一轮再改什么</h1>
 <p class="lead">以下命令用于已配置好的 Windows 电脑。在项目根目录打开 PowerShell 7。建议先核对旧数据，再运行新一轮。</p>
 <h2>第一步　离线核对数据与模型</h2>
 <pre><span>$py = '.\.venv\Scripts\python.exe'</span>
 &amp; $py experiment/fingerprints.py
 .\experiment\accept.ps1</pre>
-<p>检查 1,792 个归档文件，复算基线、姿态、门控、短分支与行为树。若有不一致，先查看路径和版本。把每次新增结果单独放在 <code>runs/</code>。</p>
+<p>检查 1,906 个归档文件，复算基线、姿态、门控、短分支与行为树。若有不一致，先查看路径和版本。把每次新增结果单独放在 <code>runs/</code>。</p>
 <h2>第二步　重建原轨迹与形式验证</h2>
 <pre>.\experiment\accept.ps1 -NuSMV -Player
 &amp; $py experiment/reconstruct.py network</pre>
 <p>第一条重跑 NuSMV、Unity 基线和脚本联调。第二条只取已记录的决策，期望复现 180 局、5,561 帧、852 对分支和 10 张表。无需再次向模型提问。</p>
 <h2>第三步　缩小下一轮的问题</h2>
 <div class="check"><span>A</span><div><b>先确定失效的定义。</b>如果姿态允许替换参考对象，主终点应反映当前仍能否执行，另报对象变化。若指令要求绑定，需让所有组和执行器共享这个明确契约。</div></div>
-<div class="check"><span>B</span><div><b>恢复比较空间。</b>保留原生 B3，另设同一输入精度、触发和等待条件的规则对照。在查看新模型成败前固定场景分布。</div></div>
+<div class="check"><span>B</span><div><b>恢复比较空间。</b>同时保留原生 B3 和第 11 页的同条件规则。在查看新模型成败前固定场景分布。</div></div>
 <div class="check"><span>C</span><div><b>再估算样本与时间。</b>本轮固定延迟 180 局的三个进程合计约 824 秒。按独立场景预算，不能将 957 次请求当成 957 个独立样本。</div></div>
 <div class="check"><span>D</span><div><b>最后才进入正式测试。</b>先冻结模型、门控、提示、主比较族、删失和缺失处理。按场景配对，报告每个种子、95% 区间与 Holm 校正。封存场景迄今未启用。</div></div>
 <div class="note"><b>继续操作</b>　在项目中读 docs/13-复现实验.md。若要核对每一列的含义、计算资源预算或复制实验记录模板，打开 docs/14-数据字典与下一轮.md。</div>
 <div class="src"><span>项目入口</span><code>README.md</code><code>report/index.html</code><code>docs/12-阶段报告.md</code></div>
 </main>
-<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>11 / 11</b></footer>
+<footer><span>硕士论文实验记录　·　第一轮预实验　/　开发与验证数据</span><b>12 / 12</b></footer>
 </section>
 </body></html>

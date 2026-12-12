@@ -1,0 +1,6 @@
+﻿proposal,bound_125,bound_130,retarget_125,retarget_130,actions,fallback,fallback_actions,end_tick,ended,score,rule_end_tick,rule_ended,rule_score,difference
+Surround,,target,,,80362,Flank,20362,145,1,49.75,150,1,44.0,5.75
+Push,,target,,,10368,Flank,20362,150,1,42.75,150,1,44.0,-1.25
+Flank,,target,,,20362,Flank,20362,150,1,44.0,150,1,44.0,0.0
+Hold,,,,,30363,Flank,20362,155,0,32.75,150,1,44.0,-11.25
+Retreat,,,,,50365,Flank,20362,155,0,14.6500015,150,1,44.0,-29.349998499999998

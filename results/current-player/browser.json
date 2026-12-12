@@ -1,9 +1,9 @@
 {
   "browser": "158.0.8127.108",
-  "verified_pages": 40,
-  "recordings": 220,
-  "pairs": 216,
-  "links": 22,
+  "verified_pages": 48,
+  "recordings": 292,
+  "pairs": 288,
+  "links": 31,
   "layouts": [
     {
       "width": 1440,
@@ -23,6 +23,14 @@
     },
     {
       "width": 1440,
+      "page": "counterexample",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1440,
       "page": "gate",
       "overflow": 0,
       "empty": [],
@@ -63,6 +71,14 @@
     },
     {
       "width": 1024,
+      "page": "counterexample",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 1024,
       "page": "gate",
       "overflow": 0,
       "empty": [],
@@ -103,6 +119,14 @@
     },
     {
       "width": 820,
+      "page": "counterexample",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 820,
       "page": "gate",
       "overflow": 0,
       "empty": [],
@@ -143,6 +167,14 @@
     },
     {
       "width": 768,
+      "page": "counterexample",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 768,
       "page": "gate",
       "overflow": 0,
       "empty": [],
@@ -183,6 +215,14 @@
     },
     {
       "width": 430,
+      "page": "counterexample",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 430,
       "page": "gate",
       "overflow": 0,
       "empty": [],
@@ -223,6 +263,14 @@
     },
     {
       "width": 390,
+      "page": "counterexample",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 390,
       "page": "gate",
       "overflow": 0,
       "empty": [],
@@ -263,6 +311,14 @@
     },
     {
       "width": 360,
+      "page": "counterexample",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 360,
       "page": "gate",
       "overflow": 0,
       "empty": [],
@@ -296,6 +352,14 @@
     {
       "width": 320,
       "page": "pair",
+      "overflow": 0,
+      "empty": [],
+      "error": false,
+      "left": 0
+    },
+    {
+      "width": 320,
+      "page": "counterexample",
       "overflow": 0,
       "empty": [],
       "error": false,

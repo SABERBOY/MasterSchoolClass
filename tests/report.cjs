@@ -45,6 +45,7 @@ const url=pathToFileURL(path.join(root,'report','index.html')).href;
   await page.click('#play');assert.equal(await text('play'),'播放');
   await select('dataset','wall');assert.equal(await value('lag'),'-1');assert.equal(await value('arm'),'Full');
   const n=await page.evaluate(()=>window.ARENA.cases.length);
+  assert.equal(n,292);
   for (let id of await page.evaluate(()=>Object.keys(window.ARENA.suites))){
     await select('dataset',id);
     assert.ok((await text('identifier')).includes('_'));
@@ -96,14 +97,38 @@ const url=pathToFileURL(path.join(root,'report','index.html')).href;
    }
    return count;
   });
-  assert.equal(checked,216);
+  assert.equal(checked,288);
+  await select('duocase',5);
+  assert.equal(await value('duoref'),'push');
+  assert.match(await text('duodata'),/13 HP 变为 0 HP/);
+  assert.match(await text('duodata'),/49.75/);
+  for(const tick of [120,125,130,135]){
+    await page.locator('#duostages [data-tick="'+tick+'"]').click();
+    assert.equal(await value('duoseek'),String(tick/5));
+    assert.equal(await text('duohash'),tick===135?'轨迹已分歧':'轨迹摘要相同');
+    if(tick===125)assert.match(await text('rightstats'),/全部抢占/);
+    if(tick===130)assert.match(await text('rightstats'),/脚本推进/);
+  }
+  await page.click('#duoright');
+  assert.equal(await value('dataset'),'matched');
+  assert.match(await text('explain'),/脚本回复/);
+  assert.match(await text('explain'),/目标退场/);
+  await page.click('[data-panel="pair"]');
+  await select('duocase',7);assert.equal(await value('duoref'),'rule');
+  assert.match(await text('duostages'),/Push \/ Hold/);
+  await select('duocase',8);assert.ok(await page.locator('#duosplit').isDisabled());
+  await page.click('[data-panel="match"]');
+  await select('example',0);
+  await page.click('[data-panel="pair"]');
   await select('duocase',0);await page.click('#duosplit');
   await page.click('#duoplay');await page.waitForFunction(()=>document.getElementById('duoplay').textContent==='暂停');
   await page.click('#duoplay');
   for(const w of [1440,1024,820,768,430,390,360,320]){
     await page.setViewportSize({width:w,height:900});
-    for(const key of ['match','pair','gate','policy','bt']){
-      await page.click('[data-panel="'+key+'"]');
+    for(const key of ['match','pair','counterexample','gate','policy','bt']){
+      await page.click('[data-panel="'+(key==='counterexample'?'pair':key)+'"]');
+      if(key==='pair')await select('duocase',0);
+      if(key==='counterexample')await select('duocase',5);
       const report=await page.evaluate(()=>({
        overflow:document.documentElement.scrollWidth-innerWidth,
        empty:[...document.querySelectorAll('section:not([hidden]) select')].filter(x=>x.options.length===0).map(x=>x.id),
@@ -119,6 +144,11 @@ const url=pathToFileURL(path.join(root,'report','index.html')).href;
   assert.deepEqual(errors,[]);
   const hrefs=await page.locator('a').evaluateAll(nodes=>nodes.map(n=>n.href));
   for(const href of hrefs)assert.ok(fs.existsSync(require('node:url').fileURLToPath(href)),href);
+  for(const [hash,id,v] of [['counterexample','duoref','push'],['deferred','seek','26'],['matched-rule','duoref','rule']]){
+    await page.goto(url+'#'+hash);
+    await page.waitForFunction(([id,v])=>document.getElementById(id).value===v&&document.getElementById(id).closest('section').hidden===false,[id,v]);
+  }
+  assert.deepEqual(errors,[]);
   const summary={browser:browser.version(),verified_pages:logs.length,recordings:n,pairs:checked,links:hrefs.length,layouts:logs,errors};
   fs.writeFileSync(path.join(out,'status.json'),JSON.stringify(summary,null,2));
   console.log('playwright ok',n,'replays',logs.length,'layouts');

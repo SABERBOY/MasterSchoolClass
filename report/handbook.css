@@ -81,7 +81,10 @@ table.dense{font-size:8.95pt}table.dense td,table.dense th{padding:1.7mm 1.8mm}
 .page:nth-child(n+4) .note{margin-top:3.5mm;font-size:9.55pt}
 .page:nth-child(n+4) th,.page:nth-child(n+4) td{padding-block:1.6mm}
 .page:nth-child(n+4) .src{margin-top:3.25mm}
-.page:nth-child(6) .check,.page:nth-child(11) .check{padding-block:2.1mm}
+.page:nth-child(6) .check,.page:nth-child(12) .check{padding-block:2.1mm}
+.page:nth-child(11) table{margin-block:1.9mm}
+.page:nth-child(11) table :is(td,th){padding-block:1.3mm}
+.page:nth-child(11) .note{padding-block:2.35mm}
 .page:nth-child(6) .check b{display:inline;margin-right:2.75mm}
 .page:nth-child(6) .chart,.page:nth-child(9) .chart{padding:3mm 4mm;margin-block:2.5mm}
 .page:nth-child(9) main{font-size:9.75pt;line-height:1.57}

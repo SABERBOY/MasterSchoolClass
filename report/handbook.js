@@ -15,6 +15,12 @@
      '<div class="bar '+(style||'')+'"><div>'+label+'</div><span><i style="width:'+Math.min(100,x*100)+'%"></i></span><b>'+text+'</b></div>').join('');
   }
   const seeds=[17,43,97];
+  table('matched',['对照 · 各 36 局','对照胜','仅 Full 胜','仅对照胜','轨迹相同','轨迹不同'],d.matched.filter(x=>x.lag==='all').map(x=>
+     [x.control==='rule'?'同条件规则':'固定推进',x.control_wins,x.only_full,x.only_control,x.n-x.state_difference,x.state_difference]),true);
+  table('ticks',['时刻','红队 4 号 HP','红方人数','蓝方 PPO 人数','快照年龄','漂移'],d.dispatch.times.map(x=>
+     [fixed(x.tick/10)+' 秒',x.focus_hp,x.red_alive,x.eligible,fixed(x.age/10)+' 秒',fixed(x.drift,4)]),true);
+  table('dispatch',['姿态','原对象口径','允许重选','结束或截点','得分','减去规则'],d.dispatch.branches.map(x=>
+     [x.proposal,x.bound_130?'失效':'有效',x.retarget_130?'失效':'有效',fixed(x.end_tick/10)+' 秒'+(x.ended?'终局':'截点'),fixed(x.score,2),(x.difference>0?'+':'')+fixed(x.difference,2)]),true);
   table('training',['种子','实际步数','训练时间','初态检查','B2 胜局','B3 胜局'],seeds.map(s=>[s,num(d.training[s].steps),fixed(d.training[s].seconds,1)+' 秒',
      Object.values(d.align[s]).filter(x=>x?.passed).length+' / 5',d.baseline[s].B2.All.win+' / 128',d.baseline[s].B3.All.win+' / 128']),true);
   table('alignment',['姿态','参照','最低差','种子 17','种子 43','种子 97'],['Surround','Push','Flank','Hold','Retreat'].map(k=>

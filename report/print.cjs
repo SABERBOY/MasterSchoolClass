@@ -25,7 +25,7 @@ for(const dir of [out,tmp]) fs.mkdirSync(dir,{recursive:true});
    fs.writeFileSync(path.join(tmp,'layout.json'),JSON.stringify(pages,null,2));
    console.log(pages.map(x=>[x.n,x.title,x.gap,x.over.length]).join('\n'));
    assert.deepEqual(errors,[]);
-   assert.ok(pages.length===11);
+   assert.ok(pages.length===12);
    for (const x of pages)assert.ok(x.gap>=12&&x.over.length===0&&!x.photos.length&&!x.empty,'page '+JSON.stringify(x));
    const target=path.join(out,'NPC实验手册.pdf');
    await p.pdf({path:target,format:'A4',printBackground:true,preferCSSPageSize:true,tagged:true,outline:true,margin:{top:0,left:0,right:0,bottom:0}});
