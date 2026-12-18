@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 17,
+    "kind": "v3",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "cold",
+    "order": 1
+  },
+  {
+    "seed": 17,
+    "kind": "v3",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "prepared",
+    "order": 2
+  },
+  {
+    "seed": 17,
+    "kind": "v9e",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "prepared",
+    "order": 3
+  },
+  {
+    "seed": 17,
+    "kind": "v9e",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "cold",
+    "order": 4
+  },
+  {
+    "seed": 43,
+    "kind": "v9e",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "cold",
+    "order": 5
+  },
+  {
+    "seed": 43,
+    "kind": "v9e",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "prepared",
+    "order": 6
+  },
+  {
+    "seed": 43,
+    "kind": "v3",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "prepared",
+    "order": 7
+  },
+  {
+    "seed": 43,
+    "kind": "v3",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "cold",
+    "order": 8
+  },
+  {
+    "seed": 97,
+    "kind": "v3",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "cold",
+    "order": 9
+  },
+  {
+    "seed": 97,
+    "kind": "v3",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "prepared",
+    "order": 10
+  },
+  {
+    "seed": 97,
+    "kind": "v9e",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "prepared",
+    "order": 11
+  },
+  {
+    "seed": 97,
+    "kind": "v9e",
+    "start": 1009001,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch",
+    "setup": "cold",
+    "order": 12
+  }
+]

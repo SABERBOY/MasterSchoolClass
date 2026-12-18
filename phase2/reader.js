@@ -619,7 +619,13 @@ function primePanel(){
   +`<div class="bar"><h3>同一程序，不同启动顺序</h3><div class="line">${select("jmode","计时方式",[["original","真实在线"],["replay","等速回放"]],"original")}${select("jseed","PPO 权重",[["all","合并三份"],...nums([17,43,97])],"all")}</div></div>
   <div id="jtotals" class="stack"></div><p>单队 AI 严格 P99 取所有决策步，含每个进程首步。合并时汇集每一步重新排序，逐权重还需单独核对。通过条件为小于 0.5 毫秒。回放不再请求模型。</p>
   <div class="bar"><h3>把启动开销加回来</h3>${select("jmodel","模型",[["v9e",players.v9e],["v3",players.v3]],"v9e")}</div><div class="stack" id="jcost"></div>`
-  +txt("临时世界预热的第三次请求已计入程序时间。冷启动的外部准备时间单独加回。总秒数还包括两次公共热身，不含启动模型服务的时间。计时对照各自只有一个场景。",true);
+  +txt("在线组的第三次请求发生在临时世界或外部。临时世界计入程序时间，外部准备时间单独加回。在线总秒数还包括两次公共热身，不含模型服务启动。回放只计本次程序时间。",true)
+  +`<div class="bar"><h3>为什么差几毫秒，却晚半秒才执行？</h3></div><div class="stack" id="jslip">
+     <p>固定看唯一一次跨过首个边界的在线请求。权重 ${J.slip[0].seed}，${players[J.slip[0].kind]}，${opp[J.slip[0].opponent]}，第 ${J.slip[0].id} 条。以下是局内毫秒数。两次均在 10 秒提出固守。</p>`
+  +table(["启动","发出","10.5 秒轮询结束","请求完成","接收秒","10.5 秒控制号","动作码","11 秒控制号"],J.slip.map(t=>[
+    label[t.setup],dec(t.issued_ms,4),dec(t.poll_end,4),dec(t.ready_ms,4),dec(t.receive/10,1),"#"+t.owner,`<code>${t.actions}</code>`,"#"+t.next
+  ]),(r,i)=>J.slip[i].ready_ms>J.slip[i].poll_end)
+  +`<p>预热组完成时已过轮询 ${dec(J.slip[1].ready_ms-J.slip[1].poll_end,2)} 毫秒，到本次处理结束又花 ${dec(J.slip[1].handled_ms-J.slip[1].ready_ms,2)} 毫秒。其间第 2 条也在固守，所以两侧控制号不同，四名执行者的动作相同。单次延迟差不能归因于预热。</p></div>`;
  function compute(){
   const seed=$("jseed").value,model=$("jmodel").value,mode=$("jmode").value;
   const fit=r=>r.mode===mode&&(seed==="all"||r.seed===+seed);

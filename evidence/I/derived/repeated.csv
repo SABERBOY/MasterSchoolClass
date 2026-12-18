@@ -1,0 +1,6 @@
+mode,inputs,repeated,members,tags_equal,same_first_actions,max_score_span
+full,412,17,37,17,15,0.0
+current,412,17,37,17,15,0.0
+numeric,412,17,37,17,17,0.0
+numeric_current,412,17,37,17,15,0.0
+wording,412,17,37,17,15,0.0

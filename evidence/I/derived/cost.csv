@@ -1,0 +1,13 @@
+stage,source,version,requests,inferences,tokens,warm_requests,warm_inferences,warm_tokens
+I,I/block01,v9e_ablation,180,900,132225,2,10,1647
+I,I/block02,v9e_ablation,180,900,132170,2,10,1647
+I,I/block03,v9e_ablation,180,900,132395,2,10,1657
+I,I/block04,v9e_ablation,180,900,132205,2,10,1632
+I,I/block05,v9e_ablation,180,900,132205,2,10,1647
+I,I/block06,v9e_ablation,180,900,132820,2,10,1622
+I,I/block07,v9e_ablation,180,900,132650,2,10,1672
+I,I/block08,v9e_ablation,180,900,132550,2,10,1667
+I,I/block09,v9e_ablation,180,900,132155,2,10,1632
+I,I/block10,v9e_ablation,180,900,132545,2,10,1682
+I,I/block11,v9e_ablation,180,900,132485,2,10,1617
+I,I/block12,v9e_ablation,180,900,132810,2,10,1652

@@ -291,7 +291,70 @@ def stress():
     q=[r for r in readback(path+"first_action_differences") if r["x"]=="Watch" and r["y"]=="Full"]
     need(len(q)==26 and all(r["x_event"]=="withdraw" and r["lag"]==5 for r in q),"H first divergence")
 
+def attribution():
+    from i_ablate import VARIANTS,COMPS
+    p="I/derived/"
+    full=[];cost=[];visible=[];split=[];pairs=[]
+    for v in VARIANTS:
+        r=one(p+"total",mode=v)
+        dist=lambda q:[*[q[z] for z in POSTURES],100*q["dominant"],q["all_no"]]
+        full.append(dist(r)+vals(r,"ties rule_same rule_action_same same_as_E"))
+        cost.append(vals(r,"tokens mean_tokens ms50 ms95 mean_score local_best"))
+        d=one(p+"visible",mode=v);g=one(p+"repeated",mode=v)
+        visible.append(dist(d)+[d["rule_same"]]+vals(g,"tags_equal same_first_actions"))
+        require_equal(vals(g,"inputs repeated members max_score_span"),[412,17,37,0],"repeat grouping")
+        if v=="full":need(r["max_score_change"]==0,"score changed")
+    for x,y in COMPS:
+        pairs.append(vals(one(p+"total_pairs",x=x,y=y),"different actions wins ties losses advantage_delta token_delta"))
+    for profile,v in itertools.product(THREE,VARIANTS):
+        r=one(p+"by_map",profile=profile,mode=v)
+        split.append([r["n"],*dist(r),r["n"]-r["same_as_E"]])
+    for i,(skip,values) in enumerate(((1,full),(1,pairs),(1,cost),(1,visible),(2,split))):
+        check(43,i,skip,values)
+    example=[v for v in readback(p+"scores") if v["case_id"]=="000cc316c47dcf941ede"]
+    require_equal([(r["mode"],r["tag"],r["action"]) for r in example],list(zip(VARIANTS,
+              ["Hold","Hold","Hold","Push","Surround"],["00050","00050","00050","00000","60043"])),"first text comparison")
+    require_equal([round(r["score"],2) for r in example],[92.40,92.40,92.40,74.60,105.4],"first text comparison scores")
+    tied=[r for r in readback(p+"scores") if r["tie"]]
+    need(len(tied)==3 and len({r["visible_id"] for r in tied})==1 and all(r["tag"]=="Flank" for r in tied),"maximum ties")
+
+def extras():
+    extra_values({n:readback("Synthesis/"+n) for n in ("followup","cost_total","cost","paired_maps","opening")})
+    a=readback("Synthesis/rpc_stages")+readback("Synthesis/rpc_total")
+    check(39,6,1,[vals(t,"files requests inferences tokens warm_requests warm_inferences warm_tokens") for t in a])
+    require_equal([t["stage"] for t in a[:-1]],[r[0] for r in tables(39)[6][:-1]],"budget order")
+    require_equal([a[-1][k]+a[-1]["warm_"+k] for k in ("requests","inferences","tokens")],[67873,268625,45874567],"total incl warm")
+
+def priming():
+    q="J/derived/"
+    g=[one(q+"groups",kind=k,setup=s,mode=m) for k,s,m in itertools.product(("v3","v9e"),("cold","prepared"),("original","replay"))]
+    check(45,0,1,[vals(r,"decisions ai50 ai99 max_ai exceed seed_pass")+[3]+vals(r,"frame99 gpu95") for r in g])
+    a=[]
+    for n in range(1,13):
+        x,z=(one(q+"versions_by_seed",order=n,mode=m) for m in ("original","replay"))
+        a.append(vals(x,"decisions first_submit first_receive ai99 exceed")+vals(z,"ai99 exceed"))
+        need(abs(x["total_ms"]-x["player_ms"]-(x["extra_client_ms"] if x["setup"]=="cold" else 0))<1e-6,"warmup counted once")
+    check(45,1,2,a)
+    live=g[::2]
+    check(45,2,1,[vals(r,"issued first_boundary delivered ended activated tokens unused_tokens model_ms_p50 elapsed_rpc_ms_p95 elapsed_rpc_ms_max") for r in live])
+    check(45,3,1,[vals(r,"common_tokens extra_tokens total_tokens extra_client_ms load_ms")+[r["total_ms"]/1000,r["with_service_warm_ms"]/1000] for r in live])
+    online=[r for r in readback(q+"events") if r["mode"]=="original"]
+    delay=[r["model_ms"]-r["elapsed_rpc_ms"] for r in online if r["model_ms"]>r["elapsed_rpc_ms"]]
+    require_equal([len(online),len(delay),round(max(delay),4),sum(r["possible_missed"] for r in online)],[324,18,.5594,0],"timing clocks")
+    late,=[r for r in online if r["receive"]>=0 and r["elapsed_sim_s"]>.5]
+    ep="s17_1009001_1_p16d90_Model_Watch_-1"
+    require_equal(vals(late,"episode id kind setup snap receive"),[ep,3,"v9e","prepared",100,110],"late reply")
+    for setup in ("cold","prepared"):
+        d="J/seed17/v9e/"+setup+"/original/"
+        t=one(d+"delivery",episode=ep,id=3)
+        a=one(d+"decision",episode=ep,tick=105)
+        need((a["after_poll_ms"]<t["ready_ms"])==(setup=="prepared"),"missed first boundary")
+        for tick in (105,110):
+            b=one(d+"steps",episode=ep,tick=tick)
+            require_equal(vals(b,"owner tag micro emergency actions"),[2 if setup=="prepared" and tick==105 else 3,"Hold",4,"00000",30000],"timing step")
+        require_equal(one(d+"games",episode=ep)["digest"],"40dd756a09e74ffd","timing game")
+
 if __name__=="__main__":
-    for audit in (controls,selector,env,combined,reasks,crossed,wall,stress):
+    for audit in (controls,selector,env,combined,reasks,crossed,wall,stress,attribution,extras,priming):
         audit()
         print(audit.__name__,"verified numeric entries to date",count)

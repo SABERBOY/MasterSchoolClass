@@ -72,7 +72,13 @@ async function run(){
     if(await page.evaluate(()=>!!window.LAB.followup)){
       await page.click("#extraD summary");await page.click("#budgetD summary");
       assert.equal(await page.locator("#extraD tbody tr").count(),8);
-      assert.equal(await page.locator("#budgetD tbody tr").count(),6);
+      const bill=await page.locator("#budgetD table").evaluateAll(tables=>tables.map(t=>[...t.tBodies[0].rows].map(r=>
+        [...r.cells].map(c=>c.innerText.replaceAll(",","")))));
+      assert.deepEqual(bill.map(t=>t.length),[2,6]);
+      assert.deepEqual(bill[0].map(r=>r[0]),["每局首条","后续"]);
+      const sum=(index,k)=>bill[index].reduce((s,r)=>s+Number(r[k]),0);
+      assert.equal(sum(0,1),sum(1,1));assert.equal(sum(0,4),sum(1,2));
+      assert.equal(sum(0,2),Number(bill[1][0][1]));assert.equal(sum(0,5),Number(bill[1][0][2]));
     }
     await screen("D");
     await page.selectOption("#dlag","30");await page.selectOption("#darm","A1");
@@ -170,6 +176,9 @@ async function run(){
        assert.equal(await page.locator("#jtotals tbody tr").count(),4);
        assert.equal(await page.locator("#jcost table").first().locator("tbody tr").count(),6);
        assert.equal(await page.locator("#jcost table").last().locator("tbody tr").count(),12);
+       assert.equal(await page.locator("#jslip tbody tr").count(),2);
+       assert.match(await text("#jslip"),/3\.74 毫秒/);assert.match(await text("#jslip"),/496\.38 毫秒/);
+       assert.match(await text("#jslip"),/30000/);
        await screen("J");
        await page.selectOption("#jmode","replay");await page.selectOption("#jseed","43");await page.selectOption("#jmodel","v3");
        assert.equal(await page.locator("#jcost table").first().locator("tbody tr").count(),2);

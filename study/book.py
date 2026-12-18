@@ -99,13 +99,13 @@ def early():
         h("冻结两个执行端点"),
         table(["读数","在首次真实执行前检查什么","不能推出什么"],[
             ["E1 原绑定","原焦点或原区仍在，旧侧移路径不过界","原对象消失后一定无法行动"],
-            ["E2 当前可行","移动类可选存活对象，固守有有效区","该选择一定比回退更有利"],
+            ["E2 当前可行","进攻可改选活目标，固守仍有可用区","该选择一定比回退更有利"],
             ["持续失效","已激活后，继续执行时是否丧失前提","再增加一次新的首次失效"],
-            ["漂移与冷却","综合变化量和距上次改姿态的时间","客观失效标签"]],cls="left narrow"),
+            ["漂移与冷却","漂移 ≥0.266 或切换间隔不足 1.5 秒","客观失效标签"]],cls="left narrow"),
         p("PPO 接收当前观察与姿态编码，没有收到原对象的绑定编号。无障碍凸地图上的侧移参考点可投影到边界。撤退无需目标。若地图日后增加障碍或强绑定命令，需重新定义并检验路径前提。"),
         nums(("旧模型真实请求",count(prior["issued"]),"单一开发场景，180 局"),
             ("原绑定失效",frac(prior["E1"],prior["executed"]),"39 次焦点，1 次保护区"),
-            ("当前姿态失效",frac(prior["E2"],prior["executed"]),"真实执行，4 次曾等待")),
+            ("当前姿态失效",frac(prior["E2"],prior["executed"]),"其中 4 次接收后延后执行")),
         note("这里的 0 反映旧数据对 E2 暴露很低。在本地图，红方全灭即终局，E2 对固守时保护区是否全部耗尽最敏感。",True),
         h("实际到达保护区是另一项观测"),
         p(f"在 B 的原图新模型中，{contact['n']} 张固守票据里有 {contact['hit']} 张在控制期间的前 2.5 秒内接触保护区，含 {contact['already']} 张起点已有成员在区内。原区消失但可改选的 {contact['retarget']} 张中，{contact['hit_retarget']} 张接触到其他区。其余不能直接标成失效。"))
@@ -213,7 +213,7 @@ def early():
         "冻结减伤 10% 后，用 2006000–2006063 新场景重做原图与候选的配对。共 9,728 局和 15,360 个中局候选分支，不从验证结果重新选图。","C/confirmation/derived/methods、middle、versus_original",
         table(["控制器","原图胜局","新图胜局","新图平","新图负","新图胜率"],results,(2,),cls="narrow",
          cap="分母含平局。B1 每场景与对手一次，其余按三个训练权重各一次。三份权重的新图规则胜局依次为 199、198、192，分母各为 256。"),
-        nums(("仅原图获胜",str(vs["y_only"])+" 局","B3 同条件配对"),("仅新图获胜",str(vs["x_only"])+" 局","B3 同条件配对"),("胜率差 / 百分点",pp(vs["win_delta"]),ci(vs))),
+        nums(("仅原图获胜",str(vs["y_only"])+" 局","B3 同条件配对"),("仅新图获胜",str(vs["x_only"])+" 局","B3 同条件配对"),("胜率差 / 百分点",pp(vs["win_delta"]),f"[{pp(vs['win_lo'],3)}, {pp(vs['win_hi'],3)}]")),
         p("B3 的蓝方每局名义减免量从 82.82 降至 22.74，红方从 17.21 降至 2.32。该数值未扣除低生命时的截断，路径还会随对局变化，不能把它直接换算成胜率。"),
         h("保留姿态语义，检查六个条件中最弱的平均差"),
         table(["测量","参照","最低要求","最小均值差","最大均值差"],ctests,cls="narrow",
@@ -334,7 +334,7 @@ def crossed():
             cap="类数按原始提议统计。零执行指整局没有任何提议进入 PPO，仍计入胜负。"),
          h("五个标签实际执行的构成"),
          distributions(dist),
-         p(f"两张地图各三档延迟中，按提出至少四类且最高占比不超过 80% 计算，旧版 {lag_stat('v3')[0]}/6 个分层过线，评分版 {lag_stat('v9e')[0]}/6 个。评分版中，天然无区输入共 {lag_stat('v9e')[1]} 次，其中 {lag_stat('v9e')[2]} 次提议固守。无样本时不能判定识别率。"),
+         p(f"两张地图各三档延迟中，按提出至少四类且最高占比不超过 80% 计算，旧版 {lag_stat('v3')[0]}/6 个分层过线，评分版 {lag_stat('v9e')[0]}/6 个。评分版中，发出时已无可用区的请求共 {lag_stat('v9e')[1]} 次，其中 {lag_stat('v9e')[2]} 次提议固守。无样本时不能判定识别率。"),
          p(f"新图评分版提出后撤 {t['proposed_Retreat']} 次，执行 {t['executed_Retreat']} 次。五项全部回答 N 的请求有 {count(t['all_no'])} 条，最高项并列 {count(t['ties'])} 条。每个请求推理中位从 {fmt(s['p50_ms'])} 增至 {fmt(t['p50_ms'])} ms。"),
          note("单次生成与五项评分同时改变了解码、动作说明、分档和调用次数。请把它们视为两套完整方法。分档与历史的独立对照在第 17 页。"),cls="tight")
     def native(p,m):return unique(base+"native_rates",profile=p,method=m)
@@ -396,14 +396,14 @@ def scarcity():
     page("用真实模型检验保护区耗尽","H　·　独立压力对照",
          "保留 5 对 5，六区中只开两个，每个仅有一格，受击后自然耗尽。16 个开发场景 × 3 份权重 × 4 类对手 × 3 档延迟，每个门控 576 局。","H/derived/exposure_total、incidence_total、paired、checks　·　研究记录 41",
          h("第一次用上指令时，能否找到保护区？"),
-         table(["检查方式","无区选守 / 无区","有效提守","到达前丢失","执行时丢失","E2 / 全部执行","零执行局"],[outcomes(k) for k in gates],(0,4),cls="narrow",
-           cap="有效提守为发出时仍有位置的固守提议。两列丢失的分母分别为这些提议中送达及执行的数量。E2 另包含提出时已不可行却仍执行的情况。"),
+         table(["检查方式","无区选守 / 无区","有效固守","到达前丢失","执行时丢失","E2 / 全部执行","零执行局"],[outcomes(k) for k in gates],(0,4),cls="narrow",
+           cap="有效固守指提出时仍有可用区。两列丢失的分母分别为这些提议中送达及执行的数量。E2 另包含提出时已不可行却仍执行的情况。"),
          h("已经执行以后，何时撤回？"),
          table(["检查方式","失效 / 继续票据","首次有效后丢失","后续失效 / 步","撤回","回退占比","胜局"],
             [cont(k) for k in gates],(0,1),cls="narrow",
             cap="失效票据只要出现过一次后续失效就记一条。同一张票据可能对应多个决策步。已撤回的票据保留首次执行记录。"),
-         p(f"无门控时，提出有效、首次执行时失效的固守共有 {count(a['lost_use'])} 条，涉及 {count(a['stale_games'])} 局。另有 {count(a['bad_after_good_first'])} 条首次执行仍有效，随后失去必要条件。"),
-         p(f"只复查到首次执行的 Full 有 {count(f['bad_cont_decisions'])} 个后续失效步。持续复查 Watch 有 {count(w['bad_cont_decisions'])} 个，撤回 {count(w['withdrawn'])} 张票据。两组回退分别占 {pct(get('Full','profile_method_arm')['fallback_fraction'])} 与 {pct(get('Watch','profile_method_arm')['fallback_fraction'])}。"),
+         p(f"无门控的 3 次首次失效中，2 次发出时已无区，{count(a['lost_use'])} 次在回包前耗尽。另有 {count(a['bad_after_good_first'])} 条首次仍有效，随后失效。"),
+         p(f"只复查到首次有 {count(f['bad_cont_decisions'])} 个后续失效步。持续复查撤回 {count(w['withdrawn'])} 条，后续失效步降至 {count(w['bad_cont_decisions'])}。"),
          p("1.5 秒档 Watch 的 68 条有效固守有 6 条到达时已无区，62 条被冷却拒绝。3 秒档 Watch 与 A3 首次失效均为零，胜局却是 136 与 167，各 192 局。Watch 这一档的首条推进全部被漂移拦截。"),
          note("资源稀缺会削弱固守本身的战术意义。该实验用于说明门控机制和代价，不能放进新图或原图的正常胜率估计。",True),cls="tight")
 
@@ -418,7 +418,7 @@ def wording():
     def pair(t):
         return [titles[t["x"]]+" − "+titles[t["y"]],t["different"],t["actions"],t["wins"],t["ties"],t["losses"],fmt(t["advantage_delta"])]
     c=unique(ab+"total",mode="full")
-    x=unique(ab+"dedup_pairs",x="full",y="numeric")
+    x=unique(ab+"visible_pairs",x="full",y="numeric")
     page("标签分散有多少依赖人工描述？","I　·　模型输入敏感性",
          "原始数值以外，提示还会注明距离远近、实力优劣、保护区是否接近与近期趋势。删去这些分档文字或历史，再让同一本地模型对五项分别评分。","I/derived/total、total_pairs、dedup_pairs　·　研究记录 43",
          nums(("同一批执行状态",count(s["states"]),"每局至多一条，按哈希选取"),
@@ -431,7 +431,7 @@ def wording():
          table(["比较方向","标签异","首步异","左较高","相同","左较低","平均分差"],
             [pair(v) for v in readback(ab+"total_pairs")],(1,),cls="narrow",
             cap="分数来自 E 的同一前史分支，窗口为 2.5 秒或到终局。先去掉历史再去掉分档，和先去掉分档再去掉历史分开列。"),
-         p(f"相同前史去重后保留 {count(s['unique'])} 个起点，完整提示与删除分档之间仍有 {count(x['different'])} 次改选和 {count(x['actions'])} 次首步差异。先在交互页 B 的底部查看同一条记录的两份文字。"),
+         p(f"按完整前史有 {count(s['unique'])} 个起点，按模型实际输入去重后有 {count(s['visible'])} 个。对去重输入删除分档，仍有 {count(x['different'])} 次改选、{count(x['actions'])} 次首步变化。只去掉历史的影响相对较小。"),
          note("这批受 A3 访问的状态限制。删分档同时改变了文本长度和语义线索，不能从中分离每个词的作用。没有修改线上版本或重新选择模型。",True),cls="tight")
 
 
@@ -479,7 +479,7 @@ def followup():
          table(["批次与方法","提出","执行","词元 / 局","词元 / 分","未执行词元占比","零执行局"],
              [costrow("D","v9e",k) for k in ("Watch","A3","A2","B4")]+[costrow("F",m,"Watch") for m in ("v3","v9e")],(0,5),cls="narrow",
              cap="每个 D 组 288 局，每个 F 组 1,152 局。分指模拟分钟。未执行包含拒绝、终局未到、替换、无人可用和首次复查拦截。激活后被撤回仍计执行。"),
-         p(f"全阶段归档合计 {count(allb['requests'])} 次正式选择请求，{count(allb['inferences'])} 次底层生成和 {count(allb['tokens'])} 个词元。另有 {count(allb['warm_inferences'])} 次预热生成。不同任务分别统计，脚本与回放不消耗模型词元。"),
+         p(f"A–J 归档合计 {count(allb['requests'])} 次实验选择请求，{count(allb['inferences'])} 次底层生成和 {count(allb['tokens'])} 个词元。另有 {count(allb['warm_inferences'])} 次预热生成。不同任务分别统计，脚本与回放不消耗模型词元。"),
          note(f"在 D 新图持续复查组中，开始时还在区外的 {count(touch['outside'])} 条固守，有 {count(touch['hit_outside'])} 条在短窗内实际进区。先前所指区域已消失、仍可转移的 {count(touch['retarget'])} 条中，有 {count(touch['hit_retarget'])} 条接触到有效区。两类可重叠。"),cls="tight")
 
 
@@ -507,7 +507,7 @@ def priming():
          table(["条件","准备词元","准备往返 ms","临时世界 ms","含准备秒","再含热身秒"],[start(x) for x in live],(1,3),cls="narrow",
              cap="准备词元和往返只算第三条。预热组的临时世界时间包含往返，已在进程时间内。冷启动组额外计外部准备往返。还需另计两次常规热身。模型服务始终已启动。"),
          p(f"冷热 24 对中，{match['same_first_state']} 对初态相同，{match['same_first_action']} 对首步动作相同，{match['same_tags']} 对提议序列相同，{match['same_times']} 对交付时刻相同，{match['same_digest']} 对终局轨迹摘要相同。"),
-         p("加载预热后，"+"，".join(f"{mname[r['kind']]}合并{'达标' if r['under'] else '未达标'}，{r['seed_pass']}/3 个权重达标" for r in live if r["setup"]=="prepared")+"。"),
+         p("唯一交付差异出现在权重 17 的评分版。预热组第 3 条完成时，10.5 秒的轮询已过 3.74 毫秒，等到 11 秒才执行。这半秒内第 2 条也是固守，控制号不同但动作相同。"),
          note("预热会占用加载时间和模型预算。G 的冷启动结果单独保留。单机单场景的时钟实验不能推出多队同时推理、开启渲染或其他硬件上的表现。",True),cls="tight")
 
 if __name__=="__main__":

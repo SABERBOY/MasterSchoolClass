@@ -1,0 +1,12 @@
+{
+  "source_games": 432,
+  "states": 432,
+  "unique": 432,
+  "visible": 412,
+  "missing": 0,
+  "actual_requests": 2160,
+  "scored_items": 10800,
+  "tokens": 1589215,
+  "warmup_items": 120,
+  "warmup_tokens": 19774
+}

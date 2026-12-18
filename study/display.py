@@ -244,6 +244,23 @@ def text_controls():
     need(not obs and not actual and len(items)==len(load(source/"plan.json")["ids"]),"I viewer")
     return dict(items=items,**summary)
 
+def boundary_example():
+    late,=[q for q in rows("J/derived/events") if q["mode"]=="original" and q["receive"]>=0 and q["elapsed_sim_s"]>.5]
+    example=[]
+    for setup in ("cold","prepared"):
+        root=E/f"J/seed{late['seed']}/{late['kind']}/{setup}/original"
+        def pick(source,col,value):
+            a,=[r for r in records(root,source) if r["episode"]==late["episode"] and int(r[col])==value]
+            return a
+        t=unpack(pick("delivery","id",late["id"]))
+        first=late["snap"]+5
+        d=unpack(pick("decision","tick",first))
+        s=pick("steps","tick",first)
+        u=pick("steps","tick",first+5)
+        example.append(dict(**t,setup=setup,seed=late["seed"],kind=late["kind"],opponent=late["opponent"],
+                    poll_end=d["after_poll_ms"],owner=s["owner"],tag=s["tag"],actions=s["actions"],next=u["owner"]))
+    return example
+
 def build(out,pre=False):
     out.mkdir(parents=True,exist_ok=True)
     if pre:need(out.resolve()!=(ROOT/"phase2").resolve(),"partial staging only")
@@ -259,7 +276,8 @@ def build(out,pre=False):
         if (E/"H/derived").is_dir():data["H"]=integration(out,"H")
         if (E/"I/derived").is_dir():data["I"]=text_controls()
         if (E/"J/derived").is_dir():
-            data["J"]={m:rows("J/derived/"+m) for m in ["groups","versions_by_seed","pairs","cpu"]}
+            data["J"]={m:rows("J/derived/"+m) for m in ["groups","versions_by_seed","pairs"]}
+            data["J"]["slip"]=boundary_example()
         if (E/"Synthesis").is_dir():
             data["followup"]=rows("Synthesis/followup")
             data["expenses"]=rows("Synthesis/cost")
