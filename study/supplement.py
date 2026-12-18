@@ -112,11 +112,22 @@ def census():
             records_out.append(dict(stage=stage,source=folder.relative_to(E).as_posix(),version=kind,requests=n,inferences=a,tokens=t,
                                 warm_requests=nw,warm_inferences=aw,warm_tokens=tw))
     keys=("requests","inferences","tokens","warm_requests","warm_inferences","warm_tokens")
+    # The Python-only ablation saves complete HTTP responses in groups of five, not Go RPC envelopes.
+    for rec in records(E/"I/derived","cost"):
+        item=rowint(rec," ".join(keys))
+        calls=lines(E/item["source"]/"items.jsonl")
+        need(len(calls)==item["warm_inferences"]+item["inferences"],"I model calls")
+        for warm in (False,True):
+            kind="warm_" if warm else ""
+            packets=[c for c in calls if c["warm"]==warm]
+            require_equal(len(packets),item[kind+"requests"]*5,"I request count")
+            require_equal(sum(r["response"]["usage"]["total_tokens"] for r in packets),item[kind+"tokens"],"I totals")
+        records_out.append(item)
     def summary(rs):return dict(files=len(rs),**{k:sum(r[k] for r in rs) for k in keys})
     totals=bins(records_out,["stage"],summary)
-    need(len(totals)==9,"incomplete accounting")
+    need(len(totals)==10,"incomplete accounting")
     for r in totals:
-        if r["stage"] in ("D","F","H"):
+        if r["stage"] in ("D","F","H","I"):
             s=load(E/r["stage"]/"derived/summary.json")
             require_equal((r["requests"],r["inferences"],r["tokens"]),(s["actual_requests"],s["scored_items"],s["tokens"]),"bill")
         if r["stage"]=="E":

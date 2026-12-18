@@ -12,7 +12,8 @@ STAGES={
  "E":[("e_reask","e")],
  "F":[("f_audit","f")],
  "G":[("g_wall","g")],
- "H":[("h_stress","h")]}
+ "H":[("h_stress","h")],
+ "I":[("i_ablate","i")]}
 def invoke(out,label,script,options=()):
     start=time.perf_counter();log=out/f"{label}.txt"
     print(f"BEGIN {label}",flush=True)
@@ -98,5 +99,5 @@ if __name__=="__main__":
     p.add_argument("--go",action="store_true",help="run optional exact prompt tests with Go and local dependencies")
     p.add_argument("--in-progress",action="store_true",help="development only: publication ledger not yet generated")
     a=p.parse_args()
-    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGH")
+    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGHI")
     accept(a)

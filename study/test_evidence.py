@@ -139,6 +139,28 @@ class Evidence(unittest.TestCase):
         from b_collect import check_bridge
         check_bridge(load(E/"B9/val/plan.json")["bridge"])
         with self.assertRaisesRegex(ValueError,"unknown model bridge"):check_bridge("0"*64)
+    def test_operand_control(self):
+        from i_ablate import variants,ORDER,INVERT
+        recorded=self.item["wire"]
+        self.assertEqual(variants(recorded,"full"),recorded)
+        raw=variants(recorded,"numeric")[0]["messages"]
+        current=variants(recorded,"numeric_current")[0]["messages"]
+        changed=variants(recorded,"wording")[0]["messages"]
+        self.assertIn("Last up to 2 s",raw[1]["content"])
+        self.assertNotIn("Last up to 2 s",current[1]["content"])
+        self.assertTrue(raw[1]["content"].startswith(current[1]["content"]))
+        self.assertNotIn("Balance",raw[1]["content"])
+        self.assertEqual(raw[0],current[0])
+        self.assertEqual(raw[0]["content"].replace(ORDER,INVERT),changed[0]["content"])
+        self.assertEqual(changed[1],recorded[0]["messages"][1])
+    def test_experiment_I_requires_both_scores(self):
+        from i_ablate import score
+        p={"token":"Y","top_logprobs":[{"token":"Y","logprob":-.25},{"token":"N","logprob":-1.5}]}
+        x={"elapsed_ms":50,"response":{"model":"lab-qwen","usage":{"prompt_tokens":20,"completion_tokens":2,"total_tokens":22},
+           "choices":[{"finish_reason":"stop","message":{"content":"Y"},"logprobs":{"content":[p]}}]}}
+        self.assertEqual(score(x),(1.25,"Y",22))
+        p["top_logprobs"].pop()
+        with self.assertRaisesRegex(ValueError,"complete"):score(x)
     def test_crlf_and_compression(self):
         f=self.scratch/"a.csv";g=self.scratch/"b.csv"
         f.write_bytes(b"\xef\xbb\xbfA,B\r\n1,3\r\n");compress(f,Path(str(g)+".gz"))
