@@ -1,0 +1,4 @@
+# Python 3.10.12 x64, phase 2 only. Excludes pilot recomputation, training and local inference.
+numpy==1.23.5
+grpcio==1.48.2
+six==1.17.0
