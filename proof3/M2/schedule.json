@@ -1,0 +1,1202 @@
+[
+  {
+    "block": "b01-s17-2080000",
+    "start": 2080000,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b01-s17-2080000",
+    "start": 2080000,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b02-s43-2080000",
+    "start": 2080000,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-2080000",
+    "start": 2080000,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b03-s97-2080000",
+    "start": 2080000,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b03-s97-2080000",
+    "start": 2080000,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-2080004",
+    "start": 2080004,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b04-s43-2080004",
+    "start": 2080004,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b05-s17-2080004",
+    "start": 2080004,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b05-s17-2080004",
+    "start": 2080004,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-2080004",
+    "start": 2080004,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b06-s97-2080004",
+    "start": 2080004,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-2080008",
+    "start": 2080008,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b07-s17-2080008",
+    "start": 2080008,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b08-s97-2080008",
+    "start": 2080008,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b08-s97-2080008",
+    "start": 2080008,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-2080008",
+    "start": 2080008,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-2080008",
+    "start": 2080008,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b10-s43-2080012",
+    "start": 2080012,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b10-s43-2080012",
+    "start": 2080012,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b11-s97-2080012",
+    "start": 2080012,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-2080012",
+    "start": 2080012,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b12-s17-2080012",
+    "start": 2080012,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-2080012",
+    "start": 2080012,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b13-s97-2080016",
+    "start": 2080016,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b13-s97-2080016",
+    "start": 2080016,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b14-s17-2080016",
+    "start": 2080016,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-2080016",
+    "start": 2080016,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b15-s43-2080016",
+    "start": 2080016,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b15-s43-2080016",
+    "start": 2080016,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-2080020",
+    "start": 2080020,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b16-s43-2080020",
+    "start": 2080020,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b17-s97-2080020",
+    "start": 2080020,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b17-s97-2080020",
+    "start": 2080020,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-2080020",
+    "start": 2080020,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b18-s17-2080020",
+    "start": 2080020,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-2080024",
+    "start": 2080024,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b19-s17-2080024",
+    "start": 2080024,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b20-s97-2080024",
+    "start": 2080024,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b20-s97-2080024",
+    "start": 2080024,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-2080024",
+    "start": 2080024,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-2080024",
+    "start": 2080024,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b22-s97-2080028",
+    "start": 2080028,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b22-s97-2080028",
+    "start": 2080028,
+    "n": 4,
+    "seed": 97,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  },
+  {
+    "block": "b23-s43-2080028",
+    "start": 2080028,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-2080028",
+    "start": 2080028,
+    "n": 4,
+    "seed": 43,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b24-s17-2080028",
+    "start": 2080028,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-2080028",
+    "start": 2080028,
+    "n": 4,
+    "seed": 17,
+    "stage": "M2",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Shield",
+      "Core"
+    ]
+  }
+]

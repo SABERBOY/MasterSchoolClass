@@ -1,0 +1,11 @@
+profile,label,reference_why,why,pairs,queries,same_input_different_tag,admission_changed,changed_owner,changed_action,trajectory_changed,gain,loss,only_owner,changed_posture,same_step,later,action_after_s,advantage_delta
+p16d90,Core,,,381,2440,0,0,0,0,0,0,0,0,0,0,0,,0.0
+p16d90,Core,drift,accepted,771,1405,0,771,771,771,771,80,106,0,771,499,272,0.19520103761348898,2.413165647850581
+p16d90,Shield,,,670,4096,0,0,0,0,0,0,0,0,0,0,0,,0.0
+p16d90,Shield,cooldown,accepted,162,444,0,162,162,159,159,18,7,3,160,115,44,0.46226415094339623,6.515123826486093
+p16d90,Shield,drift,accepted,320,861,0,320,320,299,299,24,32,21,299,39,260,0.5317725752508361,-5.3715610057115555
+thin,Core,,,377,2499,0,0,0,0,0,0,0,0,0,0,0,,0.0
+thin,Core,drift,accepted,775,1546,0,775,775,772,772,169,59,3,775,424,348,0.22538860103626943,40.748322557018646
+thin,Shield,,,399,2644,0,0,0,0,0,0,0,0,0,0,0,,0.0
+thin,Shield,cooldown,accepted,1,2,0,1,1,1,1,0,0,0,1,1,0,0.0,94.24999237060547
+thin,Shield,drift,accepted,752,1492,0,752,752,752,752,160,60,0,752,404,348,0.23138297872340424,39.82859038799367

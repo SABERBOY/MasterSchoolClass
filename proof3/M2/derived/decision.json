@@ -1,0 +1,14 @@
+{
+  "stage": "M2",
+  "priority": [
+    "Shield"
+  ],
+  "passed": true,
+  "qualifying": [
+    "Shield"
+  ],
+  "trial": "Shield",
+  "selected": "Shield",
+  "overall_guard": 0.03,
+  "tier_guard": 0.07
+}

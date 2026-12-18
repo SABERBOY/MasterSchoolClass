@@ -99,14 +99,16 @@ def parts(folder,meta):
 def render(folder,preview=False):
     if preview:folder=fresh(folder)
     meta=export_view(folder,preview)
-    for p in ('gate.css','gate.js'):shutil.copyfile(STATIC/p,folder/p)
+    publish=folder.resolve()==STATIC
+    if not publish:
+        for p in ('gate.css','gate.js'):shutil.copyfile(STATIC/p,folder/p)
     scripts='\n'.join('<script src="'+p.relative_to(folder).as_posix()+'"></script>' for p in parts(folder,meta))
     template=(STATIC/'gate.shell.html').read_text(encoding='utf8')
-    dump(folder/'index.html',template.replace('<!--BATCHES-->',scripts))
+    dump(folder/('gate.html' if publish else 'index.html'),template.replace('<!--BATCHES-->',scripts))
     single=template.replace('<!--BATCHES-->','<script>\n'+'\n'.join(p.read_text(encoding='utf8') for p in parts(folder,meta))+'</script>')
     single=single.replace('<link rel="stylesheet" href="gate.css">','<style>'+ (folder/'gate.css').read_text(encoding='utf8')+'</style>')
     single=single.replace('<script src="gate.js"></script>','<script>'+(folder/'gate.js').read_text(encoding='utf8')+'</script>')
-    dump(folder/'single.html',single)
+    dump(ROOT/'output/NPC-Phase3-Gate.html' if publish else folder/'single.html',single)
 
 if __name__=='__main__':
     p=ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--preview',action='store_true')

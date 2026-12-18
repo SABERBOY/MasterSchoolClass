@@ -32,3 +32,5 @@ output/*.zip
 output/NPC-Lab-SHA256.txt
 output/NPC-Phase2-SHA256.txt
 output/NPC-Phase2.html
+output/NPC-Phase3*.html
+output/NPC-Phase3-SHA256.txt

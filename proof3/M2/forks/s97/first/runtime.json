@@ -1,0 +1,14 @@
+{
+  "job": "study-forks",
+  "start": 2080000,
+  "n": 32,
+  "seed": 97,
+  "player_seconds": 2.8017816,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 5.2493347999989055,
+  "parity": [
+    "ACTOR_PARITY seed=97 n=256 max_logit_delta=1.52587891E-05"
+  ],
+  "assembly": "2a99ea1ff3966b3bb2d5d41b36738680d6c376ef6b90b76d7dd39203a8cb47a0",
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba"
+}
