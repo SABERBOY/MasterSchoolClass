@@ -1,0 +1,15 @@
+{
+  "pairs": 16,
+  "scenes": 4,
+  "wins": 15,
+  "ref_wins": 15,
+  "gain": 0,
+  "loss": 0,
+  "identical": 16,
+  "win_delta": 0.0,
+  "win_lo": 0.0,
+  "win_hi": 0.0,
+  "advantage_delta": -5.955474762231461e-07,
+  "advantage_lo": -1.7383392219016969e-06,
+  "advantage_hi": 3.768371357182332e-07
+}

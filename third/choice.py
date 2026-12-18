@@ -5,7 +5,7 @@ from reduce3 import collect_data,publish,export,contrast
 from batch3 import signature
 from ranker import OBS,SCORES
 from potential import qfields
-from functools import partial
+from controls3 import adaptation,variation
 
 FIELDS=('win','coverage','soft','fallback','advantage','rapid','tokens_min','rpc_min')
 def quality_deltas(rows,ev,label,ref,profile=MAIN):
@@ -159,6 +159,7 @@ def n1b():
 def report(src,out,design,pairs,policy,primary=None,fields=FIELDS,deep=False):
     dest=out/'derived';g,ev,_,cpu,receipts=collect_data(src,design,deep,policy)
     export(dest,g,ev,cpu,receipts)
+    adaptation(dest,g);variation(dest,g)
     reread(dest,src,design,ev)
     tests=primary or {}
     n=sum(len(fs)+('win' in fs) for fs in tests.values())
