@@ -473,7 +473,58 @@ def validation():
     check(47,18,1,[vals(r,"games issued requests inferences tokens warm_requests warm_inferences warm_tokens")
           for r in readback("K/derived/budget")])
 
+def precision_audit():
+    from l_precision import LEVELS,PAIR
+    loc="L/derived/"
+    for j,f in enumerate(("total","total_unique")):
+        check(50,j,1,[vals(r,"id matched total n")+rates(r,"v3_share v9e_share rule_share")+vals(r,"agree v3_same_rule v9e_same_rule")
+                for r in readback(loc+"prefixes/"+f)])
+    lag=sorted(readback(loc+"prefixes/lag"),key=lambda t:(t["stage"],t["profile"],t["lag"]))
+    check(50,2,1,[[r["lag"]/10]+vals(r,"n v3_Push v3_Hold v9e_Surround v9e_Push v9e_Flank v9e_Hold v9e_Retreat rule_Hold agree") for r in lag if r["id"]==2])
+    for j,s in [(3,"total"),(5,"visible")]:
+        a=[];b=[]
+        for m in LEVELS:
+            r=one(loc+s,mode=m)
+            a.append(vals(r,"n unique Surround Push Flank Hold Retreat")+rates(r,"dominant")+
+                     ([] if m.startswith("direct") else vals(r,"all_no ties"))+vals(r,"rule_same rule_action_same best"))
+        for x,y in PAIR:
+            r=one(loc+s+"_pairs",x=x,y=y)
+            b.append(vals(r,"changed action_changed")+rates(r,"push_delta")+vals(r,"higher same lower mean_score_delta mean_token_delta"))
+        check(50,j,1,a);check(50,j+1,1,b)
+    groups=[];cost=[]
+    for p,m in itertools.product(THREE,LEVELS):
+        r=one(loc+"by_map",profile=p,mode=m)
+        groups.append([r["n"],r["dominant"]*100]+vals(r,"Push rule_same minus_rule"))
+    for m in LEVELS:
+        r=one(loc+"total",mode=m)
+        cost.append(vals(r,"calls tokens mean_tokens median_ms p95_ms repeated_same repeated")+
+                    (vals(r,"same_as_I reference max_score_change") if r["reference"] else []))
+    check(50,7,1,groups);check(50,8,1,cost)
+    cases=grouped(records(E/"L/derived","states"),["case_id"])
+    changed=sorted(key for key,vs in cases.items() if len({r["tag"] for r in vs if r["mode"].startswith("direct")})>1)
+    require_equal(changed[0],("00cf02974950f769229b",),"L example order")
+    for r in cases[changed[0]]:
+        hold=r["mode"] in ("direct0","numeric0","full")
+        require_equal((r["hash"],r["tick"],r["action"],round(float(r["score"]),2)),
+                     ("9ff46faa7b68767e","30","00000" if hold else "20188",77.8 if hold else 35.2),"L selected example")
+
+def final_tables():
+    arms=[(NEW,"A3"),(NEW,"Watch"),("thin","A3"),("thin","Watch"),("thin","Core")]
+    checked=[]
+    for p,a in arms:
+        r=one("K/derived/profile_method_arm",profile=p,method="v9e",arm=a)
+        require_equal(r["E2"],r["issued_bad"]+r["stale"],"first failures by onset")
+        checked.append(vals(r,"E2 executed issued_bad stale continued_bad continued_total withdrawn"))
+    check(48,0,1,checked)
+    contrasts=[]
+    for m in ("v3","Rule","Push","Flank","Hold"):
+        t=one("K/derived/paired_total",profile=NEW,x="v9e",y=m)
+        contrasts.append(vals(t,"x_wins y_wins x_only y_only")+difference(t))
+    check(48,1,1,contrasts)
+    check(48,2,1,[vals(t,"files requests inferences tokens warm_requests warm_inferences warm_tokens")
+                  for t in readback("Accounting/cost")])
+
 if __name__=="__main__":
-    for audit in (controls,selector,env,combined,reasks,crossed,wall,stress,attribution,extras,priming,validation_native,validation):
+    for audit in (controls,selector,env,combined,reasks,crossed,wall,stress,attribution,extras,priming,validation_native,validation,precision_audit,final_tables):
         audit()
         print(audit.__name__,"verified numeric entries to date",count)
