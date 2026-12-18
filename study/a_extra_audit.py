@@ -3,21 +3,22 @@ from a_extra import *
 from collections import Counter
 
 def verify_block(args):
-    src,out,kind,seed,live=args
+    src,out,kind,seed,save,fresh=args
     run=src/kind/"run"/f"seed{seed}"
     rpt=src/kind/"repeat"/f"seed{seed}"
     d=out/kind/f"seed{seed}";d.mkdir(parents=True,exist_ok=False)
     cfg=CONFIG[kind]
     units,_,_,counts=verify(run,seed,n=64,**cfg)
     for sub in (run,rpt):player_meta(sub,"run",seed,cfg["start"],64)
-    if live:
+    if save or fresh:
         hashes=compare(run,rpt,FILES)
+    else:
+        require_equal(load(rpt/"identical.json"),{f:normhash(run/(f+".csv")) for f in FILES},"replication")
+    if save:
         archive(run,E/f"AX/{kind}/run/seed{seed}")
         dep=E/f"AX/{kind}/repeat/seed{seed}";dep.mkdir(parents=True,exist_ok=False)
         write(dep/"identical.json",hashes)
         for f in ["runtime.json","complete.txt"]:shutil.copyfile(rpt/f,dep/f)
-    else:
-        require_equal(load(rpt/"identical.json"),{f:normhash(run/(f+".csv")) for f in FILES},"replication")
     table(d/"units.csv",units);write(d/"reason_counts.json",counts)
     if kind=="available":return units,[]
     e=Trace(run)
@@ -45,11 +46,11 @@ def summary_first(rows):
            stale=sum(r["execution_failure"] for r in rows),blocked=sum(r["resolution"]=="blocked_cover" for r in rows),
            drift=sum(r["resolution"]=="blocked_drift" for r in rows))
 
-def all_tests(source,dest,save=False):
+def all_tests(source,dest,save=False,fresh=False):
     dest.mkdir(parents=True,exist_ok=False)
     with ProcessPoolExecutor(max_workers=3) as p:
         for kind,cfg in CONFIG.items():
-            chunks=list(p.map(verify_block,[(source,dest,kind,s,save) for s in SEEDS]))
+            chunks=list(p.map(verify_block,[(source,dest,kind,s,save,fresh) for s in SEEDS]))
             games=[r for gs,_ in chunks for r in gs]
             first=[r for _,events in chunks for r in events]
             d=dest/kind
@@ -95,9 +96,11 @@ def all_tests(source,dest,save=False):
                 archive(d,E/f"AX/derived/{kind}")
                 for s in SEEDS:archive(d/f"seed{s}",E/f"AX/derived/{kind}/seed{s}")
     if not save:
+        if fresh:source=E/"AX"
         for f in dest.rglob("*"):
             if f.is_file():require_equal(normhash(f),normhash(source/"derived"/f.relative_to(dest)),f.name)
 
 if __name__=="__main__":
     if len(sys.argv)>2 and sys.argv[2]=="--archive":all_tests(Path(sys.argv[1]),Path(sys.argv[1])/"derived",True)
+    elif len(sys.argv)>2 and sys.argv[2]=="--fresh":all_tests(Path(sys.argv[1]),Path(sys.argv[1])/"derived",fresh=True)
     else:all_tests(E/"AX",Path(sys.argv[1]))

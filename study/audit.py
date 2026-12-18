@@ -8,8 +8,9 @@ EMASK={"".join(str(k>>i&1) for i in range(5)):k for k in range(32)}
 def seq(folder,name):
     for k,g in itertools.groupby(records(folder,name),key=lambda x:x["episode"]):yield k,list(g)
 
-def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lags=LAGS,shared=False,branch=False,model=None,opponents=OPP):
-    player_meta(folder,"run",seed,start,n)
+def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lags=LAGS,shared=False,branch=False,model=None,opponents=OPP,wall=False):
+    player_meta(folder,"wall" if wall else "run",seed,start,n)
+    if wall:need(tuple(lags)==(-1,) and tuple(arms)==("Watch",),"wall schedule")
     e=Trace(folder)
     rows=list(records(folder,"games"))
     cs,ss=seq(folder,"calls"),seq(folder,"steps")
@@ -50,7 +51,8 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
             micro=(e.eligible[i]&~em).bit_count()
             preempts+=(em&~old).bit_count()
             need(em==EMASK[s["emergency"]] and int(s["micro"])==micro and len(s["actions"])==5 and all(a in "012345678" for a in s["actions"]),"agent arbitration "+ep)
-            if pending is not None and t==pending["snap"]+lag:
+            if pending is not None and t==(pending["receive"] if wall else pending["snap"]+lag):
+                if wall:need(t>pending["snap"],"wall arrival before dispatch")
                 if owner and not fired:
                     require_equal((owner["resolution"],owner["closed"],owner["opportunity"]),("replaced",t,-1),"displaced")
                     h["replaced"]+=1
@@ -136,7 +138,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
 
         if pending:
             require_equal((pending["admission"],pending["resolution"],pending["closed"],pending["receive"]),("ended","ended",g["ticks"],-1),"late")
-            need(g["ticks"]<=pending["snap"]+lag,"late timeout")
+            need(wall or g["ticks"]<=pending["snap"]+lag,"late timeout")
             h["ended"]+=1
         if owner and not fired:
             require_equal((owner["resolution"],owner["closed"],owner["opportunity"]),("no_member",g["ticks"],-1),"no member")

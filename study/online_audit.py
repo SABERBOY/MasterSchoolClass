@@ -178,7 +178,7 @@ def keep_batch(src,dst):
     for name in ("complete.txt","runtime.json","identical.json"):
         shutil.copyfile(src/"replay"/name,rep/name)
 
-def b_loop(src,dst,save):
+def b_loop(src,dst,save,fresh=False):
     all_data=[]
     for s in SEEDS:
         for v in ("v3","v9e","script"):
@@ -186,7 +186,7 @@ def b_loop(src,dst,save):
             p=load(root/"plan.json")
             require_equal((p["start"],p["n"],p["seed"],p["profiles"],p["kind"],p["arms"],p["lags"],p["selectors"]),
                 (1005000,4,s,["base"],v,["Watch"],list(LAGS),["Model"] if v!="script" else ["Rule","Push"]),"B plan")
-            all_data.append(game_read(root,save))
+            all_data.append(game_read(root,save or fresh))
     data=combine(all_data)
     need(len(data[0])==576,"B sample size")
     rows=export(data,dst)
@@ -200,7 +200,7 @@ def b_loop(src,dst,save):
         for s in SEEDS:
             for v in ("v3","v9e","script"):keep_batch(src/v/f"seed{s}",E/"Loop"/v/f"seed{s}")
         archive(dst,E/"Loop/derived")
-    else:
+    elif not fresh:
         for f in dst.iterdir():require_equal(normhash(f),normhash(src/"derived"/f.name),f.name)
     print("B PASS",gate)
     for r in rows:
@@ -208,4 +208,5 @@ def b_loop(src,dst,save):
               "E2","continued_bad","tokens_per_game","ai_p99","p50_ms","p95_ms"]))
 if __name__=="__main__":
     if len(sys.argv)>2 and sys.argv[2]=="--archive":b_loop(Path(sys.argv[1]),Path(sys.argv[1])/"derived",True)
+    elif len(sys.argv)>2 and sys.argv[2]=="--fresh":b_loop(Path(sys.argv[1]),Path(sys.argv[1])/"derived",False,True)
     else:b_loop(E/"Loop",Path(sys.argv[1]),False)

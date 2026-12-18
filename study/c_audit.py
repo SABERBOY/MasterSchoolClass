@@ -156,14 +156,14 @@ def matched_maps(units):
             rows.append(dict(profile=p,method=m,**r))
     return rows
 
-def evaluate_cohort(root,dest,name,save,selected=None):
+def evaluate_cohort(root,dest,name,save,selected=None,fresh=False):
     src=root/name;cfg=load(src/"cohort.json")
     screen=name=="screen"
     profiles=list(LEVELS) if screen else ["base",selected]
     require_equal(cfg,dict(start=1006000 if screen else 2006000,n=64,profiles=profiles,fixed=True,middle=True),"locked grid")
     dest.mkdir(parents=True,exist_ok=False)
     with ProcessPoolExecutor(max_workers=3) as pool:
-        runs=list(pool.map(verify_batch,[(src,dest,s,cfg,save) for s in SEEDS]))
+        runs=list(pool.map(verify_batch,[(src,dest,s,cfg,save or fresh) for s in SEEDS]))
     units=[r for a in runs for r in a[0]];mid=[r for a in runs for r in a[3]];timing=[r for a in runs for r in a[1]]
     need(len(units)==len(profiles)*64*4*19 and len(mid)==len(profiles)*30,"study sizes")
     for a in runs:
@@ -184,7 +184,7 @@ def evaluate_cohort(root,dest,name,save,selected=None):
     for r in choices:print(*(r[k] for k in ("profile","rate","min_cover","passes","eligible","failures")))
     print("locked selection",winner)
     if save:archive_bench(src,E/"C"/name,dest)
-    else:
+    elif not fresh:
         for f in dest.rglob("*"):
             if f.is_file():require_equal(normhash(f),normhash(src/"derived"/f.relative_to(dest)),f.name)
     return winner
@@ -199,6 +199,14 @@ def reconstruct(dst):
 if __name__=="__main__":
     src=Path(sys.argv[1])
     if len(sys.argv)==2:reconstruct(src)
+    elif sys.argv[2]=="--fresh":
+        name=sys.argv[3]
+        need(name in ("screen","confirmation"),"cohort name")
+        if name=="screen":
+            verify_compatibility(src/"compat")
+            sel=None
+        else:sel=load(src/"screen/derived/selection.json")["selected"]
+        evaluate_cohort(src,src/name/"derived",name,False,sel,True)
     else:
         name=sys.argv[2]
         if name=="screen":

@@ -6,6 +6,9 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"experiment"))
+# The historical pilot has a module called online.py as well. Prefer this study
+# even when a test harness imports common before the other experiment modules.
+sys.path.insert(0,str(ROOT/"study"))
 from evaluate import OPP, POSTURES, launch, need, np, read, sha, write
 from activation import Scene, invalid, PADS
 SEEDS=(17,43,97)
@@ -98,4 +101,10 @@ def player_meta(folder,job,seed,start,n):
     require_equal((m["job"],m["seed"],m["start"],m["n"],m["actor"]),
         ("study-"+job,seed,start,n,sha(ROOT/f"results/ppo{seed}/policy.bin")),folder)
     need(len(m["parity"])==1 and m["unity"]=="6000.6.4f1","version/actor fidelity")
+    fields=(folder/"complete.txt").read_text(encoding="utf-8-sig").strip().split(",")
+    require_equal(fields[:4],[m["job"],str(start),str(n),str(seed)],"Unity completion")
+    need(len(fields)==6 and fields[-1]==m["unity"] and 0<=float(fields[4])==m["player_seconds"]<=m["wall_seconds"]+.001,"player timing")
+    need(1000000<=start<start+n<=1100000 or 2000000<=start<start+n<=2100000,"outside pilot splits")
+    line=m["parity"][0]
+    need(line.startswith(f"ACTOR_PARITY seed={seed} n=256 max_logit_delta=") and 0<=float(line.split("=")[-1])<.0001,"policy check")
     return m

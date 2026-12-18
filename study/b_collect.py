@@ -4,6 +4,8 @@ from hardware import bridge,query
 from selector import states as pilot_states, q1
 import time,urllib.request
 BRIDGE=ROOT/".tools/bridge-study.exe"
+if not BRIDGE.is_file() and (ROOT/"build/bridge/bridge-study.exe").is_file():
+    BRIDGE=ROOT/"build/bridge/bridge-study.exe"
 CODES={"v7h":list("围进侧守退"),"v7a":list("ABCDE"),"v7n":list("12345"),"v7e":POSTURES}
 SCREEN=("v3","v6d","v7h","v7a","v7n","v7e")
 CODES.update(v8c=CODES["v7h"],v8a=CODES["v7a"],v8d=CODES["v7h"])
@@ -43,6 +45,8 @@ def issue(out,v,qs):
 
 def config(folder,begin):
     folder.mkdir(parents=True,exist_ok=False)
+    if not (ROOT/"build/Arena.exe").is_file():
+        launch(folder/"states","calibrate",begin,16,ROOT/"results/ppo17/policy.bin",binary=BIN)
     ids,data=pilot_states(folder/"states",begin)
     info=dict(first=begin,indices=ids,no_cover=inputs(data)[1],
          weights="Qwen/Qwen2.5-7B-Instruct-AWQ",revision="b25037543e9394b818fdfca67ab2a00ecc7dd641",
