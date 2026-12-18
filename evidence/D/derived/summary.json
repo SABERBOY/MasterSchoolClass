@@ -1,0 +1,13 @@
+{
+  "assembly": "248e41dd20efbebbf1ba76db396b5d5924212ef01148c6874af1d851a5184e94",
+  "all_games": 3360,
+  "live": 2160,
+  "scripts": 864,
+  "native": 336,
+  "actual_requests": 11773,
+  "scored_items": 58865,
+  "separate_warmup_items": 180,
+  "tokens": 9396923,
+  "episode_replays": 3360,
+  "switch_matches": 1056
+}

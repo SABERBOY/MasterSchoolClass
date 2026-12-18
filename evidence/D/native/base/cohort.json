@@ -1,0 +1,9 @@
+{
+  "start": 1003000,
+  "n": 2,
+  "profiles": [
+    "base"
+  ],
+  "fixed": false,
+  "middle": false
+}

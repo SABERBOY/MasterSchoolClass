@@ -87,7 +87,7 @@ function timeline(item,at=0,id=1,advanced=false){
  $("seek").oninput=refresh;$("prev").onclick=()=>seek(+$("seek").value-1);$("next").onclick=()=>seek(+$("seek").value+1);
  if(advanced){
   $("calllist").innerHTML=table(["请求","姿态","提出","到达","接收","首次结果","激活","E2","撤回"],calls.map(c=>[`<button data-id="${c.id}">#${c.id} ↗</button>`,post[c.tag],tm(c.snap),tm(c.receive),reason[c.admission]||c.admission,reason[c.resolution]||c.resolution,tm(c.activation),c.activation<0?"—":(data[c.activation/5][11]?"失效":"有效"),tm(c.withdrawn)]));
-  $("calllist").querySelectorAll("button").forEach(b=>b.onclick=()=>{chosen=+b.dataset.id;seek(calls[chosen-1].snap/5)})
+  $("calllist").querySelectorAll("button").forEach(b=>b.onclick=()=>{chosen=+b.dataset.id;seek(calls[chosen-1].snap/5);$("timeline").scrollIntoView({block:"start"})})
  }
  seek(at)
 }
@@ -103,7 +103,8 @@ function aPage(){
  +timepanes
  +box(`<div class="bar"><h3>让脚本只在有保护区时提出固守</h3>${select("stress","资源条件",[["base","六区各 16 格"],["p4","六区各 4 格"],["thin","两区各 1 格"]],"p4")}</div>
  <p>每行各 2,304 局。提议时均满足前提，E2 只计首次执行。持续失效按有资格继续调用的决策步统计。</p><div id="auditA"></div>`)
- +txt("E1 追踪原对象、原保护区和未投影的原路径。E2 追踪当前姿态对存活成员和有效保护区的最低要求。可执行性不能说明决策收益，且此处的无障碍场地允许重新选点。");
+ +txt("E1 追踪原对象、原保护区和未投影的原路径。E2 追踪当前姿态对存活成员和有效保护区的最低要求。可执行性不能说明决策收益，且此处的无障碍场地允许重新选点。")
+ +box('<h3>真实模型会遇到同样的问题吗？</h3><p>试着核对一局 5 对 5 的真实请求。12 秒时模型看到最后一个有效保护区，半秒后这个区已经耗尽。</p><div class="line"><a href="#stale">看无门控如何执行</a><a href="#stopped">看持续复查如何拦截</a><a href="#withdraw">另看激活后的撤回</a></div>');
  let which="last",arm="Receipt",scene=1004305;
  function render(){
   const old=which==="old",name=old?"base":which==="last"?"sameLast":"sameSpare";
@@ -221,7 +222,8 @@ function cPage(){
 }
 
 function render(){
- const stage=["A","B","C","D","E","F","G","H"].includes(location.hash.slice(1))?location.hash.slice(1):"A";
+ const part=location.hash.slice(1);
+ const stage=["stale","stopped","withdraw"].includes(part)?"D":["A","B","C","D","E","F","G","H"].includes(part)?part:"A";
  current++;
  document.querySelectorAll("nav a").forEach(a=>{
   if(a.hash==="#"+stage)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")
@@ -274,10 +276,13 @@ function dPage(){
  <div id="dtable"></div><p class="muted">表中失效为实际首次执行时 E2。没有执行时显示横线。覆盖率以有成员调用 PPO 的决策为分母，回退占比以全部决策为分母。点击组名可查看分解和逐局回放。</p>
  <div id="dpaired"></div>`)
  +box(`<div class="bar"><h3>从提出到执行</h3>${select("darm","控制器",which,"Watch")}</div><div class="stack" id="dmetrics"></div>`)
- +box(`<div class="bar"><h3>按原始记录逐步回放</h3><span id="nowcall" class="muted"></span></div><div id="pick" class="line"></div><div id="calllist"></div><p class="muted">点击请求跳至提出时刻。每条有三处可跳转时间。首次机会指通过接收后，首次有成员可以进入 PPO 的时刻。</p>`)
+ +box(`<div class="bar"><h3 id="liveexample">按原始记录逐步回放</h3><span id="nowcall" class="muted"></span></div>
+ <div class="line"><button id="stale">真实失效 #4</button><button id="stopped">同一时刻拦截 #4</button><button id="withdraw">激活后撤回 #2</button></div>
+ <div id="caseD"></div><div id="pick" class="line"></div>`)
  +timepanes
+ +box('<h3>整局请求记录</h3><p class="muted">点击请求跳至提出时刻。首次机会指通过接收后，首次有成员可以进入 PPO 的时刻。未执行时 E2 留空。</p><div id="calllist"></div>')
  +txt("这里的模拟交付延迟由预设 tick 决定。推理时间是本机实测，AI 区段只计主线程决策，不含区段之间的等待。两场景或八场景的观察未覆盖封存测试。",true);
- let subset,sel,lag,profile,op,arm,inc,items,selectedGame,serial=0;
+ let subset,sel,lag,profile,op,arm,inc,items,selectedGame,jump,serial=0;
  const match=r=>r.profile===profile&&r.lag===lag&&(op==="all"||r.opponent===op);
  const ord=r=>which.findIndex(([a])=>a===modelKey(r));
  function summary(){
@@ -314,16 +319,34 @@ function dPage(){
  }
  async function one(j){
   $("episode").value=j;$("prevD").disabled=j<=0;$("nextD").disabled=j===items.length-1;
-  const key=++serial,gen=current;
+  const key=++serial,gen=current,probe=jump;jump=null;
+  $("caseD").innerHTML=probe?txt(probe.info,probe.mode==="stale"):"";
   selectedGame=items[j];const [ep,block]=selectedGame;
   $("nowcall").textContent="读取本地轨迹…";$("calllist").replaceChildren();$("ticket").replaceChildren();$("timeline").replaceChildren();
   try{
    const data=await archiveTrace(block);
-   if(key===serial&&gen===current)timeline(data[ep],0,1,true)
+   if(key===serial&&gen===current){
+    const u=data[ep];
+    if(probe){
+     const c=u.calls[probe.id-1],f=u.frames[probe.at];
+     if(c.tag!=="Hold"||(probe.id===4?f[4]!=="57f27f129a331b01"||c.admission!==(probe.mode==="stale"?"accepted":"cover"):c.withdrawn!==115))throw Error("反例前史不一致")
+    }
+    timeline(u,probe?.at||0,probe?.id||1,true);
+    if(probe)$("liveexample").scrollIntoView({block:"start"})
+   }
   }catch(e){if(key===serial&&gen===current)$("nowcall").textContent=e.message}
  }
  for(const id of ["dmap","dlag","dopp","darm"])$(id).onchange=summary;
- summary()
+ function example(mode){
+  const revoke=mode==="withdraw";
+  $("dmap").value="p4";$("dopp").value=revoke?"Counter":"Evasive";$("dlag").value=revoke?"30":"5";$("darm").value=mode==="stale"?"A3":"Watch";
+  selectedGame=D.catalog.find(r=>r[2]==="p4"&&r[4]===$("dopp").value&&r[5]===(revoke?43:17)&&r[6]===1003001);
+  jump={mode,at:revoke?23:25,id:revoke?2:4,info:revoke?"这是另一个对局。请求 #2 在 6 秒进入 PPO，当时仍有保护区。11.5 秒条件消失，持续复查撤回并回退。":"12.5 秒，两组前史相同，最后一个保护区刚好耗尽。"+(mode==="stale"?"无门控仍执行固守，五人动作 60502。":"因缺少有效区拦截，改为规则侧移，五人动作 22222。")+"两组均获胜。按钮可切换同一时刻。"};
+  summary()
+ }
+ const presets=["stale","stopped","withdraw"];
+ for(const id of presets)$(id).onclick=()=>example(id);
+ if(presets.includes(location.hash.slice(1)))example(location.hash.slice(1));else summary()
 }
 
 const delays=[[5,"0.5 秒"],[15,"1.5 秒"],[30,"3.0 秒"]];

@@ -63,6 +63,14 @@ async function run(){
     await page.selectOption("#dopp","Counter");await page.selectOption("#dmap","p4");
     await page.selectOption("#darm","Rule");await page.waitForFunction(()=>document.querySelector("#ticket").innerText.includes("_Rule_Watch_30"));
     await page.click("#calllist button");await page.click("#next");
+    await page.click("#stale");
+    await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("60502 / 00000"));
+    assert.match(await text("#ticket"),/条件已经消失/);await screen("witness");
+    await page.click("#stopped");
+    await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("22222 / 00000"));
+    assert.match(await text("#ticket"),/拒绝接收/);
+    await page.click("#withdraw");
+    await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("已撤回"));
     if(w===1390){
      assert.equal(await page.evaluate(async()=>await verifyReader()),await page.evaluate(()=>window.LAB.H?5904:3024));
      if(src.endsWith(".html"))assert.equal(await page.evaluate(async()=>{

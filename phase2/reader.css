@@ -79,6 +79,8 @@ main,.stack,.timeline,.field,.graph{grid-template-columns:minmax(0,1fr)}
 footer a{display:inline-block}
 .plotTips{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:13px;color:var(--muted)}
 .plotTips b{padding-right:6px}
+#liveexample,#timeline{scroll-margin-top:72px}
+#caseD:empty{display:none}
 @media(max-width:964px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));position:static}.tabs a{padding:8px 1px;gap:6px}}
 @media(max-width:680px){.tabs a{flex-direction:row;font-size:13px;gap:4px}.tabs b{width:18px}}
 @media(max-width:365px){.tabs a{font-size:12px;gap:3px}.tabs b{width:16px}}

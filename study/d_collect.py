@@ -19,7 +19,7 @@ def schedule():
 def run(root):
     need(load(E/"C/confirmation/derived/selection.json")["selected"]=="p16d90","locked profile")
     need(load(E/"Loop/derived/summary.json")["passed"],"closed-loop qualification")
-    require_equal(sha(BRIDGE),load(E/"B9/val/plan.json")["bridge"],"locked bridge")
+    check_bridge(sha(BRIDGE))
     batches=schedule()
     if not root.exists():
         root.mkdir(parents=True)
