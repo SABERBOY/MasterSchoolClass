@@ -137,5 +137,8 @@ class Evidence(unittest.TestCase):
         self.assertEqual((q["hp_swing"],q["blue_hp"],q["red_hp"]),(9,140,88))
         self.assertEqual(round(float(x.blue[1]-x.red[1]-x.blue[0]+x.red[0])),8)
         self.assertEqual(q["distance"],float(np.float32(8.2)))
+        x.gap=np.array([6.68,6.70],np.float32)
+        zero=at("test",1,[{"pre":0}]*4+[{"pre":1}],"Flank",x,20)
+        self.assertEqual(f'{zero["closing"]:+.1f}',"+0.0")
 
 if __name__=="__main__":unittest.main(verbosity=2)

@@ -10,7 +10,8 @@ def at(ep,id,steps,z,state,tick):
     i=int(steps[tick//5]["pre"])
     past=int(steps[max(0,tick//5-4)]["pre"])
     # View.CommonPrecision writes the tenths back to a System.Single before JSON serialization.
-    def rounded(v):return float(np.float32(one(float(v))))
+    # Unity's JsonUtility sends positive zero even when a small negative trend rounds to zero.
+    def rounded(v):return float(np.float32(one(float(v)))) or 0.0
     return dict(episode=ep,request_id=id,snapshot_tick=tick,blue_hp=math.ceil(float(state.blue[i])),red_hp=math.ceil(float(state.red[i])),
         blue_alive=int(state.nb[i]),red_alive=int(state.nr[i]),distance=rounded(state.gap[i]),pad_distance=rounded(state.pad_d[i]),history=True,
         active=z,hp_swing=round(float(np.float32(state.hpnet[i]-state.hpnet[past]))),closing=rounded(state.gap[past]-state.gap[i]))

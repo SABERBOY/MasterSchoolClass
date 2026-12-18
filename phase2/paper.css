@@ -1,0 +1,72 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#132f3a;--body:#213f49;--accent:#006d63;--note:#46606a;--gray:#dbe4e2;--pale:#e6f3ee;--warn:#93400d;--amber:#fff2e4}
+html,body{margin:0;background:#e4e9e7;color:var(--ink);font:10.7pt/1.74 "Segoe UI","Microsoft YaHei","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;text-rendering:geometricPrecision;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+article{width:210mm;height:296.8mm;page-break-after:always;break-after:page;position:relative;background:white;padding:13.5mm 15.8mm 0;margin:8mm auto;box-shadow:0 2mm 9mm #244a5016}
+article:last-child{page-break-after:auto;break-after:auto}
+@media print{body{background:white}article{margin:0;box-shadow:none}}
+header,footer,.row,.tagline,.axis,.flexrow{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:3.1mm;border-bottom:.3mm solid var(--gray);color:var(--accent);font-weight:600;letter-spacing:.35pt;font-size:9.5pt}
+header i{width:5mm;height:2.9mm;background:var(--accent);display:inline-block;margin-right:2.1mm;border-radius:.6mm}
+header em{font-style:normal;font-weight:400;color:var(--note);letter-spacing:.15pt}
+footer{position:absolute;left:15.8mm;right:15.8mm;bottom:10.2mm;padding-top:2.6mm;border-top:.26mm solid #c9d7d5;gap:3mm;font-size:8.4pt;line-height:1.5;color:var(--note)}
+footer b{color:var(--accent);white-space:nowrap;font-size:9.5pt;letter-spacing:.3pt}
+main{padding-top:5.5mm;display:grid;grid-template-columns:minmax(0,1fr);gap:3.65mm}
+h1,h2,h3,h4,p,ol,ul,figure{margin:0}
+h1{font-size:22.2pt;letter-spacing:-.25pt;line-height:1.38}h2{font-size:13pt;line-height:1.5;margin-top:.65mm;color:var(--accent)}
+h3{font-size:11.5pt;line-height:1.45}
+p{color:var(--body);text-align:justify;text-justify:inter-ideograph}
+b,strong{font-weight:650}strong{color:var(--accent)}
+p+p{margin-top:2.5mm}
+.lead{font-size:11.4pt;color:#3a5561;line-height:1.72;margin-top:2.7mm}
+.small,figcaption{color:var(--note);font-size:9.3pt;line-height:1.68}
+figcaption{margin-top:1.7mm}
+.note{padding:3.05mm 4.1mm;border-left:.95mm solid var(--accent);background:var(--pale);color:#124d44;font-size:10.4pt;line-height:1.7}
+.note.warn{background:var(--amber);color:#783a13;border-left-color:#bd6727}
+.steps,.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8mm}
+.steps>div{padding:3mm 3.6mm;border:.32mm solid var(--gray);background:#f7f9f7;border-radius:1.4mm}
+.steps b{font-size:13.5pt;color:var(--accent);display:block;line-height:1.45;margin-bottom:1mm}
+.steps span{font-size:9.65pt;line-height:1.65;display:block}
+.steps .warn b,.orange{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:9.8pt;line-height:1.55;white-space:nowrap}
+th,td{text-align:right;padding:1.67mm 2.0mm;border-bottom:.25mm solid #dce6e4;font-weight:400}
+th{background:#e8efee;color:#294954;font-size:9.35pt;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tr.em td{background:#e7f5ef;color:#02594e;font-weight:600}
+tr.bad td{background:#fff2e4;color:#8f4516}
+.narrow td,.narrow th{font-size:9pt;padding:1.35mm 1.75mm}
+.left td,.left th{text-align:left;white-space:normal}
+.left td:first-child,.left th:first-child{white-space:nowrap}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles>div{border-top:.7mm solid var(--accent);border-bottom:.22mm solid var(--gray);padding:2.3mm 1.5mm 2.6mm}
+.tiles span,.tiles small{font-size:9pt;color:var(--note);display:block}
+.tiles b{font-size:17pt;line-height:1.5;color:var(--ink);letter-spacing:-.15pt;display:block}
+.tiles .warn{border-top-color:#bc6327}.tiles .warn b{color:var(--warn)}
+.outline{border-top:.3mm solid #b8cdca}
+.entry{padding:4.1mm 0;display:grid;grid-template-columns:9mm 43mm 1fr;gap:3mm;border-bottom:.3mm solid var(--gray);align-items:start}
+.entry>b{font-size:12pt;line-height:1.8;color:var(--accent)}
+.entry h3{font-size:11.25pt;margin:.3mm 0 1.3mm;line-height:1.5}
+.entry small{color:var(--note);font-size:9.3pt}
+.entry p{font-size:10.45pt}
+.cover main{gap:5.1mm;padding-top:8mm}
+.cover h1{font-size:28pt;letter-spacing:-.5pt;line-height:1.35}
+.cover .kicker{font-size:10pt;font-weight:600;color:var(--accent);letter-spacing:1.1pt;margin-bottom:3mm}
+.cover .strip{background:#143b46;color:#f2fffb;border-radius:1.4mm;padding:5.5mm 6mm}
+.cover .strip b{color:#a4e9d4;display:block;margin-bottom:1.3mm;font-size:11pt}
+.cover .strip p{color:white;font-size:11.25pt}
+.number{font-size:15pt;font-weight:700;letter-spacing:-.25pt;color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:5mm;font-size:9.25pt;line-height:1.35;color:var(--note);padding-bottom:2.3mm}
+.legend i{display:inline-block;width:2.6mm;height:2.6mm;margin-right:1.3mm}
+.dist{display:grid;align-items:center;grid-template-columns:28mm minmax(0,1fr) 21mm;gap:3mm;font-size:9.75pt;line-height:1.35;margin:2.3mm 0}
+.dist b{text-align:right}.rail{height:4.4mm;background:#eef3f1;display:flex;overflow:hidden;border-radius:.7mm}.rail i{display:block;height:100%}
+.matrix{display:grid;grid-template-columns:24mm repeat(3,1fr);align-items:stretch;gap:1.9mm;text-align:center}
+.matrix .axis{background:none;font-size:9.4pt;justify-content:center;color:var(--note)}
+.matrix div{background:#eef2ef;padding:1.6mm;border-radius:1mm}
+.matrix .warm{background:var(--amber);color:#844519}
+.matrix .ok{background:#e1f3eb;color:#006253}.matrix .sel{box-shadow:0 0 0 .55mm var(--accent) inset}
+.matrix b{display:block;line-height:1.45;font-size:13.8pt}.matrix small{display:block;font-size:8.85pt}
+.mono,code,pre{font:9pt/1.62 Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere}
+pre{margin:0;background:#eff4f2;padding:3.2mm 3.75mm;white-space:pre-wrap;color:#183f4a}
+.tight main{gap:2.9mm}.airy main{gap:4.8mm}.wide main{gap:5.65mm}.compact table td,.compact table th{padding-top:1.35mm;padding-bottom:1.35mm}
+.work{display:grid;grid-template-columns:8mm auto;align-items:start;gap:2mm 3.4mm}
+.work i{font-size:10pt;font-style:normal;background:#e1f2ea;color:var(--accent);font-weight:650;text-align:center;line-height:6.2mm;border-radius:1.1mm}
