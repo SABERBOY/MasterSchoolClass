@@ -1,0 +1,4 @@
+stage,profile,method,arm,n,valid_n,already,first_step,short_routes,hit,hit_valid,truncated_no_hit,full_no_hit,cut_terminal,cut_withdrawn,cut_reassigned,outside,hit_outside,hit_inside,full_no_hit_valid,truncated_no_hit_valid,hit_with_route,hit_without_route,old_lost,retarget,hit_retarget
+Loop,base,v3,Watch,20,20,16,16,20,20,1.0,0,0,0,0,0,4,4,16,0,0,20,0,10,10,10
+Loop,base,v9e,Watch,251,251,148,190,243,240,0.9561752988047809,9,2,4,0,5,103,92,148,2,9,240,0,55,55,46
+Loop,base,Rule,Watch,214,214,125,164,208,203,0.9485981308411215,10,1,5,0,5,89,78,125,1,10,203,0,64,64,55

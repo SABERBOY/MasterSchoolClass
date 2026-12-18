@@ -49,8 +49,7 @@ def replay_batch(src,dest):
 
 def batch_b(out):
     need(load(E/"B9/val-results/decision.json")["passed"],"v9e gate")
-    locked=load(E/"B9/val/plan.json")["bridge"]
-    require_equal(sha(BRIDGE),locked,"model bridge changed")
+    check_bridge(sha(BRIDGE))
     for j,s in enumerate(SEEDS):
         for kind in (["v3","v9e"] if j%2==0 else ["v9e","v3"])+["script"]:
             print("begin",kind,s,flush=True)

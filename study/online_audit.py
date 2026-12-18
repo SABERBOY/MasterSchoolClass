@@ -55,7 +55,7 @@ def game_read(folder,deep=True):
     need(plan["wire"]=="shared" and plan["clock"]=="controlled" and plan["theta"]==.266,"controlled only")
     if kind!="script":
         need(kind in ("v3","v9e") and plan["backend"]=="vllm" and plan["model_revision"]==load(E/"B9/val/plan.json")["revision"],"backend")
-        need(plan["bridge"]==load(E/"B9/val/plan.json")["bridge"],"bridge changed")
+        check_bridge(plan["bridge"])
     wire=Wire(folder,kind)
     games,f,s,reasons=verify(src,seed,plan["start"],plan["n"],**{k:plan[k] for k in ["profiles","selectors","arms","lags"]},shared=True,model=wire.check)
     for z in [src,rep]:player_meta(z,"run",seed,plan["start"],plan["n"])

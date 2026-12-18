@@ -27,7 +27,7 @@ def crossed_schedule():
 def collect_cross(out):
     need(load(E/"C/confirmation/derived/selection.json")["selected"]==MAPS[1],"locked profile")
     need(load(E/"D/derived/summary.json")["all_games"]==3360,"D incomplete")
-    require_equal(sha(BRIDGE),load(E/"B9/val/plan.json")["bridge"],"model bridge changed")
+    check_bridge(sha(BRIDGE))
     blocks=crossed_schedule()
     if not out.exists():
         out.mkdir(parents=True)

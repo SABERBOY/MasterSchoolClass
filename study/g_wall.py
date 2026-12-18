@@ -39,7 +39,7 @@ def response_file(src,dest):
 
 def collect(out):
     require_equal(load(E/"F/derived/summary.json")["all_games"],18688,"F not complete")
-    require_equal(sha(BRIDGE),load(E/"B9/val/plan.json")["bridge"],"bridge")
+    check_bridge(sha(BRIDGE))
     specs=timetable()
     if not out.exists():
         out.mkdir(parents=True)
@@ -175,8 +175,9 @@ def wall_audit(src,out,deep=False,save=False):
         p=load(folder/"plan.json")
         require_equal((p["clock"],p["wire"],p["arms"],p["theta"],p["lags"],p["seed"],p["kind"],p["profiles"],p["selectors"],p["start"],p["n"]),
            ("wall","shared",["Watch"],.266,[-1],seed,kind,["p16d90"],["Model"],START,1),"wall config")
-        require_equal((p["backend"],p["model_revision"],p["offload"],p["bridge"]),
-            ("vllm",load(E/"B9/val/plan.json")["revision"],0,load(E/"B9/val/plan.json")["bridge"]),"engine")
+        check_bridge(p["bridge"])
+        require_equal((p["backend"],p["model_revision"],p["offload"]),
+            ("vllm",load(E/"B9/val/plan.json")["revision"],0),"engine")
         seq_times.extend([p["utc_start"],load(folder/"done.json")["utc_end"]])
         wire=Wire(folder,kind)
         gs=verify(folder/"original",seed,START,1,profiles=p["profiles"],selectors=p["selectors"],arms=p["arms"],lags=[-1],

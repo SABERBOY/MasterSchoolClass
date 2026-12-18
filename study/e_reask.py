@@ -68,7 +68,7 @@ def design(base):
     return units,handoffs,specs,querylist
 
 def collect(out):
-    require_equal(sha(BRIDGE),load(E/"B9/val/plan.json")["bridge"],"selector change")
+    check_bridge(sha(BRIDGE))
     u,h,branches,qs=design(E/"D")
     if not out.exists():
         out.mkdir(parents=True)
@@ -148,6 +148,7 @@ def reconstruct(src,out,save=False,deep=False):
     out.mkdir(parents=True,exist_ok=False)
     ranktrace(src/"warm","v9e",[query(0),query(1)])
     results=[];assembly=load(E/"D/derived/summary.json")["assembly"]
+    if deep and not save:assembly=load(src/"seed17/original/runtime.json")["assembly"]
     for s in SEEDS:
         folder=src/f"seed{s}"
         check_specs(folder,[v for v in branches if v["seed"]==s])
@@ -160,7 +161,7 @@ def reconstruct(src,out,save=False,deep=False):
             require_equal(checks,{"branches":normhash(folder/"original/branches.csv")},"E repeat")
         write(out/f"seed{s}.json",checks)
         ask=[q for q,x in zip(qs,h) if x["seed"]==s]
-        need(load(folder/"reask/protocol.json")["bridge"]==load(E/"B9/val/plan.json")["bridge"],"model bridge")
+        check_bridge(load(folder/"reask/protocol.json")["bridge"])
         observations=ranktrace(folder/"reask","v9e",ask)
         need(len(lookup)==len(observations)==len(ask),"E labels")
         results+=evaluate([x for x in h if x["seed"]==s],observations,lookup)

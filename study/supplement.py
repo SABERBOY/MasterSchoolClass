@@ -95,14 +95,14 @@ def analyses(stages):
 
 def census():
     records_out=[]
-    for stage in ("B","B8","B9","Loop","D","E","F","G"):
+    for stage in ("B","B8","B9","Loop","D","E","F","G","H"):
         for f in sorted((E/stage).rglob("rpc.jsonl*"),key=lambda f:f.as_posix()):
             folder=f.parent
             if (folder/"plan.json").exists():
                 kind=load(folder/"plan.json")["kind"]
             else:kind=load(folder/"protocol.json")["version"]
             requests=lines(folder/"rpc.jsonl")
-            first=len(requests) if f.parent.name=="warm" else 2 if stage in ("Loop","D","F","G") else 0
+            first=len(requests) if f.parent.name=="warm" else 2 if stage in ("Loop","D","F","G","H") else 0
             def stats(cases):
                 tokens=sum(t["reply"]["prompt_tokens"]+t["reply"]["completion_tokens"] for t in cases)
                 inv=sum(len(t["reply"].get("probes",[])) or 1 for t in cases)
@@ -114,9 +114,9 @@ def census():
     keys=("requests","inferences","tokens","warm_requests","warm_inferences","warm_tokens")
     def summary(rs):return dict(files=len(rs),**{k:sum(r[k] for r in rs) for k in keys})
     totals=bins(records_out,["stage"],summary)
-    need(len(totals)==8,"incomplete accounting")
+    need(len(totals)==9,"incomplete accounting")
     for r in totals:
-        if r["stage"] in ("D","F"):
+        if r["stage"] in ("D","F","H"):
             s=load(E/r["stage"]/"derived/summary.json")
             require_equal((r["requests"],r["inferences"],r["tokens"]),(s["actual_requests"],s["scored_items"],s["tokens"]),"bill")
         if r["stage"]=="E":
@@ -129,9 +129,9 @@ def census():
 
 def run(out,save=False):
     out.mkdir(parents=True,exist_ok=False)
-    tables={**analyses(["Loop","D","F"]),**census()}
+    tables={**analyses(["Loop","D","F","H"]),**census()}
     for name,rows in tables.items():table(out/(name+".csv"),rows)
-    for name in ("D","F","Loop"):
+    for name in ("D","F","Loop","H"):
         actual=sum(v["tokens"] for v in tables["cost"] if v["stage"]==name)
         expected=next(s["tokens"] for s in tables["rpc_stages"] if s["stage"]==name)
         require_equal(actual,expected,"token total")

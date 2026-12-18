@@ -125,6 +125,7 @@ def audit_cross(src,dest,deep=False,save=False):
     require_equal(cfg,dict(start=START,n=N,profiles=MAPS,fixed=True,middle=False),"F native")
     dest.mkdir(parents=True,exist_ok=False)
     native=[];timers=[];assembly=load(E/"D/derived/summary.json")["assembly"]
+    if deep and not save:assembly=load(src/"native/run/seed17/runtime.json")["assembly"]
     for s in SEEDS:
         rows,clock,_,_,_=verify_batch((src/"native",dest/"native",s,cfg,deep))
         require_equal(assembly,load(src/f"native/run/seed{s}/runtime.json")["assembly"],"native")

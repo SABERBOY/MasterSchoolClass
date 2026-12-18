@@ -6,6 +6,13 @@ import time,urllib.request
 BRIDGE=ROOT/".tools/bridge-study.exe"
 if not BRIDGE.is_file() and (ROOT/"build/bridge/bridge-study.exe").is_file():
     BRIDGE=ROOT/"build/bridge/bridge-study.exe"
+REBUILT="1186d3c65101ae54b63d091c78567c40381a7b71ccac3badc4cc8c1b5263b4d1"
+if os.environ.get("LAB_REBUILT_BRIDGE"):
+    BRIDGE=Path(os.environ["LAB_REBUILT_BRIDGE"]).resolve()
+    require_equal(sha(BRIDGE),REBUILT,"reproducible bridge")
+def check_bridge(digest):
+    locked=load(E/"B9/val/plan.json")["bridge"]
+    need(digest==locked or (os.environ.get("LAB_REBUILT_BRIDGE") and digest==REBUILT),"unknown model bridge")
 CODES={"v7h":list("围进侧守退"),"v7a":list("ABCDE"),"v7n":list("12345"),"v7e":POSTURES}
 SCREEN=("v3","v6d","v7h","v7a","v7n","v7e")
 CODES.update(v8c=CODES["v7h"],v8a=CODES["v7a"],v8d=CODES["v7h"])

@@ -8,6 +8,7 @@ from d_collect import schedule
 from f_collect import crossed_schedule
 from a_check import cases
 from e_reask import at
+from supplement import endpoint
 
 class Evidence(unittest.TestCase):
     @classmethod
@@ -120,10 +121,45 @@ class Evidence(unittest.TestCase):
         for seed in SEEDS:
             self.assertEqual(Counter(s["controls"][0] for s in fs if s["seed"]==seed),
                              Counter(Rule=2,Push=2,Flank=2,Hold=2))
+    def test_stress_independent_map(self):
+        from h_stress import sparse_schedule,GATES
+        frames=sparse_schedule()
+        ids=[(r["seed"],s) for r in frames for s in range(r["start"],r["start"]+r["n"])]
+        self.assertEqual(len(ids),48)
+        self.assertEqual(set(ids),set(itertools.product(SEEDS,range(1009100,1009116))))
+        self.assertTrue(all(set(r["arms"])==set(GATES) and r["profiles"]==["thin"] for r in frames))
+    def test_shadow_not_an_outcome(self):
+        from h_stress import diagnostic
+        a=dict(lag=15,ttl=0,receipt=0,drift=1,cooldown=0,use_timeout=0,drift_use=1,reason="drift",blocked=1,E2=0,origin=0,stale=0)
+        b=dict(a,drift=0,drift_use=0,reason="blocked_cover",E2=1,stale=1)
+        stats={s["check"]:s for s in diagnostic([a,b])}
+        self.assertEqual((stats["drift"]["invalid"],stats["blocked"]["invalid"],stats["first_blocked_cover"]["stale"]),(0,1,1))
+        self.assertIsNone(stats["ttl"]["invalid_share"])
+    def test_bridge_identity(self):
+        from b_collect import check_bridge
+        check_bridge(load(E/"B9/val/plan.json")["bridge"])
+        with self.assertRaisesRegex(ValueError,"unknown model bridge"):check_bridge("0"*64)
     def test_crlf_and_compression(self):
         f=self.scratch/"a.csv";g=self.scratch/"b.csv"
         f.write_bytes(b"\xef\xbb\xbfA,B\r\n1,3\r\n");compress(f,Path(str(g)+".gz"))
         self.assertEqual(normhash(g),hashlib.sha256(b"A,B\n1,3\n").hexdigest())
+    def test_no_switch_is_not_censored(self):
+        v,points=endpoint([dict(switches=0,response_event=None,response_time_s=None)],"response")
+        self.assertEqual((v["switches"],v["censored"],v["km_by_tau"],points),(0,0,None,[]))
+    def test_ties_and_early_termination(self):
+        values=[dict(switches=1,first_switch=20,ticks=20+remaining,recovery_event=event,recovery_time_s=t)
+                for t,event,remaining in [(2,1,30),(2,0,20),(3,1,40),(4,0,40)]]
+        r,pts=endpoint(values,"recovery")
+        self.assertEqual((r["events"],r["censored"],r["observed_by_tau"]),(2,2,2))
+        self.assertEqual([a["at_risk"] for a in pts],[4,2,1])
+        self.assertAlmostEqual(r["km_by_tau"],.625)
+        self.assertEqual((r["observed_fraction"],r["upper_if_unknown"]),(.5,.75))
+    def test_too_brief_followup(self):
+        r,_=endpoint([dict(switches=1,first_switch=20,ticks=25,recovery_event=0,recovery_time_s=.5)],"recovery")
+        self.assertEqual((r["km_median_s"],r["km_by_tau"],r["upper_if_unknown"]),(None,None,1))
+    def test_recovery_must_cover_two_seconds(self):
+        with self.assertRaisesRegex(ValueError,"impossible event"):
+            endpoint([dict(switches=1,first_switch=40,ticks=65,recovery_event=1,recovery_time_s=1.5)],"recovery")
     def test_rounding_witness(self):
         # Measured Unity 6000.6.4f1 example from s43 / 1003000 / Balanced / p4 / A3 / tick 120.
         class Scene:

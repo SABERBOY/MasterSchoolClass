@@ -1,0 +1,9 @@
+stage,profile,method,arm,at_start,valid,route,n,valid_n,already,first_step,short_routes,hit,hit_valid,truncated_no_hit,full_no_hit,cut_terminal,cut_withdrawn,cut_reassigned,outside,hit_outside,hit_inside,full_no_hit_valid,truncated_no_hit_valid,hit_with_route,hit_without_route,old_lost,retarget,hit_retarget
+Loop,base,v3,Watch,1,1,1,16,16,16,16,16,16,1.0,0,0,0,0,0,0,0,16,0,0,16,0,8,8,8
+Loop,base,v9e,Watch,0,1,1,95,95,0,42,95,92,0.968421052631579,3,0,3,0,0,95,92,0,0,3,92,0,32,32,31
+Loop,base,v9e,Watch,1,1,1,148,148,148,148,148,148,1.0,0,0,0,0,0,0,0,148,0,0,148,0,15,15,15
+Loop,base,v9e,Watch,0,1,0,8,8,0,0,0,0,0.0,6,2,1,0,5,8,0,0,2,6,0,0,8,8,0
+Loop,base,Rule,Watch,0,1,1,83,83,0,39,83,78,0.9397590361445783,5,0,5,0,0,83,78,0,0,5,78,0,36,36,33
+Loop,base,Rule,Watch,1,1,1,125,125,125,125,125,125,1.0,0,0,0,0,0,0,0,125,0,0,125,0,22,22,22
+Loop,base,Rule,Watch,0,1,0,6,6,0,0,0,0,0.0,5,1,0,0,5,6,0,0,1,5,0,0,6,6,0
+Loop,base,v3,Watch,0,1,1,4,4,0,0,4,4,1.0,0,0,0,0,0,4,4,0,0,0,4,0,2,2,2
