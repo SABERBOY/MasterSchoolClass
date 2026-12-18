@@ -104,6 +104,7 @@ def summaries(out,points,hosts,models,selected,train):
               '_opponent':'host label opponent','_seen':'host label seen','_first':'host label first',
               '_status':'host label admission','_first_seen':'host label first seen'})
     comparisons=[(selected,'v9e'),(selected,'State'),('State','v9e'),('Rule','v9e'),('Push','v9e')]
+    comparisons.extend((selected,k) for k in models if k not in (selected,'State'))
     stats=[]
     for (h,),v in sorted(grouped(d,['host']).items()):
         for k,ref in comparisons:

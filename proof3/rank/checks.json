@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "Score",
+    "observations": 64,
+    "duplicate_agreement": 64,
+    "input_changes": 42,
+    "max_difference": 0,
+    "input": 104658,
+    "output": 1280,
+    "invocations": 640,
+    "requests": 128,
+    "warm": {
+      "requests": 2,
+      "invocations": 10,
+      "input": 1627,
+      "output": 20
+    },
+    "detected": [
+      "value",
+      "winner",
+      "ranks",
+      "tokens",
+      "system",
+      "user",
+      "extra",
+      "source",
+      "route",
+      "probe_order",
+      "output"
+    ]
+  },
+  {
+    "kind": "State",
+    "observations": 64,
+    "duplicate_agreement": 64,
+    "input_changes": 9,
+    "max_difference": null,
+    "input": 0,
+    "output": 0,
+    "invocations": 0,
+    "requests": 128,
+    "warm": {
+      "requests": 2,
+      "invocations": 0,
+      "input": 0,
+      "output": 0
+    },
+    "detected": []
+  },
+  {
+    "kind": "Fusion",
+    "observations": 64,
+    "duplicate_agreement": 64,
+    "input_changes": 50,
+    "max_difference": 0,
+    "input": 104658,
+    "output": 1280,
+    "invocations": 640,
+    "requests": 128,
+    "warm": {
+      "requests": 2,
+      "invocations": 10,
+      "input": 1627,
+      "output": 20
+    },
+    "detected": [
+      "value",
+      "winner",
+      "ranks",
+      "tokens",
+      "system",
+      "user",
+      "extra",
+      "source",
+      "route",
+      "probe_order",
+      "output"
+    ]
+  }
+]

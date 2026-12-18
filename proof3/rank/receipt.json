@@ -1,0 +1,11 @@
+{
+  "inputs": 765,
+  "tests": "3a21097a964690276d6a1222f891b2db47d35ebc8bb2aa976d54b974b9bf0c88",
+  "binary": "002699f0e270ba6581442a0af37684a616a82b25e3a304ebd945765b73d47daa",
+  "version": "go1.27.5 windows/amd64",
+  "changes": {
+    "main.go": "cd5d8ecb5566c2a92507f07f7eeda1213be529181c04ece72b1b6e79c05e1406",
+    "ranker.go": "665ead530e9f15cda8e3bee0ce34ff96a445ec0a2220715ccce3c558d8582b54",
+    "ranker_test.go": "5f3f3a3112ba524a226905dbe8955a03c6af7176affbd12af9ccad050378e3df"
+  }
+}

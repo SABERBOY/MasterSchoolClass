@@ -1,0 +1,20 @@
+{
+  "fit_summary": "6020afa1213410f5f6296b3e3d2ec9ed1accbc1888032df806df9f0bcd197d1f",
+  "selected": {
+    "StateFree": {
+      "digest": "2e3fcbd959887183c1d507ea9afb8ed5b2f3e139f5a5aa0b5f60e58b3bd1f040",
+      "method": "ridge001",
+      "prior": 0.0
+    },
+    "StateLikeScore": {
+      "digest": "8e5ded0cbfdce8506eb69bede4aae399e05343949f89a75610bb4b925fc625a1",
+      "method": "ridge001",
+      "prior": 0.005
+    },
+    "StateLikeFusion": {
+      "digest": "6b8c6b943e0ae9237f8a3fc6f61e3a5c3ac57dffe849e5391e4c9a8611a1dec1",
+      "method": "ridge01",
+      "prior": 0.0
+    }
+  }
+}

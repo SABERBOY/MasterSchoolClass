@@ -1,0 +1,9 @@
+{
+  "kind": "State",
+  "backend": "local",
+  "model_revision": null,
+  "estimator": "78cee6198ff0d4ab5480d9dc70ffa0a4b0ad78542adea9f39c3c657ee360de0a",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1",
+  "bridge": "002699f0e270ba6581442a0af37684a616a82b25e3a304ebd945765b73d47daa"
+}
