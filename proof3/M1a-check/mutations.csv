@@ -1,0 +1,17 @@
+layer,field,rejected,message
+inference,route,1,RPC
+inference,tokens,1,prompt_tokens: 827 != 826
+inference,probe,1,score
+inference,observation,1,not independent
+inference,system,1,system: 'In a five-player arena game Blue wants to preserve HP and control the center. Judge how well the following one action fits the observed position. Push: move forward when teams are FAR APART or Blue has a BIG LEAD. Less useful in an even close contest or if Blue
+inference,temperature,1,scoring settings
+calls,activation,1,"first s17_1010001_0_thin_Cycle_Shield_15 145: (145, 'executed', 145, 135) != (145, 'executed', 145, 145)"
+calls,admission,1,"arrival s17_1010001_0_thin_Cycle_Shield_15 155 0.16977617787277569: (155, 'drift') != (155, 'cooldown')"
+calls,opportunity,1,"first s17_1010001_0_thin_Cycle_Shield_15 145: (135, 'executed', 145, 145) != (145, 'executed', 145, 145)"
+calls,withdrawn,1,withdraw ledger
+steps,source,1,"s17_1010001_0_thin_Cycle_Shield_15 145: ('Push', 'fallback', 7, '', 'target') != ('Push', 'proposal', 7, '', 'target')"
+steps,micro,1,agent arbitration s17_1010001_0_thin_Cycle_Shield_15
+steps,owner,1,"s17_1010001_0_thin_Cycle_Shield_15 145: ('Push', 'proposal', 6, '', 'target') != ('Push', 'proposal', 7, '', 'target')"
+steps,tag,1,"s17_1010001_0_thin_Cycle_Shield_15 145: ('Surround', 'proposal', 7, '', 'target') != ('Push', 'proposal', 7, '', 'target')"
+calls,snap,1,"request s17_1010001_0_thin_Cycle_Shield_15 140: (135, 8, 8, 4, '') != (140, 8, 8, 4, '')"
+games,result,1,end state
