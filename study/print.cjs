@@ -30,7 +30,7 @@ async function render(){
   for(const p of layout)console.log(p.page,p.title,p.gap,p.length,...p.over);
   assert.equal(errors.length,0);
   if(!process.argv.includes("--inspect")){
-    assert.equal(layout.length,20);
+    assert.equal(layout.length,25);
     for(const p of layout)assert(p.gap>12&&!p.over.length,"Overflow on page "+p.page)
   }
   await page.pdf({path:out,format:"A4",printBackground:true,preferCSSPageSize:true,outline:true,tagged:true,

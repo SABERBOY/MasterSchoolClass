@@ -331,6 +331,27 @@ def validation(out):
     value["catalog"]=index
     return value
 
+def precision_panel():
+    from l_precision import LEVELS
+    base="L/derived/"
+    panel={k:rows(base+k) for k in ("total","visible","total_pairs","visible_pairs","prefixes/total","prefixes/total_unique")}
+    text={}
+    for j in range(1,13):
+        for rec in lines(E/"L"/f"block{j:02d}/items.jsonl"):
+            if rec["warm"]:continue
+            key=(rec["case_id"],rec["mode"])
+            obs=rec["wire"]["messages"][-1]["content"]
+            require_equal(text.setdefault(key,obs),obs,"L displayed observation")
+    cases=[]
+    for (cid,),group in grouped(rows(base+"states"),["case_id"]).items():
+        r=group[0]
+        data={d["mode"]:[d["tag"],d["action"],d["score"],d["tokens"],text.pop((cid,d["mode"]))] for d in group}
+        require_equal(set(data),set(LEVELS),"L display coverage")
+        cases.append(dict(scene=r["scene"],seed=r["seed"],lag=r["lag"],opponent=r["opponent"],tick=r["tick"],episode=r["episode"],
+                       request=r["id"],common=(r["visible_id"]==cid),values=data))
+    need(len(cases)==432 and sum(int(r["common"]) for r in cases)==412 and not text,"L display cases")
+    return dict(states=cases,**panel)
+
 def boundary_example():
     late,=[q for q in rows("J/derived/events") if q["mode"]=="original" and q["receive"]>=0 and q["elapsed_sim_s"]>.5]
     example=[]
@@ -366,6 +387,7 @@ def build(out,pre=False):
             data["J"]={m:rows("J/derived/"+m) for m in ["groups","versions_by_seed","pairs"]}
             data["J"]["slip"]=boundary_example()
         if (E/"K/derived/summary.json").exists():data["K"]=validation(out)
+        if (E/"L/derived/summary.json").exists():data["L"]=precision_panel()
         if (E/"Synthesis").is_dir():
             data["followup"]=rows("Synthesis/followup")
             data["expenses"]=rows("Synthesis/cost")

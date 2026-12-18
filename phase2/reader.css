@@ -79,8 +79,16 @@ main,.stack,.timeline,.field,.graph{grid-template-columns:minmax(0,1fr)}
 footer a{display:inline-block}
 .plotTips{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:13px;color:var(--muted)}
 .plotTips b{padding-right:6px}
-#liveexample,#timeline,#ling{scroll-margin-top:72px}
+#liveexample,#timeline,#ling,#kexample,#digits,#fmarks{scroll-margin-top:72px}
 #caseD:empty{display:none}
 @media(max-width:964px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));position:static}.tabs a{padding:8px 1px;gap:6px}}
 @media(max-width:680px){.tabs a{flex-direction:row;font-size:13px;gap:4px}.tabs b{width:18px}}
 @media(max-width:365px){.tabs a{font-size:12px;gap:3px}.tabs b{width:16px}}
+
+.tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:1060px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr));position:static}.tabs a{padding:8px 1px;gap:6px}}
+@media(max-width:680px){.tabs a{gap:5px;font-size:14px}.tabs b{width:20px}}
+@media(max-width:365px){.tabs a{font-size:13px;gap:4px}.tabs b{width:17px}}
+#kView .line select{max-width:100%}
+#kView .line label{min-width:0}
+#kView .summary{margin-top:0}

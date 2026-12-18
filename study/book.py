@@ -61,17 +61,17 @@ def early():
     bands="".join(f'<div class="entry"><b>{k}</b><div><h3>{title}</h3><small>{pg}</small></div><p>{what}</p></div>' for k,title,pg,what in point)
     page("延迟下的指令、模型选择<br>与规则组胜率","第二阶段　·　研究摘要",
          "五人游戏队伍的异步大模型、行为树与条件 PPO 协同实验","开题报告 §4.2–4.4　·　开发与验证数据　·　2026 年 12 月 18 日",
-         '<div class="strip"><b>本轮的判断</b>'+p("按第一次实际调用微策略的时刻判定失效。把原对象丢失、姿态不可执行和结果较差分别记录。保留原图与旧模型，作为解释改动代价的对照。")+"</div>",
+         '<div class="strip"><b>本轮的判断</b>'+p("以第一名成员实际调用微策略为准。独立验证的稀缺图里，无门控 6,376 次首用中有 5 次失效，4 次发生在等待中。新图评分版赢 849 局，同调度规则赢 859 局，各 1,152 局。")+"</div>",
          '<div class="outline">'+bands+"</div>",
-         h("接下来怎样判断三项修改能否一起使用"),
-         p("第 10–15 页核对受控延迟、执行时重新询问、同场景交叉与真实时钟。第 16–19 页检验资源耗尽、人工分档与历史、响应和加载期预热。第 20 页给出复现办法。"),
+         h("三项修改放在一起，效果如何？"),
+         p("第 10–15 页核对受控延迟、执行时重新询问、同场景交叉与真实时钟。第 16–19 页检验资源耗尽、人工分档与历史、响应和加载期预热。第 20–23 页在新验证场景复查三项判断，并分开检验漂移和冷却。第 24 页核对输入精度，第 25 页给出复现办法。"),
          note("本轮为工程预实验。环境筛选使用原生规则胜率和姿态检查，未依据大模型战绩选图。未打开封存测试集，未对正式假设作显著性宣称。",True),cls="cover")
     page("如何复做一场配对实验","方法　·　样本与读数",
-        "一次配对固定训练权重、场景、对手和模拟延迟。对照只改变计划中的条件。另一进程复跑用于核对一致性，不增加样本。","方案与分区见 docs/01、18、22、27、29、32、34、36、38、40、42、44",
+        "一次配对固定训练权重、场景、对手和模拟延迟。对照只改变计划中的条件。另一进程复跑用于核对一致性，不增加样本。","方案见 docs/01、18、22、27、29、32、34、36、38、40、42、44、46",
         steps(("① 固定执行器","蓝方五名成员共用一份 PPO。权重 17、43、97 分开运行，同一安全树负责紧急接管。"),
               ("② 冻结观察","记录双方生命、人数、间距和保护区。可选不超过两秒的趋势，不给对手类型或未来切换。"),
               ("③ 交付与执行","10 Hz 模拟，0.5 秒决策。每队至多一个在途请求。固定 0.5、1.5、3 秒三档交付。")),
-        h("每一批承担不同任务"),
+        h("各批次的用途，独立验证 K 见第 20 页"),
         table(["批次","主要输入","对局或输入规模","作用"],[
             ["A","脚本与旧档","88,320 局脚本","判定边界、持续失效、交接"],
             ["B","真模型与脚本","3,294 条离线决策，576 局","语义、顺序和动作变化"],
@@ -295,7 +295,7 @@ def requery():
     need(case["E2"]=="cover" and case["tag"]=="Hold","real stale case")
     page("重新问时改选，原指令就失效了吗？","E　·　执行时刻冻结状态",
          "D 中 432 局无门控模型对局全部纳入。回到每张已执行票据第一次进入 PPO 前，给同一模型看当时可见的观察，再独立评估五个姿态。","E/derived/profile_lag、decisions、summary　·　研究记录 33",
-         nums(("真正执行 / 提出",frac(c["executed"],c["issued"]),f"终局未到 {c['ended']} 条"),
+         nums(("真正执行 / 提出",frac(c["executed"],c["issued"]),f"未交付 {c['ended']} 条，另有 {c['no_member']} 条无人接手"),
              ("仍可执行却改选",count(g["valid_changed"])+" 次","不计为 E2 失效"),
              ("同状态分支",count(summary["branches"]),"每条五姿态和即时规则")),
          table(["环境","延迟","执行","E1","E2","改选","动作变","改选率","重问分差"],
@@ -452,6 +452,7 @@ def reproduce():
          h("怎样核对真实模型"),
          p("已有回复可直接复算选择、门控、动作与后果。安装 Go 依赖后，加 --go 可重建归档中的 Go 请求。I 使用独立 Python 请求，五份完整消息和响应也逐项留存。"),
          p("如需再问模型，按指南第 5–7 节核对权重、服务版本、卸载量和显卡负载。每批保存新的日志，先核对覆盖与错误，再看结果。计时保留新实测值。"),
+         p("阶段归档的 286 份推理记录合计 162,081 次选择、680,081 次生成和 115,476,860 个词元。预热与一次失败启动另计 323,166 个词元。按 evidence/Accounting 核对。"),
          note("报告中的“新图”只把双方保护区减伤从 45% 改为 10%。六区各 4 格与双区各 1 格均属诊断条件。正式测试区 3000000–3099999 全程未启用。"),cls="tight")
 
 
@@ -510,7 +511,147 @@ def priming():
          p("唯一交付差异出现在权重 17 的评分版。预热组第 3 条完成时，10.5 秒的轮询已过 3.74 毫秒，等到 11 秒才执行。这半秒内第 2 条也是固守，控制号不同但动作相同。"),
          note("预热会占用加载时间和模型预算。G 的冷启动结果单独保留。单机单场景的时钟实验不能推出多队同时推理、开启渲染或其他硬件上的表现。",True),cls="tight")
 
+def validation_plan(origin="K/native/derived/"):
+    u=load(E/"Kdev/revised/preflight.json")
+    loc={"Watch":"完整","NoDrift":"关漂移","NoCooldown":"关冷却","Core":"两项都关","A3":"无门控"}
+    def original(m,p):return unique(origin+"methods",method=m,profile=p)
+    def native(m):
+        x,y=[original(m,p) for p in ("base","p16d90")]
+        return [mname[m],count(y["n"]),x["wins"],y["wins"],y["draws"],pct(x["rate"]),pct(y["rate"]),pp(y["rate"]-x["rate"])]
+    b=unique(origin+"versus_original",method="B3",profile="p16d90")
+    new=unique(origin+"eligibility",profile="p16d90")
+    page("在 32 个独立场景复查三项判断","K　·　固定方法与原生基线",
+        "先固定验证场景 2070000–2070031。新程序用开发段原始回复重演 216 局，四张表一致，再用 720 局脚本检查开关。保持之前的地图与提议方法。","Kdev/revised/preflight　·　K/native/derived/methods、eligibility、versus_original　·　方案 46",
+        nums(("模型实战","14,976 局","原图、新图、稀缺诊断分开"),
+             ("同调度脚本","9,216 局","完整门控，原图与新图"),
+             ("原生控制器","4,864 局","不注入延迟，不重复引用计数")),
+        h("开关能否分开控制？"),
+        table(["开发脚本","局数","漂移拒绝","冷却拒绝","首次失效","后续失效步","撤回"],
+          [[loc[r["arm"]],r["games"],r["drift"],r["cooldown"],r["bad_first"],r["bad_follow"],r["withdrawn"]] for r in u["checks"]],(1,2),cls="narrow",
+          cap="前四组都查执行前提，末组保留安全树。本表用脚本检查机制，不估计模型失效率。"),
+        h("独立验证 · 同一场景换图"),
+        table(["原生控制","每图局数","原图胜","新图胜","新图平","原图胜率","新图胜率","差值"],
+             [native(m) for m in ("B1","B2","B3","Surround","Flank","Hold","Retreat")],(2,),cls="narrow",
+             cap="差值为新图减原图，单位百分点。每个场景、对手和权重配对一次，手工树不依赖权重。胜率分母含平局。"),
+        p(f"B3 仅原图胜 {b['y_only']} 局，仅新图胜 {b['x_only']} 局，差 {pp(b['win_delta'])} 个百分点，95% 描述区间 {ci(b)}。"),
+        note(f"新图复核了 {new['passes']}/30 项姿态条件。六个时点与权重组合中，固守对推进的最小保护差为 {fmt(new['min_cover'],3)}，要求至少 0.20。新图再次通过 C 的全部工程条件。"),cls="tight")
+
+def validation_gates():
+    root="K/derived/"
+    gates=("Watch","NoDrift","NoCooldown","Core","A3")
+    labels=dict(zip(gates,("完整","关漂移","关冷却","两项都关","无门控")))
+    maps=("p16d90","thin")
+    label={"p16d90":"新图","thin":"双区"}
+    def entry(p,a):
+        t=unique(root+"profile_method_arm_lag",profile=p,arm=a,method="v9e",lag=30)
+        c=unique(root+"opening",profile=p,arm=a,method="v9e",lag=30)
+        return [label[p],labels[a],c["first_drift"],frac(t["E2"],t["executed"]),frac(t["continued_bad"],t["continued_total"]),
+            t["zero"],pct(t["fallback_fraction"],1),t["wins"]]
+    def diff(p,lag,y):
+        return unique(root+"gate_pairs",profile=p,lag=lag,x="Watch",y=y)
+    effects=[]
+    for p,lag in itertools.product(maps,LAGS):
+        a,b=[diff(p,lag,y) for y in gates[1:3]]
+        effects.append([label[p],fmt(lag/10,1),pp(a["win_delta"]),ci(a),pp(b["win_delta"]),ci(b)])
+    page("漂移与冷却，哪一项改变了结果？","K　·　模型门控对照",
+        "完整组与关漂移组都开冷却。完整组与关冷却组都开漂移。每格各 384 局，全部保留零执行局。两张图分开解读。","K/derived/profile_method_arm_lag、opening、gate_pairs、gate_interaction　·　记录 47",
+        h("三秒延迟，先看有多少指令实际生效"),
+        table(["环境","门控","首条漂移拒绝","E2 / 首用","失效 / 后续步","零执行局","回退","胜局"],
+            [entry(p,a) for p,a in itertools.product(maps,gates)],(0,5),cls="narrow",
+            cap="E2 查首次执行当时的最低前提。回退为全部决策步中使用回退的比例。双区为资源稀缺诊断。两项都关仍保留次序、超时和执行前提。"),
+        h("完整减各单项关闭组，胜率差为百分点"),
+        table(["图","秒","减关漂移","95% 描述区间","减关冷却","95% 描述区间"],effects,(2,5),cls="narrow",
+            cap="按初始场景整组重抽 10,000 次。差值为正表示保留对应检查后胜率更高。完整与无门控仍同时改变多个条件。"),
+        note("双区三秒档，关掉漂移后仍有 364 条首令被冷却拦下。两项都关才有 384 条首令执行，胜率交互为 +15.36 个百分点。无门控 5 次首用失效均在较短延迟，详见记录 47。"),cls="tight")
+
+def validation_model():
+    root="K/derived/"
+    maps=("base","p16d90")
+    methods=("v3","v9e")
+    def take(p,m,lag=None):
+        extra={"lag":lag} if lag else {}
+        return unique(root+"profile_method_arm"+("_lag" if lag else ""),profile=p,arm="Watch",method=m,**extra)
+    def group(p,m):
+        r=take(p,m)
+        return [mapname[p]+" · "+m,count(r["issued"]),count(r["executed"]),r["zero"],pct(r["proposed_dominant"]),
+                 pct(r["executed_dominant"]),fmt(r["p50_ms"]),count(r["tokens_per_game"])]
+    def profile(p,lag):
+        rows=[take(p,k,lag) for k in methods]
+        def pairs(r):return [r["proposed_distinct"],pct(r["proposed_dominant"]),pct(r["executed_dominant"])]
+        return [mapname[p],fmt(lag/10,1),*pairs(rows[0]),*pairs(rows[1])]
+    def passes(m):
+        cells=[take(p,m,l) for p,l in itertools.product(maps,LAGS)]
+        return sum(r["proposed_distinct"]>=4 and r["proposed_dominant"]<=.8 for r in cells)
+    b=take(maps[1],"v9e")
+    page("模型还会集中选择同一个标签吗？","K　·　原图与新图复核",
+        "完整组内比较两种方法。每张图各 1,152 局，每档各 384 局。只对提出分布执行原先条件，至少四类且最高占比不超过 80%。","K/derived/profile_method_arm、profile_method_arm_lag、cost　·　研究记录 47",
+        h("汇总时保留零执行局"),
+        table(["图与版本","提出","执行","零执行局","提出最高","执行最高","耗时 ms","词元 / 局"],
+            [group(p,m) for p,m in itertools.product(maps,methods)],(1,3),cls="narrow",
+            cap="耗时为每条队伍请求的服务时间中位数。一次 v3 生成一个标签，一次 v9e 依次为五个候选评分。执行均按票据计一次。"),
+        h("新图 · 从提出到执行，五个姿态各占多少"),
+        distributions([(lab,take("p16d90",m),step) for lab,m,step in [("直接提出","v3","proposed_"),("评分提出","v9e","proposed_"),("直接执行","v3","executed_"),("评分执行","v9e","executed_")]]),
+        h("逐档检查最高标签，左右为旧版与评分版"),
+        table(["环境","秒","旧类别","旧提出","旧执行","评分类别","评分提出","评分执行"],
+              [profile(p,l) for p,l in itertools.product(maps,LAGS)],cls="narrow",
+              cap="类别数按提出计算。执行最高的标签可能不同。"),
+        p(f"6 个分层中，旧版 {passes('v3')} 个通过，评分版 {passes('v9e')} 个通过。新图评分有 {count(b['all_no'])} 条五项全否，{count(b['ties'])} 条最高分并列。"),
+        note("新图评分有 364 条超过 500 ms，P95 为 561.74 ms。人工分档的作用见第 17 页。"),cls="tight")
+
+def validation_match():
+    root="K/derived/";profile="p16d90"
+    others=["v3","Rule","Push","Flank","Hold"]
+    budget_item=unique(root+"budget",kind="total")
+    def row(m):
+        b=unique(root+"rates",profile=profile,method=m)
+        r=unique(root+"profile_method_arm",profile=profile,method=m,arm="Watch")
+        return [mname[m],b["wins"],r["draws"],wdl_lost(r),pct(b["rate"]),pct(b["lo"])+"–"+pct(b["hi"]),fmt(r["advantage_mean"])]
+    def wdl_lost(r):return r["games"]-r["wins"]-r["draws"]
+    def pair(m):
+        a=unique(root+"paired_total",profile=profile,y=m)
+        return [mname[m],a["x_only"],a["y_only"],pp(a["win_delta"]),ci(a),count(a["action_different"]),a["same_digest"]]
+    def single(l):
+        rows=[unique(root+"paired_lag",profile=profile,y=m,lag=l) for m in others[:2]]
+        return [fmt(l/10,1),rows[0]["x_wins"],rows[0]["y_wins"],rows[1]["y_wins"],pp(rows[1]["win_delta"]),ci(rows[1])]
+    page("在相同调度下，胜率相差几局？","K　·　控制器配对",
+         "只看新图，所有行共用持续复查、相同延迟和回退规则。每行 1,152 局，同一评分版跨行引用。固定提议的脚本在等待和回退时也会用到规则。","K/derived/rates、paired_total、paired_lag、budget　·　研究记录 47",
+         table(["方法","胜","平","负","胜率","95% 描述区间","终局均分"],[row(m) for m in ["v9e",*others]],(0,),cls="narrow",
+            cap="终局分数为蓝红生命差加控制分。按游戏条件判胜负。所有胜率的分母保留平局。"),
+         h("五项评分减各对照"),
+         table(["对照","仅评分胜","仅对照胜","差值","95% 描述区间","动作不同","摘要相同"],[pair(m) for m in others],(1,),cls="narrow",
+              cap="差值为胜率差，单位百分点。动作不同指至少一处实际动作编码不同。轨迹摘要相同不等于所有提议都相同。"),
+         h("分开查看三档延迟，每格 384 局"),
+         table(["延迟秒","评分胜","旧版胜","同调度规则胜","评分减规则","95% 描述区间"],[single(l) for l in LAGS],cls="narrow"),
+         p(f"K 单列成本。{count(budget_item['requests'])} 次队伍模型请求，{count(budget_item['inferences'])} 次底层生成，{count(budget_item['tokens'])} 个词元。另有 {count(budget_item['warm_inferences'])} 次热身生成。"),
+         note("与旧版相比，F 新图领先 10 局，在 K 新图落后 48 局。与同调度规则相比，两批分别少赢 8 局和 10 局。评分缓解了标签集中，未带来稳定的胜率优势。",True),cls="tight")
+
+def precision():
+    loc="L/derived/"
+    dnames={"direct0":"直接 · 整数","direct1":"直接 · 小数","numeric0":"去分档 · 整数","numeric1":"去分档 · 小数","full":"完整评分"}
+    def request(t):
+        def high(m):return zname[t[m+"_main"]]+" "+pct(t[m+"_share"],1)
+        return [t["stage"],t["id"],frac(t["n"],t["total"]),high("v3"),high("v9e"),high("rule"),count(t["agree"])]
+    def profile(m):
+        t=unique(loc+"total",mode=m)
+        return [dnames[m],t["unique"],*[t[k] for k in POSTURES],pct(t["dominant"]),t["rule_same"]]
+    def contrast(r):
+        def simple(a):return dnames[a].split(" · ")[0]
+        return [simple(r["x"]) if r["x"]!="full" else "增加分档",r["changed"],r["action_changed"],r["higher"],r["same"],r["lower"],fmt(r["mean_score_delta"],3)]
+    page("显示精度能解释多少标签偏好？","L　·　同一局面的补充诊断",
+         "从同一前史上配对两版请求，再把相同的 432 个局面交给模型重复判断。每次仅改变队间距、区距和间距缩短量的显示精度，或单独加入分档。","L/derived/prefixes/total、total、total_pairs、states　·　研究记录 50",
+         h("实战中，同一时刻两版各自倾向哪一项？"),
+         table(["批次","请求","匹配 / 全部","旧版最高","评分最高","即时规则最高","同选"],[request(r) for r in readback(loc+"prefixes/total")],(1,3),cls="narrow",
+           cap="两图合计。匹配要求共享观测、前史、动作到请求之前均相同。同选指两版模型提出相同标签。即时规则对同一状态直接求值。"),
+         h("固定 I 的 432 个状态，逐一重问"),
+         table(["条件","独特输入","围合","推进","侧移","固守","后撤","最大份额","同规则"],[profile(m) for m in dnames],(1,4),cls="narrow",
+           cap="直接法使用原 v3 示例。去分档法使用五项独立评分，去掉状态所属档位的文字，保留数值和历史。完整评分同时使用一位小数与人工分档。"),
+         h("小数减整数，以及完整评分减去分档小数"),
+         table(["变化","改选","动作不同","较高","持平","较低","短窗均差"],[contrast(r) for r in readback(loc+"total_pairs")[:3]],cls="narrow",
+           cap="使用 E 的同起点分支，首步动作按五人编码比较。分数是最多 2.5 秒后的局部读数。未新增对局。"),
+         note("旧版改用一位小数后推进更多。评分版保持数值不动，加入人工分档就有 359 条改选。短窗分数不代表整局胜负。",True),cls="tight")
+
 if __name__=="__main__":
-    early();integration();requery();crossed();wall();scarcity();wording();followup();priming();reproduce()
-    need(len(pages)==20,"report length")
+    early();integration();requery();crossed();wall();scarcity();wording();followup();priming()
+    validation_plan();validation_gates();validation_model();validation_match();precision();reproduce()
+    need(len(pages)==25,"report length")
     typeset(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/"phase2/book.html")
