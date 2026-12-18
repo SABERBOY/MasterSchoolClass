@@ -314,6 +314,56 @@ class Evidence(unittest.TestCase):
         self.assertNotIn("Last up to 2 s",variants(base,"current")[0]["messages"][1]["content"])
         broken=copy.deepcopy(base);broken[3]["messages"][1]["content"]+="1"
         with self.assertRaisesRegex(ValueError,"wire"):variants(broken,"numeric")
+    def test_l_prefix_excludes_irrelevant_fields(self):
+        from l_matched import matches
+        a=dict(t=20,prior=["world","actions"],observed={"distance":3.5},active="Hold")
+        self.assertEqual(matches(a,None),"missing")
+        self.assertEqual(matches(a,dict(a,t=25)),"time")
+        self.assertEqual(matches(a,dict(a,prior=["world","changed"])),"history")
+        self.assertEqual(matches(a,dict(a,observed={"distance":3.51})),"observation")
+        self.assertEqual(matches(a,dict(a,active="Push")),"matched")
+    def test_l_operands(self):
+        from l_precision import old_template,payload,direct
+        sample=lines(E/"E/seed17/reask/rpc.jsonl")[2]
+        old=old_template()
+        direct_old=payload(sample,old,"direct0")[0][1]
+        direct_new=payload(sample,old,"direct1")[0][1]
+        self.assertEqual(direct_old["messages"][:-1],direct_new["messages"][:-1])
+        for m in ["numeric0","numeric1","full"]:
+            items=payload(sample,old,m)
+            self.assertEqual([z for z,_ in items],POSTURES)
+            self.assertEqual([x["messages"][0] for _,x in items],[x["messages"][0] for x in sample["wire"]])
+        self.assertEqual([x for z,x in payload(sample,old,"full")],sample["wire"])
+        change=copy.deepcopy(sample)
+        change["query"]["closing"]+=1
+        with self.assertRaisesRegex(ValueError,"I displayed"):payload(change,old,"numeric0")
+        q=dict(sample["query"],distance=4.5,pad_distance=-1,closing=-.3)
+        self.assertIn(",4,-1; trend",direct(q,old,0)["messages"][-1]["content"])
+        self.assertTrue(direct(q,old,0)["messages"][-1]["content"].endswith(",-0"))
+        self.assertTrue(direct(q,old,1)["messages"][-1]["content"].endswith(",-0.3"))
+    def test_l_pairing_and_coverage(self):
+        from l_precision import LEVELS,orders,paired,cohort,make_plan
+        p,s,_,_=cohort()
+        plan,_=make_plan(p,s)
+        self.assertEqual([plan["unique"][k] for k in LEVELS],[399,412,399,412,412])
+        self.assertEqual(len(list(orders(p))),12)
+        cases=[dict(case_id=1,mode=m,score=1,action="33333",tag="Flank",tokens=1) for m in LEVELS]
+        self.assertEqual(len(list(paired(cases,[]))),7)
+        with self.assertRaisesRegex(ValueError,"complete L"):list(paired(cases[:-1],[]))
+        cases[0]["action"]="55555"
+        with self.assertRaisesRegex(ValueError,"action requires"):list(paired(cases,[]))
+    def test_viewer_incidents(self):
+        from display import incidents,compact
+        # A request may be executed under the same label as its predecessor.
+        data=compact(E/"H/01-s17-1009100/original")
+        with raw(E/"H/derived/units.csv") as f:
+            counted=0
+            for r in csv.DictReader(f):
+                if r["episode"] not in data:continue
+                code=Counter(t[0] for t in incidents(data[r["episode"]]))
+                self.assertEqual([code[k] for k in range(5)],[int(r[x]) for x in ("stale","issued_bad","continued_bad","withdrawn")]+[int(r["executed"]=="0")])
+                counted+=1
+            self.assertEqual(counted,120)
     def test_independent_receipt(self):
         from replay_ledger import review
         from online import FILES

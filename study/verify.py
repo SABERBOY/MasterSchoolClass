@@ -15,7 +15,8 @@ STAGES={
  "H":[("h_stress","h")],
  "I":[("i_ablate","i")],
  "J":[("j_prime","j")],
- "K":[("k_audit","k")]}
+ "K":[("k_audit","k")],
+ "L":[("l_precision","l")]}
 def invoke(out,label,script,options=()):
     start=time.perf_counter();log=out/f"{label}.txt"
     print(f"BEGIN {label}",flush=True)
@@ -27,7 +28,7 @@ def invoke(out,label,script,options=()):
         print(log.read_text(encoding="utf8",errors="replace")[-3500:])
         raise RuntimeError(f"{label} failed; {log}")
     print("PASS",label,round(time.perf_counter()-start,1),"s",flush=True)
-def replays(out,full=False,stages="ABCDEFGHIJK"):
+def replays(out,full=False,stages="ABCDEFGHIJKL"):
     from online import replay_batch,FILES
     from common import E,BIN,load,need,compare,sha,play,lines,require_equal
     from a_check import preflight
@@ -92,6 +93,8 @@ def accept(a):
             from integrity import digest
             for f in (out/"reader").rglob("*"):
                 if f.is_file() and digest(f)!=digest(ROOT/"phase2"/f.relative_to(out/"reader")):raise ValueError(f"reader mismatch {f}")
+            if (ROOT/"output/NPC-Phase2.html").is_file():
+                invoke(out,"standalone","study/standalone.py",[out/"NPC-Phase2.html","--compare"])
     if a.player or a.full or a.only_replay:replays(out,a.full,a.stages)
     if a.go:
         env=dict(os.environ,LAB_EVIDENCE=str(ROOT/"evidence"),GOTELEMETRY="off")
@@ -110,5 +113,5 @@ if __name__=="__main__":
     p.add_argument("--go",action="store_true",help="run optional exact prompt tests with Go and local dependencies")
     p.add_argument("--in-progress",action="store_true",help="development only: publication ledger not yet generated")
     a=p.parse_args()
-    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGHIJK")
+    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGHIJKL")
     accept(a)

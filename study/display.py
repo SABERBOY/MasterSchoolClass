@@ -244,6 +244,93 @@ def text_controls():
     need(not obs and not actual and len(items)==len(load(source/"plan.json")["ids"]),"I viewer")
     return dict(items=items,**summary)
 
+INCIDENT_FIELDS=("stale","issued_bad","continued_bad","withdrawn","zero")
+def incidents(item):
+    """Tags for filtering a replay. Each point comes from a ticket or an actual PPO step."""
+    active={c["id"]:c for c in item["calls"] if c["activation"]>=0}
+    if not active:
+        return [[4,0,0]]
+    points=[]
+    for tick,_,_,_,_,tag,_,key,micro,_,_,problem,*_ in item["frames"][:-1]:
+        if not key or not micro or not problem:continue
+        c=active[key]
+        need(tag==c["tag"] and tick>=c["activation"],"incident owner")
+        code=2 if tick>c["activation"] else int(bool(c["at_issue"]))
+        points.append([code,tick,key])
+    for key,c in active.items():
+        if c["withdrawn"]>=0:points.append([3,c["withdrawn"],key])
+    return sorted(points,key=lambda r:r[1])
+
+def validation(out):
+    from k_collect import jobs_k,location,NEW,MAIN,STRESS,FACTORS,CONTROLS
+    from k_audit import COMPARE
+    primary=["Watch","v3",*CONTROLS]
+    ordinary=[["Watch",m] for m in primary[1:]]
+    gates=[list(t) for t in COMPARE]
+    orders={MAIN:primary,NEW:primary+FACTORS[1:],STRESS:FACTORS}
+    contrasts={MAIN:ordinary,NEW:gates+ordinary,STRESS:gates}
+    value={k:rows("K/derived/"+k) for k in ("profile_method_arm_lag","profile_method_arm","gate_pairs","gate_interaction",
+             "opening","cost","exposure","incidence","paired_lag","paired_total","rates","budget")}
+    value["native"]={k:rows("K/native/derived/"+k) for k in ("methods","eligibility","versus_original","middle")}
+    value.update(orders=orders,contrasts=contrasts)
+    index=[];counts=Counter()
+    jobs=jobs_k()
+    for offset in range(0,len(jobs),5):
+        pack=defaultdict(dict)
+        for t in jobs[offset:offset+5]:
+            folder=E/"K"/location(t)
+            rpc={} if t["kind"]=="script" else {(x["query"]["episode"],x["query"]["request_id"]):x["reply"]
+                  for x in lines(folder/"rpc.jsonl")[2:]}
+            for ep,row in compact(folder/"original").items():
+                g=row["meta"]
+                key=tuple(g[k] for k in ["profile","lag","opponent","seed","scene"])
+                name=g["arm"] if t["kind"]=="v9e" else g["selector"] if t["kind"]=="script" else "v3"
+                need(name not in pack[key] and name in orders[g["profile"]],"validation trace routing")
+                for c in row["calls"]:
+                    if t["kind"]=="script":continue
+                    reply=rpc.pop((ep,c["id"]))
+                    require_equal(reply["tag"],c["tag"],"K trace label")
+                    c["tokens"]=reply["prompt_tokens"]+reply["completion_tokens"]
+                    c["ms"]=reply["inference_ms"]
+                    if t["kind"]=="v9e":
+                        c["ratings"]=[[p["tag"],p["raw"],round(p["value"],5)] for p in reply["probes"]]
+                pack[key][name]=row
+            need(not rpc,"unlinked K messages")
+        block=67+offset//5;cases=[]
+        need(len(pack)==144,"K profile cells")
+        for key,g in sorted(pack.items()):
+            p,lag=key[:2]
+            require_equal(set(orders[p]),set(g),"complete validation cell")
+            items=[g[k] for k in orders[p]]
+            result=[item["meta"]["result"] for item in items]
+            diff=[]
+            for x,y in contrasts[p]:
+                d=divergence(g[x],g[y]);diff.append(d)
+                a,b=g[x]["meta"],g[y]["meta"]
+                for field,flag in [("n",True),("x_only",a["result"]==1>b["result"]),("y_only",b["result"]==1>a["result"]),
+                                   ("diff",d[1]>=0),("same_digest",a["digest"]==b["digest"])]:
+                    counts[p,lag,x,y,field]+=int(flag)
+            marks=[incidents(u) for u in items]
+            for k,events in zip(orders[p],marks):
+                for code,_,_ in events:counts[p,lag,k,INCIDENT_FIELDS[code]]+=1
+            index.append([block,len(cases),*key,result,diff,marks])
+            cases.append(items)
+        trace_file(out,block,cases)
+    need(len(index)==3456 and sum(len(r[7]) for r in index)==24192,"K traces")
+    for r in value["profile_method_arm_lag"]:
+        k=r["arm"] if r["method"]=="v9e" else r["method"]
+        for f in INCIDENT_FIELDS:
+            require_equal(counts[r["profile"],r["lag"],k,f],r[f],"verified replay event index "+f)
+    for field in ["gate_pairs","paired_lag"]:
+        for r in value[field]:
+            p,l=r["profile"],r["lag"]
+            x="Watch" if r["x"]=="v9e" else r["x"]
+            for k in ("n","x_only","y_only","same_digest","diff"):
+                actual=counts[p,l,x,r["y"],k]
+                require_equal(actual,r[("different" if field=="gate_pairs" else "action_different") if k=="diff" else k],"K chart and replay")
+    value["catalog"]=index
+    return value
+
 def boundary_example():
     late,=[q for q in rows("J/derived/events") if q["mode"]=="original" and q["receive"]>=0 and q["elapsed_sim_s"]>.5]
     example=[]
@@ -278,6 +365,7 @@ def build(out,pre=False):
         if (E/"J/derived").is_dir():
             data["J"]={m:rows("J/derived/"+m) for m in ["groups","versions_by_seed","pairs"]}
             data["J"]["slip"]=boundary_example()
+        if (E/"K/derived/summary.json").exists():data["K"]=validation(out)
         if (E/"Synthesis").is_dir():
             data["followup"]=rows("Synthesis/followup")
             data["expenses"]=rows("Synthesis/cost")
