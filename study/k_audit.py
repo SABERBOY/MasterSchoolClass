@@ -82,7 +82,9 @@ def check_preflight(src):
         require_equal(row["verified"],load(folder/"replay/identical.json"),"frozen dev hashes")
     need(sum(r["games"] for r in pf["checks"])==720,"development checks")
     if src==E/"K":
-        dev=E/"Kdev"
+        from k_revision import check_revision
+        check_revision(src)
+        dev=E/"Kdev/revised"
         require_equal(load(dev/"preflight.json"),pf,"development receipt")
         require_equal(script_stats(dev/"switches/first"),pf["checks"],"K dev switches")
         require_equal({n:normhash(dev/"switches/first"/(n+".csv")) for n in FILES},pf["script_receipt"],"K dev receipts")

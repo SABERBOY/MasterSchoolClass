@@ -8,6 +8,9 @@ STUDY_FILES={
         ('if(c.z!=current && v.tick-lastChange<Gate.Cooldown)', 'if(arm!="NoCooldown" && arm!="Core" && c.z!=current && v.tick-lastChange<Gate.Cooldown)'),
         ('(arm=="Watch" || arm=="B4" || arm=="A2")', '(arm=="Watch" || arm=="B4" || arm=="A2" || arm=="NoDrift" || arm=="NoCooldown" || arm=="Core")')]),
     "Study":("3106fd54fb44cb83343962b2bcf8890eaf46cdb6ca0b78237d9ab68c4475c2d1",[
+        ('if(first>=2000000 && selectors.Contains("Model"))throw new ArgumentException("closed loop: development only");',
+         '''bool kValidation=first>=2070000 && first<=2070028 && (first-2070000)%4==0 && n==4;
+            if(first>=2000000 && selectors.Contains("Model") && !kValidation)throw new ArgumentException("closed loop: outside registered K blocks");'''),
         ('"Legacy Bound Receipt Full Watch B4 A1 A2 A3"', '"Legacy Bound Receipt Full Watch B4 A1 A2 A3 NoDrift NoCooldown Core"')]),
     "Editor/StudyBuild":("86f5a720182aae2d7a0e64769407f902e17779499419e67931aae48d7f19de54",[
         ('Path.GetFullPath("../build/study/Study.exe")','Path.GetFullPath(Environment.GetEnvironmentVariable("LAB_FACTORS_PATH"))')])}
