@@ -16,7 +16,7 @@ async function run(){
    page.setDefaultTimeout(5500);
    page.on("pageerror",e=>{console.error(e);errs.push(e.message)});
    page.on("request",r=>{if(!r.url().startsWith("file:"))errs.push("Nonlocal URL")});
-   await page.goto(pathToFileURL(path.join(src,"index.html")).href);
+   await page.goto(pathToFileURL(src.endsWith(".html")?src:path.join(src,"index.html")).href);
    await page.waitForSelector("#field svg");
    const text=id=>page.locator(id).innerText();
    async function screen(tab){
@@ -62,7 +62,10 @@ async function run(){
     await page.selectOption("#dopp","Counter");await page.selectOption("#dmap","p4");
     await page.selectOption("#darm","Rule");await page.waitForFunction(()=>document.querySelector("#ticket").innerText.includes("_Rule_Watch_30"));
     await page.click("#calllist button");await page.click("#next");
-    if(w===1390)assert.equal(await page.evaluate(async()=>await verifyReader()),3024);
+    if(w===1390){
+     assert.equal(await page.evaluate(async()=>await verifyReader()),3024);
+     if(src.endsWith(".html"))assert(await page.evaluate(()=>document.querySelector(".read").href.startsWith("blob:")));
+    }
    }
    assert.deepEqual(errs,[]);await page.close();console.log("OK",w,h)
   }

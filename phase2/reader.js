@@ -228,7 +228,7 @@ function render(){
 }
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
 const mapNames={base:"原图",p4:"低容量诊断",p16d90:"入选环境"};
-window.LAB_TRACE={};
+window.LAB_TRACE=window.LAB_TRACE||{};
 const cache=new Map();
 async function archiveTrace(index){
  if(!cache.has(index)){

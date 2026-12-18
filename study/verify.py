@@ -11,7 +11,8 @@ STAGES={
  "D":[("d_audit","d")],
  "E":[("e_reask","e")],
  "F":[("f_audit","f")],
- "G":[("g_wall","g")]}
+ "G":[("g_wall","g")],
+ "H":[("h_stress","h")]}
 def invoke(out,label,script,options=()):
     start=time.perf_counter();log=out/f"{label}.txt"
     print(f"BEGIN {label}",flush=True)
@@ -29,6 +30,7 @@ def replays(out,full=False):
     from a_check import preflight
     from d_collect import schedule
     from f_collect import crossed_schedule
+    from h_stress import sparse_schedule
     if not BIN.is_file():raise FileNotFoundError(BIN)
     preflight(out/"player/checks",True)
     compare(E/"A/checks/cases",out/"player/checks/cases",["cases"])
@@ -43,9 +45,11 @@ def replays(out,full=False):
         batches=[f"Loop/{v}/seed{s}" for s in [17,43,97] for v in ("v3","v9e","script")]
         batches+=[f'D/{b["name"]}/{v}' for b in schedule() for v in ("v9e","script")]
         batches+=[f'F/{b["name"]}/{v}' for b in crossed_schedule() for v in b["order"]]
+        batches+=[f'H/{b["name"]}' for b in sparse_schedule()]
     else:
         if (E/"D").exists():batches.append("D/"+schedule()[-1]["name"]+"/v9e")
         if (E/"F").exists():batches.append("F/"+crossed_schedule()[-1]["name"]+"/v3")
+        if (E/"H").exists():batches.append("H/"+sparse_schedule()[-1]["name"])
     count=0
     for j,name in enumerate(batches,1):
         src=E/name;dst=out/"player"/name
@@ -68,8 +72,11 @@ def accept(a):
         for k in a.stages:
             for script,dest in STAGES[k]:
                 invoke(out,script,"study/"+script+".py",[out/dest] if dest else [])
-        if not a.in_progress and len(set(a.stages))==7:
+        if not a.in_progress and set(a.stages)==set(STAGES):
+            invoke(out,"contact","study/contact.py",[out/"contact"])
+            invoke(out,"supplement","study/supplement.py",[out/"supplement"])
             invoke(out,"regenerate_viewer","study/display.py",[out/"reader"])
+            invoke(out,"regenerate_handbook","study/book.py",[out/"reader/book.html"])
             from integrity import digest
             for f in (out/"reader").rglob("*"):
                 if f.is_file() and digest(f)!=digest(ROOT/"phase2"/f.relative_to(out/"reader")):raise ValueError(f"reader mismatch {f}")
@@ -84,12 +91,12 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,default=ROOT/"runs"/("verify-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f")))
     p.add_argument("--pilot",action="store_true",help="also recompute the first pilot with PyTorch and ONNX")
     p.add_argument("--model",action="store_true",help="also verify the optional local 7B weight files")
-    p.add_argument("--player",action="store_true",help="independent Windows replays on three representative batches")
-    p.add_argument("--full",action="store_true",help="replay all B, D and F online/scheduled script batches through Study.exe")
+    p.add_argument("--player",action="store_true",help="independent Windows replays on four representative batches")
+    p.add_argument("--full",action="store_true",help="replay all B, D, F and H online/scheduled script batches through Study.exe")
     p.add_argument("--only-replay",action="store_true",help="skip secondary calculations")
-    p.add_argument("--stages",default="ABCDEFG",help="which stages to recompute, e.g. ABC")
+    p.add_argument("--stages",default="".join(STAGES),help="which stages to recompute, e.g. ABC")
     p.add_argument("--go",action="store_true",help="run optional exact prompt tests with Go and local dependencies")
     p.add_argument("--in-progress",action="store_true",help="development only: publication ledger not yet generated")
     a=p.parse_args()
-    if not a.stages or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFG")
+    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGH")
     accept(a)
