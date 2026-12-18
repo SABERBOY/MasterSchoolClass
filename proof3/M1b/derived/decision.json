@@ -1,0 +1,20 @@
+{
+  "stage": "M1b",
+  "priority": [
+    "Shield",
+    "Pulse",
+    "Context",
+    "Owned",
+    "Dispatch"
+  ],
+  "passed": true,
+  "qualifying": [
+    "Shield",
+    "Pulse",
+    "Context"
+  ],
+  "trial": "Shield",
+  "selected": "Shield",
+  "overall_guard": 0.05,
+  "tier_guard": 0.12
+}

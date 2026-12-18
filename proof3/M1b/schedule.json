@@ -1,0 +1,524 @@
+[
+  {
+    "block": "b01-s17-1010100",
+    "start": 1010100,
+    "n": 4,
+    "seed": 17,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core"
+    ]
+  },
+  {
+    "block": "b01-s17-1010100",
+    "start": 1010100,
+    "n": 4,
+    "seed": 17,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b02-s43-1010100",
+    "start": 1010100,
+    "n": 4,
+    "seed": 43,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch"
+    ]
+  },
+  {
+    "block": "b02-s43-1010100",
+    "start": 1010100,
+    "n": 4,
+    "seed": 43,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b03-s97-1010100",
+    "start": 1010100,
+    "n": 4,
+    "seed": 97,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned"
+    ]
+  },
+  {
+    "block": "b03-s97-1010100",
+    "start": 1010100,
+    "n": 4,
+    "seed": 97,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch"
+    ]
+  },
+  {
+    "block": "b04-s43-1010104",
+    "start": 1010104,
+    "n": 4,
+    "seed": 43,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned"
+    ]
+  },
+  {
+    "block": "b04-s43-1010104",
+    "start": 1010104,
+    "n": 4,
+    "seed": 43,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context"
+    ]
+  },
+  {
+    "block": "b05-s17-1010104",
+    "start": 1010104,
+    "n": 4,
+    "seed": 17,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context"
+    ]
+  },
+  {
+    "block": "b05-s17-1010104",
+    "start": 1010104,
+    "n": 4,
+    "seed": 17,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1010104",
+    "start": 1010104,
+    "n": 4,
+    "seed": 97,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse"
+    ]
+  },
+  {
+    "block": "b06-s97-1010104",
+    "start": 1010104,
+    "n": 4,
+    "seed": 97,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1010108",
+    "start": 1010108,
+    "n": 4,
+    "seed": 17,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core"
+    ]
+  },
+  {
+    "block": "b07-s17-1010108",
+    "start": 1010108,
+    "n": 4,
+    "seed": 17,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Core",
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse"
+    ]
+  },
+  {
+    "block": "b08-s97-1010108",
+    "start": 1010108,
+    "n": 4,
+    "seed": 97,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Watch",
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core"
+    ]
+  },
+  {
+    "block": "b08-s97-1010108",
+    "start": 1010108,
+    "n": 4,
+    "seed": 97,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b09-s43-1010108",
+    "start": 1010108,
+    "n": 4,
+    "seed": 43,
+    "stage": "M1b",
+    "job": "p16d90",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Dispatch",
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch"
+    ]
+  },
+  {
+    "block": "b09-s43-1010108",
+    "start": 1010108,
+    "n": 4,
+    "seed": 43,
+    "stage": "M1b",
+    "job": "thin",
+    "kind": "v9e",
+    "selectors": [
+      "Model"
+    ],
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Owned",
+      "Context",
+      "Shield",
+      "Pulse",
+      "Core",
+      "Watch",
+      "Dispatch"
+    ]
+  }
+]
