@@ -233,3 +233,49 @@ def typeset(out):
 '''+"\n".join(allpages)+"\n</body></html>\n",encoding="utf8",newline="\n")
     if out.parent.resolve()!=(ROOT/"phase2").resolve():shutil.copyfile(ROOT/"phase2/paper.css",out.parent/"paper.css")
     print("pages",len(pages))
+
+
+def integration():
+    meta=load(E/"D/derived/summary.json")
+    def one(name,profile="p16d90",lag=None):
+        by=dict(profile=profile,method=name if name in ("Rule","Push") else "v9e",arm="Watch" if name in ("Rule","Push") else name)
+        if lag is not None:by["lag"]=lag
+        return unique("D/derived/profile_method_arm"+("_lag" if lag is not None else ""),**by)
+    def label(name):return aname.get(name,mname.get(name,name))
+    methods=["Watch","A1","A3","A2","B4","Rule","Push"]
+    groups=[]
+    for name in methods:
+        t=one(name)
+        groups.append([label(name),frac(t["wins"],t["games"]),t["draws"],pct(t["win_fraction"],1),
+            frac(t["E2"],t["executed"]),pct(t["step_coverage"],1),pct(t["fallback_fraction"],1),count(t["tokens_per_game"])])
+    page("三项改动合在一起后发生了什么？","D　·　模拟时延与消融",
+        "用同一评分模型和执行器，依次替换门控、历史或触发。另有同样延迟的规则与推进脚本，以及无注入延迟的原生基线。","D/derived/profile_method_arm、native_rates、paired　·　研究记录 30",
+        nums(("实际推理",count(meta["live"])+" 局",count(meta["actual_requests"])+" 次队伍请求"),
+            ("同调度脚本",count(meta["scripts"])+" 局","与模型共用检查与回退"),
+            ("原生参照",count(meta["native"])+" 局","不因三档时延重复计数")),
+        h("新图八场景，每个控制器 288 局"),
+        table(["控制器","胜 / 局","平","胜率","E2 / 执行","覆盖","回退","词元 / 局"],groups,(0,),cls="narrow",
+            cap="覆盖为有成员进入微策略的决策中，实际使用提议的比例。回退为所有决策中因拦截或撤回而使用规则的比例，另有启动阶段。这里先合并三档延迟，下一页分开看。"),
+        h("同一地图内对照，保留原图和低容量失败项"),
+        table(["场景","控制器","首次执行","E1 / E2","持续失效 / 步","零执行局","胜 / 局"],
+          [[mapname[pr],label(m),count(q["executed"]),str(q["E1"])+" / "+str(q["E2"]),frac(q["continued_bad"],q["continued_total"]),q["zero"],frac(q["wins"],q["games"])]
+            for pr in ("base","p4","p16d90") for m in ["Watch","A3"] for q in [one(m,pr)]],(4,5),cls="narrow"),
+        note("原图和低容量各用同样的两个旧开发场景。新图使用另外八个开发场景。三组样本不可直接相减估计换图作用。同场景地图比较见第 13–14 页。",True),cls="tight")
+    def cell(m,l):
+        t=one(m,lag=l)
+        return [f"{l/10:.1f} s",label(m),t["issued"],t["accepted"],t["executed"],frac(t["E2"],t["executed"]),t["zero"],pct(t["fallback_fraction"],1),t["wins"]]
+    y=["v9e_A3","v9e_A1","Rule_Watch"]
+    pairs=[]
+    for lag in LAGS:
+        for method in y:
+            r=unique("D/derived/paired",profile="p16d90",lag=lag,y=method)
+            pairs.append([f"{lag/10:.1f} s",label(method[4:] if method.startswith("v9e_") else "Rule"),r["x_only"],r["y_only"],
+                          pp(r["win_delta"]),ci(r),r["action_different"]])
+    page("零次失效要先查执行分母","D　·　新图的三个时延",
+        "每行对应 8 场景 × 3 个训练权重 × 4 类对手，共 96 局。TTL 仅按到达年龄检查。无门控仍保留全员共用的低层安全树。","D/derived/incidence_lag、paired　·　共用判定见研究记录 21",
+        table(["延迟","控制器","提出","接受","执行","E2 / 执行","零执行局","回退","胜"],[cell(m,l) for l in LAGS for m in methods[:3]],(0,3,6),cls="narrow",
+            cap="寿命阈值为 1.5 秒，等于阈值时放行。到了 3 秒时没有一条 TTL 提议激活。此处用横线表示无分母。"),
+        h("持续复查减各对照，配对胜负只数单侧获胜"),
+        table(["延迟","对照","仅复查胜","仅对照胜","差 / 百分点","95% 描述区间","动作不同"],pairs,cls="narrow",
+            cap="按完整场景重抽。动作不同指同一局的实际动作序列至少一处不同，可能伴随时长改变。比率仅用于这批场景。"),
+        note("主图中所有敌方成员离场就会终局，多个保护区又可以相互替代。零失效时应同时报告无门控的暴露情况，不能仅凭完整组的零记录主张有效。"),cls="tight")

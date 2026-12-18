@@ -73,3 +73,12 @@ td,th{padding:8px;font-size:13px}.stats>div{padding:6px 8px}.stats strong{font-s
 
 main,.stack,.timeline,.field,.graph{grid-template-columns:minmax(0,1fr)}
 .stack>*,.bar>*,.line>*,.buttons,.timeline>*{min-width:0}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.tabs a{padding:11px 3px 13px;justify-content:center;white-space:nowrap;font-size:clamp(14px,1.27vw,16px)}
+.tabs b{flex-shrink:0}
+footer a{display:inline-block}
+.plotTips{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:13px;color:var(--muted)}
+.plotTips b{padding-right:6px}
+@media(max-width:964px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr));position:static}.tabs a{padding:8px 1px;gap:6px}}
+@media(max-width:680px){.tabs a{flex-direction:row;font-size:13px;gap:4px}.tabs b{width:18px}}
+@media(max-width:365px){.tabs a{font-size:12px;gap:3px}.tabs b{width:16px}}

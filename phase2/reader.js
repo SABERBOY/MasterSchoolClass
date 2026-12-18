@@ -1,9 +1,9 @@
 "use strict";
-const {A,B,C,D,labels,pads}=window.LAB;
+const {A,B,C,D,E,F,G,H,labels,pads}=window.LAB;
 const $=id=>document.getElementById(id),pane=$("pane");
 const post={Surround:"围合",Push:"推进",Flank:"侧移",Hold:"固守",Retreat:"后撤",Rule:"即时规则"};
 const groups={Legacy:"旧判据 · 接收",Bound:"旧判据 · 首查",Receipt:"仅接收",Full:"接收与首查",Watch:"持续复查",B4:"5 秒轮询",A1:"仅 TTL",A2:"无历史",A3:"无门控",Rule:"同调度规则",Push:"同调度推进",B1:"手工行为树",B2:"固定推进",B3:"原生规则"};
-const players={v3:"旧版单次生成",v9e:"分项评分",Rule:"同调度规则",Push:"同调度推进"};
+const players={v3:"旧版单次生成",v9e:"分项评分",Rule:"同调度规则",Push:"同调度推进",Flank:"同调度侧移",Hold:"同调度固守"};
 const reason={accepted:"通过",ended:"终局未到达",cooldown:"冷却",drift:"漂移",ttl:"超龄",cover:"无有效保护区",target:"目标丢失",path:"路径越界",blocked_cover:"首次复查无区",blocked_drift:"首次复查漂移",blocked_timeout:"首次复查超时",blocked_target:"首次复查无目标",executed:"实际执行",rejected:"接收拒绝",replaced:"被替换",no_member:"无人接手"};
 const maps={base:"16 格 · 减伤 45%",p4:"4 格 · 减伤 45%",p16d90:"16 格 · 减伤 10%"};
 const opp={Aggressive:"进攻型",Evasive:"回避型",Balanced:"平衡型",Counter:"反制型"};
@@ -29,13 +29,14 @@ function bind(id,cb){$(id).querySelectorAll("[data-key]").forEach(b=>b.onclick=(
 const table=(head,rows,hl=()=>false)=>`<div class="scroll" tabindex="0"><table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${hl(r,i)?"hl":""}">${r.map(x=>`<td>${x??"—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const nums=arr=>arr.map(i=>[i,String(i)]);
 let current=0;
-function field(f,focus){
+function field(f,focus,place=-1){
  const [tick,p,q,control]=f,X=x=>206+x*13,Y=y=>166-y*13;
  const pos=(x,y)=>`translate(${X(x)} ${Y(y)})`;
  const color=i=>i<5?"#79bcff":"#ff9a84", hp=i=>p[3*i+2],sum=a=>a.reduce((s,i)=>s+hp(i),0);
  let marks="",rings="",pawns="";
  for(let i=-4;i<=4;i++)marks+=`<path d="M${X(i*3)} 10V322M11 ${Y(i*3)}H401" stroke="#234553" stroke-width=".8"/>`;
  pads.forEach(([x,y],i)=>{rings+=`<g transform="${pos(x,y)}"><circle r="24.05" fill="${q[i]?"#18534f":"#1b3b47"}" stroke="${q[i]?"#5dc7a4":"#61777e"}" stroke-width="1.2" stroke-dasharray="${q[i]?"none":"3 3"}"/><text y="-28" fill="${q[i]?"#91ead3":"#80959c"}" text-anchor="middle" font-size="12">${q[i]}</text></g>`});
+ if(place>=0)rings+=`<circle transform="${pos(...pads[place])}" r="27" stroke="#ffda80" stroke-width="2" stroke-dasharray="4 3" fill="none"/>`;
  for(let i=0;i<10;i++){
    if(!hp(i)&&focus!==i)continue;
    const id=hp(i)?i:"×",x=p[i*3],y=p[i*3+1];
@@ -60,7 +61,8 @@ function timeline(item,at=0,id=1,advanced=false){
  <p class="muted">显示决策前的实际位置。坐标和 HP 保留两位小数，重合时标记可能遮挡。金色圈为所查请求的原焦点或原位置。</p>`;
  const refresh=()=>{
   const i=+$("seek").value,f=data[i],t=f[0],c=calls[chosen-1],last=i===total,tag=f[5],count=f[8];
-  $("prev").disabled=i<=0;$("next").disabled=last;$("field").innerHTML=field(f,c.focus);
+  $("prev").disabled=i<=0;$("next").disabled=last;
+  $("field").innerHTML=field(f,["Retreat","Hold"].includes(c.tag)?-1:c.focus,c.tag==="Hold"?c.pad:-1);
   $("jumps").innerHTML=[["snap","提出"],["receive","接收"],["opportunity","首次机会"]].map(([key,name])=>`<button class="${t===c[key]?"active":""}" data-jump="${c[key]}" ${c[key]<0?"disabled":""}>${name} ${tm(c[key])}</button>`).join("");
   $("jumps").querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.jump/5));
   const issue=f[2].filter(x=>x>0).length,health=f[1][c.focus*3+2],empty=f[1].filter((v,i)=>i>=17&&i%3===2&&v>0).length;
@@ -219,12 +221,13 @@ function cPage(){
 }
 
 function render(){
- const stage=["A","B","C","D"].includes(location.hash.slice(1))?location.hash.slice(1):"A";
+ const stage=["A","B","C","D","E","F","G","H"].includes(location.hash.slice(1))?location.hash.slice(1):"A";
  current++;
  document.querySelectorAll("nav a").forEach(a=>{
   if(a.hash==="#"+stage)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")
  });
- if(stage==="A")aPage();else if(stage==="B")bPage();else if(stage==="C")cPage();else if(D)dPage();else pane.innerHTML=txt("采集检查中");
+ if(!window.LAB[stage]){pane.innerHTML=txt("采集检查中");return}
+ ({A:aPage,B:bPage,C:cPage,D:dPage,E:ePage,F:fPage,G:gPage,H:hPage})[stage]();
 }
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
 const mapNames={base:"原图",p4:"低容量诊断",p16d90:"入选环境"};
@@ -248,9 +251,9 @@ async function archiveTrace(index){
 }
 async function verifyReader(){
  let count=0;
- for(let i=1;i<=18;i++){
+ for(let i=1;i<=(H?42:18);i++){
    const block=await archiveTrace(i);
-   for(const [ep,idx,map,lag,o,seed,scene,arm,result,ticks] of D.catalog.filter(x=>x[1]===i)){
+   for(const [ep,idx,map,lag,o,seed,scene,arm,result,ticks] of (i>18?H:D).catalog.filter(x=>x[1]===i)){
     const u=block[ep],g=u.meta;
     if(u.frames.length!==ticks/5+1||u.calls.length!==g.issued||u.frames.at(-1)[4]!==g.digest||
      g.profile!==map||g.lag!==lag||g.opponent!==o||g.seed!==seed||g.scene!==scene||g.result!==result||
@@ -321,5 +324,180 @@ function dPage(){
  }
  for(const id of ["dmap","dlag","dopp","darm"])$(id).onchange=summary;
  summary()
+}
+
+const delays=[[5,"0.5 秒"],[15,"1.5 秒"],[30,"3.0 秒"]];
+const goFilters=(prefix,map="p16d90")=>select(prefix+"map","环境",Object.keys(mapNames).filter(x=>prefix!=="f"||x!=="p4").map(k=>[k,mapNames[k]+" · "+maps[k]]),map)+select(prefix+"lag","模拟延迟",delays,15);
+function scrollButtons(prefix,fn,n){
+ const el=$(prefix+"case"),left=$(prefix+"prev"),right=$(prefix+"next");
+ function move(nr){
+  el.selectedIndex=Math.min(n-1,Math.max(0,nr));left.disabled=el.selectedIndex<=0;right.disabled=el.selectedIndex>=n-1;
+  fn(el.selectedIndex)
+ }
+ el.onchange=()=>move(el.selectedIndex);left.onclick=()=>move(el.selectedIndex-1);right.onclick=()=>move(el.selectedIndex+1);move(0)
+}
+function paginate(prefix){
+ return `<button id="${prefix}prev" aria-label="上一条">‹</button><button id="${prefix}next" aria-label="下一条">›</button>`
+}
+function ePage(){
+ const {stats:s,coverage,branches}=E.summary,index=new Map(D.catalog.map(x=>[x[0],x]));
+ pane.innerHTML=title("E　再问一次，模型会改主意吗？","D 中全部 432 局无门控模型对局。冻结每次真正执行前的状态，再问同一个模型。所有新回答只用于离线比较。")
+ +kpis([["实际执行",frac(s.calls,coverage.issued),"每张票据计一次"],["重问改选",frac(s.changed,s.calls),"首步动作改变 "+num(s.action_changed)+" 次"],["可执行却改选",num(s.valid_changed)+" 次","改选与失效分开统计","caution"],["同起点短窗分支",num(branches),"五种固定姿态与规则"]])
+ +box(`<div class="bar"><h3>按地图与时延查看</h3><div class="line">${goFilters("e")}</div></div><div class="stack" id="esummary"></div>`)
+ +box(`<div class="line">${select("efilter","查找",[[1,"重问改选"],[2,"改选且首步改变"],[3,"原目标或位置改变"],[4,"原提议已失效"],[0,"全部实际执行"]],1)}<div class="line" id="epick"></div></div><div id="emeta"></div>`)
+ +`<div id="ebody" class="stack"><div class="row">${box('<h3>提出时评分</h3><div id="eold"></div>')}${box('<h3>执行时重问</h3><div id="enew"></div>')}</div>${box('<h3>相同起点的六个分支</h3><div id="ebranch" class="stack"></div>')}${timepanes}</div>`
+ +txt("以终点的蓝红生命差加中心控制分比较。重问与原提议使用同一套新鲜状态分支评估，未计第二次等待，不能将分差解释为线上改用重问后的战绩。",true);
+ let revision=0;
+ function refresh(){
+  const p=$("emap").value,l=+$("elag").value,what=+$("efilter").value;revision++;
+  const match=r=>r.profile===p&&r.lag===l;
+  const t=E.bylag.find(match);
+  $("esummary").innerHTML=stats([["原绑定失效 / 执行",frac(t.E1,t.calls)],["当前失效 / 执行",frac(t.E2,t.calls)],["重问改选 / 执行",frac(t.changed,t.calls)],["首步动作改变",frac(t.action_changed,t.calls)]])
+   +table(["比较方向","原较高","相同","原较低","平均分差","中位数","每局等权均值"],[["重问","old_minus_new"],["即时规则","old_minus_rule"]].map(([label,k])=>["原提议 − "+label,t[k+"_pos"],t[k+"_same"],t[k+"_neg"],sign(t[k+"_avg"]),sign(t[k+"_median"]),sign(t[k+"_equal_game"])]));
+  const subset=E.items.filter(r=>match(r)&&[true,r.changed,r.different_actions,r.E1,r.E2][what]);
+  $("ebody").style.display=subset.length?"":"none";
+  if(!subset.length){$("epick").innerHTML="";$("emeta").innerHTML=txt("这个分层没有对应记录。可切换条件查看其他请求。");return}
+  $("epick").innerHTML=select("ecase","记录 · 共 "+num(subset.length)+" 条",subset.map((r,i)=>{
+    const g=index.get(r.episode);return [i,`${g[6]} · ${g[5]} · ${opp[g[4]]} · #${r.id} · ${tm(r.tick)}`]
+  }),0)+paginate("e");
+  scrollButtons("e",async i=>{
+   const r=subset[i],t=++revision,gen=current;
+   const rec=index.get(r.episode),change=r.fresh!==r.tag;
+   $("emeta").innerHTML=stats([["原提议 → 重问",post[r.tag]+" → "+post[r.fresh]],["原指令的最低条件",r.E2?"已失效":"成立",r.E2?"caution":"good"],
+     ["首步动作",r.different_actions?"不同":"相同"],["状态漂移",dec(r.drift,3)]]);
+   $("enew").innerHTML=plot(r.ratings,r.fresh)+`<p class="muted">执行前 ${tm(r.tick)} · ${r.tokens} 词元 · ${dec(r.ms,1)} ms</p>`;
+   const label=k=>[(k===r.tag?"原提议":""),(k===r.fresh?"重问":"")].filter(Boolean).join(" + ");
+   $("ebranch").innerHTML=table(["姿态","来源","首步动作","窗口","终点分","相对原提议"],r.branches.map(([k,score,act,dt])=>[post[k]+(k==="Rule"?"（先"+post[r.immediate]+"）":""),label(k)||"对照",`<code>${act}</code>`,tm(dt),dec(score),sign(score-r.branches.find(v=>v[0]===r.tag)[1])]),(v,j)=>r.branches[j][0]===r.fresh)
+     +txt(change?`重问减原提议为 ${sign(-r.old_minus_new)} 分。下方回放仍显示原始对局，停在真正执行前。`:"两次选择相同，短窗分支完全相同。下方显示原始对局。");
+   try{
+    const b=await archiveTrace(rec[1]);if(gen!==current||revision!==t)return;
+    const u=b[r.episode],c=u.calls[r.id-1];
+    if(c.tag!==r.tag||c.activation!==r.tick)throw Error("重问编号与轨迹不同");
+    $("eold").innerHTML=plot(c.ratings,c.tag)+`<p class="muted">提出于 ${tm(c.snap)} · ${c.tokens} 词元 · ${dec(c.ms,1)} ms</p>`;
+    timeline(u,r.tick/5,r.id)
+   }catch(err){if(gen===current&&revision===t)$("emeta").textContent=err.message}
+  },subset.length)
+ }
+ for(const id of ["emap","elag","efilter"])$(id).onchange=refresh;
+ refresh()
+}
+
+function fPage(){
+ const methods=["v3","v9e","Rule","Push","Flank","Hold"];
+ const get=(p,m)=>F.rates.find(c=>c.profile===p&&c.method===m);
+ const range=r=>pp(r.win_lo)+" 至 "+pp(r.win_hi);
+ pane.innerHTML=title("F　同场景交叉 · 分开看模型和地图","32 个开发场景、3 份权重、4 类对手和 3 档延迟。两个模型与同调度脚本都用持续复查。每个场景的全部配对一起重抽。")
+ +kpis(["base","p16d90"].flatMap(p=>["v3","v9e"].map(m=>{
+    const r=get(p,m);return [mapNames[p]+" · "+players[m],pct(r.rate,2),frac(r.wins,r.n)+" 胜",m==="v9e"?"good":""]
+ })))
+ +box(`<div class="bar"><div class="line">${goFilters("f")}${select("fopp","对手",[["all","全部"],...Object.entries(opp)],"all")}</div>${tabs("fstage",[["proposed","提出"],["accepted","接收通过"],["executed","首次执行"]],"proposed")}</div>
+ <div id="flabel" class="row"></div><div id="fresults"></div>
+ <p class="muted">最高份额指当前统计时点最常出现的姿态在全部对应请求中占比。提议固定为某个标签的脚本也可能回退，实际操作仍由同一执行器决定。</p>`)
+ +box('<h3>五项评分减各对照</h3><div id="fpaired" class="stack"></div>')
+ +box('<h3>地图变化怎样影响各组？</h3><div id="fmaps" class="stack"></div>')
+ +txt("三档延迟都用同一组场景。95% 区间为按场景重抽的描述性区间。原生规则不注入等待，单独计数。不能把不同延迟、权重和对手当作重复采集的新场景。",true);
+ let mode="proposed";
+ function refresh(){
+  const p=$("fmap").value,l=+$("flag").value,o=$("fopp").value,all=o==="all";
+  const match=r=>r.profile===p&&r.lag===l&&(all||r.opponent===o);
+  const data=F[all?"profile_method_arm_lag":"profile_method_arm_opponent_lag"].filter(match);
+  const row=m=>data.find(r=>r.method===m);
+  const groups=["v3","v9e"].map(row);
+  $("flabel").innerHTML=groups.map(r=>{
+    const total=r[mode==="proposed"?"issued":mode];
+    return `<section class="stack"><h4>${players[r.method]} · ${num(total)} 条</h4><div class="graph">${labels.map((k,j)=>{
+     const n=r[mode+"_"+k],rate=total?n/total:0;return `<div class="hrow"><span>${post[k]}</span><div class="track"><div class="fill" style="left:0;width:${100*rate}%;background:${escalator[j]}"></div></div><b>${n} · ${total?pct(rate):"—"}</b></div>`
+    }).join("")}</div></section>`
+  }).join("");
+  $("fresults").innerHTML=table(["控制器","胜 / 总局","胜率","平局","最高份额","零执行局","回退","词元 / 局","中位 ms"],methods.map(m=>{
+    const r=row(m);return [players[m],frac(r.wins,r.games),pct(r.win_fraction,2),r.draws,pct(r[mode+"_dominant"]),r.zero,pct(r.fallback_fraction),num(Math.round(r.tokens_per_game)),dec(r.p50_ms)]
+  }),(r,i)=>i===1);
+  const native={native_B2:"原生推进",native_B3:"原生规则",native_Flank:"原生侧移",native_Hold:"原生固守"};
+  const paired=F[all?"paired_lag":"paired_opponent"].filter(match),refs=all?F.paired_native.filter(match):[];
+  $("fpaired").innerHTML=table(["对照","配对数","仅评分胜","仅对照胜","差值 / 百分点","95% 区间","动作不同","平均优势分差"],[...paired,...refs].map(r=>[players[r.y]||native[r.y]||r.y,r.n,r.x_only,r.y_only,pp(r.win_delta),range(r),r.action_different,sign(r.advantage_delta)]))
+    +`<p>${all?"上五行同调度。原生组没有注入延迟，每档引用同一批原生对照，未在此表对齐原生动作。":"已按对手筛选。切回全部对手可见原生对照与配对地图效应。"}</p>`;
+  if(!all){$("fmaps").innerHTML=txt("两图的配对差按全部对手计算。请将对手切回“全部”查看。");return}
+  const effects=F.map_effects.filter(r=>r.lag===l);
+  $("fmaps").innerHTML=`<p>固定 ${tm(l)} 延迟。每行保留相同的场景、对手、权重和选择器，只改双方减伤 45% → 10%。</p>`
+   +table(["选择器","原图胜局","入选环境胜局","配对数","差值 / 百分点","95% 区间"],effects.map(r=>[players[r.method],r.y_wins,r.x_wins,r.n,pp(r.win_delta),range(r)]),(r,i)=>effects[i].method==="v9e")
+   +`<details><summary>差中差 · 换图后，评分相对于每个对照的胜率差改变了多少？</summary>${table(["对照","原图差","入选环境差","差中差 / 百分点","95% 区间"],F.interaction.filter(r=>r.lag===l).map(r=>[players[r.y],pp(r.base),pp(r.selected),pp(r.difference),pp(r.lo)+" 至 "+pp(r.hi)]))}</details>`
+ }
+ bind("fstage",k=>{mode=k;refresh()});
+ for(const id of ["fmap","flag","fopp"])$(id).onchange=refresh;
+ refresh()
+}
+
+function gPage(){
+ const c=G.groups.filter(r=>r.mode==="original");
+ const get=m=>c.find(r=>r.kind===m);
+ pane.innerHTML=title("G　真实时钟 · 回包跟得上决策吗？","入选环境的 1 个开发场景。Unity 在无图形 Windows 进程中按实际时钟运行。六个模型进程各有四局，再用原始回包时刻等速回放。")
+ +kpis(["v3","v9e"].flatMap(m=>{
+    const r=get(m);return [[players[m]+" · AI P99",dec(r.ai99,3)+" ms",frac(r.exceed,r.decisions)+" 次 ≥ 0.5 ms",r.ai99<.5?"good":"caution"],
+        ["首个边界领回 / 已交付",frac(r.first_boundary,r.delivered),num(r.ended)+" 条未在终局前交付"]]
+ }))
+ +box(`<div class="bar"><h3>AI 主线程与实际帧间隔</h3>${select("gseed","PPO 权重",[["all","全部"],...nums([17,43,97])],"all")}</div><div id="gsum" class="stack"></div>
+ <p>严格读数包含每个进程首次决策。敏感性读数仅去掉各进程首个决策。帧间隔不等于单队 AI 耗时。“回放”从文件交付，保留真实收到的 tick，不再次推理。</p>`)
+ +box(`<div class="bar"><h3>逐条看真实在线请求</h3><div class="line">${select("gmodel","模型",[["v9e",players.v9e],["v3",players.v3]],"v9e")}${select("gopp","对手",Object.entries(opp),"Balanced")}</div></div>
+ <div class="stack" id="gtrace"></div>`)
+ +txt("回放省去了网络调用和服务开销，在线与回放的差值还含序列化、线程调度与系统状态。这里没有渲染或多队并发，不能推断完整游戏帧率。",true);
+ function refresh(){
+  const seed=$("gseed").value,model=$("gmodel").value,o=$("gopp").value;
+  const match=r=>seed==="all"||r.seed===+seed;
+  const totals=seed==="all"?G.groups:G.versions_by_seed.filter(match);
+  const live=totals.filter(r=>r.mode==="original");
+  $("gsum").innerHTML=table(["测量","决策步","AI P50","严格 P99","去首步 P99","最大","≥ 0.5 ms","帧间隔 P99","GPU P95"],totals.map(r=>{
+    return [players[r.kind]+(r.mode==="original"?" · 在线":" · 回放"),r.decisions,dec(r.ai50,3),dec(r.ai99,3),dec(r.ai99_without_first,3),dec(r.max_ai,3),r.exceed,dec(r.frame99),dec(r.gpu95,0)+"%"]
+  }),(r,i)=>totals[i].mode==="original")
+  +table(["在线测量 · ms","推理 P50","推理 P95","往返 P50","往返 P95","未执行词元 / 全部","词元 / 模拟分"],live.map(r=>[players[r.kind],dec(r.model_ms_p50),dec(r.model_ms_p95),dec(r.elapsed_rpc_ms_p50),dec(r.elapsed_rpc_ms_p95),frac(r.unused_tokens,r.tokens),num(Math.round(r.tokens_per_minute))]));
+  const filter=r=>r.mode==="original"&&r.kind===model&&r.opponent===o&&match(r);
+  const calls=G.events.filter(filter),samples=G.cpu.filter(filter);
+  $("gtrace").innerHTML=table(["权重","请求","提出","接收","推理 ms","往返 ms","返回后等待 ms","首次结果","词元"],calls.map(r=>[r.seed,r.id,tm(r.snap),tm(r.receive),dec(r.model_ms),dec(r.elapsed_rpc_ms),dec(r.post_return_ms),reason[r.resolution]||r.resolution,r.tokens]))
+   +`<h4>耗时最高的决策步</h4>${table(["权重","决策时刻","主线程 ms","调度滞后 ms","进程首步"],samples.toSorted((a,b)=>b.ms-a.ms).slice(0,8).map(r=>[r.seed,tm(r.tick),dec(r.ms,4),dec(r.lag_ms,2),r.first?"是":"否"]))}`
+ }
+ for(const id of ["gseed","gmodel","gopp"])$(id).onchange=refresh;
+ refresh()
+}
+
+function hPage(){
+ const gates=["Watch","Full","Receipt","A1","A3"],names={all:"全部对局",origin:"提出时就不可用",stale:"等待期间失效",follow:"持续执行时失效",withdraw:"已激活后撤回",blocked:"到达时因缺区被拒"};
+ const index=new Map(H.catalog.map(x=>[x[0],x]));
+ const of=(gate,field)=>H.exposure_total.find(r=>r.arm===gate)[field];
+ pane.innerHTML=title("H　资源稀缺时，真实提议怎样失效？","独立压力组。五对五，只有两个区各一格，受击后自然耗尽。全部使用同一 v9e。每组 576 局，无需依靠脚本指定固守。")
+  +kpis([["无门控 · 仍选固守 / 无区",frac(of("A3","no_pad_Hold"),of("A3","no_pad")),"原始输入中已经无区"],
+  ["无门控 · 等待期间失效",frac(of("A3","lost_use"),of("A3","executed_good_hold")),"提出有效且执行的固守","caution"],
+  ["仅查到首次 · 后续失效",num(of("Full","tickets_invalid"))+" 条",num(of("Full","bad_cont_decisions"))+" 个后续决策步"],
+  ["持续复查 · 撤回",num(of("Watch","withdrawn"))+" 条",num(of("Watch","bad_cont_decisions"))+" 个后续失效步"]])
+  +box(`<div class="bar"><h3>分母分别按请求、票据与决策步统计</h3>${select("hlag","延迟",delays,15)}</div><div id="hstats" class="stack"></div>`)
+  +box(`<div class="bar"><h3>按失效过程查原始轨迹</h3><span id="nowcall" class="muted"></span></div><div class="line">${select("harm","控制器",gates.map(k=>[k,groups[k]]),"A3")}${select("hkind","查看",Object.entries(names),"stale")}</div><div class="line" id="hpick"></div>
+  <p class="muted">选择事件时停在对应的决策时刻。查看全部对局可手动切换任意请求。</p>`)
+  +`<div class="stack" id="hbody">${box('<div id="calllist"></div>')}${timepanes}</div>`
+  +txt("这是刻意减少可用位置的机制压力测试，不能替代姿态合格的新图，胜负不与正常环境合并。",true);
+ let revision=0;
+ function refresh(){
+   revision++;
+   const lag=+$("hlag").value,gate=$("harm").value,which=$("hkind").value;
+   const find=(name,k)=>H[name].find(r=>r.arm===k&&r.lag===lag);
+   $("hstats").innerHTML=table(["控制器","提出即无效","送到时丢失 / 有效固守送达","失效 / 首次执行","其中延迟失效","撤回","后续失效条数","后续失效步 / 继续执行","回退占比"],gates.map(k=>{
+    const r=find("exposure_lag",k),u=find("incidence_lag",k),v=find("profile_method_arm_lag",k);
+    return [groups[k],u.issue_bad,frac(r.lost_arrival,r.delivered_good_hold),frac(u.E2,u.executed),r.lost_use,r.withdrawn,r.tickets_invalid,frac(r.bad_cont_decisions,r.all_cont_decisions),pct(v.fallback_fraction)]
+   }),(r,i)=>gates[i]===gate)
+   +`<details><summary>同一组 A3 输入上，哪些条件会阻止执行？</summary>${table(["条件","触发 / 实际执行","其中 E2 失效","其中仍可执行","其中延迟失效"],H.checks.filter(r=>r.lag===lag&&!r.check.startsWith("first_")).map(r=>[({ttl:"1.5 秒寿命",receipt:"接收时缺区",drift:"接收漂移",cooldown:"接收冷却",use_timeout:"首次超时",drift_use:"首次漂移",blocked:"整套检查任一项"})[r.check],frac(r.positive,r.total),r.invalid,r.still_valid,r.stale]))}<p>各条件可重叠，控制历史固定在真实 A3。此次计算不能代替改变门控之后的实际轨迹。</p></details>`;
+   const pool=which==="all"?H.catalog.filter(x=>x[3]===lag&&x[7]===gate).map(x=>[x[0],x[1],lag,gate,which,0,1]):H.examples.filter(x=>x[2]===lag&&x[3]===gate&&x[4]===which);
+   $("hbody").style.display=pool.length?"":"none";
+   if(!pool.length){$("hpick").innerHTML=txt("此组合没有对应事件。选择“全部对局”可核查原始记录。");$("nowcall").textContent="";return}
+   $("hpick").innerHTML=select("hcase","记录 · 共 "+num(pool.length)+" 条",pool.map(([ep,x,l,a,k,t,j],i)=>{
+     const g=index.get(ep);return [i,`${g[6]} · ${g[5]} · ${opp[g[4]]}${k==="all"?"":" · #"+j+" · "+tm(t)}`]
+   }),0)+paginate("h");
+   scrollButtons("h",async i=>{
+     const [ep,idx,,,,tick,j]=pool[i],gen=current,n=++revision;
+     $("nowcall").textContent="读取本地轨迹…";
+     try{
+       const b=await archiveTrace(idx);if(gen!==current||revision!==n)return;
+       timeline(b[ep],tick/5,j,true)
+     }catch(err){if(gen===current&&revision===n)$("nowcall").textContent=err.message}
+   },pool.length)
+ }
+ for(const k of ["hlag","harm","hkind"])$(k).onchange=refresh;
+ refresh()
 }
 render();

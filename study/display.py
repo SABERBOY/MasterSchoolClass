@@ -63,17 +63,20 @@ def example_c():
     return {k:{m:rows(f"C/{k}/derived/{m}") for m in ("eligibility","methods","middle","versus_original","profile_method_opponent")}
             for k in ("screen","confirmation")}
 
-def integration(out):
-    derived=E/"D/derived"
-    payload={m:rows("D/derived/"+m) for m in ("profile_method_arm","profile_method_arm_lag","profile_method_arm_opponent_lag",
-        "native_rates","paired","paired_native","incidence_lag","incidence_lag_opponent","incidence_total","by_scene")}
+def integration(out,stage="D"):
+    from h_stress import sparse_schedule
+    derived=E/stage/"derived"
+    tables=["profile_method_arm","profile_method_arm_lag","profile_method_arm_opponent_lag","paired","incidence_lag","incidence_total"]
+    tables+=["native_rates","paired_native","incidence_lag_opponent","by_scene"] if stage=="D" else ["exposure_total","exposure_lag","checks"]
+    payload={m:rows(f"{stage}/derived/"+m) for m in tables}
     payload["totals"]=load(derived/"summary.json")
     (out/"traces").mkdir(exist_ok=True)
     catalog=[];seen=set()
-    for idx,spec in enumerate(schedule(),1):
+    for idx,spec in enumerate(schedule() if stage=="D" else sparse_schedule(),1 if stage=="D" else 19):
         traces={}
-        for kind in ("v9e","script"):
-            folder=E/"D"/spec["name"]/kind
+        for kind in (("v9e","script") if stage=="D" else ("v9e",)):
+            folder=E/stage/spec["name"]
+            if stage=="D":folder=folder/kind
             games=compact(folder/"original")
             replies={} if kind=="script" else {(x["query"]["episode"],x["query"]["request_id"]):x for x in lines(folder/"rpc.jsonl")[2:]}
             for ep,item in games.items():
@@ -87,22 +90,67 @@ def integration(out):
                         c["ratings"]=[[p["tag"],p["raw"],round(p["value"],5)] for p in r["probes"]]
                         c["tokens"]=r["prompt_tokens"]+r["completion_tokens"];c["ms"]=r["inference_ms"]
                 traces[ep]=item
+                if stage=="H":
+                    for c in item["calls"]:
+                        use=c["activation"]
+                        first=use>=0 and bool(item["frames"][use//5][11])
+                        follow=next((f[0] for f in item["frames"][:-1] if f[0]>use>=0 and f[7]==c["id"] and f[8]>0 and f[11]),-1)
+                        for key,tick in [("origin",c["snap"] if c["at_issue"] else -1),
+                            ("stale",use if first and not c["at_issue"] else -1),("withdraw",c["withdrawn"]),
+                            ("follow",follow),("blocked",c["receive"] if c["admission"]=="cover" else -1)]:
+                            if tick>=0:payload.setdefault("examples",[]).append([ep,idx,g["lag"],g["arm"],key,tick,c["id"]])
                 catalog.append([ep,idx,g["profile"],g["lag"],g["opponent"],g["seed"],g["scene"],
                                 g["arm"] if kind!="script" else g["selector"],g["result"],g["ticks"]])
             need(not replies,"unknown ticket")
-        need(len(traces)==168,"block")
+        need(len(traces)==(168 if stage=="D" else 120),"block")
         # Each script can be read over file://. Decompression is local in Chrome/Edge.
         raw=js(traces).encode()
         packed=base64.b64encode(gzip.compress(raw,compresslevel=6,mtime=0)).decode()
         (out/f"traces/block{idx}.js").write_text(f'window.LAB_TRACE[{idx}]="{packed}";\n',encoding="ascii",newline="\n")
-    need(len(catalog)==3024,"catalog")
+    need(len(catalog)==(3024 if stage=="D" else 2880),"catalog")
+    if stage=="H":
+        hist=Counter(r[4] for r in payload.setdefault("examples",[]))
+        for k,c in [("origin","issue_bad"),("stale","stale"),("withdraw","withdrawn"),("blocked","admit_cover")]:
+            require_equal(hist[k],sum(r[c] for r in payload["incidence_total"]),"example "+k)
+        require_equal(hist["follow"],sum(r["tickets_invalid"] for r in payload["exposure_total"]),"follow-up")
     payload["catalog"]=catalog
     return payload
+
+def reask():
+    data=rows("E/derived/decisions")
+    by={}
+    for seed in SEEDS:
+        folder=E/f"E/seed{seed}"
+        forks=grouped((unpack(r) for r in records(folder/"original","branches")),["case_id"])
+        for t in lines(folder/"reask/rpc.jsonl"):
+            q=t["query"];r=t["reply"];key=(q["episode"].removeprefix("e_"),q["request_id"])
+            need(key not in by,"reask routing")
+            by[key]=(r,forks)
+    compacted=[]
+    for d in data:
+        r,f=by.pop((d["episode"],d["id"]))
+        require_equal(d["fresh"],r["tag"],"reask tag")
+        branches=[[a["tag"],a["score"],a["actions"],a["elapsed"]] for a in f[d["case_id"],]]
+        need(len(branches)==6,"reask fork")
+        entry={k:d[k] for k in ["episode","id","profile","lag","tick","fresh","tag","E1","E2","changed","different_actions","immediate","old_minus_new","old_minus_rule","drift","ms","tokens"]}
+        entry["branches"]=branches
+        entry["ratings"]=[[p["tag"],p["raw"],round(p["value"],5)] for p in r["probes"]]
+        compacted.append(entry)
+    need(not by,"unresolved reask")
+    return dict(items=compacted,summary=load(E/"E/derived/summary.json"),bylag=rows("E/derived/profile_lag"))
 
 def build(out,pre=False):
     out.mkdir(parents=True,exist_ok=True)
     if pre:need(out.resolve()!=(ROOT/"phase2").resolve(),"partial staging only")
     data=dict(labels=POSTURES,pads=PADS.tolist(),A=example_a(),B=example_b(),C=example_c(),D=None if pre else integration(out))
+    if not pre:
+        if (E/"E/derived").is_dir():data["E"]=reask()
+        if (E/"F/derived").is_dir():
+            data["F"]={m:rows("F/derived/"+m) for m in ["profile_method_arm","profile_method_arm_lag","profile_method_arm_opponent_lag",
+                     "paired_opponent","paired_total","paired_lag","paired_native","map_effects","interaction","native_rates","rates"]}
+        if (E/"G/derived").is_dir():
+            data["G"]={m:rows("G/derived/"+m) for m in ["groups","versions_by_seed","events","cpu","units"]}
+        if (E/"H/derived").is_dir():data["H"]=integration(out,"H")
     (out/"data.js").write_text("window.LAB="+js(data)+";\n",encoding="utf8",newline="\n")
     if (out.resolve()!=(ROOT/"phase2").resolve()):
         for f in (ROOT/"phase2").iterdir():

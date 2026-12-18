@@ -15,12 +15,13 @@ async function run(){
    const errs=[];
    page.setDefaultTimeout(5500);
    page.on("pageerror",e=>{console.error(e);errs.push(e.message)});
-   page.on("request",r=>{if(!r.url().startsWith("file:"))errs.push("Nonlocal URL")});
+   page.on("request",r=>{if(!/^(file:|blob:)/.test(r.url()))errs.push("Nonlocal URL")});
    await page.goto(pathToFileURL(src.endsWith(".html")?src:path.join(src,"index.html")).href);
    await page.waitForSelector("#field svg");
    const text=id=>page.locator(id).innerText();
    async function screen(tab){
     assert.equal(errs.length,0,errs.join(" | "));
+    assert.doesNotMatch(await text("#pane"),/undefined|NaN|Infinity/);
     const problem=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
     assert(problem[0]<=problem[1]+1,tab+" overflow "+JSON.stringify(problem));
     await page.screenshot({path:path.join(out,w+"-"+tab+".png"),fullPage:true})
@@ -63,10 +64,51 @@ async function run(){
     await page.selectOption("#darm","Rule");await page.waitForFunction(()=>document.querySelector("#ticket").innerText.includes("_Rule_Watch_30"));
     await page.click("#calllist button");await page.click("#next");
     if(w===1390){
-     assert.equal(await page.evaluate(async()=>await verifyReader()),3024);
-     if(src.endsWith(".html"))assert(await page.evaluate(()=>document.querySelector(".read").href.startsWith("blob:")));
+     assert.equal(await page.evaluate(async()=>await verifyReader()),await page.evaluate(()=>window.LAB.H?5904:3024));
+     if(src.endsWith(".html"))assert.equal(await page.evaluate(async()=>{
+      const a=document.querySelector(".read");
+      if(!a.href.startsWith("blob:"))return "";
+      const data=await (await fetch(a.href)).blob();
+      return await data.slice(0,5).text()
+     }),"%PDF-");
+    }
+    const avail=await page.evaluate(()=>Object.keys(window.LAB));
+    if(avail.includes("E")){
+      await switchTo("E");
+      await page.selectOption("#efilter","0");await page.waitForSelector("#field svg");
+      assert.equal(await page.locator("#ebranch tbody tr").count(),6);
+      assert.match(await text("#ticket"),/首次执行/);await screen("E");
+      await page.selectOption("#emap","p4");await page.selectOption("#elag","30");await page.click("#enext");
+      await page.waitForFunction(()=>document.querySelector("#ticket").innerText.includes("_p4_Model_A3_30"));
+      await page.selectOption("#efilter","2");await page.waitForFunction(()=>document.getElementById("emeta").innerText.includes("不同"));
+    }
+    if(avail.includes("F")){
+      await switchTo("F");await page.waitForSelector("#fresults td");
+      assert.equal(await page.locator("#fresults tbody tr").count(),6);
+      assert.equal(await page.locator("#fpaired tbody tr").count(),9);
+      assert.equal(await page.locator("#fmaps table").count(),2);await screen("F");
+      await page.selectOption("#fmap","base");await page.selectOption("#flag","30");
+      await page.selectOption("#fopp","Counter");await page.click('#fstage [data-key="executed"]');
+      assert.equal(await page.locator("#fpaired tbody tr").count(),5);assert.match(await text("#fmaps"),/全部/);
+    }
+    if(avail.includes("G")){
+      await switchTo("G");await page.waitForSelector("#gtrace td");
+      assert.equal(await page.locator("#gsum table").count(),2);await screen("G");
+      await page.selectOption("#gseed","97");await page.selectOption("#gmodel","v3");await page.selectOption("#gopp","Aggressive");
+      assert.equal(await page.locator("#gtrace td").first().innerText(),"97");
+      assert.equal(await page.locator("#gsum table").first().locator("tbody tr").count(),2);
+    }
+    if(avail.includes("H")){
+      await switchTo("H");await page.waitForSelector("#hstats td");
+      await page.selectOption("#hkind","all");await page.waitForSelector("#field svg");
+      assert.match(await text("#ticket"),/_thin_Model_A3_15/);await screen("H");
+      await page.selectOption("#hlag","30");await page.selectOption("#harm","A1");
+      await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("_thin_Model_A1_30"));
+      await page.selectOption("#hkind","withdraw");assert.match(await text("#hpick"),/没有对应事件/);
+      assert.equal(await page.locator("#hbody").isVisible(),false);
     }
    }
+   assert.doesNotMatch(await text("#pane"),/undefined|NaN|Infinity/);
    assert.deepEqual(errs,[]);await page.close();console.log("OK",w,h)
   }
  } finally{await browser.close()}
