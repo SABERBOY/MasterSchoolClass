@@ -1,0 +1,325 @@
+"use strict";
+const {A,B,C,D,labels,pads}=window.LAB;
+const $=id=>document.getElementById(id),pane=$("pane");
+const post={Surround:"围合",Push:"推进",Flank:"侧移",Hold:"固守",Retreat:"后撤",Rule:"即时规则"};
+const groups={Legacy:"旧判据 · 接收",Bound:"旧判据 · 首查",Receipt:"仅接收",Full:"接收与首查",Watch:"持续复查",B4:"5 秒轮询",A1:"仅 TTL",A2:"无历史",A3:"无门控",Rule:"同调度规则",Push:"同调度推进",B1:"手工行为树",B2:"固定推进",B3:"原生规则"};
+const players={v3:"旧版单次生成",v9e:"分项评分",Rule:"同调度规则",Push:"同调度推进"};
+const reason={accepted:"通过",ended:"终局未到达",cooldown:"冷却",drift:"漂移",ttl:"超龄",cover:"无有效保护区",target:"目标丢失",path:"路径越界",blocked_cover:"首次复查无区",blocked_drift:"首次复查漂移",blocked_timeout:"首次复查超时",blocked_target:"首次复查无目标",executed:"实际执行",rejected:"接收拒绝",replaced:"被替换",no_member:"无人接手"};
+const maps={base:"16 格 · 减伤 45%",p4:"4 格 · 减伤 45%",p16d90:"16 格 · 减伤 10%"};
+const opp={Aggressive:"进攻型",Evasive:"回避型",Balanced:"平衡型",Counter:"反制型"};
+const sources={startup:"启动规则",proposal:"提议",fallback:"回退规则"};
+const escalator=["#306bbb","#b85c26","#007a68","#7656b2","#b33757"];
+const num=x=>x==null?"—":x.toLocaleString("en-US"),dec=(x,n=2)=>x==null?"—":(+x).toFixed(n);
+const pct=(v,k=1)=>v==null?"—":dec(100*v,k)+"%",pp=v=>v==null?"—":(v>0?"+":"")+dec(v*100,2);
+const frac=(n,d)=>d?num(n)+" / "+num(d):"—";
+const tm=t=>t>=0&&t!=null?dec(t/10,1)+" s":"—";
+const sign=x=>(x>0?"+":"")+dec(x);
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const txt=(s,b=false)=>`<div class="note ${b?"warn":""}">${s}</div>`;
+const pill=(s,b=false)=>`<span class="pill ${b?"warn":""}">${s}</span>`;
+const box=s=>`<section class="box stack">${s}</section>`;
+const title=(t,u)=>`<div><h2>${t}</h2><p>${u}</p></div>`;
+const kpis=rows=>`<div class="kpis">${rows.map(([l,v,c,f])=>`<div class="${f||""}"><p>${l}</p><strong>${v}</strong><p>${c}</p></div>`).join("")}</div>`;
+const stats=rows=>`<div class="stats">${rows.map(([s,v,k])=>`<div><small>${s}</small><strong class="${k||""}">${v}</strong></div>`).join("")}</div>`;
+const select=(id,name,items,v)=>`<label>${name}<select id="${id}">${items.map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(v)?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+const tabs=(id,items,v)=>`<div class="buttons" id="${id}">${items.map(([k,t])=>`<button type="button" data-key="${k}" aria-pressed="${String(k)===String(v)}" class="${String(k)===String(v)?"active":""}">${t}</button>`).join("")}</div>`;
+function bind(id,cb){$(id).querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>{
+  $(id).querySelectorAll("button").forEach(t=>{t.classList.toggle("active",t===b);t.setAttribute("aria-pressed",String(t===b))});cb(b.dataset.key)
+})}
+const table=(head,rows,hl=()=>false)=>`<div class="scroll" tabindex="0"><table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${hl(r,i)?"hl":""}">${r.map(x=>`<td>${x??"—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const nums=arr=>arr.map(i=>[i,String(i)]);
+let current=0;
+function field(f,focus){
+ const [tick,p,q,control]=f,X=x=>206+x*13,Y=y=>166-y*13;
+ const pos=(x,y)=>`translate(${X(x)} ${Y(y)})`;
+ const color=i=>i<5?"#79bcff":"#ff9a84", hp=i=>p[3*i+2],sum=a=>a.reduce((s,i)=>s+hp(i),0);
+ let marks="",rings="",pawns="";
+ for(let i=-4;i<=4;i++)marks+=`<path d="M${X(i*3)} 10V322M11 ${Y(i*3)}H401" stroke="#234553" stroke-width=".8"/>`;
+ pads.forEach(([x,y],i)=>{rings+=`<g transform="${pos(x,y)}"><circle r="24.05" fill="${q[i]?"#18534f":"#1b3b47"}" stroke="${q[i]?"#5dc7a4":"#61777e"}" stroke-width="1.2" stroke-dasharray="${q[i]?"none":"3 3"}"/><text y="-28" fill="${q[i]?"#91ead3":"#80959c"}" text-anchor="middle" font-size="12">${q[i]}</text></g>`});
+ for(let i=0;i<10;i++){
+   if(!hp(i)&&focus!==i)continue;
+   const id=hp(i)?i:"×",x=p[i*3],y=p[i*3+1];
+   pawns+=`<g transform="${pos(x,y)}"><title>${i} 号 · HP ${hp(i)} · (${x}, ${y})</title>
+   ${focus===i?'<circle r="15" fill="none" stroke="#ffda80" stroke-width="2" stroke-dasharray="3,2"/>':""}
+   <circle r="9" fill="${hp(i)?color(i):"#5e4143"}" stroke="#112f3b" stroke-width="1.5"/>
+   <text y="3.85" fill="${hp(i)?"#0f2430":"#ffd6c1"}" text-anchor="middle" font-size="12" font-weight="700">${id}</text>
+   ${hp(i)?`<path d="M-8 -11h16" stroke="#456674" stroke-width="2.2"/><path d="M-8 -11h${16*hp(i)/100}" stroke="${color(i)}" stroke-width="2.2"/>`:""}</g>`
+ }
+ return `<div class="bar"><span style="color:#93cafe">蓝队 <b>${dec(sum([0,1,2,3,4]),1)}</b> HP</span><b>${tm(tick)}</b><span style="color:#ffb49f">红队 <b>${dec(sum([5,6,7,8,9]),1)}</b> HP</span></div>
+ <svg role="img" aria-label="第 ${tick} tick 的角色与保护区位置" viewBox="0 0 412 332">
+ <rect x="11" y="10" width="390" height="312" rx="4" stroke="#45626b" fill="#123341"/>${marks}<path d="M206 10V322M11 166H401" stroke="#47707b" stroke-dasharray="3 5"/>${rings}${pawns}</svg>
+ <div class="key"><span>0–4 蓝方</span><span>5–9 红方</span><span>圈上方为剩余格数</span><span>控制分 ${sign(control)}</span></div>`
+}
+function timeline(item,at=0,id=1,advanced=false){
+ const data=item.frames,calls=item.calls,g=item.meta,total=data.length-1;
+ let chosen=id;
+ $("timeline").innerHTML=`<div class="bar"><h3>${g.scene} · ${opp[g.opponent]}</h3>${pill(g.selector==="Model"?"真实模型":"脚本对照")}</div>
+ <div class="field" id="field"></div>
+ <div class="timebar"><button type="button" id="prev" aria-label="上一个决策">‹</button><input type="range" id="seek" min="0" max="${total}" value="${at}" aria-label="按半秒拖动决策时刻"><button type="button" id="next" aria-label="下一个决策">›</button></div>
+ <div class="bar" id="jumps"></div>
+ <p class="muted">显示决策前的实际位置。坐标和 HP 保留两位小数，重合时标记可能遮挡。金色圈为所查请求的原焦点或原位置。</p>`;
+ const refresh=()=>{
+  const i=+$("seek").value,f=data[i],t=f[0],c=calls[chosen-1],last=i===total,tag=f[5],count=f[8];
+  $("prev").disabled=i<=0;$("next").disabled=last;$("field").innerHTML=field(f,c.focus);
+  $("jumps").innerHTML=[["snap","提出"],["receive","接收"],["opportunity","首次机会"]].map(([key,name])=>`<button class="${t===c[key]?"active":""}" data-jump="${c[key]}" ${c[key]<0?"disabled":""}>${name} ${tm(c[key])}</button>`).join("");
+  $("jumps").querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.jump/5));
+  const issue=f[2].filter(x=>x>0).length,health=f[1][c.focus*3+2],empty=f[1].filter((v,i)=>i>=17&&i%3===2&&v>0).length;
+  const bad=c.tag==="Hold"?!issue:c.tag==="Retreat"?false:!empty;
+  const timing=t<c.snap?"尚未提出":t===c.snap?"已提出":c.receive<0||t<c.receive?"等待回包":c.admission!=="accepted"?"拒绝接收":c.activation===t?"首次执行":c.opportunity===t?"复查拦截":c.withdrawn>=0&&t>=c.withdrawn?"已撤回":c.activation<0&&t>=c.closed?(reason[c.resolution]||c.resolution):last?"终局":f[7]===chosen?(count?"继续执行":"安全树接管"):"控制权已转移";
+  const caption=last?"终局已结算，不再产生新动作。":!count?"此时无成员调用 PPO。标签可以已经改变，本步仍由安全树接管。":f[7]===chosen&&bad?"此时已有成员调用 PPO，但指令需要的条件已经消失。":t===c.opportunity&&c.activation<0?"首次可执行时检查未通过，本步改用当前规则。":(health===0&&c.tag!=="Hold"&&c.tag!=="Retreat"&&empty)?"原焦点已消失。PPO 只接收姿态，可对当前存活成员重新选点。":c.tag==="Hold"&&!issue?"所有保护区均已耗尽，固守缺少有效位置。":"姿态是队伍的控制输入。只有带请求编号且有成员进入 PPO，才算这条提议实际执行。";
+  const label=last?"终局":count?post[tag]+" · "+tag:"未调用 PPO";
+  $("ticket").innerHTML=`<div class="bar"><h3>请求 #${c.id} · ${post[c.tag]}</h3>${pill(timing,t===c.opportunity&&c.activation<0||t===c.activation&&bad)}</div>
+   ${stats([["当前实际姿态",label],["进入 PPO 的成员",last?"—":count+" 人"],["原焦点 "+c.focus+" 号 HP",dec(health)],["有效保护区",issue+" / 6"]])}
+   ${txt(caption,!last&&!!count&&t>=c.snap&&bad)}
+   <div class="detail"><span>本步来源</span><b>${last?"—":sources[f[6]]+(f[7]?" #"+f[7]:"")}</b>
+    <span>本步动作 / 紧急标记</span><code>${last?"—":f[10]+" / "+f[9]}</code>
+    <span>这条请求最终如何接收</span><b>${reason[c.admission]||c.admission}</b>
+    <span>最终首次结果</span><b>${reason[c.resolution]||c.resolution} ${tm(c.activation)}</b>
+    <span>撤回时刻</span><b>${tm(c.withdrawn)}</b></div>
+    ${c.ratings?`<details><summary>真实五项评分 · ${num(c.tokens)} 词元 · ${dec(c.ms)} ms</summary>${plot(c.ratings,c.tag)}</details>`:""}
+    <details><summary>逐人位置与状态</summary>${table(["成员","横坐标","纵坐标","HP","抢占"],Array.from({length:10},(_,j)=>[j,...f[1].slice(3*j,3*j+3).map(v=>dec(v)),!last&&j<5&&f[1][j*3+2]>0?f[9][j]==="1"?"是":"否":"—"]))}</details>
+    <div class="hr"></div><div class="muted">实际轨迹摘要 <code>${f[4]}</code><br><code>${g.episode}</code></div>`;
+    if(advanced)$("nowcall").textContent="当前查看 #"+c.id+"，时刻 "+tm(t)
+ };
+ function seek(t){$("seek").value=Math.min(total,Math.max(0,t));refresh()}
+ $("seek").oninput=refresh;$("prev").onclick=()=>seek(+$("seek").value-1);$("next").onclick=()=>seek(+$("seek").value+1);
+ if(advanced){
+  $("calllist").innerHTML=table(["请求","姿态","提出","到达","接收","首次结果","激活","E2","撤回"],calls.map(c=>[`<button data-id="${c.id}">#${c.id} ↗</button>`,post[c.tag],tm(c.snap),tm(c.receive),reason[c.admission]||c.admission,reason[c.resolution]||c.resolution,tm(c.activation),c.activation<0?"—":(data[c.activation/5][11]?"失效":"有效"),tm(c.withdrawn)]));
+  $("calllist").querySelectorAll("button").forEach(b=>b.onclick=()=>{chosen=+b.dataset.id;seek(calls[chosen-1].snap/5)})
+ }
+ seek(at)
+}
+
+const timepanes=`<div class="row asym">${box('<div id="timeline" class="timeline"></div>')}${box('<div class="stack" id="ticket"></div>')}</div>`;
+function aPage(){
+ const prior=A.prior["Qwen-v3"];
+ const bot={early:"到达前耗尽",during:"等待中耗尽",intact:"未耗尽"};
+ pane.innerHTML=title("A　失效发生在接收前，还是执行前？","旧档按同一批实际执行重算。两个例子均来自脚本对照，可切换判据并查看相同初态。")
+ +kpis([["旧模型实际执行",num(prior.executed)+" 次",num(prior.issued)+" 条请求"],["E1 · 原对象或路径",frac(prior.E1,prior.executed),"原始绑定条件变化","caution"],
+ ["E2 · 当前执行前提",frac(prior.E2,prior.executed),"可重新选择当前目标","good"],["等待中耗尽", "9 / 64","专设 1v1 交接场景"]])
+ +box(`<div class="bar">${tabs("example",[["last","最后一格用完"],["spare","还有备用区"],["old","原焦点消失"]],"last")}<div class="line" id="filters"></div></div><p id="caseNote"></p>`)
+ +timepanes
+ +box(`<div class="bar"><h3>让脚本只在有保护区时提出固守</h3>${select("stress","资源条件",[["base","六区各 16 格"],["p4","六区各 4 格"],["thin","两区各 1 格"]],"p4")}</div>
+ <p>每行各 2,304 局。提议时均满足前提，E2 只计首次执行。持续失效按有资格继续调用的决策步统计。</p><div id="auditA"></div>`)
+ +txt("E1 追踪原对象、原保护区和未投影的原路径。E2 追踪当前姿态对存活成员和有效保护区的最低要求。可执行性不能说明决策收益，且此处的无障碍场地允许重新选点。");
+ let which="last",arm="Receipt",scene=1004305;
+ function render(){
+  const old=which==="old",name=old?"base":which==="last"?"sameLast":"sameSpare";
+  const item=old?A.base[`s97_1000000_3_base_Push_${arm}_5`]:A.alt[`s17_${scene}_1_${name}_Hold_${arm}_5`];
+  timeline(item,old?26:2,old?5:1);
+  const moment=A.options.find(x=>x.scene===scene).loss;
+  $("caseNote").textContent=old?"旧反例 #5 在 12.5 秒已接收，到 13 秒才有两名成员进入 PPO。试着切到旧判据首查，观察同一请求会怎样处理。":
+    `原保护区${bot[moment]}。${which==="spare"?"另一侧另有一格可用。":"其余五区均无余量。"}0 秒提出，0.5 秒到达，1 秒首次有成员可接手。此处为固定残局初始状态，之后由游戏自行推进。`
+ }
+ function filter(){
+  $("filters").innerHTML=(which!=="old"?select("xscene","场景",A.options.map(x=>[x.scene,x.scene+" · "+bot[x.loss]]),scene):"")
+   +select("xarm","判据",["Legacy","Bound","Receipt","Full","Watch","A1","A3"].map(k=>[k,groups[k]]),arm);
+  if($("xscene"))$("xscene").onchange=e=>{scene=+e.target.value;render()};
+  $("xarm").onchange=e=>{arm=e.target.value;render()};render()
+ }
+ bind("example",k=>{which=k;arm=k==="old"?"Legacy":k==="last"?"Receipt":"Full";filter()});filter();
+ function stress(){
+  let g=A.batches.filter(r=>r.profile===$("stress").value);
+  $("auditA").innerHTML=table(["判据","E2 / 首次执行","持续失效 / 继续执行","撤回数","回退占比","零执行局","胜局"],g.map(r=>[groups[r.arm],frac(r.E2,r.executed),frac(r.continued_bad,r.continued_total),num(r.withdrawn),pct(r.fallback_fraction,2),r.zero,num(r.wins)]),(r,i)=>g[i].arm==="Watch")
+ }
+ $("stress").onchange=stress;stress()
+}
+function plot(scores,tag){
+ let max=Math.max(...scores.map(x=>Math.abs(x[2])),.001);
+ return `<div class="graph score">${scores.map(([k,b,x])=>`<div class="hrow ${k===tag?"choice":""}"><span>${post[k]} · ${b}</span><div class="track"><div class="fill" style="left:${50+Math.min(0,x)/max*50}%;width:${Math.abs(x)/max*50}%;background:${x<0?"#bf7443":"#007a68"}"></div></div><b>${sign(x)}${k===tag?" ✓":""}</b></div>`).join("")}</div>`
+}
+function bPage(){
+ let mode="executed",show=0,history=0;
+ const selected=B.loop.find(x=>x.method==="v9e"),old=B.loop.find(x=>x.method==="v3");
+ pane.innerHTML=title("B　选择变多了，动作也会跟着变吗？","先看真实闭环中的四组控制器，再逐条检查独立验证快照。快照分支与闭环比赛分开计数。")
+ +kpis([["旧版执行最多的标签",pct(old.executed_dominant),"推进 · "+frac(old.executed_Push,old.executed),"caution"],
+ ["评分版执行最多的标签",pct(selected.executed_dominant),"固守 · "+frac(selected.executed_Hold,selected.executed),"good"],
+ ["反序后相同",frac(B.validation.selected.reverse_same,64),"改写措辞后 "+frac(B.validation.wording_same,64)],["中位推理时长",dec(selected.p50_ms,1)+" ms","旧版 "+dec(old.p50_ms,1)+" ms"]])
+ +box(`<div class="bar"><h3>原图闭环 · 各 144 局</h3>${tabs("stage",[["proposed","提出"],["accepted","接收通过"],["executed","实际执行"]],mode)}</div>
+ <div class="row"><div id="v3" class="stack"></div><div id="v9e" class="stack"></div></div><div id="btable"></div>
+ <p class="muted">同一请求只计一次首次执行。五项评分每次将五个独立的 Y/N 判断交给同一个模型，选最高对数概率差。脚本走相同触发、延迟与回退。</p>`)
+ +box(`<div class="bar"><h3>回到 64 个独立快照</h3>${tabs("history",[["0","含历史"],["1","去历史"]],"0")}</div>
+ <div class="bar"><div class="line">${select("snap","快照",B.details.map((r,i)=>[i,"#"+(i+1)+" · "+r.scene+" · "+tm(r.tick)]),0)}<button id="prevB" aria-label="前一快照">‹</button><button id="nextB" aria-label="后一快照">›</button></div><div class="line"><button id="none">找五项全否</button><button id="different">找历史改变</button><button id="wording">找措辞改变</button></div></div>`)
+ +`<div class="row"><section id="score" class="box stack"></section><section id="branch" class="box stack"></section></div>`
+ +txt("评分本身没有校准成胜率，全部为 N 时也会选相对最高者。2.5 秒局部分数只用于事后核对，没有提供给模型。快照中历史改变了 2/64 条选择，不能据此认定记忆已经带来稳定增益。",true);
+ function redraw(){
+   for(const row of [old,selected]){
+    const total=row[mode==="proposed"?"issued":mode];
+    $(row.method).innerHTML=`<h4>${players[row.method]} · ${num(total)} 条</h4><div class="graph">${labels.map((tag,i)=>{let n=row[mode+"_"+tag];return `<div class="hrow"><span>${post[tag]}</span><div class="track"><div class="fill" style="left:0;width:${100*n/total}%;background:${escalator[i]}"></div></div><b>${n} · ${pct(n/total)}</b></div>`}).join("")}</div>`
+   }
+   $("btable").innerHTML=table(["控制器","提出","接收通过","执行","本列最高份额","零执行局","胜局","词元 / 局","中位 ms"],B.loop.map(r=>[players[r.method],r.issued,r.accepted,r.executed,pct(r[mode+"_dominant"]),r.zero,r.wins,num(Math.round(r.tokens_per_game)),dec(r.p50_ms)]),(r,i)=>B.loop[i].method==="v9e")
+ }
+ function sample(i){
+   show=i;$("snap").value=i;$("prevB").disabled=!i;$("nextB").disabled=i===63;
+   const d=B.details[i],s=d.answers[history],q=s.query;
+   const negative=s.scores.every(x=>x[1]==="N");
+   $("score").innerHTML=`<div class="bar"><h3>${opp[d.opponent]} · ${tm(d.tick)}</h3>${pill(negative?"五项全否":"选出"+post[s.tag],negative)}</div>
+    ${stats([["蓝方 / 红方 HP",q.blue_hp+" / "+q.red_hp],["间距 / 保护区距离",dec(q.distance,1)+" / "+dec(q.pad_distance,1)]])}
+    <p class="muted">左侧为负，右侧为正。勾选项的 log P(Y) − log P(N) 最高。</p>
+    ${plot(s.scores,s.tag)}<p>共 ${s.tokens} 词元，耗时 ${dec(s.ms)} ms。旧版有历史选择 <b>${post[d.old_tag]}</b>。</p>
+    <details><summary>模型实际收到的文字</summary><pre>${esc(s.observation)}</pre>${B.questions.map((q,i)=>`<details><summary>${post[labels[i]]} 的独立问题</summary><pre>${esc(q)}</pre></details>`).join("")}</details>`;
+   $("branch").innerHTML=`<h3>同一起点的 6 条 Unity 轨迹</h3><p>蓝红生命差加控制分，数值越高对蓝方越有利。共 ${d.eligible} 个成员在首步进入 PPO。</p>
+   ${table(["分支","首步编码","时长","终点分数"],d.branches.map(x=>[post[x.tag],`<code>${x.actions}</code>`,tm(x.elapsed),sign(x.score)]),(r,j)=>d.branches[j].tag===s.tag)}
+   <div class="muted">即时规则每半秒重选，五个固定姿态保持到窗口结束或提前终局。编码依成员槽位排列。</div>
+   ${stats([["移除历史",post[d.no_history_tag]],["调整措辞",post[d.wording]],["查询顺序反转",post[d.reversed_tag]],["原文重复",post[d.repeat]]])}`
+ }
+ bind("stage",k=>{mode=k;redraw()});redraw();
+ bind("history",k=>{history=+k;sample(show)});sample(0);
+ $("snap").onchange=e=>sample(+e.target.value);$("prevB").onclick=()=>sample(show-1);$("nextB").onclick=()=>sample(show+1);
+ function find(test){
+   for(let n=1;n<=64;n++){const i=(show+n)%64;if(test(B.details[i]))return sample(i)}
+ }
+ $("none").onclick=()=>find(x=>x.answers[history].scores.every(s=>s[1]==="N"));
+ $("different").onclick=()=>find(x=>x.selected_tag!==x.no_history_tag);
+ $("wording").onclick=()=>find(x=>x.selected_tag!==x.wording)
+}
+
+function cPage(){
+ let config="p16d90",cohort="confirmation";
+ const get=(z,m)=>C.confirmation.methods.find(x=>x.profile===z&&x.method===m);
+ const old=get("base","B3"),weak=get("p16d90","B3"),delta=C.confirmation.versus_original.find(x=>x.profile==="p16d90"&&x.method==="B3");
+ const fail={overall:"总体胜率",styles:"分对手胜率",actors:"分权重胜率",alignment:"姿态检查",exposure:"保护命中",switch:"对手切换"};
+ pane.innerHTML=title("C　规则组为何接近满分？","用九种对称设置筛查，冻结候选后另取 64 个场景配对验证。此处没有使用任何模型胜负选地图。")
+ +kpis([["原图 · 验证",pct(old.rate,2),frac(old.wins,old.n)+" 胜","caution"],["减伤 10% · 验证",pct(weak.rate,2),frac(weak.wins,weak.n)+" 胜","good"],["配对差 / 百分点",pp(delta.win_delta),"区间 "+pp(delta.win_lo)+" 至 "+pp(delta.win_hi)],["新设置姿态检查","30 / 30","3 权重 × 2 时点 × 5 姿态"]])
+ +`<div class="row">${box(`<div class="bar"><h3>原生规则 B3 · 开发筛查</h3>${pill("每格 768 局")}</div><div class="matrix" id="matrix"></div>
+ <p class="muted">点击单元格查看筛查结果。每区可用格数自上而下递减，每次命中的减伤幅度从左到右降低。绿色为通过全部条件的配置。</p>
+ <div class="hr"></div><p>优先减少改动因素，再保留较大容量。最后选中 16 格、10% 减伤，双方保持同一规则。</p>`)}
+ ${box(`<div class="bar"><h3>当前配置</h3>${tabs("cohort",[["screen","开发筛查"],["confirmation","独立验证"]],cohort)}</div><div class="stack" id="thresholds"></div>`)}</div>
+ <div class="row"><section id="bench" class="box stack"></section><section id="middle" class="box stack"></section></div>`
+ +txt("环境配对应使用这里的同场景验证。整合页在不同地图上使用了不同的场景号，跨地图的模型胜率不能直接相减。规则组离开满分区后，固定推进和固定侧移仍是重要对照。");
+ function draw(){
+  const rows=C[cohort],r=rows.eligibility.find(x=>x.profile===config),matrix=C.screen.eligibility;
+  const unit=rows.methods.filter(x=>x.profile===config),u=unit.find(x=>x.method==="B3");
+  $("cohort").lastElementChild.disabled=!["base","p16d90"].includes(config);
+  $("cohort").querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b.dataset.key===cohort);b.setAttribute("aria-pressed",String(b.dataset.key===cohort))});
+  $("matrix").innerHTML=`<span>格数</span><span>减伤 45%</span><span>减伤 25%</span><span>减伤 10%</span>`+[16,8,4].map(m=>`<span>${m} 格</span>`+[55,75,90].map(x=>{
+    const a=matrix.find(v=>v.capacity===m&&v.damage_pct===x);
+    return `<button class="${a.eligible?"ok":a.rate>.85?"high":""} ${a.profile===config?"selected":""}" aria-pressed="${a.profile===config}" aria-label="${m} 格，减伤 ${100-x}%，胜率 ${pct(a.rate,2)}" data-map="${a.profile}"><b>${pct(a.rate,1)}</b><small>${a.eligible?"全部通过":a.passes<30?a.passes+"/30 姿态":"胜率过高"}</small></button>`
+  }).join("")).join("");
+  $("matrix").querySelectorAll("button").forEach(b=>b.onclick=()=>{config=b.dataset.map;cohort="screen";draw()});
+  const label=cohort==="screen"?"开发":"验证",s=`${r.capacity} 格，减伤 ${100-r.damage_pct}%`;
+  $("thresholds").innerHTML=`<div class="bar"><h4>${s} · ${label}段</h4>${pill(r.eligible?"通过":"未通过",!r.eligible)}</div>
+    ${stats([["胜局 / 对局",frac(u.wins,u.n)],["实际胜率",pct(u.rate,2)],["平局 / 负局",u.draws+" / "+(u.n-u.wins-u.draws)],["固守最小优势",dec(r.min_cover,3),r.min_cover<.2?"caution":"good"]])}
+    <p>总体胜率要求 55% 至 85%，且各对手、权重和换挡率均需达标。固守的保护占比至少比推进高 0.20。</p>
+    ${r.eligible?txt("所有条件均通过。三权重各自的胜率为 "+[17,43,97].map(k=>pct(r["seed"+k])).join("、")+"。"):txt("未通过的项目包括"+r.failures.split("|").map(x=>fail[x]).join("、")+"。"+(!["base","p16d90"].includes(config)?"这个配置没有进入独立验证。":""),true)}
+    <details><summary>逐对手和权重</summary>${table(["对手","胜率","换挡局 / 总局"],rows.profile_method_opponent.filter(y=>y.method==="B3"&&y.profile===config).map(y=>[opp[y.opponent],pct(y.rate,2),frac(y.switched,y.n)]))}<p>权重 17、43、97 依次为 ${[17,43,97].map(k=>pct(r["seed"+k],2)).join("、")}。</p></details>`;
+  $("bench").innerHTML=`<h3>${label}段 · 各控制器</h3><p class="muted">${s}。B1 每个场景和对手只运行一次。胜率分母含平局。</p>
+    ${table(["控制器","胜 / 总局","胜率","蓝 / 红受保护命中¹"],unit.map(y=>[groups[y.method]||("固定"+post[y.method]),frac(y.wins,y.n),pct(y.rate,2),dec(y.blue_hits,1)+" / "+dec(y.red_hits,1)]),(r,i)=>unit[i].method==="B3")}
+    <p class="muted">¹ 每局平均次数。蓝红受到同样的减伤比例，实际利用频次仍有差别。</p>`;
+  const rowsMid=rows.middle.filter(x=>x.profile===config);
+  const names={Surround:"围合角分散",Push:"推进进展",Flank:"侧向位移",Hold:"固守保护占比",Retreat:"后撤间距"};
+  $("middle").innerHTML=`<div class="bar"><h3>${label}段 · 五姿态仍然可辨吗？</h3>${pill(r.passes+" / 30",r.passes<30)}</div>
+    <p>从同一时刻的同一起点分叉，分别保持 2.5 秒。显示各时点三权重中最小的平均差。</p>
+    ${table(["指标","4 秒","8 秒","门槛"],labels.map(z=>[names[z],...[40,80].map(t=>{
+       const a=rowsMid.filter(y=>y.z===z&&y.origin===t),m=Math.min(...a.map(y=>y.effect));
+       return `<b class="${m>=a[0].threshold?"good":"caution"}">${dec(m,3)}</b>`}),"≥ "+dec(rowsMid.find(y=>y.z===z).threshold,2)]))}
+    <p class="muted">围合、侧移和固守均相对推进。推进与后撤均相对固守。每个权重和时点的每个指标都需独立达标。</p>`
+ }
+ bind("cohort",v=>{cohort=v;draw()});draw()
+}
+
+function render(){
+ const stage=["A","B","C","D"].includes(location.hash.slice(1))?location.hash.slice(1):"A";
+ current++;
+ document.querySelectorAll("nav a").forEach(a=>{
+  if(a.hash==="#"+stage)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")
+ });
+ if(stage==="A")aPage();else if(stage==="B")bPage();else if(stage==="C")cPage();else if(D)dPage();else pane.innerHTML=txt("采集检查中");
+}
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+const mapNames={base:"原图",p4:"低容量诊断",p16d90:"入选环境"};
+window.LAB_TRACE={};
+const cache=new Map();
+async function archiveTrace(index){
+ if(!cache.has(index)){
+  const loading=(async()=>{
+   if(!window.LAB_TRACE[index])await new Promise((res,rej)=>{
+    const s=document.createElement("script");s.src="traces/block"+index+".js";s.onload=res;s.onerror=()=>rej(Error("缺少轨迹文件 "+index));document.head.append(s)
+   });
+   const binary=Uint8Array.from(atob(window.LAB_TRACE[index]),c=>c.charCodeAt(0));
+   if(!("DecompressionStream" in window))throw Error("请使用支持本地 gzip 的新版 Chrome 或 Edge");
+   const bytes=new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
+   return JSON.parse(await new Response(bytes).text())
+  })();
+  cache.set(index,loading);
+  if(cache.size>3)cache.delete(cache.keys().next().value);
+ }
+ return await cache.get(index)
+}
+async function verifyReader(){
+ let count=0;
+ for(let i=1;i<=18;i++){
+   const block=await archiveTrace(i);
+   for(const [ep,idx,map,lag,o,seed,scene,arm,result,ticks] of D.catalog.filter(x=>x[1]===i)){
+    const u=block[ep],g=u.meta;
+    if(u.frames.length!==ticks/5+1||u.calls.length!==g.issued||u.frames.at(-1)[4]!==g.digest||
+     g.profile!==map||g.lag!==lag||g.opponent!==o||g.seed!==seed||g.scene!==scene||g.result!==result||
+     (g.selector==="Model"?g.arm:g.selector)!==arm)throw Error(ep);
+    count++
+   }
+ }
+ return count
+}
+function dPage(){
+ const which=[["Watch","持续复查"],["A1","仅 TTL"],["A3","无门控"],["A2","无历史"],["B4","5 秒轮询"],["Rule","同调度规则"],["Push","同调度推进"]];
+ const titleMap=Object.keys(maps).map(k=>[k,mapNames[k]+" · "+maps[k]]);
+ const modelKey=x=>x.method==="v9e"?x.arm:x.method;
+ const t=D.totals;
+ pane.innerHTML=title("D　整合对照 · 逐局核对","同一组内按场景、权重、对手和模拟延迟配对。原图与低容量各有 2 个场景，入选环境有另外 8 个场景。")
+ +kpis([["真实模型",num(t.live)+" 局",num(t.actual_requests)+" 次队伍请求"],["同调度脚本",num(t.scripts)+" 局","规则与固定推进"],["原生对照",num(t.native)+" 局","B1、B2、B3 不注入延迟"],["相同记录复跑",num(t.episode_replays)+" 局","重复不计入样本","good"]])
+ +box(`<div class="bar">${select("dmap","环境",titleMap,"p16d90")}${select("dlag","模拟延迟",[[5,"0.5 秒"],[15,"1.5 秒"],[30,"3.0 秒"]],15)}${select("dopp","对手",[["all","全部"],...Object.entries(opp)],"all")}</div>
+ <div id="dtable"></div><p class="muted">表中失效为实际首次执行时 E2。没有执行时显示横线。覆盖率以有成员调用 PPO 的决策为分母，回退占比以全部决策为分母。点击组名可查看分解和逐局回放。</p>
+ <div id="dpaired"></div>`)
+ +box(`<div class="bar"><h3>从提出到执行</h3>${select("darm","控制器",which,"Watch")}</div><div class="stack" id="dmetrics"></div>`)
+ +box(`<div class="bar"><h3>按原始记录逐步回放</h3><span id="nowcall" class="muted"></span></div><div id="pick" class="line"></div><div id="calllist"></div><p class="muted">点击请求跳至提出时刻。每条有三处可跳转时间。首次机会指通过接收后，首次有成员可以进入 PPO 的时刻。</p>`)
+ +timepanes
+ +txt("这里的模拟交付延迟由预设 tick 决定。推理时间是本机实测，AI 区段只计主线程决策，不含区段之间的等待。两场景或八场景的观察未覆盖封存测试。",true);
+ let subset,sel,lag,profile,op,arm,inc,items,selectedGame,serial=0;
+ const match=r=>r.profile===profile&&r.lag===lag&&(op==="all"||r.opponent===op);
+ const ord=r=>which.findIndex(([a])=>a===modelKey(r));
+ function summary(){
+  profile=$("dmap").value;lag=+$("dlag").value;op=$("dopp").value;arm=$("darm").value;
+  subset=D[op==="all"?"profile_method_arm_lag":"profile_method_arm_opponent_lag"].filter(match).sort((x,y)=>ord(x)-ord(y));
+  $("dtable").innerHTML=table(["组别","胜 / 总局","胜率","提出","执行","失效 / 执行","覆盖率","回退占比","词元 / 局"],subset.map(r=>{
+   const id=modelKey(r);return [`<button data-arm="${id}">${groups[id]}</button>`,frac(r.wins,r.games),pct(r.win_fraction),r.issued,r.executed,frac(r.E2,r.executed),pct(r.step_coverage),pct(r.fallback_fraction),num(Math.round(r.tokens_per_game))]
+  }),(x,i)=>modelKey(subset[i])===arm);
+  $("dtable").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("darm").value=b.dataset.arm;summary()});
+  const rows=D.paired.filter(r=>r.profile===profile&&r.lag===lag);
+  const native=D.paired_native.filter(r=>r.profile===profile&&r.lag===lag);
+  $("dpaired").innerHTML=op!=="all"?txt("当前只看一种对手。切换到全部对手可查看同一地图与延迟下完整配对差。"):
+   `<details><summary>完整组与各对照的配对胜负 · 以场景为单位重抽</summary>
+    ${table(["对照","仅完整组胜","仅对照胜","差值 / 百分点","描述区间","对照独立对局"],[...rows,...native].map(r=>[groups[r.y.startsWith("v9e_")?r.y.split("_")[1]:r.y.split("_")[0]],r.x_only,r.y_only,pp(r.win_delta),pp(r.win_lo)+" 至 "+pp(r.win_hi),r.y_distinct||r.n]))}
+    <p class="muted">比较方向为完整组减去对照。B1 的同一局作为三个权重的共同参照，差值按配对计，独立对局按唯一记录计。B1–B3 跨时延重复引用，分母不能累加。场景仅 ${rows[0].scenes} 个，区间只描述该样本。</p></details>`;
+  sel=subset.find(r=>modelKey(r)===arm);
+  inc=D[op==="all"?"incidence_lag":"incidence_lag_opponent"].filter(match).find(r=>modelKey(r)===arm);
+  const r=sel,q=inc;
+  $("dmetrics").innerHTML=stats([["提出 → 到达 → 接收通过 → 首次执行",[r.issued,r.delivered,r.accepted,r.executed].join(" → ")],["零执行局 / 全部对局",frac(r.zero,r.games),r.zero?"caution":"good"],["E1 / E2 失效数",r.executed?r.E1+" / "+r.E2:"—"],["持续失效 / 继续执行",frac(r.continued_bad,r.continued_total)]])
+   +(!r.executed?txt("本层没有指令实际执行。失效率没有分母，比赛的胜负仍保留。",true):"")
+   +table(["提出时已无效 / 提出","到达前丢失 / 有效提出且到达","失效执行中提出已坏","到达前丢失后执行","等待中丢失后执行","激活后撤回"],[[frac(q.issue_bad,q.issued),frac(q.receipt_loss,q.available_delivered),q.bad_when_issued_and_executed,q.prior_loss,q.wait_loss,q.withdrawn]])
+   +table(["已切换局","响应 / 删失","恢复 / 删失","每局回退时长","AI 区段 P99","推理中位 / P95","五项全否"],[[r.switch_matches,r.switch_matches?r.responses+" / "+q.response_censored:"—",r.switch_matches?r.recoveries+" / "+q.recovery_censored:"—",dec(q.avg_fallback_s)+" s",dec(r.ai_p99,3)+" ms",r.p50_ms?dec(r.p50_ms,1)+" / "+dec(r.p95_ms,1)+" ms":"—",r.invocations?frac(r.all_no,r.issued):"—"]])
+   +`<details><summary>每种标签的提出、接受和首次执行次数</summary>${table(["姿态","提出","接收通过","执行"],labels.map(z=>[post[z],r["proposed_"+z],r["accepted_"+z],r["executed_"+z]]))}
+    <p>已执行请求中，相邻两条姿态相同 ${q.repeats} 次，改变 ${q.effective_changes} 次。切换后响应以首次实际姿态变化为准，恢复使用两个连续 1 秒窗。</p></details>`;
+  items=D.catalog.filter(([ep,b,p,l,o,s,sc,m])=>p===profile&&l===lag&&(op==="all"||o===op)&&m===arm)
+   .sort((a,b)=>a[6]-b[6]||a[5]-b[5]||a[4].localeCompare(b[4]));
+  if(items.length!==sel.games)throw Error("样本数量不吻合");
+  const prev=selectedGame?items.findIndex(x=>x[6]===selectedGame[6]&&x[5]===selectedGame[5]&&x[4]===selectedGame[4]):0;
+  $("pick").innerHTML=select("episode","场景 · 权重 · 对手 · 结局",items.map((x,j)=>[j,[x[6],x[5],opp[x[4]],["负","平","胜"][x[8]+1],tm(x[9])].join(" · ")]),Math.max(prev,0))
+      +'<button id="prevD" aria-label="上一局">‹</button><button id="nextD" aria-label="下一局">›</button>';
+  $("episode").onchange=()=>one(+$("episode").value);
+  $("prevD").onclick=()=>one(+$("episode").value-1);$("nextD").onclick=()=>one(+$("episode").value+1);
+  one(Math.max(prev,0))
+ }
+ async function one(j){
+  $("episode").value=j;$("prevD").disabled=j<=0;$("nextD").disabled=j===items.length-1;
+  const key=++serial,gen=current;
+  selectedGame=items[j];const [ep,block]=selectedGame;
+  $("nowcall").textContent="读取本地轨迹…";$("calllist").replaceChildren();$("ticket").replaceChildren();$("timeline").replaceChildren();
+  try{
+   const data=await archiveTrace(block);
+   if(key===serial&&gen===current)timeline(data[ep],0,1,true)
+  }catch(e){if(key===serial&&gen===current)$("nowcall").textContent=e.message}
+ }
+ for(const id of ["dmap","dlag","dopp","darm"])$(id).onchange=summary;
+ summary()
+}
+render();
