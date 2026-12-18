@@ -1,0 +1,5 @@
+stage,id,total,missing,time,history,observation,matched,n,unique,active_same,agree,v3_Surround,v3_Push,v3_Flank,v3_Hold,v3_Retreat,v3_distinct,v3_main,v3_share,v3_same_rule,v3_unique,v9e_Surround,v9e_Push,v9e_Flank,v9e_Hold,v9e_Retreat,v9e_distinct,v9e_main,v9e_share,v9e_same_rule,v9e_unique,rule_Surround,rule_Push,rule_Flank,rule_Hold,rule_Retreat,rule_distinct,rule_main,rule_share
+F,1,2304,0,0,0,0,2304,2304,26,2304,2304,0,2304,0,0,0,1,Push,1.0,2304,1,0,2304,0,0,0,1,Push,1.0,2304,26,0,2304,0,0,0,1,Push,1.0
+F,2,2304,0,0,0,0,2304,2304,1184,2304,225,0,1974,0,330,0,2,Push,0.8567708333333334,340,980,309,8,1,1986,0,4,Hold,0.8619791666666666,1990,1184,0,12,0,2292,0,2,Hold,0.9947916666666666
+K,1,2304,0,0,0,0,2304,2304,23,2304,2304,0,2304,0,0,0,1,Push,1.0,2304,1,0,2304,0,0,0,1,Push,1.0,2304,23,0,2304,0,0,0,1,Push,1.0
+K,2,2304,0,0,0,0,2304,2304,1177,2304,159,0,2054,0,250,0,2,Push,0.8914930555555556,256,999,422,6,0,1876,0,3,Hold,0.8142361111111112,1882,1177,0,6,0,2298,0,2,Hold,0.9973958333333334

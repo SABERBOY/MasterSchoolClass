@@ -1,0 +1,12 @@
+{
+  "states": 432,
+  "unique": 412,
+  "first": "2026-12-18T14:34:55.240796Z",
+  "last": "2026-12-18T14:41:00.837626Z",
+  "requests": 2160,
+  "inferences": 7344,
+  "tokens": 1212494,
+  "warm_requests": 24,
+  "warm_inferences": 72,
+  "warm_tokens": 12005
+}

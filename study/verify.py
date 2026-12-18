@@ -86,6 +86,7 @@ def accept(a):
             invoke(out,"contact","study/contact.py",[out/"contact"])
             invoke(out,"entry","study/entry.py",[out/"entry"])
             invoke(out,"supplement","study/supplement.py",[out/"supplement"])
+            invoke(out,"accounting","study/accounting.py",[out/"accounting"])
             invoke(out,"reproductions","study/replay_ledger.py",[out/"reproductions"])
             invoke(out,"tables","study/check_notes.py")
             invoke(out,"regenerate_viewer","study/display.py",[out/"reader"])
