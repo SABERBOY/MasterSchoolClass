@@ -38,6 +38,9 @@ def cost(x):
     n=len(r.get('probes',[])) or int(r['completion_tokens']>0)
     return r['prompt_tokens'],r['completion_tokens'],n,r['inference_ms']
 
+def signature(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf8')).hexdigest()
+
 class TraceWire(Wire):
     def __init__(self,path,plan,extra=None):
         self.kind=k=plan['kind'];self.rows={};self.order=[];self.warm=Counter()
@@ -135,7 +138,9 @@ def read_batch(path,t,deep=False,extra=None):
                  activation_rule=trace.rule(ix2,True) if used0 else None,drift=trace.drift(o,ix1) if recd else None,
                  hash=trace.trace[o],executed=int(used0),no_pad=int(trace.pad[o]<0),
                  arrived_bad=semantic(trace,ix1,z0) if recd else None,used_bad=semantic(trace,ix2,z0) if used0 else None,
-                 source=r.get('source',kind)))
+                 source=r.get('source',kind),
+                 prompt_key=signature(x['wire']) if x is not None and x.get('wire') else '',
+                 score_key=signature([v['value'] for v in probes]) if probes else ''))
         g['tokens']=g['input_tokens']+g['output_tokens']
         need(g['delivered']==g['accepted']+g['hard']+g['drift']+g['cooldown'],'receipt counts')
         need(g['E2']==g['continued_bad']==0,'executability')

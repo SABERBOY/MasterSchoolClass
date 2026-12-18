@@ -5,6 +5,7 @@ from ledger import PRIORITY
 from batch3 import read_batch,store_batch
 from effects import summary,labels,get_pairs,cpu_stats,holm
 from fork3 import paired_forks,byrelease,archive_runs
+from pathways import pathways
 from functools import partial
 
 def collect_data(src,design,deep,extra=None):
@@ -84,6 +85,7 @@ def mreport(stage,source,folder,keep,archive_source):
     out=folder/'derived'
     g,ev,shadows,cpu,receipts=collect_data(source,design,not archive_source)
     export(out,g,ev,cpu,receipts)
+    pathways(out,source,design,g,ev)
     p=paired_forks(shadows,folder/'forks',design[0]['start'],12 if stage=='M1b' else 32,source/'forks' if archive_source else None)
     byrelease(out,p,arms)
     gates,locked=decide_m(stage,arms,g,p)
