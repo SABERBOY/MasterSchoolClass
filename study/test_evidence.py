@@ -170,6 +170,17 @@ class Evidence(unittest.TestCase):
         self.assertEqual(unpack(dict(case_id="0003",actions="00040",different_actions="0")),
                          dict(case_id="0003",actions="00040",different_actions=0))
         self.assertEqual(unpack(dict(actions="3",different_actions="1")),dict(actions=3,different_actions=1))
+    def test_first_divergence_uses_action_not_request_tick(self):
+        from display import compact,divergence
+        ep="s17_1005000_0_base_Model_Watch_5"
+        a=compact(self.rpc/"original")[ep]
+        b=compact(E/"Loop/v3/seed17/original")[ep]
+        self.assertEqual(divergence(a,a),[-1,-1,-1])
+        self.assertEqual(divergence(a,b),[25,25,30])
+        self.assertEqual(a["frames"][5][10],"44445")
+        self.assertEqual(b["frames"][5][10],"00008")
+        b["frames"][5][4]="0000000000000000"
+        with self.assertRaisesRegex(ValueError,"unmatched history"):divergence(a,b)
     def test_reask_factual_action_and_state(self):
         from e_reask import evaluate
         item=next(d for d in records(E/"E/derived","decisions") if d["E2"])

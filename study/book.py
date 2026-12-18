@@ -451,3 +451,31 @@ def reproduce():
          p("已有回复可直接复算选择、门控、动作与后果。安装 Go 依赖后，加 --go 可重建归档中的 Go 请求。I 使用独立 Python 请求，五份完整消息和响应也逐项留存。"),
          p("如需再问模型，按指南第 5–7 节核对权重、服务版本、卸载量和显卡负载。每批保存新的日志，先核对覆盖与错误，再看结果。计时保留新实测值。"),
          note("报告中的“新图”只把双方保护区减伤从 45% 改为 10%。六区各 4 格与双区各 1 格均属诊断条件。正式测试区 3000000–3099999 全程未启用。"),cls="tight")
+
+
+def followup():
+    def metric(op,k):
+        r=unique("Synthesis/followup",stage="D",profile="p16d90",method="v9e",arm="Watch",
+                 opponent=op,lag="all",metric=k)
+        return ["均衡型" if op=="Balanced" else "反制型","响应" if k=="response" else "恢复",
+            frac(r["switches"],r["matches"]),r["events"],r["censored"],frac(r["observed_by_tau"],r["switches"]),
+            pct(r["upper_if_unknown"],1),pct(r["km_by_tau"],1),fmt(r["km_median_s"],1)]
+    allb=unique("Synthesis/rpc_total")
+    def costrow(stage,m,gate):
+        r=unique("Synthesis/cost_total",stage=stage,profile="p16d90",method=m,arm=gate)
+        return [stage+" · "+(mname[m] if stage=="F" else aname[gate]),count(r["requests"]),count(r["executed_count"]),
+                count(r["tokens_per_game"]),count(r["tokens_per_sim_min"]),pct(r["unused_fraction"],1),count(r["zero_activation"])]
+    touch=unique("Contact/D/main",profile="p16d90",method="v9e",arm="Watch")
+    page("换挡后多快响应，花了多少词元？","补充　·　观察时间与推理成本",
+         "用 D 新图持续复查组说明观察时间。响应看对手首次换挡后微策略何时实际换姿态。恢复看首次有连续两个一秒窗的生命差都不下降。","Synthesis/followup、curves、cost_total、rpc_total　·　Contact/D/main　·　研究记录 39",
+         h("没有发生换挡的局，保留在总局数中"),
+         table(["对手","端点","换挡 / 局","达到","删失","3 秒内实见","极端上界","KM 估计","中位秒"],
+             [metric(o,m) for o in ("Balanced","Counter") for m in ("response","recovery")],cls="narrow",
+             cap="每种对手 72 局。进攻型和回避型无换挡，两个端点都不适用。KM 为 Kaplan–Meier 估计，终局未观察到事件记右删失。上界假设 3 秒前终局的未知情况都能及时达到。"),
+         p("对手是否切换与双方状态有关，终局也可能是战术结果。三秒实见比例按全部换挡局计算。KM 估计依赖删失条件，只作为敏感性读数。"),
+         h("新图控制器的实际请求成本"),
+         table(["批次与方法","提出","执行","词元 / 局","词元 / 分","未执行词元占比","零执行局"],
+             [costrow("D","v9e",k) for k in ("Watch","A3","A2","B4")]+[costrow("F",m,"Watch") for m in ("v3","v9e")],(0,5),cls="narrow",
+             cap="每个 D 组 288 局，每个 F 组 1,152 局。分指模拟分钟。未执行包含拒绝、终局未到、替换、无人可用和首次复查拦截。激活后被撤回仍计执行。"),
+         p(f"全阶段归档合计 {count(allb['requests'])} 次正式选择请求，{count(allb['inferences'])} 次底层生成和 {count(allb['tokens'])} 个词元。另有 {count(allb['warm_inferences'])} 次预热生成。不同任务分别统计，脚本与回放不消耗模型词元。"),
+         note(f"在 D 新图持续复查组中，开始时还在区外的 {count(touch['outside'])} 条固守，有 {count(touch['hit_outside'])} 条在短窗内实际进区。先前所指区域已消失、仍可转移的 {count(touch['retarget'])} 条中，有 {count(touch['hit_retarget'])} 条接触到有效区。两类可重叠。"),cls="tight")

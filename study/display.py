@@ -19,6 +19,12 @@ def unpack(r):
     return {k:v if k in TEXT_FIELDS or (k=="actions" and "case_id" in r) else parse(v) for k,v in r.items()}
 def rows(path):return [unpack(r) for r in records(E,path)]
 def js(obj):return json.dumps(obj,separators=(",",":"),ensure_ascii=False,allow_nan=False)
+def trace_file(out,idx,traces):
+    # A separate script per batch keeps file:// pages usable offline without an HTTP server.
+    raw=js(traces).encode()
+    packed=base64.b64encode(gzip.compress(raw,compresslevel=6,mtime=0)).decode()
+    (out/f"traces/block{idx}.js").write_text(f'window.LAB_TRACE[{idx}]="{packed}";\n',encoding="ascii",newline="\n")
+
 def compact(folder):
     states=[None]
     for row in records(folder,"states"):
@@ -107,10 +113,7 @@ def integration(out,stage="D"):
                                 g["arm"] if kind!="script" else g["selector"],g["result"],g["ticks"]])
             need(not replies,"unknown ticket")
         need(len(traces)==(168 if stage=="D" else 120),"block")
-        # Each script can be read over file://. Decompression is local in Chrome/Edge.
-        raw=js(traces).encode()
-        packed=base64.b64encode(gzip.compress(raw,compresslevel=6,mtime=0)).decode()
-        (out/f"traces/block{idx}.js").write_text(f'window.LAB_TRACE[{idx}]="{packed}";\n',encoding="ascii",newline="\n")
+        trace_file(out,idx,traces)
     need(len(catalog)==(3024 if stage=="D" else 2880),"catalog")
     if stage=="H":
         hist=Counter(r[4] for r in payload.setdefault("examples",[]))
@@ -146,6 +149,66 @@ def reask():
     require_equal(sum(int(bool(x["different_actions"])) for x in compacted),stats["action_changed"],"reask flag type")
     return dict(items=compacted,summary=load(E/"E/derived/summary.json"),bylag=rows("E/derived/profile_lag"))
 
+def divergence(a,b):
+    # Same metrics as F/paired_*. At the first different action both worlds still share the preceding state.
+    s,t=a["frames"],b["frames"]
+    def first(fn):
+        return next((j*5 for j,(u,v) in enumerate(itertools.zip_longest(s[:-1],t[:-1]))
+                     if u is None or v is None or fn(u)!=fn(v)),-1)
+    tag=first(lambda r:r[5] if r[8] else None)
+    action=first(lambda r:r[10])
+    state=next((j*5 for j,(u,v) in enumerate(itertools.zip_longest(s[1:],t[1:]),1)
+                if u is None or v is None or u[4]!=v[4]),-1)
+    if action!=-1:
+        j=action//5
+        need(j<min(len(s),len(t))-1 and s[j][:5]==t[j][:5],"unmatched history before first action change")
+    return [tag,action,state]
+
+def cross_replays(out,payload):
+    from f_collect import crossed_schedule,CONTROLS
+    order=["v9e","v3",*CONTROLS]
+    catalog=[];counter=Counter()
+    for idx,spec in enumerate(crossed_schedule(),43):
+        cohort=defaultdict(dict)
+        for kind in spec["order"]:
+            folder=E/"F"/spec["name"]/kind
+            rpc={} if kind=="script" else {(x["query"]["episode"],x["query"]["request_id"]):x for x in lines(folder/"rpc.jsonl")[2:]}
+            for ep,item in compact(folder/"original").items():
+                g=item["meta"]
+                key=tuple(g[k] for k in ["profile","lag","opponent","seed","scene"])
+                method=kind if kind!="script" else g["selector"]
+                need(method not in cohort[key] and g["arm"]=="Watch","method routing")
+                for c in item["calls"]:
+                    if kind=="script":continue
+                    r=rpc.pop((ep,c["id"]))["reply"]
+                    require_equal(c["tag"],r["tag"],"crossed tag")
+                    c["tokens"]=r["prompt_tokens"]+r["completion_tokens"]
+                    c["ms"]=r["inference_ms"]
+                    if kind=="v9e":c["ratings"]=[[p["tag"],p["raw"],round(p["value"],5)] for p in r["probes"]]
+                cohort[key][method]=item
+            need(not rpc,"unmatched crossed RPC")
+        payload_block=[]
+        for key,method in sorted(cohort.items()):
+            require_equal(set(method),set(order),"all model and script paths")
+            paths=[method[m] for m in order]
+            wins=[t["meta"]["result"] for t in paths]
+            diff=[]
+            for j,m in enumerate(order[1:],1):
+                t=divergence(paths[0],paths[j]);diff.append(t)
+                for label,v in zip(["x_only","y_only","tag_different","action_different","state_different","same_digest"],
+                   [wins[0]==1>wins[j],wins[j]==1>wins[0],*(tick>=0 for tick in t),
+                    paths[0]["meta"]["digest"]==paths[j]["meta"]["digest"]]):
+                    counter[key[0],key[1],key[2],m,label]+=int(v)
+            catalog.append([idx,len(payload_block),*key,wins,diff])
+            payload_block.append(paths)
+        need(len(payload_block)==96,"pairs per file")
+        trace_file(out,idx,payload_block)
+    need(len(set(tuple(r[2:7]) for r in catalog))==len(catalog)==2304,"complete crossed reader")
+    for r in payload["paired_opponent"]:
+        for k in ("x_only","y_only","tag_different","action_different","state_different","same_digest"):
+            require_equal(counter[r["profile"],r["lag"],r["opponent"],r["y"],k],r[k],"crossed reader "+k)
+    payload.update(catalog=catalog,order=order)
+
 def text_controls():
     source=E/"I"
     summary={key:rows("I/derived/"+key) for key in ("total","total_pairs","by_map","by_map_pairs","dedup","dedup_pairs")}
@@ -178,6 +241,7 @@ def build(out,pre=False):
         if (E/"F/derived").is_dir():
             data["F"]={m:rows("F/derived/"+m) for m in ["profile_method_arm","profile_method_arm_lag","profile_method_arm_opponent_lag",
                      "paired_opponent","paired_total","paired_lag","paired_native","map_effects","interaction","native_rates","rates"]}
+            cross_replays(out,data["F"])
         if (E/"G/derived").is_dir():
             data["G"]={m:rows("G/derived/"+m) for m in ["groups","versions_by_seed","events","cpu","units"]}
         if (E/"H/derived").is_dir():data["H"]=integration(out,"H")

@@ -1,4 +1,4 @@
-"""Self-contained reader with the report and every D replay, suitable for opening from any local path."""
+"""Self-contained reader with the report and all D/F/H scheduled replays for any local path."""
 import base64,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,7 +15,7 @@ def standalone(out):
     body=body.replace('<script defer src="data.js"></script><script defer src="reader.js"></script>',"")
     body=re.sub(r'<a class="read" href="[^"]+">','<a class="read" target="_blank" rel="noopener" href="#">',body)
     body=re.sub(r'<a href="\.\./docs/.+?</footer>',"独立阅读版 · 完整数据与操作记录见实验档案压缩包</footer>",body,flags=re.S)
-    traces="\n".join(text(f"traces/block{i}.js") for i in range(1,43))
+    traces="\n".join(text(f"traces/block{i}.js") for i in range(1,67))
     blob=(ROOT/"output/pdf/NPC第二阶段实验报告.pdf").read_bytes()
     encoded=base64.b64encode(blob).decode("ascii")
     sources=[text("data.js"),'window.LAB_TRACE={};\n'+traces,

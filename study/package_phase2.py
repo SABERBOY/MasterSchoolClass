@@ -52,7 +52,7 @@ def create(out):
             if len(names)!=len(set(names)) or z.testzip() is not None:raise ValueError("CRC or duplicate")
             for name in names:
                 if not name.startswith(PREFIX) or set(Path(name).parts)&{"..","weights",".git",".cache",".venv",".venv-llm",".tools","runs","logs","__pycache__"} or "_BackUpThisFolder_" in name or name.lower().endswith((".docx",".log",".pyc")):raise ValueError(name)
-            for name in ("README.md","output/pdf/NPC第二阶段实验报告.pdf","output/NPC-Phase2.html","phase2/index.html","phase2/traces/block42.js","evidence/manifest.sha256","results/manifest.sha256","study/verify.py","docs/31-第二阶段复现指南.md"):
+            for name in ("README.md","output/pdf/NPC第二阶段实验报告.pdf","output/NPC-Phase2.html","phase2/index.html","phase2/traces/block66.js","evidence/manifest.sha256","results/manifest.sha256","study/verify.py","docs/31-第二阶段复现指南.md"):
                 if PREFIX+name not in names:raise KeyError(name)
             for name in ("study/Study.exe","wall/Wall.exe","bridge/bridge-study.exe","Arena.exe","diagnostic/Probe.exe"):
                 if (PREFIX+"build/"+name in names)!=(package==win):raise ValueError(name)

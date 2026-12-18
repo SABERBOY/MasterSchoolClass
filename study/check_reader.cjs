@@ -87,7 +87,7 @@ async function run(){
     await page.click("#withdraw");
     await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("已撤回"));
     if(w===1390){
-     assert.equal(await page.evaluate(async()=>await verifyReader()),await page.evaluate(()=>window.LAB.H?5904:3024));
+     assert.equal(await page.evaluate(async()=>await verifyReader()),await page.evaluate(()=>3024+(window.LAB.H?2880:0)+(window.LAB.F?13824:0)));
      if(src.endsWith(".html"))assert.equal(await page.evaluate(async()=>{
       const a=document.querySelector(".read");
       if(!a.href.startsWith("blob:"))return "";
@@ -116,10 +116,36 @@ async function run(){
       await switchTo("F");await page.waitForSelector("#fresults td");
       assert.equal(await page.locator("#fresults tbody tr").count(),6);
       assert.equal(await page.locator("#fpaired tbody tr").count(),9);
-      assert.equal(await page.locator("#fmaps table").count(),2);await screen("F");
+      assert.equal(await page.locator("#fmaps table").count(),2);
+      await page.waitForSelector("#flive svg");
+      assert.equal(await page.locator("#flive svg").count(),2);
+      assert.equal(await page.locator("#fpcase option").count(),384);
+      await screen("F");
+      await page.click("#fpnext");await page.waitForSelector("#flive svg");
+      const previous=await page.locator("#fpcase option:checked").innerText();
+      await page.click("#flipmap");await page.waitForSelector("#flive svg");
+      assert.equal(await page.inputValue("#fmap"),"base");
+      assert.equal(previous.split(" · ").slice(0,3).join("/"),(await page.locator("#fpcase option:checked").innerText()).split(" · ").slice(0,3).join("/"));
+      await page.selectOption("#fcompare","v3");await page.selectOption("#ftype","3");
+      await page.waitForSelector("#flive svg");assert.match(await text("#fmatch"),/动作第一次分开/);
+      await page.click("#fnext");await page.click("#fledger summary");
+      assert.equal(await page.locator("#fledger table").count(),3);
+      await page.locator("#fmarks button").last().click();assert(await page.locator("#fnext").isDisabled());
+      await page.selectOption("#ftype","0");
       await page.selectOption("#fmap","base");await page.selectOption("#flag","30");
       await page.selectOption("#fopp","Counter");await page.click('#fstage [data-key="executed"]');
       assert.equal(await page.locator("#fpaired tbody tr").count(),5);assert.match(await text("#fmaps"),/全部/);
+      for(const m of ["Push","Flank","Hold","Rule"]){
+       await page.selectOption("#fcompare",m);await page.waitForSelector("#flive svg");
+       assert.equal(await page.locator("#fpcase option").count(),96);
+       assert.doesNotMatch(await page.locator("#fboth").textContent(),/undefined|NaN|Infinity/);
+      }
+      for(const k of ["1","2","3","4","5"]){
+       await page.selectOption("#ftype",k);
+       const n=await page.locator("#fpcase option").count();
+       if(n>0)await page.waitForSelector("#flive svg");
+       else assert.match(await text("#fchooser"),/没有配对/);
+      }
     }
     if(avail.includes("G")){
       await switchTo("G");await page.waitForSelector("#gtrace td");
