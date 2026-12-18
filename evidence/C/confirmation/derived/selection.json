@@ -1,0 +1,51 @@
+{
+  "stage": "confirmation",
+  "selected": "p16d90",
+  "eligible_order": [
+    "p16d90"
+  ],
+  "grid": [
+    {
+      "profile": "base",
+      "capacity": 16,
+      "damage_pct": 55,
+      "changed_factors": 0,
+      "rate": 0.984375,
+      "Aggressive": 0.96875,
+      "Evasive": 0.9895833333333334,
+      "Balanced": 0.9791666666666666,
+      "Counter": 1.0,
+      "seed17": 0.98828125,
+      "seed43": 0.99609375,
+      "seed97": 0.96875,
+      "balanced_switch": 1.0,
+      "counter_switch": 1.0,
+      "passes": 30,
+      "min_cover": 0.48019531307773433,
+      "eligible": false,
+      "failures": "overall|styles|actors"
+    },
+    {
+      "profile": "p16d90",
+      "capacity": 16,
+      "damage_pct": 90,
+      "changed_factors": 1,
+      "rate": 0.7669270833333334,
+      "Aggressive": 0.6979166666666666,
+      "Evasive": 0.8177083333333334,
+      "Balanced": 0.765625,
+      "Counter": 0.7864583333333334,
+      "seed17": 0.77734375,
+      "seed43": 0.7734375,
+      "seed97": 0.75,
+      "balanced_switch": 1.0,
+      "counter_switch": 0.8802083333333334,
+      "passes": 30,
+      "min_cover": 0.4692578126480469,
+      "eligible": true,
+      "failures": ""
+    }
+  ],
+  "n": 9728,
+  "possible_branches": 15360
+}

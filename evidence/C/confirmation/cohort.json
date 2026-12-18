@@ -1,0 +1,10 @@
+{
+  "start": 2006000,
+  "n": 64,
+  "profiles": [
+    "base",
+    "p16d90"
+  ],
+  "fixed": true,
+  "middle": true
+}
