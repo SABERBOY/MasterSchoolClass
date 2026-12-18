@@ -1,0 +1,14 @@
+{
+  "job": "study-wall",
+  "start": 1009000,
+  "n": 1,
+  "seed": 97,
+  "player_seconds": 59.5983686,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 62.0641353999963,
+  "parity": [
+    "ACTOR_PARITY seed=97 n=256 max_logit_delta=1.52587891E-05"
+  ],
+  "assembly": "6c23f15d1610971876aa01c551f3282ba765fa199afd749e93ed3275464d9715",
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba"
+}

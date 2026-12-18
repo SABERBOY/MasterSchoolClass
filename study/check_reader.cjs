@@ -152,7 +152,9 @@ async function run(){
       assert.equal(await page.locator("#gsum table").count(),2);await screen("G");
       await page.selectOption("#gseed","97");await page.selectOption("#gmodel","v3");await page.selectOption("#gopp","Aggressive");
       assert.equal(await page.locator("#gtrace td").first().innerText(),"97");
-      assert.equal(await page.locator("#gsum table").first().locator("tbody tr").count(),2);
+      assert.equal(await page.locator("#gsum table").first().locator("tbody tr").count(),4);
+      assert.equal(await page.locator("#gsum table").last().locator("tbody tr").count(),2);
+      assert.equal(await page.locator("#gsum table").first().getByText(/回放/).count(),2);
     }
     if(avail.includes("H")){
       await switchTo("H");await page.waitForSelector("#hstats td");

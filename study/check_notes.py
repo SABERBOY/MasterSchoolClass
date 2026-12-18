@@ -180,7 +180,24 @@ def combined():
     check(30,3,0,delays)
 
 
+def wall():
+    base="G/derived/"
+    order=[one(base+"groups",kind=v,mode=m) for v in ("v3","v9e") for m in ("original","replay")]
+    check(37,0,1,[vals(r,"issued delivered first_boundary activated ended tokens unused_tokens tokens_per_match tokens_per_minute") for r in order[::2]])
+    check(37,1,1,[vals(r,"model_ms_p50 model_ms_p95 model_ms_max elapsed_rpc_ms_p50 elapsed_rpc_ms_p95 elapsed_rpc_ms_max post_return_ms_p50 post_return_ms_p95") for r in order[::2]])
+    check(37,2,1,[vals(r,"decisions ai50 ai99 ai99_without_first max_ai exceed frames frame99 frame_max") for r in order])
+    values=[]
+    for seed,v in itertools.product(SEEDS,("v3","v9e")):
+        a,b=[one(base+"versions_by_seed",seed=seed,kind=v,mode=m) for m in ("original","replay")]
+        costs=[one(base+"cpu",seed=seed,opponent="Aggressive",kind=v,mode="original",tick=t)["ms"] for t in (0,5)]
+        values.append([a["decisions"],*costs,*vals(a,"ai99 ai99_without_first"),b["ai99"]])
+    check(37,3,1,values)
+    high=[x for x in readback(base+"cpu") if x["ms"]>=.5]
+    need(len(high)==24 and all(t["opponent"]=="Aggressive" and t["tick"] in (0,5) for t in high),"G first use")
+    diffs=[x["model_ms"]-x["elapsed_rpc_ms"] for x in readback(base+"events") if x["mode"]=="original"]
+    need(sum(d>0 for d in diffs)==7 and abs(max(diffs)-.5297)<1e-5,"G clocks")
+
 if __name__=="__main__":
-    for audit in (controls,selector,env,combined,reasks,crossed):
+    for audit in (controls,selector,env,combined,reasks,crossed,wall):
         audit()
         print(audit.__name__,"verified numeric entries to date",count)

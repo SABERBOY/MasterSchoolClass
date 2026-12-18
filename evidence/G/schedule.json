@@ -1,0 +1,56 @@
+[
+  {
+    "seed": 17,
+    "kind": "v3",
+    "start": 1009000,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch"
+  },
+  {
+    "seed": 17,
+    "kind": "v9e",
+    "start": 1009000,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch"
+  },
+  {
+    "seed": 43,
+    "kind": "v9e",
+    "start": 1009000,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch"
+  },
+  {
+    "seed": 43,
+    "kind": "v3",
+    "start": 1009000,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch"
+  },
+  {
+    "seed": 97,
+    "kind": "v3",
+    "start": 1009000,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch"
+  },
+  {
+    "seed": 97,
+    "kind": "v9e",
+    "start": 1009000,
+    "n": 1,
+    "profile": "p16d90",
+    "lag": -1,
+    "arm": "Watch"
+  }
+]
