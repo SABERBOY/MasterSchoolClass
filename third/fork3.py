@@ -21,7 +21,9 @@ def archive_runs(src,dst):
     archive(src,dst)
     archive(src/'first',dst/'first')
     small(src/'repeat',dst/'repeat')
-    require_equal(compare(src/'first',src/'repeat',['branches']),load(dst/'verified.json'),'rerun')
+    expected=load(dst/'verified.json')
+    need('branches' in expected and set(expected)<={'branches','endings'},'replay files')
+    require_equal(compare(src/'first',src/'repeat',list(expected)),expected,'rerun')
 
 def paired_forks(data,path,start,n,archive_source=None):
     index={r['case_id']:r for r in data}
