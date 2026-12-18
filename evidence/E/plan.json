@@ -1,0 +1,13 @@
+{
+  "controller": "v9e",
+  "records": 2307,
+  "data": "0fc566660cf874da5c7e3196ba37da394198932df518a04af6bd89ac43a85b2b",
+  "warm": 2,
+  "begin_utc": "2026-12-18T03:57:41.507851Z",
+  "revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "actor_order": [
+    17,
+    43,
+    97
+  ]
+}

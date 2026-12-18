@@ -1,5 +1,5 @@
 "use strict";
-const {A,B,C,D,E,F,G,H,labels,pads}=window.LAB;
+const {A,B,C,D,E,F,G,H,I,labels,pads}=window.LAB;
 const $=id=>document.getElementById(id),pane=$("pane");
 const post={Surround:"围合",Push:"推进",Flank:"侧移",Hold:"固守",Retreat:"后撤",Rule:"即时规则"};
 const groups={Legacy:"旧判据 · 接收",Bound:"旧判据 · 首查",Receipt:"仅接收",Full:"接收与首查",Watch:"持续复查",B4:"5 秒轮询",A1:"仅 TTL",A2:"无历史",A3:"无门控",Rule:"同调度规则",Push:"同调度推进",B1:"手工行为树",B2:"固定推进",B3:"原生规则"};
@@ -174,7 +174,8 @@ function bPage(){
  }
  $("none").onclick=()=>find(x=>x.answers[history].scores.every(s=>s[1]==="N"));
  $("different").onclick=()=>find(x=>x.selected_tag!==x.no_history_tag);
- $("wording").onclick=()=>find(x=>x.selected_tag!==x.wording)
+ $("wording").onclick=()=>find(x=>x.selected_tag!==x.wording);
+ if(I)promptPanel()
 }
 
 function cPage(){
@@ -223,7 +224,7 @@ function cPage(){
 
 function render(){
  const part=location.hash.slice(1);
- const stage=["stale","stopped","withdraw"].includes(part)?"D":["A","B","C","D","E","F","G","H"].includes(part)?part:"A";
+ const stage=part==="I"?"B":part==="reask"?"E":["stale","stopped","withdraw"].includes(part)?"D":["A","B","C","D","E","F","G","H"].includes(part)?part:"A";
  current++;
  document.querySelectorAll("nav a").forEach(a=>{
   if(a.hash==="#"+stage)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")
@@ -231,7 +232,7 @@ function render(){
  if(!window.LAB[stage]){pane.innerHTML=txt("采集检查中");return}
  ({A:aPage,B:bPage,C:cPage,D:dPage,E:ePage,F:fPage,G:gPage,H:hPage})[stage]();
 }
-window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{render();if(location.hash!=="#I")window.scrollTo(0,0)});
 const mapNames={base:"原图",p4:"低容量诊断",p16d90:"入选环境"};
 window.LAB_TRACE=window.LAB_TRACE||{};
 const cache=new Map();
@@ -277,7 +278,7 @@ function dPage(){
  <div id="dpaired"></div>`)
  +box(`<div class="bar"><h3>从提出到执行</h3>${select("darm","控制器",which,"Watch")}</div><div class="stack" id="dmetrics"></div>`)
  +box(`<div class="bar"><h3 id="liveexample">按原始记录逐步回放</h3><span id="nowcall" class="muted"></span></div>
- <div class="line"><button id="stale">真实失效 #4</button><button id="stopped">同一时刻拦截 #4</button><button id="withdraw">激活后撤回 #2</button></div>
+ <div class="line"><button id="stale">真实失效 #4</button><button id="stopped">同一时刻拦截 #4</button><button id="withdraw">激活后撤回 #2</button><a href="#reask">看 #4 的六个分支</a></div>
  <div id="caseD"></div><div id="pick" class="line"></div>`)
  +timepanes
  +box('<h3>整局请求记录</h3><p class="muted">点击请求跳至提出时刻。首次机会指通过接收后，首次有成员可以进入 PPO 的时刻。未执行时 E2 留空。</p><div id="calllist"></div>')
@@ -307,6 +308,17 @@ function dPage(){
    +table(["已切换局","响应 / 删失","恢复 / 删失","每局回退时长","AI 区段 P99","推理中位 / P95","五项全否"],[[r.switch_matches,r.switch_matches?r.responses+" / "+q.response_censored:"—",r.switch_matches?r.recoveries+" / "+q.recovery_censored:"—",dec(q.avg_fallback_s)+" s",dec(r.ai_p99,3)+" ms",r.p50_ms?dec(r.p50_ms,1)+" / "+dec(r.p95_ms,1)+" ms":"—",r.invocations?frac(r.all_no,r.issued):"—"]])
    +`<details><summary>每种标签的提出、接受和首次执行次数</summary>${table(["姿态","提出","接收通过","执行"],labels.map(z=>[post[z],r["proposed_"+z],r["accepted_"+z],r["executed_"+z]]))}
     <p>已执行请求中，相邻两条姿态相同 ${q.repeats} 次，改变 ${q.effective_changes} 次。切换后响应以首次实际姿态变化为准，恢复使用两个连续 1 秒窗。</p></details>`;
+  if(window.LAB.followup){
+    const fit=a=>a.stage==="D"&&a.profile===profile&&a.lag===lag&&a.method===r.method&&a.arm===r.arm;
+    const exp=window.LAB.expenses.find(fit);
+    const entry=window.LAB.followup.filter(a=>fit(a)&&(op==="all"||a.opponent===op));
+    $("dmetrics").insertAdjacentHTML("beforeend",`<details id="extraD"><summary>首次换挡之后的三秒 · 计入未等到结果的对局</summary>
+     ${table(["对手","指标","换挡局 / 总局","事件 / 删失","三秒内实见","极端上界","KM 估计","KM 中位秒"],entry.map(a=>[opp[a.opponent],a.metric==="response"?"响应":"恢复",frac(a.switches,a.matches),a.switches?a.events+" / "+a.censored:"—",pct(a.observed_fraction),pct(a.upper_if_unknown),pct(a.km_by_tau),dec(a.km_median_s,1)]))}
+     <p>换挡后仍未观察到事件即终局，记为右删失。上界假定三秒前终局的未知情况都能在三秒内出现事件。Kaplan–Meier 估计依赖删失假设。无换挡或随访不足的估计留空。</p></details>`);
+    if(exp.tokens&&op==="all")$("dmetrics").insertAdjacentHTML("beforeend",`<details id="budgetD"><summary>词元总额 ${num(exp.tokens)} · 未执行部分 ${pct(exp.unused_fraction)}</summary>
+       ${table(["请求结局","请求数","词元","占全部"],[["executed","进入执行"],["rejected","接收时拒绝"],["ended","终局前未达"],["replaced","由新回复替代"],["no_member","无成员执行"],["blocked","首次复查拦截"]].map(([k,label])=>[label,exp[k+"_count"],num(exp[k+"_tokens"]),pct(exp[k+"_tokens"]/exp.tokens)]))}
+       <p>每次队伍请求只计一处，已经激活后又撤回的请求归入进入执行。热身另计。</p></details>`);
+  }
   items=D.catalog.filter(([ep,b,p,l,o,s,sc,m])=>p===profile&&l===lag&&(op==="all"||o===op)&&m===arm)
    .sort((a,b)=>a[6]-b[6]||a[5]-b[5]||a[4].localeCompare(b[4]));
   if(items.length!==sel.games)throw Error("样本数量不吻合");
@@ -366,7 +378,8 @@ function ePage(){
  const {stats:s,coverage,branches}=E.summary,index=new Map(D.catalog.map(x=>[x[0],x]));
  pane.innerHTML=title("E　再问一次，模型会改主意吗？","D 中全部 432 局无门控模型对局。冻结每次真正执行前的状态，再问同一个模型。所有新回答只用于离线比较。")
  +kpis([["实际执行",frac(s.calls,coverage.issued),"每张票据计一次"],["重问改选",frac(s.changed,s.calls),"首步动作改变 "+num(s.action_changed)+" 次"],["可执行却改选",num(s.valid_changed)+" 次","改选与失效分开统计","caution"],["同起点短窗分支",num(branches),"五种固定姿态与规则"]])
- +box(`<div class="bar"><h3>按地图与时延查看</h3><div class="line">${goFilters("e")}</div></div><div class="stack" id="esummary"></div>`)
+ +box(`<div class="bar"><h3>按地图与时延查看</h3><div class="line">${goFilters("e")}</div></div><div class="stack" id="esummary"></div>
+ <div class="line"><button id="erevisit">定位失效的固守 #4</button><a href="#stale">看当时的真实执行</a><a href="#stopped">看同一时刻拦截</a></div>`)
  +box(`<div class="line">${select("efilter","查找",[[1,"重问改选"],[2,"改选且首步改变"],[3,"原目标或位置改变"],[4,"原提议已失效"],[0,"全部实际执行"]],1)}<div class="line" id="epick"></div></div><div id="emeta"></div>`)
  +`<div id="ebody" class="stack"><div class="row">${box('<h3>提出时评分</h3><div id="eold"></div>')}${box('<h3>执行时重问</h3><div id="enew"></div>')}</div>${box('<h3>相同起点的六个分支</h3><div id="ebranch" class="stack"></div>')}${timepanes}</div>`
  +txt("以终点的蓝红生命差加中心控制分比较。重问与原提议使用同一套新鲜状态分支评估，未计第二次等待，不能将分差解释为线上改用重问后的战绩。",true);
@@ -402,7 +415,11 @@ function ePage(){
   },subset.length)
  }
  for(const id of ["emap","elag","efilter"])$(id).onchange=refresh;
- refresh()
+ const revisit=()=>{
+  $("emap").value="p4";$("elag").value="5";$("efilter").value="4";refresh()
+ };
+ $("erevisit").onclick=revisit;
+ if(location.hash==="#reask")revisit();else refresh()
 }
 
 function fPage(){
@@ -522,5 +539,49 @@ function hPage(){
  }
  for(const k of ["hlag","harm","hkind"])$(k).onchange=refresh;
  refresh()
+}
+function promptPanel(){
+ const conditions={full:"完整提示",current:"去历史",numeric:"去分档",numeric_current:"去分档与历史",wording:"调换 Y/N 说明"};
+ pane.insertAdjacentHTML("beforeend",box(`<div class="bar"><h3 id="ling">I　删去人工分档后还会这样选吗？</h3>${select("imap","来源",[["all","全部执行状态"],...Object.entries(mapNames),["dedup","相同前史去重"]],"all")}</div>
+ <p>从 E 中每局至多取一张票据。固定执行状态与五个动作说明，逐项删去设计者的优劣、远近与趋势描述，原始数字保持不变。每个条件都重新运行真实模型。</p>
+ <div id="itable" class="stack"></div><div class="hr"></div>
+ <div class="line">${select("imode","与完整提示比较",Object.entries(conditions).slice(1),"numeric")}<div class="line" id="ipick"></div></div>
+ <div id="iinputs" class="stack"></div>`));
+ const keys=Object.keys(conditions);
+ const seen=new Set(),all=I.items.filter(r=>{
+  const h=E.items.find(a=>a.id===r.id&&a.episode===r.episode);
+  const k=[r.profile,r.scene,r.opponent,r.seed,r.tick,h.hash].join("_");if(seen.has(k))return false;seen.add(k);return true
+ });
+ if(all.length!==I.dedup[0].n)throw Error("前史去重数量不同");
+ function choices(){
+  const map=$("imap").value,key=$("imode").value,group=map==="all"?"total":map==="dedup"?"dedup":"by_map";
+  const pick=r=>group!=="by_map"||r.profile===map;
+  const records=I[group].filter(pick),pairs=I[group+"_pairs"].filter(pick);
+  $("itable").innerHTML=table(["条件","记录数",...labels.map(k=>post[k]),"最大份额","全否","与规则同选","词元 / 条"],keys.map(k=>{
+   const r=records.find(t=>t.mode===k);return [conditions[k],r.n,...labels.map(t=>r[t]),pct(r.dominant),r.all_no,r.rule_same,dec(r.mean_tokens,1)]
+  }),(r,j)=>keys[j]===key)+table(["比较方向","标签不同","首步改变","较高 / 相同 / 较低","短窗均值差"],pairs.map(r=>[conditions[r.x]+" − "+conditions[r.y],r.different,r.actions,[r.wins,r.ties,r.losses].join(" / "),sign(r.advantage_delta)]))
+  +txt("数值分档与历史的对比使用相同的原始局面。分数取五姿态各自 2.5 秒的终点。短窗更高并不保证整局更优。");
+  const candidates=(map==="dedup"?all:I.items).filter(pick);
+  $("ipick").innerHTML=select("icase","执行时刻",candidates.map((r,i)=>[i,r.scene+" · "+r.seed+" · "+opp[r.opponent]+" · "+tm(r.tick)+" · "+tm(r.lag)]),0)+paginate("i")+'<button id="ichange">下一次改选</button>';
+  scrollButtons("i",i=>{
+   const r=candidates[i];
+   $("iinputs").innerHTML=`<div class="row">${["full",key].map(k=>{
+    const z=r.values[k];
+    return `<section class="stack"><h4>${conditions[k]} · ${post[z[0]]} · ${z[3]} 词元</h4><pre>${esc(z[10])}\n${esc(z[9])}</pre>
+     ${plot(labels.map((tag,j)=>[tag,z[11][j],z[4+j]]),z[0])}
+     <div>动作 <code>${z[1]}</code>　终点分 ${sign(z[2])}</div></section>`
+   }).join("")}</div><p class="muted">${r.episode} · 请求 #${r.id}。两列只展示回答说明与观察，动作问题相同。</p>`;
+  },candidates.length);
+  const diff=r=>r.values.full[0]!==r.values[key][0];
+  $("ichange").disabled=!candidates.some(diff);
+  $("ichange").onclick=()=>{
+    for(let j=1;j<=candidates.length;j++){
+     const i=($("icase").selectedIndex+j)%candidates.length;
+     if(diff(candidates[i])){$("icase").selectedIndex=i;$("icase").onchange();return}
+    }
+  }
+ }
+ $("imap").onchange=choices;$("imode").onchange=choices;choices();
+ if(location.hash==="#I")$("ling").scrollIntoView({block:"start"})
 }
 render();

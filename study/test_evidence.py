@@ -165,6 +165,30 @@ class Evidence(unittest.TestCase):
         f=self.scratch/"a.csv";g=self.scratch/"b.csv"
         f.write_bytes(b"\xef\xbb\xbfA,B\r\n1,3\r\n");compress(f,Path(str(g)+".gz"))
         self.assertEqual(normhash(g),hashlib.sha256(b"A,B\n1,3\n").hexdigest())
+    def test_viewer_identity_and_action_flags(self):
+        from display import unpack
+        self.assertEqual(unpack(dict(case_id="0003",actions="00040",different_actions="0")),
+                         dict(case_id="0003",actions="00040",different_actions=0))
+        self.assertEqual(unpack(dict(actions="3",different_actions="1")),dict(actions=3,different_actions=1))
+    def test_reask_factual_action_and_state(self):
+        from e_reask import evaluate
+        item=next(d for d in records(E/"E/derived","decisions") if d["E2"])
+        self.assertEqual(item["case_id"],"74e094fe937879e6e70e")
+        folder=E/"E"/("seed"+item["seed"])
+        query=next(x for x in lines(folder/"reask/rpc.jsonl") if x["query"]["episode"]=="e_"+item["episode"]
+                   and x["query"]["request_id"]==int(item["id"]))
+        arms=[a for a in records(folder/"original","branches") if a["case_id"]==item["case_id"]]
+        item={k:item[k] for k in "case_id tick scene opponent profile hash micro immediate actions tag evaluation_target".split()}
+        def score():return evaluate([item],[query],{(item["case_id"],):arms})[0]
+        fresh=score()
+        self.assertEqual((fresh["fresh"],fresh["changed"],fresh["different_actions"],fresh["old_minus_new"]),
+                         ("Flank",1,1,-28.25))
+        before=arms[0]["hash"]
+        arms[0]["hash"]="0000000000000000"
+        with self.assertRaisesRegex(ValueError,"state apart"):score()
+        arms[0]["hash"]=before
+        item["actions"]="00000"
+        with self.assertRaisesRegex(ValueError,"factual action"):score()
     def test_no_switch_is_not_censored(self):
         v,points=endpoint([dict(switches=0,response_event=None,response_time_s=None)],"response")
         self.assertEqual((v["switches"],v["censored"],v["km_by_tau"],points),(0,0,None,[]))

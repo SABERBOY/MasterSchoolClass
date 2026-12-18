@@ -48,6 +48,16 @@ async function run(){
    await page.click("#different");const tag=await text("#score .choice");
    await page.click('#history [data-key="1"]');assert.notEqual(await text("#score .choice"),tag);
    await page.click("#wording");await page.selectOption("#snap","63");assert(await page.locator("#nextB").isDisabled());
+   if(await page.evaluate(()=>!!window.LAB.I)){
+    await page.selectOption("#imap","dedup");
+    assert.equal(await page.locator("#itable table").first().locator("tbody tr").count(),5);
+    assert.equal(await page.locator("#iinputs pre").count(),2);
+    await page.selectOption("#imode","numeric_current");
+    assert.doesNotMatch(await page.locator("#iinputs pre").last().innerText(),/Last up|Balance:/);
+    if(await page.locator("#ichange").isEnabled())await page.click("#ichange");
+    await page.selectOption("#imap","p16d90");await page.click("#inext");
+    assert.doesNotMatch(await text("#iinputs"),/undefined|NaN|Infinity/);
+   }
    await switchTo("C");await page.waitForSelector("#matrix button");
    assert.match(await text("#thresholds"),/76\.69%/);await screen("C");
    await page.click('[data-map="p4"]');assert.match(await text("#middle"),/27 \/ 30/);
@@ -56,6 +66,11 @@ async function run(){
    assert.match(await text("#thresholds"),/98\.44%/);
    if(!pre){
     await switchTo("D");await page.waitForSelector("#field svg");
+    if(await page.evaluate(()=>!!window.LAB.followup)){
+      await page.click("#extraD summary");await page.click("#budgetD summary");
+      assert.equal(await page.locator("#extraD tbody tr").count(),8);
+      assert.equal(await page.locator("#budgetD tbody tr").count(),6);
+    }
     await screen("D");
     await page.selectOption("#dlag","30");await page.selectOption("#darm","A1");
     await page.waitForFunction(()=>document.querySelector("#ticket code.large, #ticket .muted code")&&document.querySelector("#ticket").innerText.includes("_A1_30"));
@@ -89,6 +104,13 @@ async function run(){
       await page.selectOption("#emap","p4");await page.selectOption("#elag","30");await page.click("#enext");
       await page.waitForFunction(()=>document.querySelector("#ticket").innerText.includes("_p4_Model_A3_30"));
       await page.selectOption("#efilter","2");await page.waitForFunction(()=>document.getElementById("emeta").innerText.includes("不同"));
+        await page.click("#erevisit");
+        await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("57f27f129a331b01"));
+        assert.match(await text("#ebranch"),/55\.25/);assert.match(await text("#ebranch"),/83\.50/);
+        await page.click('a[href="#stale"]');
+        await page.click('a[href="#reask"]');
+        await page.waitForFunction(()=>document.getElementById("ticket")?.innerText.includes("57f27f129a331b01"));
+        assert.match(await text("#emeta"),/固守.*侧移/);await screen("reask");
     }
     if(avail.includes("F")){
       await switchTo("F");await page.waitForSelector("#fresults td");

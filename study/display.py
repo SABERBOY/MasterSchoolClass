@@ -12,8 +12,11 @@ def parse(v):
         try:return float(v)
         except ValueError:return v
 
+TEXT_FIELDS={"action","case_id","emergency","digest","hash","prefix","rule_action",
+             "old_actions","selected_actions","no_history_actions","reversed_actions","Rule_actions"}
 def unpack(r):
-    return {k:v if k in ("actions","emergency","digest","hash","prefix") or k.endswith("_actions") else parse(v) for k,v in r.items()}
+    # Preserve leading zeros in pawn strings. Aggregate action counts and flags are numbers.
+    return {k:v if k in TEXT_FIELDS or (k=="actions" and "case_id" in r) else parse(v) for k,v in r.items()}
 def rows(path):return [unpack(r) for r in records(E,path)]
 def js(obj):return json.dumps(obj,separators=(",",":"),ensure_ascii=False,allow_nan=False)
 def compact(folder):
@@ -46,7 +49,8 @@ def example_b():
     branches=grouped(rows("B9/forks/first/branches"),["case_id"])
     labels=rows("B9/val-results/cases")
     for i,d in enumerate(details):
-        need(i==d["index"]==labels[i]["index"] and len(branches[i,])==6,"case IDs")
+        arms=branches[str(i),]
+        need(i==d["index"]==labels[i]["index"] and len(arms)==6,"case IDs")
         d["answers"]=[]
         for k,x in enumerate((present[i],absent[i])):
             q=x["query"];r=x["reply"];w=x["wire"]
@@ -55,7 +59,7 @@ def example_b():
                 tokens=r["prompt_tokens"]+r["completion_tokens"],tag=r["tag"],
                 scores=[[p["tag"],p["raw"],p["value"]] for p in r["probes"]]))
         d["wording"]=labels[i]["wording"];d["repeat"]=labels[i]["repeat"]
-        d["branches"]=[{k:r[k] for k in ["tag","score","first","actions","elapsed","micro"]} for r in branches[i,]]
+        d["branches"]=[{k:r[k] for k in ["tag","score","first","actions","elapsed","micro"]} for r in arms]
     return dict(questions=[w["messages"][0]["content"] for w in present[0]["wire"]],validation=load(E/"B9/val-results/decision.json"),
                 details=details,loop=rows("Loop/derived/profile_method_arm"),pairs=rows("Loop/derived/paired"))
 
@@ -133,11 +137,37 @@ def reask():
         branches=[[a["tag"],a["score"],a["actions"],a["elapsed"]] for a in f[d["case_id"],]]
         need(len(branches)==6,"reask fork")
         entry={k:d[k] for k in ["episode","id","profile","lag","tick","fresh","tag","E1","E2","changed","different_actions","immediate","old_minus_new","old_minus_rule","drift","ms","tokens"]}
+        entry["hash"]=d["hash"]
         entry["branches"]=branches
         entry["ratings"]=[[p["tag"],p["raw"],round(p["value"],5)] for p in r["probes"]]
         compacted.append(entry)
     need(not by,"unresolved reask")
+    stats=load(E/"E/derived/summary.json")["stats"]
+    require_equal(sum(int(bool(x["different_actions"])) for x in compacted),stats["action_changed"],"reask flag type")
     return dict(items=compacted,summary=load(E/"E/derived/summary.json"),bylag=rows("E/derived/profile_lag"))
+
+def text_controls():
+    source=E/"I"
+    summary={key:rows("I/derived/"+key) for key in ("total","total_pairs","by_map","by_map_pairs","dedup","dedup_pairs")}
+    panels=grouped(rows("I/derived/scores"),["case_id"])
+    obs={};actual={}
+    for file in sorted(source.glob("block*/items.jsonl*")):
+        for x in lines(file.parent/"items.jsonl"):
+            if x["warm"]:continue
+            actual[x["case_id"],x["mode"],x["tag"]]=x["response"]["choices"][0]["message"]["content"]
+            if x["tag"]!=POSTURES[0]:continue
+            msgs=x["wire"]["messages"]
+            obs[x["case_id"],x["mode"]]=[msgs[1]["content"],msgs[0]["content"].splitlines()[-1]]
+    items=[]
+    for (cid,),arms in panels.items():
+        r=arms[0]
+        fields={k:r[k] for k in ["profile","episode","lag","seed","opponent","scene","id","tick","immediate"]}
+        fields["values"]={v["mode"]:[v["tag"],v["action"],v["score"],v["tokens"],*[v["value_"+k] for k in POSTURES],
+                        *obs.pop((cid,v["mode"])),[actual.pop((cid,v["mode"],k)) for k in POSTURES]] for v in arms}
+        need(len(fields["values"])==5,"five different texts")
+        items.append(fields)
+    need(not obs and not actual and len(items)==len(load(source/"plan.json")["ids"]),"I viewer")
+    return dict(items=items,**summary)
 
 def build(out,pre=False):
     out.mkdir(parents=True,exist_ok=True)
@@ -151,6 +181,10 @@ def build(out,pre=False):
         if (E/"G/derived").is_dir():
             data["G"]={m:rows("G/derived/"+m) for m in ["groups","versions_by_seed","events","cpu","units"]}
         if (E/"H/derived").is_dir():data["H"]=integration(out,"H")
+        if (E/"I/derived").is_dir():data["I"]=text_controls()
+        if (E/"Synthesis").is_dir():
+            data["followup"]=rows("Synthesis/followup")
+            data["expenses"]=rows("Synthesis/cost")
     (out/"data.js").write_text("window.LAB="+js(data)+";\n",encoding="utf8",newline="\n")
     if (out.resolve()!=(ROOT/"phase2").resolve()):
         for f in (ROOT/"phase2").iterdir():
