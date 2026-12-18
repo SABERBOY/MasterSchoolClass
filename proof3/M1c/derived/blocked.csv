@@ -1,0 +1,10 @@
+episode,id,snap,tag,receive,admission,opportunity,activation,resolution,closed,withdrawn,focus,pad,at_issue
+s17_1010200_0_thin_Push_Core_35,4,105,Push,140,accepted,150,-1,blocked_timeout,150,-1,9,4,
+s17_1010200_3_thin_Push_Watch_30,5,120,Push,150,accepted,175,-1,blocked_timeout,175,-1,6,4,
+s17_1010200_3_thin_Push_Dispatch_30,5,120,Push,150,accepted,175,-1,blocked_timeout,175,-1,6,4,
+s17_1010200_3_thin_Push_Owned_30,5,120,Push,150,accepted,175,-1,blocked_timeout,175,-1,6,4,
+s17_1010200_3_thin_Push_Context_30,5,120,Push,150,accepted,175,-1,blocked_timeout,175,-1,6,4,
+s43_1010201_0_thin_Push_Shield_30,4,90,Push,120,accepted,135,-1,blocked_timeout,135,-1,7,4,
+s43_1010201_0_thin_Push_Pulse_30,4,90,Push,120,accepted,135,-1,blocked_timeout,135,-1,7,4,
+s43_1010201_0_thin_Push_Core_30,4,90,Push,120,accepted,135,-1,blocked_timeout,135,-1,7,4,
+s97_1010201_2_p16d90_Rule_Core_35,5,140,Hold,175,accepted,180,-1,blocked_timeout,180,-1,8,5,

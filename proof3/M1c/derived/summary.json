@@ -1,0 +1,12 @@
+{
+  "assembly": "ce40738befb314a1564bb8254aaa6595b73781c77b4c0fcdc66bc890a021fd97",
+  "legacy": 11520,
+  "games": 21504,
+  "replicated": 21504,
+  "issued": 126804,
+  "delivered": 110151,
+  "timeout": 8932,
+  "blocked_timeout": 9,
+  "E2": 0,
+  "continued_bad": 0
+}
