@@ -64,6 +64,7 @@ type Reply struct {
 	MS      float64  `json:"inference_ms"`
 	Raw     string   `json:"raw,omitempty"`
 	Scores  []Scores `json:"scores,omitempty"`
+	Probes  []Probe  `json:"probes,omitempty"`
 }
 
 var tags = []string{"Surround", "Push", "Flank", "Hold", "Retreat"}
@@ -184,6 +185,14 @@ func (s *bridge) Select(ctx context.Context, q *Query) (*Reply, error) {
 	if s.mock {
 		r.Backend = "fixture"
 		r.Tag = tags[(q.Request-1)%len(tags)]
+	} else if probeVariant(template) {
+		var err error
+		b, err = s.probe(ctx, *q, template, r)
+		if err != nil {
+			failure = err.Error()
+			r.MS = float64(time.Since(started).Microseconds()) / 1000
+			return nil, status.Error(codes.Unavailable, failure)
+		}
 	} else if err := s.chat(ctx, b, r); err != nil {
 		failure = err.Error()
 		r.MS = float64(time.Since(started).Microseconds()) / 1000
@@ -272,7 +281,7 @@ func main() {
 	path := flag.String("audit", "", "new JSONL audit file")
 	flag.StringVar(&template, "prompt", "v1", "v1 through v5, v6c/d/e, v7h/a/n/e with optional -reverse")
 	flag.Parse()
-	if template != "v1" && template != "v2" && template != "v3" && template != "v4" && template != "v5" && template != "v6c" && template != "v6d" && template != "v6e" && studyCodes(template) == nil {
+	if template != "v1" && template != "v2" && template != "v3" && template != "v4" && template != "v5" && template != "v6c" && template != "v6d" && template != "v6e" && studyCodes(template) == nil && !probeVariant(template) {
 		log.Fatal("unknown prompt")
 	}
 	f, err := os.OpenFile(*path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)

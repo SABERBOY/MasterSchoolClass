@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Clock=System.Diagnostics.Stopwatch;
 using UnityEngine;
 using static Lab.LabEntry;
 
@@ -14,6 +15,7 @@ namespace Lab
     {
         readonly Actor actor;
         readonly StreamWriter games,steps,calls,states;
+        readonly StreamWriter cpu;
         readonly Dictionary<ulong,int> known=new Dictionary<ulong,int>();
         readonly Dictionary<string,Z> replay=new Dictionary<string,Z>();
         readonly bool shared;
@@ -46,6 +48,11 @@ namespace Lab
             calls=File.CreateText(Path.Combine(dir,"calls.csv"));
             steps=File.CreateText(Path.Combine(dir,"steps.csv"));
             states=File.CreateText(Path.Combine(dir,"states.csv"));
+            if(Arg("timing")=="yes")
+            {
+                cpu=File.CreateText(Path.Combine(dir,"cpu.csv"));
+                cpu.WriteLine("episode,tick,ai_ms,controlled_wait_ms");
+            }
             games.WriteLine("episode,seed,scene,opponent,profile,selector,arm,lag,result,finish,ticks,switches,first_switch,changes,preemptions,issued,digest");
             calls.WriteLine("episode,id,snap,tag,receive,admission,opportunity,activation,resolution,closed,withdrawn,focus,pad,at_issue");
             steps.WriteLine("episode,tick,pre,post,tag,source,owner,micro,emergency,actions,mode,switched,condition,legacy");
@@ -139,8 +146,17 @@ namespace Lab
             }
             while(!w.Done)
             {
-                var v=new View(w);history.Add(v);
                 int pre=State(w);
+                double wait=0;
+                if(work!=null && w.tick==pending.origin.tick+lag)
+                {
+                    // Keep the wall wait outside of the measured simulation decision.
+                    long waitStart=Clock.GetTimestamp();
+                    work.GetAwaiter().GetResult();
+                    wait=(Clock.GetTimestamp()-waitStart)*1000.0/Clock.Frequency;
+                }
+                long begin=Clock.GetTimestamp();
+                var v=new View(w);history.Add(v);
                 Ticket arrival=null;
                 if(pending!=null && v.tick==pending.origin.tick+lag)
                 {
@@ -173,6 +189,8 @@ namespace Lab
                         default:pending.z=(Z)Enum.Parse(typeof(Z),selector);break;
                     }
                 }
+                double elapsed=(Clock.GetTimestamp()-begin)*1000.0/Clock.Frequency;
+                cpu?.WriteLine($"{key},{v.tick},{elapsed:R},{wait:R}");
                 string emerg=string.Join("",w.emergency.Select(x=>x?"1":"0"));
                 string condition=StudyGate.Current(v,gate.current);
                 string legacy=gate.owner==null?"":gate.owner.origin.Invalid(v,gate.current);
@@ -190,7 +208,7 @@ namespace Lab
         }
         public void Dispose()
         {
-            games.Dispose();calls.Dispose();steps.Dispose();states.Dispose();
+            games.Dispose();calls.Dispose();steps.Dispose();states.Dispose();cpu?.Dispose();
             if(rpc!=null)rpc.Shutdown().GetAwaiter().GetResult();
         }
     }

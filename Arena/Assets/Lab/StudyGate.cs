@@ -103,7 +103,7 @@ namespace Lab
                 if(why==""){c.Close(v.tick,"executed");return current;}
                 c.Close(v.tick,"blocked_"+why);
             }
-            else if(arm=="Watch" && Condition(c,v)!="")c.withdrawn=v.tick;
+            else if((arm=="Watch" || arm=="B4" || arm=="A2") && Condition(c,v)!="")c.withdrawn=v.tick;
             else return current;
             source="fallback";owner=null;
             Set(Rule(w,v),v.tick);

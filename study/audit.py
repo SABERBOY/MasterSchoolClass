@@ -110,7 +110,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
                                 forks[uid]=dict(kind=kind,scene=scene,opponent=opp,profile=profile,tick=t,hash=e.trace[i],tags=tag+"|Rule",prefix=prefix,seed=seed,episode=ep,request=owner["id"],cause=old_fail)
                         if fail or old_fail or t>owner["receive"]:
                             samples.append(dict(episode=ep,request=owner["id"],tag=tag,snapshot=owner["snap"],receive=owner["receive"],activate=t,E1=old_fail,E2=fail,at_issue=owner["at_issue"],at_receipt=semantic(e,received,tag),micro=micro,trace=e.trace[i]))
-                elif arm=="Watch" and fail:
+                elif arm in ("Watch","A2","B4") and fail:
                     require_equal(owner["withdrawn"],t,"guard release")
                     h["withdrawn"]+=1;owner=None
                 else:
