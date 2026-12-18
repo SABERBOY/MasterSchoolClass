@@ -314,6 +314,24 @@ class Evidence(unittest.TestCase):
         self.assertNotIn("Last up to 2 s",variants(base,"current")[0]["messages"][1]["content"])
         broken=copy.deepcopy(base);broken[3]["messages"][1]["content"]+="1"
         with self.assertRaisesRegex(ValueError,"wire"):variants(broken,"numeric")
+    def test_independent_receipt(self):
+        from replay_ledger import review
+        from online import FILES
+        name="Loop/v9e/seed17"
+        src=E/name/"original"
+        plan={("scheduled",name):(src,FILES,("run",17,1005000,4))}
+        item=dict(channel="scheduled",name=name,same_assembly=True,player=load(src/"runtime.json"),
+                  rows={"games":48},digests=load(E/name/"replay/identical.json"))
+        self.assertEqual(review(plan,[item])[-1]["tables"],4)
+        with self.assertRaisesRegex(ValueError,"coverage"):review(plan,[])
+        for mutate,reason in [
+             (lambda x:x["digests"].pop("states"),"checked table set"),
+             (lambda x:x["digests"].update(calls="f"*64),"calls"),
+             (lambda x:x["player"].update(seed=43),"seed"),
+             (lambda x:x["player"].update(assembly="0"*64),"assembly relation"),
+             (lambda x:x["rows"].update(games=47),"row counts")]:
+            other=copy.deepcopy(item);mutate(other)
+            with self.assertRaisesRegex(ValueError,reason):review(plan,[other])
     def test_rounding_witness(self):
         # Measured Unity 6000.6.4f1 example from s43 / 1003000 / Balanced / p4 / A3 / tick 120.
         class Scene:
