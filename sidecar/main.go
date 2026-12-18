@@ -54,14 +54,16 @@ type Query struct {
 	Closing float64 `json:"closing"`
 }
 type Reply struct {
-	Episode string  `json:"episode"`
-	Request int     `json:"request_id"`
-	Tick    int     `json:"snapshot_tick"`
-	Tag     string  `json:"tag"`
-	Backend string  `json:"backend"`
-	Input   int     `json:"prompt_tokens"`
-	Output  int     `json:"completion_tokens"`
-	MS      float64 `json:"inference_ms"`
+	Episode string   `json:"episode"`
+	Request int      `json:"request_id"`
+	Tick    int      `json:"snapshot_tick"`
+	Tag     string   `json:"tag"`
+	Backend string   `json:"backend"`
+	Input   int      `json:"prompt_tokens"`
+	Output  int      `json:"completion_tokens"`
+	MS      float64  `json:"inference_ms"`
+	Raw     string   `json:"raw,omitempty"`
+	Scores  []Scores `json:"scores,omitempty"`
 }
 
 var tags = []string{"Surround", "Push", "Flank", "Hold", "Retreat"}
@@ -115,6 +117,9 @@ func fewShot(q Query) []byte {
 	return b
 }
 func body(q Query) []byte {
+	if studyCodes(template) != nil {
+		return studyBody(q, template)
+	}
 	if template == "v6c" || template == "v6d" || template == "v6e" {
 		system, user := screenText(q, template)
 		b, _ := json.Marshal(map[string]any{"model": "lab-qwen", "temperature": 0, "seed": 17, "max_tokens": 8,
@@ -208,7 +213,12 @@ func (s *bridge) chat(ctx context.Context, b []byte, r *Reply) error {
 	var x struct {
 		Choices []struct {
 			Message struct{ Content string }
-			Finish  string `json:"finish_reason"`
+			Probs   struct {
+				Content []struct {
+					Top []Scores `json:"top_logprobs"`
+				} `json:"content"`
+			} `json:"logprobs"`
+			Finish string `json:"finish_reason"`
 		}
 		Usage struct {
 			Input  int `json:"prompt_tokens"`
@@ -224,6 +234,20 @@ func (s *bridge) chat(ctx context.Context, b []byte, r *Reply) error {
 		return fmt.Errorf("incomplete reply: %.300s", raw)
 	}
 	r.Tag = strings.TrimSpace(x.Choices[0].Message.Content)
+	if choices := studyCodes(template); choices != nil {
+		r.Raw = r.Tag
+		if len(x.Choices[0].Probs.Content) == 0 {
+			return errors.New("no first token scores")
+		}
+		r.Scores = x.Choices[0].Probs.Content[0].Top
+		r.Tag = ""
+		for i, label := range choices {
+			if label == r.Raw {
+				r.Tag = tags[i]
+				break
+			}
+		}
+	}
 	if !valid(r.Tag) {
 		return errors.New("invalid posture")
 	}
@@ -246,9 +270,9 @@ func main() {
 	httpPort := flag.Int("llm", 18471, "loopback vLLM port")
 	mock := flag.Bool("fixture", false, "mark all outputs as a deterministic transport fixture")
 	path := flag.String("audit", "", "new JSONL audit file")
-	flag.StringVar(&template, "prompt", "v1", "v1 through v5, v6c, v6d, v6e")
+	flag.StringVar(&template, "prompt", "v1", "v1 through v5, v6c/d/e, v7h/a/n/e with optional -reverse")
 	flag.Parse()
-	if template != "v1" && template != "v2" && template != "v3" && template != "v4" && template != "v5" && template != "v6c" && template != "v6d" && template != "v6e" {
+	if template != "v1" && template != "v2" && template != "v3" && template != "v4" && template != "v5" && template != "v6c" && template != "v6d" && template != "v6e" && studyCodes(template) == nil {
 		log.Fatal("unknown prompt")
 	}
 	f, err := os.OpenFile(*path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)

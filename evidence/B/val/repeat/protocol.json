@@ -1,0 +1,6 @@
+{
+  "version": "v7h",
+  "n": 64,
+  "bridge": "a0e94f15d0e10bfa9e5614c5b4cc2c4b97a25d7ca4e5e3d22254fba0ea458777",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8974 MiB, 94 %"
+}

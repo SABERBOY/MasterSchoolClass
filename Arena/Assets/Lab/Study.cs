@@ -22,6 +22,7 @@ namespace Lab
         public static void Run(string job,string dir,int first,int n,Actor actor)
         {
             if(job=="study-cases"){Cases(dir,actor);return;}
+            if(job=="study-samples"){Samples(dir,actor,first,n);return;}
             if(job=="study-forks"){Forks(dir,actor,first,n);return;}
             if(job!="study-run")throw new ArgumentException("study job");
             using var test=new Study(dir,actor);
