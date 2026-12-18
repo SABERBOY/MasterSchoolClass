@@ -37,16 +37,16 @@ namespace Lab
             }
         }
 
-        public static void Middle(string dir,int start,int n,Actor policy)
+        public static void Middle(string dir,int start,int n,Actor policy,string filename="middle.csv",Func<int,Style,World> factory=null)
         {
-            using var csv=File.CreateText(Path.Combine(dir,"middle.csv"));
+            using var csv=File.CreateText(Path.Combine(dir,filename));
             csv.WriteLine("train_seed,scenario,opponent,origin,z,prefix,eligible,ended,spread,progress,lateral,cover,disengage,active_n,non_preempted,trace");
             foreach(Style o in Enum.GetValues(typeof(Style)))
             for(int s=start;s<start+n;s++)
             foreach(int origin in new[]{40,80})
             foreach(Z z in Enum.GetValues(typeof(Z)))
             {
-                var w=new World(s,o);
+                var w=factory==null?new World(s,o):factory(s,o);
                 while(w.tick<origin && !w.Done){w.BlueStep(null);w.Advance(true);}
                 string key=$"{policy.seed},{s},{o},{origin},{z},{w.hash:x16}";
                 if(w.Done || w.blueLive<2 || w.redLive<2)

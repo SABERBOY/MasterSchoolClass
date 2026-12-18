@@ -25,6 +25,7 @@ namespace Lab
         {
             if(job=="study-cases"){Cases(dir,actor);return;}
             if(job=="study-samples"){Samples(dir,actor,first,n);return;}
+            if(job=="study-bench"){Bench(dir,actor,first,n);return;}
             if(job=="study-forks"){Forks(dir,actor,first,n);return;}
             if(job!="study-run")throw new ArgumentException("study job");
             using var test=new Study(dir,actor);
@@ -62,7 +63,13 @@ namespace Lab
         {
             var w=new World(seed,style);
             if(profile=="thin")for(int i=0;i<6;i++)w.charge[i]=i==1||i==4?1:0;
-            else if(profile=="p4")Array.Fill(w.charge,4);
+            else if(profile.StartsWith("p"))
+            {
+                if(!"p4 p8 p4d75 p4d90 p8d75 p8d90 p16d75 p16d90".Split(' ').Contains(profile))throw new ArgumentException("resource profile");
+                string[] split=profile.Substring(1).Split('d');
+                Array.Fill(w.charge,int.Parse(split[0]));
+                if(split.Length==2)w.coveredFactor=int.Parse(split[1])/100f;
+            }
             else if(profile=="last" || profile=="spare" || profile=="sameLast" || profile=="sameSpare")
             {
                 if(style!=Style.Evasive)throw new ArgumentException("handoff test");

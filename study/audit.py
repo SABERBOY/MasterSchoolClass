@@ -40,7 +40,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
                     same=profile.startswith("same")
                     need(e.nb[i]==e.nr[i]==1 and e.blue[i]==18 and e.red[i]==(25 if same else 100) and
                         np.allclose(e.xy[i,[0,5]], [[-2.5,0],[0,0]] if same else [[-2,0],[.1,0]]),"fixture setup")
-                else:charges=[0,1,0,0,1,0] if profile=="thin" else [16]*6 if profile=="base" else [int(profile[1:])]*6
+                else:charges=[0,1,0,0,1,0] if profile=="thin" else [16]*6 if profile=="base" else [int(profile[1:].split("d")[0])]*6
                 need(e.pads[i].tolist()==charges and e.trace[i]=="cbf29ce484222325","bad initial state")
             need(t==int(s["tick"])==e.t[i] and e.t[post]==t+5 and (t==0 or last_state==i),"broken links")
             need(e.nb[i] and e.nr[i] and (e.hp[post]<=e.hp[i]).all() and (e.pads[post]<=e.pads[i]).all(),"transition")

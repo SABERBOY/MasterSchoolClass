@@ -1,0 +1,17 @@
+{
+  "start": 1006000,
+  "n": 64,
+  "profiles": [
+    "base",
+    "p8",
+    "p4",
+    "p16d75",
+    "p8d75",
+    "p4d75",
+    "p16d90",
+    "p8d90",
+    "p4d90"
+  ],
+  "fixed": true,
+  "middle": true
+}

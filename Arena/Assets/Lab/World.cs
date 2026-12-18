@@ -34,6 +34,9 @@ namespace Lab
         public int tick, switches, firstSwitch=-1, lastSwitch=-1, preemptions, releases, preemptSteps;
         public int blueLive=5, redLive=5;
         public float blue=500,red=500, control;
+        // Study-only diagnostics for both teams. Never included in policy observations.
+        internal float coveredFactor=.55f;
+        internal int protectedBlue,protectedRed,rawBlue,rawRed;
         public float Advantage => blue-red+control;
         public bool Done => tick>=Limit || blueLive==0 || redLive==0;
         public int Outcome => blueLive*redLive==0 ? Math.Sign(blueLive-redLive) : Math.Sign(Advantage);
@@ -202,8 +205,14 @@ namespace Lab
                 target[i]=j;
                 int k=Pad(a[j].pos);
                 bool cover=Sheltered(a[j].pos,k);
-                if(cover) drain[k]++;
-                delta[j]+=(cover?.55f:1f)*(5+Mathf.Floor(4*Draw(tick,i,3)));
+                float amount=5+Mathf.Floor(4*Draw(tick,i,3));
+                if(cover)
+                {
+                    drain[k]++;
+                    if(j<5){protectedBlue++;rawBlue+=(int)amount;}
+                    else {protectedRed++;rawRed+=(int)amount;}
+                }
+                delta[j]+=(cover?coveredFactor:1f)*amount;
             }
             for(int k=0;k<6;k++) charge[k]=Math.Max(0,charge[k]-drain[k]);
             blue=red=0; blueLive=redLive=0;
