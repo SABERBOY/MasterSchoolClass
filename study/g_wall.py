@@ -79,10 +79,10 @@ def gpu_samples(folder,which):
         values.append((u,m,c,w))
     return values
 
-def verify_timing(folder,which,games,wire,seed,kind):
+def verify_timing(folder,which,games,wire,seed,kind,start_scene=START):
     live=which=="original"
     directory=folder/which
-    player_meta(directory,"wall",seed,START,1)
+    player_meta(directory,"wall",seed,start_scene,1)
     # Calls are one of the four exactly equal replay tables. Only clocks differ.
     inputs=[seq(folder/"original" if n=="calls" else directory,n) for n in ["calls","decision","cpu","frames","delivery"]]
     out=[];events=[];frames=[];ai=[];sensors=gpu_samples(folder,which);first=True

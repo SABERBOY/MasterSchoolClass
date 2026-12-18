@@ -217,6 +217,43 @@ class Evidence(unittest.TestCase):
     def test_recovery_must_cover_two_seconds(self):
         with self.assertRaisesRegex(ValueError,"impossible event"):
             endpoint([dict(switches=1,first_switch=40,ticks=65,recovery_event=1,recovery_time_s=1.5)],"recovery")
+    def test_real_clock_boundary(self):
+        from g_wall import verify_timing
+        f=E/"G/seed17/v3";local=self.scratch/"g"
+        shutil.copytree(f,local)
+        wire=Wire(local,"v3")
+        gs=[rowint(v,"ticks issued") for v in records(local/"original","games")]
+        # Move one delivery off its measured polling boundary.
+        delivered=Counter(r["episode"] for r in records(local/"original","calls") if int(r["receive"])>=0)
+        for g in gs:g["delivered"]=delivered[g["episode"]]
+        timed=list(records(local/"original","delivery"))
+        self.assertEqual(timed[0]["receive"],"5")
+        timed[0]["receive"]="10"
+        table(local/"original/delivery.csv",timed)
+        with self.assertRaisesRegex(ValueError,"wall receipt"):
+            verify_timing(local,"original",gs,wire,17,"v3")
+    def test_loading_schedule(self):
+        from j_prime import schedule_j,reference,relpath
+        schedule=schedule_j()
+        self.assertEqual((len({relpath(t) for t in schedule}),len(schedule)),(12,12))
+        self.assertEqual(Counter(s["setup"] for s in schedule[::2]),Counter(cold=3,prepared=3))
+        for a,b in zip(schedule[::2],schedule[1::2]):
+            self.assertEqual((a["seed"],a["kind"],a["start"]),(b["seed"],b["kind"],1009001))
+            self.assertNotEqual(a["setup"],b["setup"])
+            q,_=reference(a["seed"],a["kind"])
+            self.assertTrue(q["episode"].startswith("boot_"))
+            self.assertEqual((q["request_id"],q["snapshot_tick"],q["blue_hp"],q["red_hp"]),(1,0,500,500))
+    def test_i_operands(self):
+        from i_ablate import variants
+        base=self.item["wire"]
+        # Study B and E use the same frozen text and operand precision.
+        self.assertEqual(variants(base,"full"),base)
+        numeric=variants(base,"numeric")
+        self.assertNotIn("Balance:",numeric[0]["messages"][1]["content"])
+        self.assertIn("Last up to 2 s",numeric[0]["messages"][1]["content"])
+        self.assertNotIn("Last up to 2 s",variants(base,"current")[0]["messages"][1]["content"])
+        broken=copy.deepcopy(base);broken[3]["messages"][1]["content"]+="1"
+        with self.assertRaisesRegex(ValueError,"wire"):variants(broken,"numeric")
     def test_rounding_witness(self):
         # Measured Unity 6000.6.4f1 example from s43 / 1003000 / Balanced / p4 / A3 / tick 120.
         class Scene:

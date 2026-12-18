@@ -5,6 +5,7 @@ from common import *
 from online import FILES
 from a_extra import CONFIG
 from g_wall import response_file,clock_player,timetable
+from j_prime import schedule_j,relpath,prime_responses,prime_player,compare_loading
 from datetime import datetime
 import argparse
 
@@ -36,10 +37,13 @@ def jobs(stages):
         for spec in timetable():
             s=spec["seed"]
             yield (f'G/seed{s}/{spec["kind"]}/original',"wall",1009000,1,s,{},FILES)
+    if "J" in stages:
+        for spec in schedule_j():
+            yield (f'J/{relpath(spec).as_posix()}/original',"wall",spec["start"],1,spec["seed"],{"setup":spec["setup"]},FILES)
 
 def run(out,stages,plan=False):
     runs=list(jobs(stages));names=set()
-    expected={"A":15,"B":2,"C":9,"D":9,"E":3,"F":3,"G":6}
+    expected={"A":15,"B":2,"C":9,"D":9,"E":3,"F":3,"G":6,"J":12}
     for rel,job,start,n,s,params,cols in runs:
         need(rel not in names,"duplicate job")
         names.add(rel);src=E/rel
@@ -59,9 +63,13 @@ def run(out,stages,plan=False):
         print("START",j,len(runs),rel,flush=True)
         if job=="wall":
             replies=dst.parent/"replies.csv"
-            response_file(src.parent,replies)
+            create=prime_responses if rel.startswith("J/") else response_file
+            create(src.parent,replies)
             compare(src.parent,dst.parent,["replies"])
-            clock_player(dst,s,replies)
+            if rel.startswith("J/"):
+                prime_player(dst,s,params["setup"],replies)
+                if params["setup"]=="prepared":compare_loading(src,dst)
+            else:clock_player(dst,s,replies)
         else:
             opts=params.copy()
             if "branches" in opts:
@@ -84,9 +92,9 @@ def run(out,stages,plan=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--stages",default="ABCDEFG")
+    p.add_argument("--stages",default="ABCDEFGJ")
     p.add_argument("--plan",action="store_true")
     p.add_argument("--out",type=Path,default=ROOT/"runs"/("independent-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f")))
     args=p.parse_args()
-    if not args.stages or any(v not in "ABCDEFG" for v in args.stages) or len(set(args.stages))!=len(args.stages):p.error("expected a subset of ABCDEFG")
+    if not args.stages or any(v not in "ABCDEFGJ" for v in args.stages) or len(set(args.stages))!=len(args.stages):p.error("expected a subset of ABCDEFGJ")
     run(args.out.resolve(),args.stages,args.plan)

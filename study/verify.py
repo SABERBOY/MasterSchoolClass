@@ -13,7 +13,8 @@ STAGES={
  "F":[("f_audit","f")],
  "G":[("g_wall","g")],
  "H":[("h_stress","h")],
- "I":[("i_ablate","i")]}
+ "I":[("i_ablate","i")],
+ "J":[("j_prime","j")]}
 def invoke(out,label,script,options=()):
     start=time.perf_counter();log=out/f"{label}.txt"
     print(f"BEGIN {label}",flush=True)
@@ -76,6 +77,7 @@ def accept(a):
         if not a.in_progress and set(a.stages)==set(STAGES):
             invoke(out,"contact","study/contact.py",[out/"contact"])
             invoke(out,"supplement","study/supplement.py",[out/"supplement"])
+            invoke(out,"tables","study/check_notes.py")
             invoke(out,"regenerate_viewer","study/display.py",[out/"reader"])
             invoke(out,"regenerate_handbook","study/book.py",[out/"reader/book.html"])
             from integrity import digest
@@ -99,5 +101,5 @@ if __name__=="__main__":
     p.add_argument("--go",action="store_true",help="run optional exact prompt tests with Go and local dependencies")
     p.add_argument("--in-progress",action="store_true",help="development only: publication ledger not yet generated")
     a=p.parse_args()
-    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGHI")
+    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGHIJ")
     accept(a)

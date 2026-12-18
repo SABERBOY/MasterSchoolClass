@@ -95,14 +95,14 @@ def analyses(stages):
 
 def census():
     records_out=[]
-    for stage in ("B","B8","B9","Loop","D","E","F","G","H"):
+    for stage in ("B","B8","B9","Loop","D","E","F","G","H","J"):
         for f in sorted((E/stage).rglob("rpc.jsonl*"),key=lambda f:f.as_posix()):
             folder=f.parent
             if (folder/"plan.json").exists():
                 kind=load(folder/"plan.json")["kind"]
             else:kind=load(folder/"protocol.json")["version"]
             requests=lines(folder/"rpc.jsonl")
-            first=len(requests) if f.parent.name=="warm" else 2 if stage in ("Loop","D","F","G","H") else 0
+            first=len(requests) if f.parent.name=="warm" else 3 if stage=="J" else 2 if stage in ("Loop","D","F","G","H") else 0
             def stats(cases):
                 tokens=sum(t["reply"]["prompt_tokens"]+t["reply"]["completion_tokens"] for t in cases)
                 inv=sum(len(t["reply"].get("probes",[])) or 1 for t in cases)
@@ -124,12 +124,15 @@ def census():
             require_equal(sum(r["response"]["usage"]["total_tokens"] for r in packets),item[kind+"tokens"],"I totals")
         records_out.append(item)
     def summary(rs):return dict(files=len(rs),**{k:sum(r[k] for r in rs) for k in keys})
+    records_out.sort(key=lambda x:("B B8 B9 Loop D E F G H I J".split().index(x["stage"]),x["source"]))
     totals=bins(records_out,["stage"],summary)
-    need(len(totals)==10,"incomplete accounting")
+    need(len(totals)==11,"incomplete accounting")
     for r in totals:
-        if r["stage"] in ("D","F","H","I"):
+        if r["stage"] in ("D","F","H","I","J"):
             s=load(E/r["stage"]/"derived/summary.json")
             require_equal((r["requests"],r["inferences"],r["tokens"]),(s["actual_requests"],s["scored_items"],s["tokens"]),"bill")
+            if r["stage"]=="J":
+                require_equal((r["warm_requests"],r["warm_inferences"],r["warm_tokens"]),(36,108,s["extra_tokens"]+s["common_tokens"]),"J preparations")
         if r["stage"]=="E":
             s=load(E/"E/derived/summary.json")
             require_equal((r["requests"],r["tokens"]),(s["stats"]["calls"],s["stats"]["tokens"]),"E bill")

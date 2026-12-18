@@ -34,7 +34,7 @@ def runtime():
         with f.open("rb") as stream:
             for chunk in iter(lambda:stream.read(1<<20),b""):h.update(chunk)
         if h.hexdigest()!=checksum:raise ValueError(f"packaged file changed: {name}")
-    for name in ["Arena.exe","diagnostic/Probe.exe","study/Study.exe","wall/Wall.exe","bridge/bridge-study.exe"]:
+    for name in ["Arena.exe","diagnostic/Probe.exe","study/Study.exe","wall/Wall.exe","prime/Prime.exe","bridge/bridge-study.exe"]:
         if "build/"+name not in names:raise KeyError(name)
     print("Windows runtime integrity PASS",len(names),"files")
 def check():
