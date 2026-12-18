@@ -1,0 +1,8 @@
+{
+  "elapsed": 0.9441325000370853,
+  "roundtrip_ms": [
+    301.83329997817054,
+    69.24370001070201
+  ],
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8913 MiB, 92 %"
+}

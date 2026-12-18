@@ -1,0 +1,6 @@
+{
+  "version": "v9c-reverse",
+  "n": 64,
+  "bridge": "db2bef9c0e600c2efe8d6d5d214beb62e617392caebc109f1b828bd77c03f5a9",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8961 MiB, 93 %"
+}

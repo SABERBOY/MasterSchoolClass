@@ -1,0 +1,76 @@
+{
+  "states": 64,
+  "eligible": 64,
+  "scenes": 16,
+  "mean_spread": 39.64374656484375,
+  "max_hits": {
+    "old": 9,
+    "selected": 30,
+    "no_history": 29,
+    "reversed": 30
+  },
+  "mean_score": {
+    "old": 60.2015588753125,
+    "selected": 73.94999726828125,
+    "no_history": 73.73437249484374,
+    "reversed": 73.94999726828125,
+    "Rule": 70.97968348828124
+  },
+  "possible_best": {
+    "Surround": 5,
+    "Push": 10,
+    "Flank": 10,
+    "Hold": 41,
+    "Retreat": 2
+  },
+  "comparisons": [
+    {
+      "x": "selected",
+      "y": "old",
+      "n": 64,
+      "tag_changed": 63,
+      "action_changed": 61,
+      "mean": 13.748438392968751,
+      "median": 11.174985849999999,
+      "better": 48,
+      "same": 2,
+      "worse": 14
+    },
+    {
+      "x": "selected",
+      "y": "no_history",
+      "n": 64,
+      "tag_changed": 2,
+      "action_changed": 2,
+      "mean": 0.21562477343750003,
+      "median": 0.0,
+      "better": 1,
+      "same": 62,
+      "worse": 1
+    },
+    {
+      "x": "selected",
+      "y": "reversed",
+      "n": 64,
+      "tag_changed": 0,
+      "action_changed": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "better": 0,
+      "same": 64,
+      "worse": 0
+    },
+    {
+      "x": "selected",
+      "y": "Rule",
+      "n": 64,
+      "tag_changed": 27,
+      "action_changed": 25,
+      "mean": 2.9703137799999997,
+      "median": 0.0,
+      "better": 29,
+      "same": 16,
+      "worse": 19
+    }
+  ]
+}

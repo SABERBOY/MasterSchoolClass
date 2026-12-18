@@ -1,0 +1,6 @@
+batch,decisions,inferences,tokens,errors,warmup_extra
+B/screen,924,924,226948,0,2
+B/val,416,416,109336,0,2
+B8/screen,1038,1038,324835,0,2
+B9/screen,436,2180,341447,0,2
+B9/val,480,1824,307658,0,2
