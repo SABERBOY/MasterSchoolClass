@@ -62,9 +62,10 @@ def run_cell(out,t,adapter=None):
     require_equal(len(list(records(out/'original','games'))),size_k(t),'completed games')
     write(out/'done.json',dict(utc_end=now(),gpu=gpu(),n=size_k(t)))
 
-def collect(src,design,adapter=None):
+def collect(src,design,adapter=None,runner=run_cell):
     src=src.resolve()
-    fingerprint();check_bridge(sha(BRIDGE))
+    if runner is run_cell:fingerprint()
+    check_bridge(sha(BRIDGE))
     if not src.exists():
         fresh(src);write(src/'schedule.json',design)
     require_equal(load(src/'schedule.json'),design,'on disk schedule')
@@ -80,7 +81,7 @@ def collect(src,design,adapter=None):
             require_equal(compare(path/'original',path/'replay',FILES),load(path/'replay/identical.json'),'resume digest')
         else:
             print('START',i+1,len(design),location(t),size_k(t),now(),flush=True)
-            run_cell(path,t,adapter)
+            runner(path,t,adapter)
         total+=size_k(t)
         print('CLOSED',i+1,len(design),location(t),total,now(),flush=True)
     print('COMPLETE',total,now(),flush=True)

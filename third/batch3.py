@@ -53,7 +53,7 @@ class TraceWire(Wire):
                     if k=='v9e':
                         for ix,w in enumerate(x['wire']):check_probe(q,w,ix)
                 else:extra(x,plan,j)
-                need(x['error']=='' and r['backend']=='vllm' and r['tag'] in POSTURES and
+                need(x['error']=='' and r['backend']==plan['backend'] and r['tag'] in POSTURES and
                      all(q[t]==r[t] for t in ('episode','request_id','snapshot_tick')),'RPC route')
                 a,b,n,ms=cost(x)
                 need(a>=0 and b>=0 and n>=0 and ms>=0 and (n>0)==(b>0),'usage')
@@ -75,14 +75,20 @@ def read_batch(path,t,deep=False,extra=None):
     need(z['wire']=='shared' and z['clock']=='controlled' and z['theta']==THRESH,'controlled plan')
     kind=t['kind'];live=kind!='script'
     unit=path/'original';rep=path/'replay';s=z['seed']
-    if live:
+    routing=t['stage'] not in ('M1b','M2','N0')
+    if routing:
+        need(extra is not None,'new backend validator required')
+        extra.check_plan(z)
+    if live and kind in ('v9e','v3'):
         need(z['backend']=='vllm' and z['model_revision']==load(E/'B9/val/plan.json')['revision'],'model')
-        if kind in ('v9e','v3'):check_bridge(z['bridge'])
+        check_bridge(z['bridge'])
+    elif not routing:need(not live,'unknown backend')
     for p in (unit,rep):
         m=player_meta(p,'run',s,t['start'],t['n'])
         require_equal(m['assembly'],z['assembly'],'assembly')
         require_equal(m['actor'],z['actor'],'actor')
-    require_equal(z['assembly'],load(D/'M1a/derived/summary.json')['assembly'],'fixed binary')
+    proof='routing/checks.json' if routing else 'M1a/derived/summary.json'
+    require_equal(z['assembly'],load(D/proof)['assembly'],'fixed binary')
     require_equal(load(rep/'identical.json'),compare(unit,rep,FILES) if deep else
         {k:normhash(unit/(k+'.csv')) for k in FILES},'replay')
     wire=TraceWire(path,z,extra)

@@ -1,0 +1,12 @@
+field,caught
+source,rank route
+original,visible rule: 'false' != 'Push'
+backend,rank route
+prompt_tokens,local usage
+completion_tokens,local usage
+ranks,recompute values
+tag,recompute label: 'Push' != 'other'
+wire,unexpected prompt
+estimator,"method, backend or lock: {'backend': 'local', 'model_revision': None, 'estimator': 'bad'} != {'backend': 'local', 'model_revision': None, 'estimator': '648d51c90ca9d5c20bd958f3adeebe5916dcff192445b8ecc58d1834225c54d2'}"
+bridge,sidecar: 'bad' != '002699f0e270ba6581442a0af37684a616a82b25e3a304ebd945765b73d47daa'
+model_revision,"method, backend or lock: {'backend': 'local', 'model_revision': 'b25037543e9394b818fdfca67ab2a00ecc7dd641', 'estimator': '648d51c90ca9d5c20bd958f3adeebe5916dcff192445b8ecc58d1834225c54d2'} != {'backend': 'local', 'model_revision': None, 'estimator': '648d51c90ca9d5c20bd958f3adeebe5916dcff192445b8ecc58d1834225c54d2'}"
