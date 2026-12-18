@@ -1,5 +1,5 @@
 "use strict";
-const {A,B,C,D,E,F,G,H,I,labels,pads}=window.LAB;
+const {A,B,C,D,E,F,G,H,I,J,labels,pads}=window.LAB;
 const $=id=>document.getElementById(id),pane=$("pane");
 const post={Surround:"围合",Push:"推进",Flank:"侧移",Hold:"固守",Retreat:"后撤",Rule:"即时规则"};
 const groups={Legacy:"旧判据 · 接收",Bound:"旧判据 · 首查",Receipt:"仅接收",Full:"接收与首查",Watch:"持续复查",B4:"5 秒轮询",A1:"仅 TTL",A2:"无历史",A3:"无门控",Rule:"同调度规则",Push:"同调度推进",B1:"手工行为树",B2:"固定推进",B3:"原生规则"};
@@ -224,7 +224,7 @@ function cPage(){
 
 function render(){
  const part=location.hash.slice(1);
- const stage=part==="I"?"B":part==="reask"?"E":["stale","stopped","withdraw"].includes(part)?"D":["A","B","C","D","E","F","G","H"].includes(part)?part:"A";
+ const stage=part==="I"?"B":part==="J"?"G":part==="reask"?"E":["stale","stopped","withdraw","handoff"].includes(part)?"D":["A","B","C","D","E","F","G","H"].includes(part)?part:"A";
  current++;
  document.querySelectorAll("nav a").forEach(a=>{
   if(a.hash==="#"+stage)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")
@@ -232,7 +232,7 @@ function render(){
  if(!window.LAB[stage]){pane.innerHTML=txt("采集检查中");return}
  ({A:aPage,B:bPage,C:cPage,D:dPage,E:ePage,F:fPage,G:gPage,H:hPage})[stage]();
 }
-window.addEventListener("hashchange",()=>{render();if(location.hash!=="#I")window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{render();if(!["#I","#J"].includes(location.hash))window.scrollTo(0,0)});
 const mapNames={base:"原图",p4:"低容量诊断",p16d90:"入选环境"};
 window.LAB_TRACE=window.LAB_TRACE||{};
 const cache=new Map();
@@ -304,7 +304,7 @@ function dPage(){
  <div id="dpaired"></div>`)
  +box(`<div class="bar"><h3>从提出到执行</h3>${select("darm","控制器",which,"Watch")}</div><div class="stack" id="dmetrics"></div>`)
  +box(`<div class="bar"><h3 id="liveexample">按原始记录逐步回放</h3><span id="nowcall" class="muted"></span></div>
- <div class="line"><button id="stale">真实失效 #4</button><button id="stopped">同一时刻拦截 #4</button><button id="withdraw">激活后撤回 #2</button><a href="#reask">看 #4 的六个分支</a></div>
+ <div class="line"><button id="stale">真实失效 #4</button><button id="stopped">同一时刻拦截 #4</button><button id="withdraw">激活后撤回 #2</button><button id="handoff">区内交还 #4</button><a href="#reask">看失效例的六个分支</a></div>
  <div id="caseD"></div><div id="pick" class="line"></div>`)
  +timepanes
  +box('<h3>整局请求记录</h3><p class="muted">点击请求跳至提出时刻。首次机会指通过接收后，首次有成员可以进入 PPO 的时刻。未执行时 E2 留空。</p><div id="calllist"></div>')
@@ -334,6 +334,10 @@ function dPage(){
    +table(["已切换局","响应 / 删失","恢复 / 删失","每局回退时长","AI 区段 P99","推理中位 / P95","五项全否"],[[r.switch_matches,r.switch_matches?r.responses+" / "+q.response_censored:"—",r.switch_matches?r.recoveries+" / "+q.recovery_censored:"—",dec(q.avg_fallback_s)+" s",dec(r.ai_p99,3)+" ms",r.p50_ms?dec(r.p50_ms,1)+" / "+dec(r.p95_ms,1)+" ms":"—",r.invocations?frac(r.all_no,r.issued):"—"]])
    +`<details><summary>每种标签的提出、接受和首次执行次数</summary>${table(["姿态","提出","接收通过","执行"],labels.map(z=>[post[z],r["proposed_"+z],r["accepted_"+z],r["executed_"+z]]))}
     <p>已执行请求中，相邻两条姿态相同 ${q.repeats} 次，改变 ${q.effective_changes} 次。切换后响应以首次实际姿态变化为准，恢复使用两个连续 1 秒窗。</p></details>`;
+  const touch=D.contact?.find(a=>a.profile===profile&&a.lag===lag&&a.method===r.method&&a.arm===r.arm);
+  if(op==="all"&&touch?.n)$("dmetrics").insertAdjacentHTML("beforeend",`<details id="touchD"><summary>固守有没有带人走进保护区？</summary>
+    ${table(["执行固守","执行时有区","执行成员已在区内","有区且均在外","实际跨入","区内交还","未接触即中断","五步未接触"],[[touch.n,touch.valid_n,touch.already,touch.outside,touch.entry,touch.handoff,touch.truncated,touch.full_no_hit]])}
+    <p>后四列只分解“有区且均在外”。最多跟踪同一张票据五步。首次接触时区分本步从区外走入和接手时已在区内。终局、换令或撤回可能缩短窗口。<a href="#handoff">走到一次安全树区内交还</a>。</p></details>`);
   if(window.LAB.followup){
     const fit=a=>a.stage==="D"&&a.profile===profile&&a.lag===lag&&a.method===r.method&&a.arm===r.arm;
     const exp=window.LAB.expenses.find(fit);
@@ -367,7 +371,9 @@ function dPage(){
     const u=data[ep];
     if(probe){
      const c=u.calls[probe.id-1],f=u.frames[probe.at];
-     if(c.tag!=="Hold"||(probe.id===4?f[4]!=="57f27f129a331b01"||c.admission!==(probe.mode==="stale"?"accepted":"cover"):c.withdrawn!==115))throw Error("反例前史不一致")
+     const mismatch=probe.mode==="handoff"?f[4]!=="8bedf85d1f2868e4"||c.activation!==120||f[9]!=="01100"||f[10]!=="16700":
+       probe.id===4?f[4]!=="57f27f129a331b01"||c.admission!==(probe.mode==="stale"?"accepted":"cover"):c.withdrawn!==115;
+     if(c.tag!=="Hold"||mismatch)throw Error("反例前史不一致")
     }
     timeline(u,probe?.at||0,probe?.id||1,true);
     if(probe)$("liveexample").scrollIntoView({block:"start"})
@@ -376,13 +382,19 @@ function dPage(){
  }
  for(const id of ["dmap","dlag","dopp","darm"])$(id).onchange=summary;
  function example(mode){
+  if(mode==="handoff"){
+   $("dmap").value="p16d90";$("dopp").value="Aggressive";$("dlag").value="30";$("darm").value="A3";
+   selectedGame=D.catalog.find(r=>r[0]==="s43_1007001_0_p16d90_Model_A3_30");
+   jump={mode,at:25,id:4,info:"此例与低容量失效例属于不同场景。退一步看 12.0 秒，第 4 号队员已在保护区，紧急标记末位为 1。12.5 秒末位变 0，他开始接受固守指令并原地不动。13.0 秒首次计为这张票据的接触，期间没有人从区外跨入。"};
+   summary();return
+  }
   const revoke=mode==="withdraw";
   $("dmap").value="p4";$("dopp").value=revoke?"Counter":"Evasive";$("dlag").value=revoke?"30":"5";$("darm").value=mode==="stale"?"A3":"Watch";
   selectedGame=D.catalog.find(r=>r[2]==="p4"&&r[4]===$("dopp").value&&r[5]===(revoke?43:17)&&r[6]===1003001);
   jump={mode,at:revoke?23:25,id:revoke?2:4,info:revoke?"这是另一个对局。请求 #2 在 6 秒进入 PPO，当时仍有保护区。11.5 秒条件消失，持续复查撤回并回退。":"12.5 秒，两组前史相同，最后一个保护区刚好耗尽。"+(mode==="stale"?"无门控仍执行固守，五人动作 60502。":"因缺少有效区拦截，改为规则侧移，五人动作 22222。")+"两组均获胜。按钮可切换同一时刻。"};
   summary()
  }
- const presets=["stale","stopped","withdraw"];
+ const presets=["stale","stopped","withdraw","handoff"];
  for(const id of presets)$(id).onclick=()=>example(id);
  if(presets.includes(location.hash.slice(1)))example(location.hash.slice(1));else summary()
 }
@@ -576,7 +588,8 @@ function gPage(){
  <p>严格读数包含每个进程首次决策。敏感性读数仅去掉各进程首个决策。帧间隔不等于单队 AI 耗时。“回放”从文件交付，保留真实收到的 tick，不再次推理。</p>`)
  +box(`<div class="bar"><h3>逐条看真实在线请求</h3><div class="line">${select("gmodel","模型",[["v9e",players.v9e],["v3",players.v3]],"v9e")}${select("gopp","对手",Object.entries(opp),"Balanced")}</div></div>
  <div class="stack" id="gtrace"></div>`)
- +txt("回放省去了网络调用和服务开销，在线与回放的差值还含序列化、线程调度与系统状态。这里没有渲染或多队并发，不能推断完整游戏帧率。",true);
+ +txt("回放省去了网络调用和服务开销，在线与回放的差值还含序列化、线程调度与系统状态。这里没有渲染或多队并发，不能推断完整游戏帧率。",true)
+ +(J?'<section id="prime" class="box stack"></section>':"");
  function refresh(){
   const seed=$("gseed").value,model=$("gmodel").value,o=$("gopp").value;
   const match=r=>seed==="all"||r.seed===+seed;
@@ -592,7 +605,36 @@ function gPage(){
    +`<h4>耗时最高的决策步</h4>${table(["权重","决策时刻","主线程 ms","调度滞后 ms","进程首步"],samples.toSorted((a,b)=>b.ms-a.ms).slice(0,8).map(r=>[r.seed,tm(r.tick),dec(r.ms,4),dec(r.lag_ms,2),r.first?"是":"否"]))}`
  }
  for(const id of ["gseed","gmodel","gopp"])$(id).onchange=refresh;
- refresh()
+ refresh();if(J)primePanel()
+}
+
+function primePanel(){
+ const label={cold:"冷启动",prepared:"加载预热"},q=J.pairs;
+ const yes=k=>frac(q.filter(t=>t[k]).length,q.length);
+ $("prime").innerHTML=title("J　把首次调用放在加载期会怎样？","在新场景 1009001 使用同一构建。两组各跑 24 局，前两条都在服务端热身。第三条内容相同，冷启动组由外部发送，预热组在 Unity 临时世界运行两步。正式对局从第 0 秒起全部计时。")
+  +stats([["开局状态相同",yes("same_first_state")],["首步动作相同",yes("same_first_action")],["所有提议与交付时刻相同",frac(q.filter(r=>r.same_tags&&r.same_times).length,q.length)],["终局轨迹相同",yes("same_digest")]])
+  +`<div class="bar"><h3>同一程序，不同启动顺序</h3><div class="line">${select("jmode","计时方式",[["original","真实在线"],["replay","等速回放"]],"original")}${select("jseed","PPO 权重",[["all","合并三份"],...nums([17,43,97])],"all")}</div></div>
+  <div id="jtotals" class="stack"></div><p>单队 AI 严格 P99 取所有决策步，含每个进程首步。合并时汇集每一步重新排序，逐权重还需单独核对。通过条件为小于 0.5 毫秒。回放不再请求模型。</p>
+  <div class="bar"><h3>把启动开销加回来</h3>${select("jmodel","模型",[["v9e",players.v9e],["v3",players.v3]],"v9e")}</div><div class="stack" id="jcost"></div>`
+  +txt("临时世界预热的第三次请求已计入程序时间。冷启动的外部准备时间单独加回。总秒数还包括两次公共热身，不含启动模型服务的时间。计时对照各自只有一个场景。",true);
+ function compute(){
+  const seed=$("jseed").value,model=$("jmodel").value,mode=$("jmode").value;
+  const fit=r=>r.mode===mode&&(seed==="all"||r.seed===+seed);
+  const sort=(x,y)=>x.kind.localeCompare(y.kind)||x.setup.localeCompare(y.setup);
+  const totals=(seed==="all"?J.groups:J.versions_by_seed).filter(fit).toSorted(sort);
+  $("jtotals").innerHTML=table(["模型","启动方式","步数","P99 毫秒","最大毫秒","≥ 0.5 毫秒","达标权重","首个边界 / 交付","GPU P95"],totals.map(r=>
+    [players[r.kind],label[r.setup],r.decisions,`<b class="${r.under?"good":"caution"}">${dec(r.ai99,4)}</b>`,dec(r.max_ai,4),r.exceed,seed==="all"?frac(r.seed_pass,3):r.under?"通过":"未通过",frac(r.first_boundary,r.delivered),num(r.gpu95)+"%"]),(r,i)=>totals[i].setup==="prepared");
+  const cells=J.versions_by_seed.filter(r=>fit(r)&&r.kind===model);
+  $("jcost").innerHTML=table(["次序","权重","启动方式","首次发出 ms","首次接收 ms","其他超限","准备时间 ms","准备词元","总秒数"],cells.map(r=>[
+    r.order,r.seed,label[r.setup],dec(r.first_submit,4),dec(r.first_receive,4),r.other_slow,dec(r.setup==="prepared"?r.load_ms:r.extra_client_ms,2),num(r.extra_tokens),dec(r.with_service_warm_ms/1000,3)
+  ]),(r,i)=>cells[i].setup==="prepared")
+  +'<p>“准备时间”给出外部第三条往返或临时世界加载至第二步结束的用时。首次发出、首次接收均指正式对局该步的主线程耗时。回放冷启动直接进入实战。</p>'
+  +table(["权重","对手","开局观察","标签序列","交付 tick","动作序列","冷热轨迹摘要"],q.filter(v=>v.kind===model&&(seed==="all"||v.seed===+seed)).map(v=>[
+    v.seed,opp[v.opponent],...["same_initial","same_tags","same_times","same_actions"].map(k=>v[k]?"相同":"不同"),v.same_digest?`<code>${v.cold}</code>`:`<code>${v.cold}<br>${v.prepared}</code>`
+  ]))+'<p class="muted">轨迹表对照两次真实在线运行。每一批再独立回放，完整核对四张原始表。</p>'
+ }
+ for(const id of ["jseed","jmode","jmodel"])$(id).onchange=compute;
+ compute();if(location.hash==="#J")$("prime").scrollIntoView({block:"start"})
 }
 
 function hPage(){

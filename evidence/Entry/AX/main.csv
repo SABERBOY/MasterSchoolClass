@@ -1,0 +1,16 @@
+stage,profile,method,arm,outside,hit_outside,entry,handoff,truncated,full_no_hit,entry_any,handoff_without_move
+AX,base,Available,Receipt,2856,2163,2163,0,608,85,2163,0
+AX,base,Available,Full,2854,2163,2163,0,606,85,2163,0
+AX,base,Available,Watch,2854,2163,2163,0,606,85,2163,0
+AX,base,Available,A1,2402,1780,1779,1,573,49,1780,1
+AX,base,Available,A3,2930,2164,2163,1,654,112,2164,1
+AX,p4,Available,Receipt,4327,3111,3110,1,651,565,3111,0
+AX,p4,Available,Full,4327,3111,3110,1,651,565,3111,0
+AX,p4,Available,Watch,4327,3111,3110,1,662,554,3111,0
+AX,p4,Available,A1,3248,2803,2802,1,333,112,2803,0
+AX,p4,Available,A3,4809,4252,4251,1,345,212,4252,0
+AX,thin,Available,Receipt,3386,1529,1529,0,982,875,1529,0
+AX,thin,Available,Full,3386,1529,1529,0,982,875,1529,0
+AX,thin,Available,Watch,3386,1529,1529,0,1204,653,1529,0
+AX,thin,Available,A1,2545,1504,1504,0,928,113,1504,0
+AX,thin,Available,A3,3109,1599,1599,0,928,582,1599,0

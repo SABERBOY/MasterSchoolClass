@@ -13,10 +13,11 @@ def parse(v):
         except ValueError:return v
 
 TEXT_FIELDS={"action","case_id","emergency","digest","hash","prefix","rule_action",
-             "old_actions","selected_actions","no_history_actions","reversed_actions","Rule_actions"}
+             "old_actions","selected_actions","no_history_actions","reversed_actions","Rule_actions","cold","prepared","unique_states",
+             "previous_emergency","first_members","inside_before","inside_after","pre_digest"}
 def unpack(r):
     # Preserve leading zeros in pawn strings. Aggregate action counts and flags are numbers.
-    return {k:v if k in TEXT_FIELDS or (k=="actions" and "case_id" in r) else parse(v) for k,v in r.items()}
+    return {k:v if k in TEXT_FIELDS or (k=="actions" and ("case_id" in r or "first_outcome" in r)) else parse(v) for k,v in r.items()}
 def rows(path):return [unpack(r) for r in records(E,path)]
 def js(obj):return json.dumps(obj,separators=(",",":"),ensure_ascii=False,allow_nan=False)
 def trace_file(out,idx,traces):
@@ -80,6 +81,16 @@ def integration(out,stage="D"):
     tables+=["native_rates","paired_native","incidence_lag_opponent","by_scene"] if stage=="D" else ["exposure_total","exposure_lag","checks"]
     payload={m:rows(f"{stage}/derived/"+m) for m in tables}
     payload["totals"]=load(derived/"summary.json")
+    if (E/"Entry"/stage).is_dir():
+        def index(r):return tuple(r[k] for k in ("stage","profile","method","arm","lag"))
+        extra={index(r):r for r in rows("Entry/"+stage+"/lag")}
+        joined=[]
+        for r in rows("Contact/"+stage+"/lag"):
+            piece=extra.pop(index(r))
+            require_equal((piece["outside"],piece["hit_outside"]),(r["outside"],r["hit_outside"]),"contact join")
+            joined.append({**r,**piece})
+        need(not extra,"unmapped contacts")
+        payload["contact"]=joined
     (out/"traces").mkdir(exist_ok=True)
     catalog=[];seen=set()
     for idx,spec in enumerate(schedule() if stage=="D" else sparse_schedule(),1 if stage=="D" else 19):
@@ -246,6 +257,8 @@ def build(out,pre=False):
             data["G"]={m:rows("G/derived/"+m) for m in ["groups","versions_by_seed","events","cpu","units"]}
         if (E/"H/derived").is_dir():data["H"]=integration(out,"H")
         if (E/"I/derived").is_dir():data["I"]=text_controls()
+        if (E/"J/derived").is_dir():
+            data["J"]={m:rows("J/derived/"+m) for m in ["groups","versions_by_seed","pairs","cpu"]}
         if (E/"Synthesis").is_dir():
             data["followup"]=rows("Synthesis/followup")
             data["expenses"]=rows("Synthesis/cost")

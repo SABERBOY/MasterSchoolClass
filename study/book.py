@@ -64,10 +64,10 @@ def early():
          '<div class="strip"><b>本轮的判断</b>'+p("按第一次实际调用微策略的时刻判定失效。把原对象丢失、姿态不可执行和结果较差分别记录。保留原图与旧模型，作为解释改动代价的对照。")+"</div>",
          '<div class="outline">'+bands+"</div>",
          h("接下来怎样判断三项修改能否一起使用"),
-         p("第 10–15 页核对受控延迟、执行时重新询问、同场景交叉与真实时钟。第 16–19 页检验资源耗尽、人工分档与历史、响应时间和解读边界。第 20 页给出复现办法。"),
+         p("第 10–15 页核对受控延迟、执行时重新询问、同场景交叉与真实时钟。第 16–19 页检验资源耗尽、人工分档与历史、响应和加载期预热。第 20 页给出复现办法。"),
          note("本轮为工程预实验。环境筛选使用原生规则胜率和姿态检查，未依据大模型战绩选图。未打开封存测试集，未对正式假设作显著性宣称。",True),cls="cover")
     page("如何复做一场配对实验","方法　·　样本与读数",
-        "一次配对固定训练权重、场景、对手和模拟延迟。对照只改变计划中的条件。另一进程复跑用于核对一致性，不增加样本。","方案与分区见 docs/01、18、22、27、29、32、34、36、38、40",
+        "一次配对固定训练权重、场景、对手和模拟延迟。对照只改变计划中的条件。另一进程复跑用于核对一致性，不增加样本。","方案与分区见 docs/01、18、22、27、29、32、34、36、38、40、42、44",
         steps(("① 固定执行器","蓝方五名成员共用一份 PPO。权重 17、43、97 分开运行，同一安全树负责紧急接管。"),
               ("② 冻结观察","记录双方生命、人数、间距和保护区。可选不超过两秒的趋势，不给对手类型或未来切换。"),
               ("③ 交付与执行","10 Hz 模拟，0.5 秒决策。每队至多一个在途请求。固定 0.5、1.5、3 秒三档交付。")),
@@ -81,7 +81,8 @@ def early():
             ["F","两种方法 × 两图","18,688 局，含脚本与原生","分开模型与地图变化"],
             ["G","真实时钟","24 局真实，24 局等速回放","回包、帧间隔和推理成本"],
             ["H","真实模型，双区各 1 格","2,880 局","压力诊断，单独报告"],
-            ["I","执行时相同输入","每局至多一个状态","分档、历史、措辞影响"]],cls="left narrow",
+            ["I","执行时相同输入","每局至多一个状态","分档、历史、措辞影响"],
+            ["J","同一构建，冷热对照","48 局真实，48 局等速回放","实战首步与加载成本"]],cls="left narrow",
             cap="表内不含热身、边界用例、旧版兼容性复核和额外分支。每一阶段单独分析。统一复现记录使用 Windows x64，Unity 6000.6.4f1，本地 Qwen2.5-7B-Instruct-AWQ。"),
         h("统计口径"),
         p("进攻、回避、平衡和反制四类对手都纳入。先根据终局判断胜、平、负，胜率分母包括平局。原生手工树 B1 不依赖训练权重，每个场景和对手只跑一次。B2、B3 按权重各跑一次，不因有三档延迟重复记数。"),
@@ -479,3 +480,36 @@ def followup():
              cap="每个 D 组 288 局，每个 F 组 1,152 局。分指模拟分钟。未执行包含拒绝、终局未到、替换、无人可用和首次复查拦截。激活后被撤回仍计执行。"),
          p(f"全阶段归档合计 {count(allb['requests'])} 次正式选择请求，{count(allb['inferences'])} 次底层生成和 {count(allb['tokens'])} 个词元。另有 {count(allb['warm_inferences'])} 次预热生成。不同任务分别统计，脚本与回放不消耗模型词元。"),
          note(f"在 D 新图持续复查组中，开始时还在区外的 {count(touch['outside'])} 条固守，有 {count(touch['hit_outside'])} 条在短窗内实际进区。先前所指区域已消失、仍可转移的 {count(touch['retarget'])} 条中，有 {count(touch['hit_retarget'])} 条接触到有效区。两类可重叠。"),cls="tight")
+
+
+def priming():
+    root="J/derived/"
+    s=load(E/(root+"summary.json"))
+    match=s["matched"]
+    labels={"cold":"冷启动","prepared":"预热"}
+    live=[unique(root+"groups",kind=v,mode="original",setup=x) for v in ("v3","v9e") for x in labels]
+    def clocks(a):
+        return [mname[a["kind"]]+" · "+labels[a["setup"]],count(a["decisions"]),fmt(a["ai99"],4),fmt(a["max_ai"],4),
+            a["exceed"],frac(a["seed_pass"],3),frac(a["first_boundary"],a["delivered"])]
+    def start(a):
+        return [mname[a["kind"]]+" · "+labels[a["setup"]],count(a["extra_tokens"]),fmt(a["extra_client_ms"]),
+            fmt(a["load_ms"]) if a["setup"]=="prepared" else "—",fmt(a["total_ms"]/1000,3),fmt(a["with_service_warm_ms"]/1000,3)]
+    page("把第一次调用放到加载期","J　·　启动成本与正式决策",
+         "G 未达严格预算，最慢的两步集中在首发与首收。补验换用开发场景 1009001，同一程序分别冷启动和加载预热。每组各 24 局，全部等速回放。","J/derived/groups、versions_by_seed、pairs　·　研究记录 45",
+         steps(("共同热身","两次常规热身后，再发一条相同的准备请求。冷启动组由外部发出。"),
+              ("预热条件","Unity 建临时世界，两步发出、接收并执行。清空世界、历史和票据。"),
+              ("正式对局","三个权重各四局，冷热次序轮换。从开局起保留全部主线程决策。")),
+         h("正式对局的全部决策，毫秒"),
+         table(["在线条件","步数","严格 P99","最大","≥ 0.5 次数","达标权重","首边界 / 交付"],[clocks(x) for x in live],(1,3),cls="narrow",
+            cap="达标要求 P99 小于 0.5 毫秒。每版合并各步重算分位数，另按单个权重检查。首边界为发出后 0.5 秒。"),
+         h("每行三次启动，合计开销"),
+         table(["条件","准备词元","准备往返 ms","临时世界 ms","含准备秒","再含热身秒"],[start(x) for x in live],(1,3),cls="narrow",
+             cap="准备词元和往返只算第三条。预热组的临时世界时间包含往返，已在进程时间内。冷启动组额外计外部准备往返。还需另计两次常规热身。模型服务始终已启动。"),
+         p(f"冷热 24 对中，{match['same_first_state']} 对初态相同，{match['same_first_action']} 对首步动作相同，{match['same_tags']} 对提议序列相同，{match['same_times']} 对交付时刻相同，{match['same_digest']} 对终局轨迹摘要相同。"),
+         p("加载预热后，"+"，".join(f"{mname[r['kind']]}合并{'达标' if r['under'] else '未达标'}，{r['seed_pass']}/3 个权重达标" for r in live if r["setup"]=="prepared")+"。"),
+         note("预热会占用加载时间和模型预算。G 的冷启动结果单独保留。单机单场景的时钟实验不能推出多队同时推理、开启渲染或其他硬件上的表现。",True),cls="tight")
+
+if __name__=="__main__":
+    early();integration();requery();crossed();wall();scarcity();wording();followup();priming();reproduce()
+    need(len(pages)==20,"report length")
+    typeset(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/"phase2/book.html")

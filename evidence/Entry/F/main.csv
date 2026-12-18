@@ -1,0 +1,9 @@
+stage,profile,method,arm,outside,hit_outside,entry,handoff,truncated,full_no_hit,entry_any,handoff_without_move
+F,p16d90,v3,Watch,42,38,38,0,2,2,38,0
+F,base,v3,Watch,29,28,28,0,0,1,28,0
+F,base,v9e,Watch,822,720,720,0,79,23,720,0
+F,p16d90,v9e,Watch,671,567,567,0,78,26,567,0
+F,base,Rule,Watch,572,549,549,0,11,12,549,0
+F,base,Hold,Watch,1428,1080,1080,0,315,33,1080,0
+F,p16d90,Rule,Watch,734,647,647,0,62,25,647,0
+F,p16d90,Hold,Watch,1575,1100,1100,0,427,48,1100,0

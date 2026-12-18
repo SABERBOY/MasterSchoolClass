@@ -197,6 +197,38 @@ def wall():
     diffs=[x["model_ms"]-x["elapsed_rpc_ms"] for x in readback(base+"events") if x["mode"]=="original"]
     need(sum(d>0 for d in diffs)==7 and abs(max(diffs)-.5297)<1e-5,"G clocks")
 
+def extra_values(datasets):
+    def fetch(table,**keys):
+        r,=[r for r in datasets[table] if all(r[k]==v for k,v in keys.items())]
+        return r
+    contacts=[]
+    for stage,p,m,arm in (("D",NEW,"v9e","Watch"),("D",NEW,"v9e","A3"),("D",NEW,"Rule","Watch"),
+          ("F","base","v9e","Watch"),("F",NEW,"v3","Watch"),("F",NEW,"v9e","Watch"),("F",NEW,"Rule","Watch"),("F",NEW,"Hold","Watch")):
+        t=dict(profile=p,method=m,arm=arm)
+        c=one("Contact/"+stage+"/main",**t);z=one("Entry/"+stage+"/main",**t)
+        contacts.append(vals(c,"n valid_n hit retarget hit_retarget outside")+vals(z,"entry handoff truncated full_no_hit"))
+    check(39,0,1,contacts)
+    clock=[]
+    for o,k in itertools.product(("Balanced","Counter"),("response","recovery")):
+        r=fetch("followup",stage="D",profile=NEW,arm="Watch",method="v9e",opponent=o,metric=k,lag="all")
+        clock.append(vals(r,"switches matches events censored observed_by_tau switches terminal_before_tau")+
+                     rates(r,"observed_fraction upper_if_unknown km_by_tau")+[r["km_median_s"]])
+    check(39,1,1,clock)
+    expenses=[];lags=[]
+    for stage,m,arm in [("D","v9e",a) for a in ("Watch","A1","A3","A2","B4")]+[("F","v3","Watch"),("F","v9e","Watch")]:
+        r=fetch("cost_total",stage=stage,profile=NEW,arm=arm,method=m)
+        expenses.append(vals(r,"requests executed_count tokens tokens_per_game tokens_per_sim_min unused_tokens")+[100*r["unused_fraction"],r["zero_activation"]])
+    check(39,2,1,expenses)
+    require_equal(vals(r,"rejected_tokens ended_tokens replaced_tokens no_member_tokens blocked_tokens"),[1120265,607414,1622,17271,0],"word budget")
+    for l in LAGS:
+        r=fetch("cost",stage="F",profile=NEW,method="v9e",arm="Watch",lag=l)
+        lags.append([l/10,*vals(r,"requests tokens unused_tokens"),100*r["unused_fraction"],r["zero_activation"]])
+    check(39,3,0,lags)
+    check(39,4,1,[vals(r,"x_wins y_wins n x_only y_only")+difference(r) for r in datasets["paired_maps"]])
+    case=one("Entry/D/cases",episode="s43_1007001_0_p16d90_Model_A3_30",ticket=4)
+    require_equal(vals(case,"previous_emergency emergency actions pre_digest first_tick entry_any first_outcome"),
+          ["00101","01100","16700","8bedf85d1f2868e4",125,0,"handoff"],"safety handoff")
+
 if __name__=="__main__":
     for audit in (controls,selector,env,combined,reasks,crossed,wall):
         audit()

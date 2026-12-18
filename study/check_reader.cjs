@@ -86,6 +86,13 @@ async function run(){
     assert.match(await text("#ticket"),/拒绝接收/);
     await page.click("#withdraw");
     await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("已撤回"));
+    await page.click("#handoff");await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("16700 / 01100"));
+    assert.match(await text("#ticket"),/8bedf85d1f2868e4/);
+    await page.click("#prev");assert.match(await text("#ticket"),/23703 \/ 00101/);
+    await page.selectOption("#dopp","all");
+    if(await page.evaluate(()=>!!window.LAB.D.contact)){
+     await page.click("#touchD summary");assert.equal(await page.locator("#touchD td").nth(5).innerText(),"1");
+    }
     if(w===1390){
      assert.equal(await page.evaluate(async()=>await verifyReader()),await page.evaluate(()=>3024+(window.LAB.H?2880:0)+(window.LAB.F?13824:0)));
      if(src.endsWith(".html"))assert.equal(await page.evaluate(async()=>{
@@ -155,6 +162,17 @@ async function run(){
       assert.equal(await page.locator("#gsum table").first().locator("tbody tr").count(),4);
       assert.equal(await page.locator("#gsum table").last().locator("tbody tr").count(),2);
       assert.equal(await page.locator("#gsum table").first().getByText(/回放/).count(),2);
+      if(avail.includes("J")){
+       await page.click('footer a[href="#J"]');await page.waitForSelector("#jtotals td");
+       assert.equal(await page.locator("#jtotals tbody tr").count(),4);
+       assert.equal(await page.locator("#jcost table").first().locator("tbody tr").count(),6);
+       assert.equal(await page.locator("#jcost table").last().locator("tbody tr").count(),12);
+       await screen("J");
+       await page.selectOption("#jmode","replay");await page.selectOption("#jseed","43");await page.selectOption("#jmodel","v3");
+       assert.equal(await page.locator("#jcost table").first().locator("tbody tr").count(),2);
+       assert.equal(await page.locator("#jcost table").last().locator("tbody tr").count(),4);
+       assert.doesNotMatch(await text("#prime"),/undefined|NaN|Infinity/);
+      }
     }
     if(avail.includes("H")){
       await switchTo("H");await page.waitForSelector("#hstats td");

@@ -232,6 +232,17 @@ class Evidence(unittest.TestCase):
         table(local/"original/delivery.csv",timed)
         with self.assertRaisesRegex(ValueError,"wall receipt"):
             verify_timing(local,"original",gs,wire,17,"v3")
+    def test_safety_release_inside(self):
+        from entry import classify,bits,names
+        last=bits("00001")
+        self.assertEqual(names(last),"00001")
+        self.assertEqual(classify(last,last,bits("00101"),False),"handoff")
+        self.assertEqual(classify(last,last|1,bits("00101"),False),"entry")
+        self.assertEqual(classify(0,0,last,True),"absent")
+        with self.assertRaisesRegex(ValueError,"transfer"):
+            classify(last,last,0,False)
+        with self.assertRaisesRegex(ValueError,"transfer"):
+            classify(last,last,last,True)
     def test_loading_schedule(self):
         from j_prime import schedule_j,reference,relpath
         schedule=schedule_j()

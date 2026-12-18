@@ -76,6 +76,7 @@ def accept(a):
                 invoke(out,script,"study/"+script+".py",[out/dest] if dest else [])
         if not a.in_progress and set(a.stages)==set(STAGES):
             invoke(out,"contact","study/contact.py",[out/"contact"])
+            invoke(out,"entry","study/entry.py",[out/"entry"])
             invoke(out,"supplement","study/supplement.py",[out/"supplement"])
             invoke(out,"tables","study/check_notes.py")
             invoke(out,"regenerate_viewer","study/display.py",[out/"reader"])
