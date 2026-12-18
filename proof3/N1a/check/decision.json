@@ -1,0 +1,20 @@
+{
+  "Score": {
+    "passed": true,
+    "distribution": true,
+    "improved": true,
+    "worst_increase": -0.00263388705809154
+  },
+  "State": {
+    "passed": true,
+    "distribution": true,
+    "improved": true,
+    "worst_increase": -0.002407070485237965
+  },
+  "Fusion": {
+    "passed": true,
+    "distribution": true,
+    "improved": true,
+    "worst_increase": -0.0044382009193124974
+  }
+}

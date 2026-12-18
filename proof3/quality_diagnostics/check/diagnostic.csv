@@ -1,0 +1,2 @@
+split,requests,games,prompts,vectors,best,tied,equivalent,can_change_victory,missed_victory,win,best_Surround,best_Push,best_Flank,best_Hold,best_Retreat,mean_gap,loss,mean_rule,mean_push,equal_game
+check,4622,864,3114,3114,1311,404,83,1334,403,3761,888,1669,1049,1047,832,6.3927513767469275,0.06624178003071084,0.062227187865777474,0.05672699153469552,0.06202166964405013
