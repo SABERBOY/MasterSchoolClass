@@ -1,0 +1,2954 @@
+[
+  {
+    "block": "set01-s17-2070000",
+    "job": "direct",
+    "start": 2070000,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set01-s17-2070000",
+    "job": "base",
+    "start": 2070000,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set01-s17-2070000",
+    "job": "p16d90",
+    "start": 2070000,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set01-s17-2070000",
+    "job": "thin",
+    "start": 2070000,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set01-s17-2070000",
+    "job": "script",
+    "start": 2070000,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ]
+  },
+  {
+    "block": "set02-s43-2070000",
+    "job": "p16d90",
+    "start": 2070000,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set02-s43-2070000",
+    "job": "thin",
+    "start": 2070000,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set02-s43-2070000",
+    "job": "base",
+    "start": 2070000,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set02-s43-2070000",
+    "job": "direct",
+    "start": 2070000,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set02-s43-2070000",
+    "job": "script",
+    "start": 2070000,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ]
+  },
+  {
+    "block": "set03-s97-2070000",
+    "job": "direct",
+    "start": 2070000,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set03-s97-2070000",
+    "job": "thin",
+    "start": 2070000,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set03-s97-2070000",
+    "job": "base",
+    "start": 2070000,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set03-s97-2070000",
+    "job": "p16d90",
+    "start": 2070000,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set03-s97-2070000",
+    "job": "script",
+    "start": 2070000,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ]
+  },
+  {
+    "block": "set04-s43-2070004",
+    "job": "p16d90",
+    "start": 2070004,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set04-s43-2070004",
+    "job": "thin",
+    "start": 2070004,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set04-s43-2070004",
+    "job": "base",
+    "start": 2070004,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set04-s43-2070004",
+    "job": "direct",
+    "start": 2070004,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set04-s43-2070004",
+    "job": "script",
+    "start": 2070004,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ]
+  },
+  {
+    "block": "set05-s17-2070004",
+    "job": "direct",
+    "start": 2070004,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set05-s17-2070004",
+    "job": "thin",
+    "start": 2070004,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set05-s17-2070004",
+    "job": "base",
+    "start": 2070004,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set05-s17-2070004",
+    "job": "p16d90",
+    "start": 2070004,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set05-s17-2070004",
+    "job": "script",
+    "start": 2070004,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ]
+  },
+  {
+    "block": "set06-s97-2070004",
+    "job": "base",
+    "start": 2070004,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set06-s97-2070004",
+    "job": "p16d90",
+    "start": 2070004,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set06-s97-2070004",
+    "job": "thin",
+    "start": 2070004,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set06-s97-2070004",
+    "job": "direct",
+    "start": 2070004,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set06-s97-2070004",
+    "job": "script",
+    "start": 2070004,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ]
+  },
+  {
+    "block": "set07-s17-2070008",
+    "job": "direct",
+    "start": 2070008,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set07-s17-2070008",
+    "job": "thin",
+    "start": 2070008,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set07-s17-2070008",
+    "job": "base",
+    "start": 2070008,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set07-s17-2070008",
+    "job": "p16d90",
+    "start": 2070008,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set07-s17-2070008",
+    "job": "script",
+    "start": 2070008,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ]
+  },
+  {
+    "block": "set08-s97-2070008",
+    "job": "base",
+    "start": 2070008,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set08-s97-2070008",
+    "job": "p16d90",
+    "start": 2070008,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set08-s97-2070008",
+    "job": "thin",
+    "start": 2070008,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set08-s97-2070008",
+    "job": "direct",
+    "start": 2070008,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set08-s97-2070008",
+    "job": "script",
+    "start": 2070008,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ]
+  },
+  {
+    "block": "set09-s43-2070008",
+    "job": "direct",
+    "start": 2070008,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set09-s43-2070008",
+    "job": "p16d90",
+    "start": 2070008,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set09-s43-2070008",
+    "job": "thin",
+    "start": 2070008,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set09-s43-2070008",
+    "job": "base",
+    "start": 2070008,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set09-s43-2070008",
+    "job": "script",
+    "start": 2070008,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ]
+  },
+  {
+    "block": "set10-s43-2070012",
+    "job": "base",
+    "start": 2070012,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set10-s43-2070012",
+    "job": "p16d90",
+    "start": 2070012,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set10-s43-2070012",
+    "job": "thin",
+    "start": 2070012,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set10-s43-2070012",
+    "job": "direct",
+    "start": 2070012,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set10-s43-2070012",
+    "job": "script",
+    "start": 2070012,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ]
+  },
+  {
+    "block": "set11-s97-2070012",
+    "job": "direct",
+    "start": 2070012,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set11-s97-2070012",
+    "job": "p16d90",
+    "start": 2070012,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set11-s97-2070012",
+    "job": "thin",
+    "start": 2070012,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set11-s97-2070012",
+    "job": "base",
+    "start": 2070012,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set11-s97-2070012",
+    "job": "script",
+    "start": 2070012,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ]
+  },
+  {
+    "block": "set12-s17-2070012",
+    "job": "thin",
+    "start": 2070012,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set12-s17-2070012",
+    "job": "base",
+    "start": 2070012,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set12-s17-2070012",
+    "job": "p16d90",
+    "start": 2070012,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set12-s17-2070012",
+    "job": "direct",
+    "start": 2070012,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set12-s17-2070012",
+    "job": "script",
+    "start": 2070012,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ]
+  },
+  {
+    "block": "set13-s97-2070016",
+    "job": "direct",
+    "start": 2070016,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set13-s97-2070016",
+    "job": "p16d90",
+    "start": 2070016,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set13-s97-2070016",
+    "job": "thin",
+    "start": 2070016,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set13-s97-2070016",
+    "job": "base",
+    "start": 2070016,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set13-s97-2070016",
+    "job": "script",
+    "start": 2070016,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ]
+  },
+  {
+    "block": "set14-s17-2070016",
+    "job": "thin",
+    "start": 2070016,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set14-s17-2070016",
+    "job": "base",
+    "start": 2070016,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set14-s17-2070016",
+    "job": "p16d90",
+    "start": 2070016,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set14-s17-2070016",
+    "job": "direct",
+    "start": 2070016,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set14-s17-2070016",
+    "job": "script",
+    "start": 2070016,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ]
+  },
+  {
+    "block": "set15-s43-2070016",
+    "job": "direct",
+    "start": 2070016,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set15-s43-2070016",
+    "job": "base",
+    "start": 2070016,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set15-s43-2070016",
+    "job": "p16d90",
+    "start": 2070016,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set15-s43-2070016",
+    "job": "thin",
+    "start": 2070016,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set15-s43-2070016",
+    "job": "script",
+    "start": 2070016,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ]
+  },
+  {
+    "block": "set16-s43-2070020",
+    "job": "thin",
+    "start": 2070020,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set16-s43-2070020",
+    "job": "base",
+    "start": 2070020,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set16-s43-2070020",
+    "job": "p16d90",
+    "start": 2070020,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set16-s43-2070020",
+    "job": "direct",
+    "start": 2070020,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set16-s43-2070020",
+    "job": "script",
+    "start": 2070020,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ]
+  },
+  {
+    "block": "set17-s97-2070020",
+    "job": "direct",
+    "start": 2070020,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set17-s97-2070020",
+    "job": "base",
+    "start": 2070020,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set17-s97-2070020",
+    "job": "p16d90",
+    "start": 2070020,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set17-s97-2070020",
+    "job": "thin",
+    "start": 2070020,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set17-s97-2070020",
+    "job": "script",
+    "start": 2070020,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ]
+  },
+  {
+    "block": "set18-s17-2070020",
+    "job": "p16d90",
+    "start": 2070020,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set18-s17-2070020",
+    "job": "thin",
+    "start": 2070020,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set18-s17-2070020",
+    "job": "base",
+    "start": 2070020,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set18-s17-2070020",
+    "job": "direct",
+    "start": 2070020,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set18-s17-2070020",
+    "job": "script",
+    "start": 2070020,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ]
+  },
+  {
+    "block": "set19-s17-2070024",
+    "job": "direct",
+    "start": 2070024,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set19-s17-2070024",
+    "job": "base",
+    "start": 2070024,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set19-s17-2070024",
+    "job": "p16d90",
+    "start": 2070024,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set19-s17-2070024",
+    "job": "thin",
+    "start": 2070024,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set19-s17-2070024",
+    "job": "script",
+    "start": 2070024,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ]
+  },
+  {
+    "block": "set20-s97-2070024",
+    "job": "p16d90",
+    "start": 2070024,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set20-s97-2070024",
+    "job": "thin",
+    "start": 2070024,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set20-s97-2070024",
+    "job": "base",
+    "start": 2070024,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set20-s97-2070024",
+    "job": "direct",
+    "start": 2070024,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set20-s97-2070024",
+    "job": "script",
+    "start": 2070024,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ]
+  },
+  {
+    "block": "set21-s43-2070024",
+    "job": "direct",
+    "start": 2070024,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set21-s43-2070024",
+    "job": "thin",
+    "start": 2070024,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set21-s43-2070024",
+    "job": "base",
+    "start": 2070024,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set21-s43-2070024",
+    "job": "p16d90",
+    "start": 2070024,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set21-s43-2070024",
+    "job": "script",
+    "start": 2070024,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ]
+  },
+  {
+    "block": "set22-s97-2070028",
+    "job": "p16d90",
+    "start": 2070028,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoDrift",
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set22-s97-2070028",
+    "job": "thin",
+    "start": 2070028,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set22-s97-2070028",
+    "job": "base",
+    "start": 2070028,
+    "n": 4,
+    "seed": 97,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set22-s97-2070028",
+    "job": "direct",
+    "start": 2070028,
+    "n": 4,
+    "seed": 97,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set22-s97-2070028",
+    "job": "script",
+    "start": 2070028,
+    "n": 4,
+    "seed": 97,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ]
+  },
+  {
+    "block": "set23-s43-2070028",
+    "job": "direct",
+    "start": 2070028,
+    "n": 4,
+    "seed": 43,
+    "kind": "v3",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set23-s43-2070028",
+    "job": "thin",
+    "start": 2070028,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set23-s43-2070028",
+    "job": "base",
+    "start": 2070028,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set23-s43-2070028",
+    "job": "p16d90",
+    "start": 2070028,
+    "n": 4,
+    "seed": 43,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "NoCooldown",
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set23-s43-2070028",
+    "job": "script",
+    "start": 2070028,
+    "n": 4,
+    "seed": 43,
+    "kind": "script",
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ]
+  },
+  {
+    "block": "set24-s17-2070028",
+    "job": "base",
+    "start": 2070028,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "base"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set24-s17-2070028",
+    "job": "p16d90",
+    "start": 2070028,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Core",
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set24-s17-2070028",
+    "job": "thin",
+    "start": 2070028,
+    "n": 4,
+    "seed": 17,
+    "kind": "v9e",
+    "profiles": [
+      "thin"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "NoDrift",
+      "NoCooldown",
+      "Core"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set24-s17-2070028",
+    "job": "direct",
+    "start": 2070028,
+    "n": 4,
+    "seed": 17,
+    "kind": "v3",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Model"
+    ]
+  },
+  {
+    "block": "set24-s17-2070028",
+    "job": "script",
+    "start": 2070028,
+    "n": 4,
+    "seed": 17,
+    "kind": "script",
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Watch"
+    ],
+    "selectors": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ]
+  }
+]

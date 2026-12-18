@@ -1,0 +1,78 @@
+{
+  "assembly": "41058a691da6bc02f2900e46b782a46d32133bf1d8ea770b4a97b996eca55fc1",
+  "references": [
+    {
+      "reference": "F/block01-s17-1008000/v9e",
+      "games": 96,
+      "verified": {
+        "games": "c8844b00b55c0c14f5df355de9215cd1b614ed6c99bd5730583e2bb13a4d0b5d",
+        "calls": "c0370febb338496a8e99bf3af72a83c09f979e6cfb6fdcff595547645e305846",
+        "steps": "7ced3f9ff35733159bd226a71c851d3ba34d7fb288991064b46312767e170b6f",
+        "states": "868edc6ad7cfbf5adc3dd9dfc9d265614e089e595405714b8db7cd70c379cba2"
+      }
+    },
+    {
+      "reference": "H/01-s17-1009100",
+      "games": 120,
+      "verified": {
+        "games": "921c2a08e67329c3c41179db7143823f353125191ebf34f373b60a7c3745a953",
+        "calls": "625454cadb7b42b71c7bd49cdeda970ba2be2d774b369e7e0bd0f3ec0677265a",
+        "steps": "a051bf0243c27b71df0b7a3f00f0473b3798f020a220dcfbaa67d5dc807cb708",
+        "states": "819c21defbb3a264989c7829cdf59388d2652892191d9fa62e1095869fccfd44"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "arm": "Watch",
+      "games": 144,
+      "drift": 144,
+      "cooldown": 60,
+      "bad_first": 0,
+      "bad_follow": 0,
+      "withdrawn": 12
+    },
+    {
+      "arm": "NoDrift",
+      "games": 144,
+      "drift": 0,
+      "cooldown": 59,
+      "bad_first": 0,
+      "bad_follow": 0,
+      "withdrawn": 19
+    },
+    {
+      "arm": "NoCooldown",
+      "games": 144,
+      "drift": 139,
+      "cooldown": 0,
+      "bad_first": 0,
+      "bad_follow": 0,
+      "withdrawn": 14
+    },
+    {
+      "arm": "Core",
+      "games": 144,
+      "drift": 0,
+      "cooldown": 0,
+      "bad_first": 0,
+      "bad_follow": 0,
+      "withdrawn": 18
+    },
+    {
+      "arm": "A3",
+      "games": 144,
+      "drift": 0,
+      "cooldown": 0,
+      "bad_first": 128,
+      "bad_follow": 554,
+      "withdrawn": 0
+    }
+  ],
+  "script_receipt": {
+    "games": "929e87f248c63ca961db1eb872051db3aaf22c4fbb120d0ca26b045fd317e826",
+    "calls": "5696edf8bb5c2b558d162ab1b29281af42505536d76af77101fc150489b01f3f",
+    "steps": "2848154776bb4df15e607fd4d70e4572f102606b3c8ae75be964bd06227055c4",
+    "states": "7d82cb9e9c093798e8e8955ddb3d5b641ce1146f386f08c119e3bb8fe96a65e7"
+  }
+}

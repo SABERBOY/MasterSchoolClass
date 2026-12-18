@@ -1,0 +1,14 @@
+{
+  "job": "study-run",
+  "start": 2070008,
+  "n": 4,
+  "seed": 43,
+  "player_seconds": 339.8947851,
+  "unity": "6000.6.4f1",
+  "wall_seconds": 342.3372839000076,
+  "parity": [
+    "ACTOR_PARITY seed=43 n=256 max_logit_delta=7.62939453E-06"
+  ],
+  "assembly": "41058a691da6bc02f2900e46b782a46d32133bf1d8ea770b4a97b996eca55fc1",
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3"
+}

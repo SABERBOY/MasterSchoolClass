@@ -1,0 +1,20 @@
+{
+  "assembly": "41058a691da6bc02f2900e46b782a46d32133bf1d8ea770b4a97b996eca55fc1",
+  "first": "2026-12-18T08:33:17.553365Z",
+  "last": "2026-12-18T14:32:36.938507Z",
+  "native": 4864,
+  "batches": 120,
+  "live": 14976,
+  "scripts": 9216,
+  "all_games": 29056,
+  "episode_replays": 29056,
+  "middle_candidates": 7680,
+  "games": 24192,
+  "issued": 148313,
+  "requests": 92324,
+  "inferences": 405140,
+  "tokens": 68568726,
+  "warm_requests": 192,
+  "warm_inferences": 768,
+  "warm_tokens": 131688
+}

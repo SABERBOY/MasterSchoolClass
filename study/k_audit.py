@@ -1,6 +1,6 @@
 """K offline reconstruction. The factorial and crossed panels share the same Watch observations."""
 from k_collect import *
-from online_audit import game_read,combine,export,keep_batch
+from online_audit import game_read,combine,export,keep_batch,pct
 from d_audit import check_events,incidence
 from h_stress import footprint,exposure
 from c_audit import criteria,resource_stats,verify_batch,archive_bench,matched_maps
@@ -39,6 +39,14 @@ def native_k(src,dest,deep,assembly):
             if f.is_file():require_equal(normhash(f),normhash(src/"native/derived"/f.name),f.name)
     return units
 
+def endpoint_device(raw):
+    """nvidia-smi sampled at batch boundaries, never an in-game peak."""
+    first=next(csv.reader(raw.splitlines()[1:],skipinitialspace=True))
+    name,driver,total,free,busy=first
+    values=(int(total.split()[0]),int(free.split()[0]),int(busy.split()[0]))
+    need(0<=values[1]<=values[0] and 0<=values[2]<=100,"GPU summary")
+    return name,driver,*values
+
 def check_cell(src,t,deep,assembly):
     path=src/location(t);p=load(path/"plan.json");end=load(path/"done.json")
     require_equal({k:p[k] for k in t},t,"K plan")
@@ -71,6 +79,14 @@ def check_cell(src,t,deep,assembly):
     info=dict(block=t["block"],job=t["job"],kind=t["kind"],seed=t["seed"],start=p["utc_start"],end=end["utc_end"],
         assembly=assembly,wall_seconds=meta["wall_seconds"],games=len(gg),issued=len(ee),requests=len(ee)*int(live),inferences=calls,
         tokens=sum(g["tokens"] for g in gg),warm_requests=warm,warm_inferences=extra,warm_tokens=prep)
+    enter=endpoint_device(p["gpu"]);exit_device=endpoint_device(end["gpu"])
+    require_equal(enter[:3],exit_device[:3],"device at sample boundaries")
+    service=[r["ms"] for r in ee if r["ms"] is not None]
+    require_equal(len(service),info["requests"],"service time per team request")
+    info.update(device=enter[0],driver=enter[1],capacity_mib=enter[2],
+        start_free_mib=enter[3],finish_free_mib=exit_device[3],start_busy_pct=enter[4],finish_busy_pct=exit_device[4],
+        p50_ms=pct(service,.5),p95_ms=pct(service,.95),p99_ms=pct(service,.99),max_ms=max(service,default=None),
+        over_500_ms=sum(ms>500 for ms in service) if live else None,controlled_wait_ms=sum(g["wall_wait_ms"] for g in gg))
     return d,shadow,info
 
 def check_preflight(src):

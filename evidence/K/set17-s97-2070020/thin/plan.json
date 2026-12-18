@@ -1,0 +1,38 @@
+{
+  "kind": "v9e",
+  "start": 2070020,
+  "n": 4,
+  "seed": 97,
+  "profiles": [
+    "thin"
+  ],
+  "arms": [
+    "NoCooldown",
+    "Core",
+    "A3",
+    "Watch",
+    "NoDrift"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba",
+  "backend": "vllm",
+  "utc_start": "2026-12-18T12:43:44.537510Z",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 9015 MiB, 1 %",
+  "offload": 0,
+  "bridge": "db2bef9c0e600c2efe8d6d5d214beb62e617392caebc109f1b828bd77c03f5a9",
+  "launcher": "885c50038701f35b4bf847364577efae4b655780d2ba43061a2a36332115b68b",
+  "stage": "K",
+  "job": "thin",
+  "block": "set17-s97-2070020"
+}
