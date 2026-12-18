@@ -6,6 +6,7 @@ import time,urllib.request
 BRIDGE=ROOT/".tools/bridge-study.exe"
 CODES={"v7h":list("围进侧守退"),"v7a":list("ABCDE"),"v7n":list("12345"),"v7e":POSTURES}
 SCREEN=("v3","v6d","v7h","v7a","v7n","v7e")
+CODES.update(v8c=CODES["v7h"],v8a=CODES["v7a"],v8d=CODES["v7h"])
 def synthetic():
     return [dict(episode="calibration",request_id=i+1,snapshot_tick=20,blue_hp=a,red_hp=b,blue_alive=c,red_alive=d,
         distance=e,pad_distance=f,hp_swing=g,closing=h,history=True,active="Push") for i,(a,b,c,d,e,f,g,h,_) in enumerate(load(ROOT/"results/screen/cases.json"))]

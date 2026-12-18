@@ -12,18 +12,19 @@ def observations(folder):
     return selected
 
 def check_cipher(v,q,r,wire):
-    codes=CODES.get(v.removesuffix("-reverse"),POSTURES)
+    codes=CODES.get(v.split("-")[0],POSTURES)
     require_equal(wire["structured_outputs"]["choice"],codes,"choice order")
     need(wire["temperature"]==0 and wire["seed"]==17 and wire["model"]=="lab-qwen" and wire["max_tokens"]==8,"sampler")
     need(r["tag"] in POSTURES and r["backend"]=="vllm" and r["prompt_tokens"]>0 and r["completion_tokens"]>0 and r["inference_ms"]>0,"inference")
     need(all(q[k]==r[k] for k in ["episode","request_id","snapshot_tick"]),"route")
-    if v.startswith("v7"):
+    if v.split("-")[0] in CODES:
         require_equal(codes[POSTURES.index(r["tag"])],r["raw"],"semantic translation")
         need(wire["logprobs"] and len(r["scores"])>=1 and all(np.isfinite(x["logprob"]) for x in r["scores"]),"score fields")
         system=wire["messages"][0]["content"];obs=wire["messages"][1]["content"]
-        expected=list(reversed(codes)) if v.endswith("-reverse") else list(codes)
+        perm={"reverse":(4,3,2,1,0),"shift":(2,3,4,0,1),"braid":(1,3,0,4,2),"extra":(3,1,4,2,0)}
+        expected=[codes[i] for i in perm.get(v.partition("-")[2],range(5))]
         require_equal([x for x in sorted(codes,key=lambda c:system.index("["+c+"]"))],expected,"legend order")
-        need(("最近至多两秒" in obs)==q["history"] and ("保护耗尽" in obs)==(q["pad_distance"]<0),"observations")
+        need((("最近至多两秒" in obs) or ("近两秒" in obs))==q["history"] and ("保护耗尽" in obs)==(q["pad_distance"]<0),"observations")
         for k in ["blue_hp","red_hp","blue_alive","red_alive"]:need(str(q[k]) in obs,"state field")
         need(f'{q["distance"]:.1f}' in obs and (q["pad_distance"]<0 or f'{q["pad_distance"]:.1f}' in obs),"rounded geometry")
         need(all(s not in obs for s in OPP+POSTURES+["episode","request_id","snapshot_tick","seed","history","Counter"]),"hidden identifier")

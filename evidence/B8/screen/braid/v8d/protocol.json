@@ -1,0 +1,6 @@
+{
+  "version": "v8d-braid",
+  "n": 64,
+  "bridge": "e49a4e1cdc4fb85a7f2108585e3dee62ff254bf4110bc1c8d17a82c70c0cc5d4",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8921 MiB, 95 %"
+}

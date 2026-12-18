@@ -8,6 +8,14 @@ import (
 
 // Positional mapping only. No choice is dropped in any v7 screen.
 func studyCodes(v string) []string {
+	if strings.HasPrefix(v, "v8") {
+		switch studyVersion(v) {
+		case "v8a":
+			return []string{"A", "B", "C", "D", "E"}
+		case "v8c", "v8d":
+			return []string{"围", "进", "侧", "守", "退"}
+		}
+	}
 	switch strings.TrimSuffix(v, "-reverse") {
 	case "v7h":
 		return []string{"围", "进", "侧", "守", "退"}
@@ -27,6 +35,9 @@ type Scores struct {
 }
 
 func studyText(q Query, v string) (string, string) {
+	if strings.HasPrefix(v, "v8") {
+		return cardText(q, v)
+	}
 	codes := studyCodes(v)
 	legend := []string{
 		"围合。双方贴近、蓝队有多人时向四周展开，争取多人占圈。",
