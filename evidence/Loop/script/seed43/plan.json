@@ -1,0 +1,32 @@
+{
+  "kind": "script",
+  "start": 1005000,
+  "n": 4,
+  "seed": 43,
+  "profiles": [
+    "base"
+  ],
+  "arms": [
+    "Watch"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "selectors": [
+    "Rule",
+    "Push"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "script",
+  "utc_start": "2026-12-18T02:55:29.826769Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8928 MiB, 5 %",
+  "offload": 0,
+  "bridge": null,
+  "launcher": "885c50038701f35b4bf847364577efae4b655780d2ba43061a2a36332115b68b"
+}
