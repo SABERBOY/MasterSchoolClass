@@ -681,8 +681,8 @@ function hPage(){
 }
 function promptPanel(){
  const conditions={full:"完整提示",current:"去历史",numeric:"去分档",numeric_current:"去分档与历史",wording:"调换 Y/N 说明"};
- pane.insertAdjacentHTML("beforeend",box(`<div class="bar"><h3 id="ling">I　删去人工分档后还会这样选吗？</h3>${select("imap","来源",[["all","全部执行状态"],...Object.entries(mapNames),["dedup","相同前史去重"]],"all")}</div>
- <p>从 E 中每局至多取一张票据。固定执行状态与五个动作说明，逐项删去设计者的优劣、远近与趋势描述，原始数字保持不变。每个条件都重新运行真实模型。</p>
+ pane.insertAdjacentHTML("beforeend",box(`<div class="bar"><h3 id="ling">I　删去人工分档后还会这样选吗？</h3>${select("imap","来源",[["all","全部执行状态"],...Object.entries(mapNames),["dedup","相同前史去重"],["visible","可见输入去重"]],"all")}</div>
+ <p>从 E 中每局至多取一张票据。固定执行状态与五个动作说明，逐项删去设计者的优劣、远近与趋势描述，原始数字保持不变。每个条件都重新运行真实模型。可见输入去重时，从完全相同的五份模型请求中固定选取编号最小的一份。</p>
  <div id="itable" class="stack"></div><div class="hr"></div>
  <div class="line">${select("imode","与完整提示比较",Object.entries(conditions).slice(1),"numeric")}<div class="line" id="ipick"></div></div>
  <div id="iinputs" class="stack"></div>`));
@@ -693,14 +693,15 @@ function promptPanel(){
  });
  if(all.length!==I.dedup[0].n)throw Error("前史去重数量不同");
  function choices(){
-  const map=$("imap").value,key=$("imode").value,group=map==="all"?"total":map==="dedup"?"dedup":"by_map";
+  const map=$("imap").value,key=$("imode").value,group=map==="all"?"total":["dedup","visible"].includes(map)?map:"by_map";
   const pick=r=>group!=="by_map"||r.profile===map;
   const records=I[group].filter(pick),pairs=I[group+"_pairs"].filter(pick);
   $("itable").innerHTML=table(["条件","记录数",...labels.map(k=>post[k]),"最大份额","全否","与规则同选","词元 / 条"],keys.map(k=>{
    const r=records.find(t=>t.mode===k);return [conditions[k],r.n,...labels.map(t=>r[t]),pct(r.dominant),r.all_no,r.rule_same,dec(r.mean_tokens,1)]
   }),(r,j)=>keys[j]===key)+table(["比较方向","标签不同","首步改变","较高 / 相同 / 较低","短窗均值差"],pairs.map(r=>[conditions[r.x]+" − "+conditions[r.y],r.different,r.actions,[r.wins,r.ties,r.losses].join(" / "),sign(r.advantage_delta)]))
   +txt("数值分档与历史的对比使用相同的原始局面。分数取五姿态各自 2.5 秒的终点。短窗更高并不保证整局更优。");
-  const candidates=(map==="dedup"?all:I.items).filter(pick);
+  const candidates=(map==="dedup"?all:map==="visible"?I.items.filter(r=>r.representative):I.items).filter(pick);
+  if(candidates.length!==records[0].n)throw Error("展示的源状态数不一致");
   $("ipick").innerHTML=select("icase","执行时刻",candidates.map((r,i)=>[i,r.scene+" · "+r.seed+" · "+opp[r.opponent]+" · "+tm(r.tick)+" · "+tm(r.lag)]),0)+paginate("i")+'<button id="ichange">下一次改选</button>';
   scrollButtons("i",i=>{
    const r=candidates[i];

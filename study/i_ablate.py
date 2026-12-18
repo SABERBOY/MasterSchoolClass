@@ -186,6 +186,32 @@ def check_block(folder,order,src,choices,outcomes):
             inferences=len(result)*5,tokens=sum(r["tokens"] for r in result),warm_requests=warm_calls,
             warm_inferences=warm_calls*5,warm_tokens=warm_tokens),begin["utc"],end["utc"]
 
+def visible_cases(source):
+    # Compare the entire ordered five-question payload. The nonvisible
+    # combat identifiers live only in the outer archive record.
+    reference=None
+    for v in VARIANTS:
+        groups=defaultdict(list)
+        for cid,item in source.items():
+            wire=variants(item["wire"],v)
+            key=json.dumps(wire,sort_keys=True,separators=(",",":"),allow_nan=False)
+            groups[key].append(cid)
+        members={cid:min(group) for group in groups.values() for cid in group}
+        if reference is None:reference=members
+        else:require_equal(members,reference,"equal input groups across variants")
+    require_equal(Counter(Counter(reference.values()).values()),Counter({1:395,2:14,3:3}),"input multiplicity")
+    return reference
+
+def repeats(records0):
+    parts=list(grouped(records0,["visible_id"]).values())
+    many=[g for g in parts if len(g)>1]
+    need(len(parts)==412 and len(many)==17 and sum(map(len,many))==37,"duplicate input groups")
+    delta=lambda g,k:max(r["value_"+k] for r in g)-min(r["value_"+k] for r in g)
+    return dict(inputs=len(parts),repeated=len(many),members=sum(map(len,many)),
+           tags_equal=sum(len({r["tag"] for r in g})==1 for g in many),
+           same_first_actions=sum(len({r["action"] for r in g})==1 for g in many),
+           max_score_span=max(delta(g,k) for k in POSTURES for g in many))
+
 def audit_all(path,out,deep=False,save=False):
     picks,source,outcomes,missing=cohort()
     plan=load(path/"plan.json")
@@ -205,12 +231,17 @@ def audit_all(path,out,deep=False,save=False):
         if key in unique:continue
         unique.add(key);uids.add(r["case_id"])
     reduced=[r for r in data if r["case_id"] in uids]
+    members=visible_cases(source)
+    for r in data:r["visible_id"]=members[r["case_id"]]
+    visible=[r for r in data if r["visible_id"]==r["case_id"]]
+    table(out/"repeated.csv",bins(data,["mode"],repeats))
     table(out/"scores.csv",data);table(out/"cost.csv",cost)
     for name,rawdata,group in [("total",data,[]),("by_map",data,["profile"]),("by_lag",data,["profile","lag"]),
-                                ("by_seed",data,["profile","seed"]),("dedup",reduced,[]),("dedup_map",reduced,["profile"])]:
+                                ("by_seed",data,["profile","seed"]),("dedup",reduced,[]),("dedup_map",reduced,["profile"]),
+                                ("visible",visible,[])]:
         table(out/(name+".csv"),bins(rawdata,group+["mode"],totals))
         table(out/(name+"_pairs.csv"),comparisons(rawdata,group))
-    summary=dict(source_games=len(picks)+len(missing),states=len(picks),unique=len(unique),missing=len(missing),
+    summary=dict(source_games=len(picks)+len(missing),states=len(picks),unique=len(unique),visible=len(set(members.values())),missing=len(missing),
        actual_requests=len(data),scored_items=len(data)*5,tokens=sum(e["tokens"] for e in data),
        warmup_items=sum(e["warm_inferences"] for e in cost),warmup_tokens=sum(e["warm_tokens"] for e in cost))
     write(out/"summary.json",summary)

@@ -52,6 +52,9 @@ async function run(){
     await page.selectOption("#imap","dedup");
     assert.equal(await page.locator("#itable table").first().locator("tbody tr").count(),5);
     assert.equal(await page.locator("#iinputs pre").count(),2);
+    await page.selectOption("#imap","visible");
+    assert.equal(await page.locator("#icase option").count(),412);
+    assert.equal(await page.locator("#itable tbody tr").first().locator("td").nth(1).innerText(),"412");
     await page.selectOption("#imode","numeric_current");
     assert.doesNotMatch(await page.locator("#iinputs pre").last().innerText(),/Last up|Balance:/);
     if(await page.locator("#ichange").isEnabled())await page.click("#ichange");

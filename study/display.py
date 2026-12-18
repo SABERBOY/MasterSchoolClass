@@ -14,7 +14,7 @@ def parse(v):
 
 TEXT_FIELDS={"action","case_id","emergency","digest","hash","prefix","rule_action",
              "old_actions","selected_actions","no_history_actions","reversed_actions","Rule_actions","cold","prepared","unique_states",
-             "previous_emergency","first_members","inside_before","inside_after","pre_digest"}
+             "previous_emergency","first_members","inside_before","inside_after","pre_digest","visible_id"}
 def unpack(r):
     # Preserve leading zeros in pawn strings. Aggregate action counts and flags are numbers.
     return {k:v if k in TEXT_FIELDS or (k=="actions" and ("case_id" in r or "first_outcome" in r)) else parse(v) for k,v in r.items()}
@@ -222,7 +222,7 @@ def cross_replays(out,payload):
 
 def text_controls():
     source=E/"I"
-    summary={key:rows("I/derived/"+key) for key in ("total","total_pairs","by_map","by_map_pairs","dedup","dedup_pairs")}
+    summary={key:rows("I/derived/"+key) for key in ("total","total_pairs","by_map","by_map_pairs","dedup","dedup_pairs","visible","visible_pairs","repeated")}
     panels=grouped(rows("I/derived/scores"),["case_id"])
     obs={};actual={}
     for file in sorted(source.glob("block*/items.jsonl*")):
@@ -236,6 +236,7 @@ def text_controls():
     for (cid,),arms in panels.items():
         r=arms[0]
         fields={k:r[k] for k in ["profile","episode","lag","seed","opponent","scene","id","tick","immediate"]}
+        fields["representative"]=cid==r["visible_id"]
         fields["values"]={v["mode"]:[v["tag"],v["action"],v["score"],v["tokens"],*[v["value_"+k] for k in POSTURES],
                         *obs.pop((cid,v["mode"])),[actual.pop((cid,v["mode"],k)) for k in POSTURES]] for v in arms}
         need(len(fields["values"])==5,"five different texts")
