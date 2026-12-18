@@ -27,6 +27,7 @@ namespace Lab
             }
             var sw=Stopwatch.StartNew();
             if(job=="base") Base(dir,start,count,actor);
+            else if(job.StartsWith("study-") && actor!=null) Study.Run(job,dir,start,count,actor);
             else if(job=="capacity" && start<1100000) Diagnostics.Capacity(dir,start,count,actor);
             else if(job=="middle" && actor!=null && start>=2000000) Diagnostics.Middle(dir,start,count,actor);
             else if(job=="replay") Diagnostics.Replay(dir,start,actor);

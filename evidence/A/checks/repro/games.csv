@@ -1,0 +1,8 @@
+episode,seed,scene,opponent,profile,selector,arm,lag,result,finish,ticks,switches,first_switch,changes,preemptions,issued,digest
+s97_1000000_3_base_Push_Legacy_5,97,1000000,Counter,base,Push,Legacy,5,1,elimination,150,3,30,0,6,6,7e47c549d8a0a9fc
+s97_1000000_3_base_Push_Bound_5,97,1000000,Counter,base,Push,Bound,5,1,elimination,150,3,30,1,5,6,ed0720fe8357ab29
+s97_1000000_3_base_Push_Receipt_5,97,1000000,Counter,base,Push,Receipt,5,1,elimination,150,3,30,0,6,6,7e47c549d8a0a9fc
+s97_1000000_3_base_Push_Full_5,97,1000000,Counter,base,Push,Full,5,1,elimination,150,3,30,0,6,6,7e47c549d8a0a9fc
+s97_1000000_3_base_Push_Watch_5,97,1000000,Counter,base,Push,Watch,5,1,elimination,150,3,30,0,6,6,7e47c549d8a0a9fc
+s97_1000000_3_base_Push_A1_5,97,1000000,Counter,base,Push,A1,5,1,elimination,150,3,30,0,6,6,7e47c549d8a0a9fc
+s97_1000000_3_base_Push_A3_5,97,1000000,Counter,base,Push,A3,5,1,elimination,150,3,30,0,6,6,7e47c549d8a0a9fc
