@@ -40,7 +40,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
         expected.remove(key)
         scene,opp,profile,selector,arm,lag=key[1:]
         need(arm in (*ARMS,*ACTIVE),"unrecognised group")
-        actual=proposal=None;dispatch=changed=-100;high=False
+        actual=last_owned=None;dispatch=changed=-100;high=False
         ep=g["episode"]
         require_equal(ep,f"s{seed}_{scene}_{OPP.index(opp)}_{profile}_{selector}_{arm}_{lag}",ep)
         ce,calls=next(cs);se,steps=next(ss)
@@ -80,7 +80,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
                 old_fail=binding(e,origin,i,z);new_fail=semantic(e,i,z)
                 high=bool(e.drift(origin,i)>=.266);conflict=bool(risk(e,origin,i,z))
                 h["high"]+=int(high);h["priority"]+=int(conflict and high)
-                times=(t,z,tag,last,actual,dispatch,proposal,changed)
+                times=(t,z,tag,last,actual,dispatch,last_owned,changed)
                 why="accepted"
                 if arm=="A1":why="ttl" if lag>15 else why
                 elif arm!="A3":
@@ -159,7 +159,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
             if micro:
                 if actual!=tag:
                     h["actual_switches"]+=int(actual is not None);actual=tag;dispatch=t
-                if owner and proposal!=tag:proposal=tag;changed=t
+                if owner and last_owned!=tag:last_owned=tag;changed=t
             k=owner["id"] if owner else 0
             legacy=binding(e,origin,i,tag) if owner else ""
             require_equal((s["tag"],s["source"],int(s["owner"]),s["condition"],s["legacy"]),(tag,source,k,semantic(e,i,tag),legacy),f"{ep} {t}")

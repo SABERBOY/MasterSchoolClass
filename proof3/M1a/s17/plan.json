@@ -1,0 +1,34 @@
+{
+  "arms": [
+    "Watch",
+    "Dispatch",
+    "Owned",
+    "Context",
+    "Shield",
+    "Pulse",
+    "Core",
+    "NoDrift",
+    "NoCooldown",
+    "A3"
+  ],
+  "selectors": [
+    "Push",
+    "Hold",
+    "Cycle",
+    "Rule"
+  ],
+  "profiles": [
+    "p16d90",
+    "thin"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "ref": "K/set01-s17-2070000/thin",
+  "seed": 17,
+  "start": 1010000,
+  "n": 4,
+  "kind": "script"
+}

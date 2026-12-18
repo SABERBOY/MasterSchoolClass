@@ -1,0 +1,12 @@
+{
+  "games": 11520,
+  "replicated": 11520,
+  "fixtures": 140,
+  "weights": [
+    17,
+    43,
+    97
+  ],
+  "legacy": 720,
+  "assembly": "2a99ea1ff3966b3bb2d5d41b36738680d6c376ef6b90b76d7dd39203a8cb47a0"
+}
