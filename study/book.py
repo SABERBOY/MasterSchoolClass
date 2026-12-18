@@ -404,6 +404,7 @@ def scarcity():
             cap="失效票据只要出现过一次后续失效就记一条。同一张票据可能对应多个决策步。已撤回的票据保留首次执行记录。"),
          p(f"无门控时，提出有效、首次执行时失效的固守共有 {count(a['lost_use'])} 条，涉及 {count(a['stale_games'])} 局。另有 {count(a['bad_after_good_first'])} 条首次执行仍有效，随后失去必要条件。"),
          p(f"只复查到首次执行的 Full 有 {count(f['bad_cont_decisions'])} 个后续失效步。持续复查 Watch 有 {count(w['bad_cont_decisions'])} 个，撤回 {count(w['withdrawn'])} 张票据。两组回退分别占 {pct(get('Full','profile_method_arm')['fallback_fraction'])} 与 {pct(get('Watch','profile_method_arm')['fallback_fraction'])}。"),
+         p("1.5 秒档 Watch 的 68 条有效固守有 6 条到达时已无区，62 条被冷却拒绝。3 秒档 Watch 与 A3 首次失效均为零，胜局却是 136 与 167，各 192 局。Watch 这一档的首条推进全部被漂移拦截。"),
          note("资源稀缺会削弱固守本身的战术意义。该实验用于说明门控机制和代价，不能放进新图或原图的正常胜率估计。",True),cls="tight")
 
 

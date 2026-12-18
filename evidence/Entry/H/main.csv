@@ -1,0 +1,6 @@
+stage,profile,method,arm,outside,hit_outside,entry,handoff,truncated,full_no_hit,entry_any,handoff_without_move
+H,thin,v9e,Watch,42,39,39,0,3,0,39,0
+H,thin,v9e,Full,42,39,39,0,2,1,39,0
+H,thin,v9e,Receipt,42,39,39,0,2,1,39,0
+H,thin,v9e,A1,93,86,86,0,4,3,86,0
+H,thin,v9e,A3,94,86,86,0,4,4,86,0

@@ -263,6 +263,7 @@ def build(out,pre=False):
         if (E/"Synthesis").is_dir():
             data["followup"]=rows("Synthesis/followup")
             data["expenses"]=rows("Synthesis/cost")
+            data["openings"]=rows("Synthesis/opening")
     (out/"data.js").write_text("window.LAB="+js(data)+";\n",encoding="utf8",newline="\n")
     if (out.resolve()!=(ROOT/"phase2").resolve()):
         for f in (ROOT/"phase2").iterdir():

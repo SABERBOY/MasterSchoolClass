@@ -225,11 +225,73 @@ def extra_values(datasets):
         lags.append([l/10,*vals(r,"requests tokens unused_tokens"),100*r["unused_fraction"],r["zero_activation"]])
     check(39,3,0,lags)
     check(39,4,1,[vals(r,"x_wins y_wins n x_only y_only")+difference(r) for r in datasets["paired_maps"]])
+    trial=[]
+    for kind,l in itertools.product(("v3","v9e"),LAGS):
+        r=fetch("opening",stage="F",profile=NEW,method=kind,arm="Watch",lag=l)
+        trial.append([l/10,*vals(r,"first_push first_drift first_drift_tokens later_requests later_executed later_drift"),
+                            *rates(r,"later_proposed_dominant later_executed_dominant")])
+        require_equal(r["later_executed_main"],"Push" if kind=="v3" else "Hold","main execution after opening")
+        require_equal(r["later_proposed_main"],"Push" if kind=="v3" else "Flank" if l==15 else "Hold","main proposal after opening")
+    check(39,5,1,trial)
+    for lag in LAGS:
+        g=[r for r in datasets["opening"] if r["arm"]=="Watch" and r["method"]=="v9e" and r["lag"]==lag]
+        require_equal([sum(r[k] for r in g) for k in "first_push first_requests first_executed first_drift".split()],
+            [1152,1152,1152 if lag==5 else 0,1152 if lag>5 else 0],"opening pattern")
     case=one("Entry/D/cases",episode="s43_1007001_0_p16d90_Model_A3_30",ticket=4)
     require_equal(vals(case,"previous_emergency emergency actions pre_digest first_tick entry_any first_outcome"),
           ["00101","01100","16700","8bedf85d1f2868e4",125,0,"handoff"],"safety handoff")
 
+def stress():
+    path="H/derived/"
+    oneH=lambda s,**q:one(path+s,**q)
+    def at(arm,lag=None):
+        args=dict(arm=arm)
+        if lag is not None:args.update(lag=lag)
+        u=oneH("profile_method_arm"+("_lag" if lag else ""),**args)
+        c=oneH("incidence_"+("lag" if lag else "total"),**args)
+        v=oneH("exposure_"+("lag" if lag else "total"),**args)
+        return {**c,**u,**v}
+    first=[];second=[];cost=[];lags=[]
+    for gate in ("Watch","Full","Receipt","A1","A3"):
+        r=at(gate)
+        first.append(vals(r,"issued no_pad_Hold no_pad good_hold lost_arrival delivered_good_hold lost_use executed_good_hold activated_bad_when_issued E2 executed E1 zero"))
+        c=one("Contact/H/main",arm=gate);a=one("Entry/H/main",arm=gate)
+        second.append(vals(r,"tickets_invalid tickets_continued bad_after_good_first bad_both bad_cont_games bad_cont_decisions all_cont_decisions withdrawn")+
+                  vals(c,"valid_n n hit")+vals(a,"entry outside"))
+        cost.append(wdl(r)+rates(r,"win_fraction step_coverage fallback_fraction")+vals(r,"avg_fallback_s tokens tokens_per_game p50_ms p95_ms"))
+        for lag in LAGS:
+            lags.append([lag/10,*vals(at(gate,lag),"issued delivered accepted executed executed_good_hold E2 bad_cont_decisions withdrawn wins zero")])
+    check(41,0,1,first)
+    shadow=[r for r in readback(path+"shadow") if r["E2"]]
+    need(len(shadow)==3 and sum(r["stale"] for r in shadow)==1,"H positives")
+    cases=[]
+    for r in sorted(shadow,key=lambda x:x["scene"]):
+        detail=oneH("events",episode=r["episode"],id=r["id"])
+        cases.append([r["id"],r["snap"]/10,r["receive"]/10,r["tick"]/10,r["origin"],detail["all_no"],r["drift_at_receipt"],r["bad_follow"]])
+    check(41,1,1,cases)
+    check(41,2,1,second)
+    check(41,3,1,lags)
+    signs=[]
+    for lag in LAGS:
+        test=lambda k:oneH("checks",lag=lag,check=k)
+        signs.append([lag/10,test("blocked")["total"],*[test(k)["positive"] for k in ("ttl","receipt","drift","cooldown","use_timeout","drift_use","blocked")],
+                     *vals(test("blocked"),"invalid still_valid")])
+    check(41,4,0,signs)
+    check(41,5,1,cost)
+    values=[]
+    for k,lag in itertools.product(("Full","A3"),LAGS):
+        r=oneH("paired",x="Watch",y=k,lag=lag)
+        values.append([lag/10,*vals(r,"different x_only y_only"),*difference(r),*rates(r,"fallback_delta fallback_lo fallback_hi"),
+                 *vals(r,"bad_cont_steps_delta bad_cont_steps_lo bad_cont_steps_hi")])
+    check(41,6,1,values)
+    a=[r for r in readback(path+"events") if r["arm"]=="A3" and r["tag"]=="Hold" and r["no_pad"]]
+    need(len(a)==5 and all(r["all_no"] for r in a),"no-pad check")
+    b=[r for r in readback(path+"events") if r["arm"]=="Watch" and r["tag"]=="Hold" and r["lag"]==15]
+    need(Counter((r["snap"],r["receive"],r["admission"]) for r in b)==Counter({(20,35,"cooldown"):62,(20,35,"cover"):6}),"H cooldown")
+    q=[r for r in readback(path+"first_action_differences") if r["x"]=="Watch" and r["y"]=="Full"]
+    need(len(q)==26 and all(r["x_event"]=="withdraw" and r["lag"]==5 for r in q),"H first divergence")
+
 if __name__=="__main__":
-    for audit in (controls,selector,env,combined,reasks,crossed,wall):
+    for audit in (controls,selector,env,combined,reasks,crossed,wall,stress):
         audit()
         print(audit.__name__,"verified numeric entries to date",count)

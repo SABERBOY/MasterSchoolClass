@@ -224,7 +224,7 @@ function cPage(){
 
 function render(){
  const part=location.hash.slice(1);
- const stage=part==="I"?"B":part==="J"?"G":part==="reask"?"E":["stale","stopped","withdraw","handoff"].includes(part)?"D":["A","B","C","D","E","F","G","H"].includes(part)?part:"A";
+ const stage=part==="I"?"B":part==="J"?"G":part==="reask"?"E":["stale","stopped","withdraw","handoff"].includes(part)?"D":["spent","continued","revoked"].includes(part)?"H":["A","B","C","D","E","F","G","H"].includes(part)?part:"A";
  current++;
  document.querySelectorAll("nav a").forEach(a=>{
   if(a.hash==="#"+stage)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")
@@ -341,11 +341,14 @@ function dPage(){
   if(window.LAB.followup){
     const fit=a=>a.stage==="D"&&a.profile===profile&&a.lag===lag&&a.method===r.method&&a.arm===r.arm;
     const exp=window.LAB.expenses.find(fit);
+    const head=window.LAB.openings.find(fit);
     const entry=window.LAB.followup.filter(a=>fit(a)&&(op==="all"||a.opponent===op));
     $("dmetrics").insertAdjacentHTML("beforeend",`<details id="extraD"><summary>首次换挡之后的三秒 · 计入未等到结果的对局</summary>
      ${table(["对手","指标","换挡局 / 总局","事件 / 删失","三秒内实见","极端上界","KM 估计","KM 中位秒"],entry.map(a=>[opp[a.opponent],a.metric==="response"?"响应":"恢复",frac(a.switches,a.matches),a.switches?a.events+" / "+a.censored:"—",pct(a.observed_fraction),pct(a.upper_if_unknown),pct(a.km_by_tau),dec(a.km_median_s,1)]))}
      <p>换挡后仍未观察到事件即终局，记为右删失。上界假定三秒前终局的未知情况都能在三秒内出现事件。Kaplan–Meier 估计依赖删失假设。无换挡或随访不足的估计留空。</p></details>`);
     if(exp.tokens&&op==="all")$("dmetrics").insertAdjacentHTML("beforeend",`<details id="budgetD"><summary>词元总额 ${num(exp.tokens)} · 未执行部分 ${pct(exp.unused_fraction)}</summary>
+       ${table(["阶段","提出","执行","漂移拒绝","词元","进入执行的词元"],[["每局首条","first"],["后续","later"]].map(([s,k])=>[s,head[k+"_requests"],head[k+"_executed"],head[k+"_drift"],num(head[k+"_tokens"]),num(head[k+"_applied_tokens"])]))}
+       <p>这里按实际的费用分拆开局与后续。把第一条拿掉会改变后续状态，这项统计没有模拟跳过开局的策略。</p>
        ${table(["请求结局","请求数","词元","占全部"],[["executed","进入执行"],["rejected","接收时拒绝"],["ended","终局前未达"],["replaced","由新回复替代"],["no_member","无成员执行"],["blocked","首次复查拦截"]].map(([k,label])=>[label,exp[k+"_count"],num(exp[k+"_tokens"]),pct(exp[k+"_tokens"]/exp.tokens)]))}
        <p>每次队伍请求只计一处，已经激活后又撤回的请求归入进入执行。热身另计。</p></details>`);
   }
@@ -647,12 +650,21 @@ function hPage(){
   ["仅查到首次 · 后续失效",num(of("Full","tickets_invalid"))+" 条",num(of("Full","bad_cont_decisions"))+" 个后续决策步"],
   ["持续复查 · 撤回",num(of("Watch","withdrawn"))+" 条",num(of("Watch","bad_cont_decisions"))+" 个后续失效步"]])
   +box(`<div class="bar"><h3>分母分别按请求、票据与决策步统计</h3>${select("hlag","延迟",delays,15)}</div><div id="hstats" class="stack"></div>`)
-  +box(`<div class="bar"><h3>按失效过程查原始轨迹</h3><span id="nowcall" class="muted"></span></div><div class="line">${select("harm","控制器",gates.map(k=>[k,groups[k]]),"A3")}${select("hkind","查看",Object.entries(names),"stale")}</div><div class="line" id="hpick"></div>
+  +box(`<div class="bar"><h3 id="stressCase">按失效过程查原始轨迹</h3><span id="nowcall" class="muted"></span></div>
+  <div class="line"><button id="spent">8.5 秒 · 同名新指令</button><button id="continued">3.5 秒 · 持续失效</button><button id="revoked">3.5 秒 · 撤回</button></div>
+  <div id="hwhy"></div><div class="line">${select("harm","控制器",gates.map(k=>[k,groups[k]]),"A3")}${select("hkind","查看",Object.entries(names),"stale")}</div><div class="line" id="hpick"></div>
   <p class="muted">选择事件时停在对应的决策时刻。查看全部对局可手动切换任意请求。</p>`)
   +`<div class="stack" id="hbody">${box('<div id="calllist"></div>')}${timepanes}</div>`
   +txt("这是刻意减少可用位置的机制压力测试，不能替代姿态合格的新图，胜负不与正常环境合并。",true);
+ const presets={
+   spent:[15,"A3","stale","s97_1009107_3_thin_Model_A3_15",4,85,"e5ad371eb05b6643","00504","7 秒还有最后一格，第 3 条固守正在执行。8 秒时已经耗尽。8.5 秒第 4 条仍为固守，但请求号已换，必须另记首次执行失效。"],
+   continued:[5,"Full","follow","s17_1009100_0_thin_Model_Full_5",2,35,"9b38d6aeeeb04a48","06602","2.5 秒激活时有区。3.5 秒无区后仍由固守接管。比较同一时刻的撤回，核对前史和五人动作。"],
+   revoked:[5,"Watch","withdraw","s17_1009100_0_thin_Model_Watch_5",2,35,"9b38d6aeeeb04a48","66433","与只查到首次的对照有相同前史。3.5 秒撤回固守，交给即时规则围合。2.5 秒首次执行的有效性不受影响。"]
+ };
  let revision=0;
- function refresh(){
+ function refresh(preset){
+   const example=typeof preset==="string"?presets[preset]:null;
+   if(example){$("hlag").value=example[0];$("harm").value=example[1];$("hkind").value=example[2]}
    revision++;
    const lag=+$("hlag").value,gate=$("harm").value,which=$("hkind").value;
    const find=(name,k)=>H[name].find(r=>r.arm===k&&r.lag===lag);
@@ -661,23 +673,42 @@ function hPage(){
     return [groups[k],u.issue_bad,frac(r.lost_arrival,r.delivered_good_hold),frac(u.E2,u.executed),r.lost_use,r.withdrawn,r.tickets_invalid,frac(r.bad_cont_decisions,r.all_cont_decisions),pct(v.fallback_fraction)]
    }),(r,i)=>gates[i]===gate)
    +`<details><summary>同一组 A3 输入上，哪些条件会阻止执行？</summary>${table(["条件","触发 / 实际执行","其中 E2 失效","其中仍可执行","其中延迟失效"],H.checks.filter(r=>r.lag===lag&&!r.check.startsWith("first_")).map(r=>[({ttl:"1.5 秒寿命",receipt:"接收时缺区",drift:"接收漂移",cooldown:"接收冷却",use_timeout:"首次超时",drift_use:"首次漂移",blocked:"整套检查任一项"})[r.check],frac(r.positive,r.total),r.invalid,r.still_valid,r.stale]))}<p>各条件可重叠，控制历史固定在真实 A3。此次计算不能代替改变门控之后的实际轨迹。</p></details>`;
+   const paired=H.paired.filter(v=>v.lag===lag);
+   $("hstats").insertAdjacentHTML("beforeend",`<details id="hcompare"><summary>同场景配对 · 改变了多少动作和胜负？</summary>
+    ${table(["配对方向","动作分歧局 / 配对","每局首次失效差","每局后续失效步差","回退差 pp","仅左胜","仅右胜","胜率差 pp","描述区间 pp"],paired.map(r=>[
+      groups[r.x]+" − "+groups[r.y],frac(r.different,r.n),dec(r.bad_first_delta,3),dec(r.bad_cont_steps_delta,3),pp(r.fallback_delta),r.x_only,r.y_only,pp(r.win_delta),pp(r.win_lo)+" 至 "+pp(r.win_hi)
+    ]))}<p>两组使用相同场景、对手、权重与延迟，计算左减右。动作分歧是任一时刻至少有一人动作不同。以 16 个场景重抽 10,000 次得到描述区间，pp 为百分点。回退差先按每局计算占比，再对配对取平均。</p></details>`);
+   $("hstats").insertAdjacentHTML("beforeend",`<details id="huse"><summary>查看各组输入、入区、胜负与词元</summary>
+    ${table(["控制器","无区仍选守 / 无区","有效固守执行","跨入 / 起点区外","零执行局","胜 / 平 / 负","词元 / 局","中位推理 ms"],gates.map(k=>{
+       const v=find("profile_method_arm_lag",k),r=find("exposure_lag",k),c=find("contact",k);
+       return [groups[k],frac(r.no_pad_Hold,r.no_pad),r.executed_good_hold,c?frac(c.entry,c.outside):"—",v.zero,[v.wins,v.draws,v.games-v.wins-v.draws].join(" / "),num(Math.round(v.tokens_per_game)),dec(v.p50_ms)]
+    }))}<p>激活时若所有实际执行成员均在区外且有有效区，跟踪该票据最多五步。跨入只记首次接触时确有执行成员从区外进入的票据。仅 TTL 组在三秒延迟时若全被拒绝，执行数为零，相关比率留空。</p></details>`);
    const pool=which==="all"?H.catalog.filter(x=>x[3]===lag&&x[7]===gate).map(x=>[x[0],x[1],lag,gate,which,0,1]):H.examples.filter(x=>x[2]===lag&&x[3]===gate&&x[4]===which);
    $("hbody").style.display=pool.length?"":"none";
+   $("hwhy").replaceChildren();
    if(!pool.length){$("hpick").innerHTML=txt("此组合没有对应事件。选择“全部对局”可核查原始记录。");$("nowcall").textContent="";return}
    $("hpick").innerHTML=select("hcase","记录 · 共 "+num(pool.length)+" 条",pool.map(([ep,x,l,a,k,t,j],i)=>{
      const g=index.get(ep);return [i,`${g[6]} · ${g[5]} · ${opp[g[4]]}${k==="all"?"":" · #"+j+" · "+tm(t)}`]
    }),0)+paginate("h");
+   const initial=example?pool.findIndex(r=>r[0]===example[3]&&r[6]===example[4]&&r[5]===example[5]):0;
+   if(initial<0)throw Error("缺少指定的原始演示记录");
    scrollButtons("h",async i=>{
      const [ep,idx,,,,tick,j]=pool[i],gen=current,n=++revision;
+     $("hwhy").innerHTML=example&&i===initial?txt(example[8]):"";
+     for(const name of ["calllist","timeline","ticket"])$(name).replaceChildren();
      $("nowcall").textContent="读取本地轨迹…";
      try{
        const b=await archiveTrace(idx);if(gen!==current||revision!==n)return;
-       timeline(b[ep],tick/5,j,true)
+       const f=b[ep].frames[tick/5];
+       if(example&&i===initial&&(f[4]!==example[6]||f[10]!==example[7]))throw Error("压力案例时点有误");
+       timeline(b[ep],tick/5,j,true);
+       if(example&&i===initial)$("stressCase").scrollIntoView({block:"start"})
      }catch(err){if(gen===current&&revision===n)$("nowcall").textContent=err.message}
-   },pool.length)
+   },pool.length,initial)
  }
  for(const k of ["hlag","harm","hkind"])$(k).onchange=refresh;
- refresh()
+ for(const k of Object.keys(presets))$(k).onclick=()=>refresh(k);
+ refresh(location.hash.slice(1))
 }
 function promptPanel(){
  const conditions={full:"完整提示",current:"去历史",numeric:"去分档",numeric_current:"去分档与历史",wording:"调换 Y/N 说明"};

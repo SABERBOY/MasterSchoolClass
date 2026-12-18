@@ -179,12 +179,22 @@ async function run(){
     }
     if(avail.includes("H")){
       await switchTo("H");await page.waitForSelector("#hstats td");
+      for(const el of ["#hcompare","#huse"]){
+       await page.click(el+" summary");assert.equal(await page.locator(el+" tbody tr").count(),5);
+      }
+      assert.doesNotMatch(await text("#hstats"),/NaN|undefined|Infinity/);
       await page.selectOption("#hkind","all");await page.waitForSelector("#field svg");
       assert.match(await text("#ticket"),/_thin_Model_A3_15/);await screen("H");
       await page.selectOption("#hlag","30");await page.selectOption("#harm","A1");
       await page.waitForFunction(()=>document.getElementById("ticket").innerText.includes("_thin_Model_A1_30"));
       await page.selectOption("#hkind","withdraw");assert.match(await text("#hpick"),/没有对应事件/);
       assert.equal(await page.locator("#hbody").isVisible(),false);
+      for(const [btn,hash,action] of [["spent","e5ad371eb05b6643","00504"],["continued","9b38d6aeeeb04a48","06602"],["revoked","9b38d6aeeeb04a48","66433"]]){
+        await page.click("#"+btn);
+        await page.waitForFunction(h=>document.getElementById("ticket").innerText.includes(h),hash);
+        assert((await text("#ticket")).includes(action+" / "));
+        assert((await text("#hwhy")).length>10)
+      }
     }
    }
    assert.doesNotMatch(await text("#pane"),/undefined|NaN|Infinity/);

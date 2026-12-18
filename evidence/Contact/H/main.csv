@@ -1,0 +1,6 @@
+stage,profile,method,arm,n,valid_n,already,first_step,short_routes,hit,hit_valid,truncated_no_hit,full_no_hit,cut_terminal,cut_withdrawn,cut_reassigned,outside,hit_outside,hit_inside,full_no_hit_valid,truncated_no_hit_valid,hit_with_route,hit_without_route,old_lost,retarget,hit_retarget
+H,thin,v9e,Watch,70,70,28,66,70,67,0.9571428571428572,3,0,0,1,2,42,39,28,0,3,67,0,3,3,0
+H,thin,v9e,Full,70,70,28,66,70,67,0.9571428571428572,2,1,0,0,2,42,39,28,1,2,67,0,3,3,0
+H,thin,v9e,Receipt,70,70,28,66,70,67,0.9571428571428572,2,1,0,0,2,42,39,28,1,2,67,0,3,3,0
+H,thin,v9e,A1,147,144,51,113,144,137,0.9513888888888888,7,3,1,0,6,93,86,51,3,4,137,0,12,11,4
+H,thin,v9e,A3,148,145,51,113,145,137,0.9448275862068966,7,4,1,0,6,94,86,51,4,4,137,0,12,11,4

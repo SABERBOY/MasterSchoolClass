@@ -1,0 +1,386 @@
+[
+  {
+    "name": "01-s17-1009100",
+    "seed": 17,
+    "start": 1009100,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1",
+      "A3"
+    ]
+  },
+  {
+    "name": "02-s43-1009100",
+    "seed": 43,
+    "start": 1009100,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Full",
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch"
+    ]
+  },
+  {
+    "name": "03-s97-1009100",
+    "seed": 97,
+    "start": 1009100,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch",
+      "Full"
+    ]
+  },
+  {
+    "name": "04-s43-1009102",
+    "seed": 43,
+    "start": 1009102,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A1",
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt"
+    ]
+  },
+  {
+    "name": "05-s97-1009102",
+    "seed": 97,
+    "start": 1009102,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1"
+    ]
+  },
+  {
+    "name": "06-s17-1009102",
+    "seed": 17,
+    "start": 1009102,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1",
+      "A3"
+    ]
+  },
+  {
+    "name": "07-s97-1009104",
+    "seed": 97,
+    "start": 1009104,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Full",
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch"
+    ]
+  },
+  {
+    "name": "08-s17-1009104",
+    "seed": 17,
+    "start": 1009104,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch",
+      "Full"
+    ]
+  },
+  {
+    "name": "09-s43-1009104",
+    "seed": 43,
+    "start": 1009104,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A1",
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt"
+    ]
+  },
+  {
+    "name": "10-s17-1009106",
+    "seed": 17,
+    "start": 1009106,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1"
+    ]
+  },
+  {
+    "name": "11-s43-1009106",
+    "seed": 43,
+    "start": 1009106,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1",
+      "A3"
+    ]
+  },
+  {
+    "name": "12-s97-1009106",
+    "seed": 97,
+    "start": 1009106,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Full",
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch"
+    ]
+  },
+  {
+    "name": "13-s43-1009108",
+    "seed": 43,
+    "start": 1009108,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch",
+      "Full"
+    ]
+  },
+  {
+    "name": "14-s97-1009108",
+    "seed": 97,
+    "start": 1009108,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A1",
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt"
+    ]
+  },
+  {
+    "name": "15-s17-1009108",
+    "seed": 17,
+    "start": 1009108,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1"
+    ]
+  },
+  {
+    "name": "16-s97-1009110",
+    "seed": 97,
+    "start": 1009110,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1",
+      "A3"
+    ]
+  },
+  {
+    "name": "17-s17-1009110",
+    "seed": 17,
+    "start": 1009110,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Full",
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch"
+    ]
+  },
+  {
+    "name": "18-s43-1009110",
+    "seed": 43,
+    "start": 1009110,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch",
+      "Full"
+    ]
+  },
+  {
+    "name": "19-s17-1009112",
+    "seed": 17,
+    "start": 1009112,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A1",
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt"
+    ]
+  },
+  {
+    "name": "20-s43-1009112",
+    "seed": 43,
+    "start": 1009112,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1"
+    ]
+  },
+  {
+    "name": "21-s97-1009112",
+    "seed": 97,
+    "start": 1009112,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Watch",
+      "Full",
+      "Receipt",
+      "A1",
+      "A3"
+    ]
+  },
+  {
+    "name": "22-s43-1009114",
+    "seed": 43,
+    "start": 1009114,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Full",
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch"
+    ]
+  },
+  {
+    "name": "23-s97-1009114",
+    "seed": 97,
+    "start": 1009114,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "Receipt",
+      "A1",
+      "A3",
+      "Watch",
+      "Full"
+    ]
+  },
+  {
+    "name": "24-s17-1009114",
+    "seed": 17,
+    "start": 1009114,
+    "n": 2,
+    "profiles": [
+      "thin"
+    ],
+    "arms": [
+      "A1",
+      "A3",
+      "Watch",
+      "Full",
+      "Receipt"
+    ]
+  }
+]

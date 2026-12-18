@@ -8,7 +8,7 @@
 
 |顺序|看一次具体操作|方法与数据|
 |---|---|---|
-|1　什么叫指令失效|从[最后一格耗尽](phase2/index.html#stale)走到 12.5 秒，对照[同一时刻拦截](phase2/index.html#stopped)和[同一前史的六个分支](phase2/index.html#reask)。再看[已经激活又撤回](phase2/index.html#withdraw)|[判据和边界](docs/21-执行判据实验记录.md) · [重问实验](docs/33-执行时重问实验记录.md) · [稀缺压力](docs/41-真实模型稀缺资源实验记录.md)|
+|1　什么叫指令失效|从[最后一格耗尽](phase2/index.html#stale)走到 12.5 秒，对照[同一时刻拦截](phase2/index.html#stopped)和[同一前史的六个分支](phase2/index.html#reask)。再看[已经激活又撤回](phase2/index.html#withdraw)和[同名新请求](phase2/index.html#spent)|[判据和边界](docs/21-执行判据实验记录.md) · [重问实验](docs/33-执行时重问实验记录.md) · [稀缺压力](docs/41-真实模型稀缺资源实验记录.md)|
 |2　为什么总选一个标签|在[模型选择](phase2/index.html#B)切换“提出”和“实际执行”，再找五项全否与措辞改变的快照。查看[同一数值删去人工分档](phase2/index.html#I)后的分差|[提示版本和失败记录](docs/26-模型偏好实验记录.md) · [分档、历史与措辞](docs/43-模型提示分档与历史实验记录.md)|
 |3　规则组会不会一直赢|在[九格筛查](phase2/index.html#C)选择减伤 10%、每区 16 格，切换独立验证。到[同场交叉](phase2/index.html#F)对照旧版、规则和三种固定提议，定位第一次动作分歧，再保持配对换图|[规则组与姿态](docs/28-规则组实验记录.md) · [同场交叉](docs/35-同场景交叉实验记录.md)|
 |4　把证据连起来|[整合复核](phase2/index.html#D)同时查激活数、失效、回退、对手换挡和未执行预算。[真实时钟](phase2/index.html#G)把服务耗时与主线程分开，再看[加载预热](phase2/index.html#J)能否改善首步|[整合记录](docs/30-整合对照实验记录.md) · [真实时钟](docs/37-真实时钟实验记录.md) · [补充分析](docs/39-补充指标实验记录.md) · [预热复测](docs/45-加载期预热实验记录.md)|

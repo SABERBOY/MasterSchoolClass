@@ -65,8 +65,38 @@ def cost(group):
           service_ms=sum(response) if response else None,
           **{k+"_count":out[k] for k in K},**{k+"_tokens":tokens[k] for k in K})
 
+def opening(group):
+    """Post-H diagnostic. Each game supplies exactly one opening proposal."""
+    fields=Counter()
+    later=Counter();applied=Counter()
+    for g in group:
+        events=g["events"]
+        need(len(events)==g["issued"] and events[0]["id"]=="1" and events[0]["snap"]=="0","opening")
+        a=events[0]
+        for title,subset in (("first",events[:1]),("later",events[1:])):
+            for c in subset:
+                fields[title+"_requests"]+=1
+                fields[title+"_tokens"]+=c["tokens"]
+                fields[title+"_push"]+=int(c["tag"]=="Push")
+                fields[title+"_executed"]+=int(c["activate"]>=0)
+                fields[title+"_applied_tokens"]+=c["tokens"]*int(c["activate"]>=0)
+                fields[title+"_"+c["admission"]]+=1
+        if a["admission"]=="drift":fields["first_drift_tokens"]+=a["tokens"]
+        later.update(v["tag"] for v in events[1:])
+        applied.update(v["tag"] for v in events[1:] if v["activate"]>=0)
+    keys=["requests","tokens","push","executed","applied_tokens","accepted","drift","cooldown","cover","ended","ttl","timeout"]
+    need(set(later).issubset(POSTURES) and sum(later.values())==fields["later_requests"] and sum(applied.values())==fields["later_executed"],"label census")
+    distribution={}
+    for label,counts in (("proposed",later),("executed",applied)):
+        n=sum(counts.values())
+        distribution.update({"later_"+label+"_"+z:counts[z] for z in POSTURES})
+        distribution["later_"+label+"_dominant"]=max(counts.values())/n if n else None
+        distribution["later_"+label+"_main"]=max(POSTURES,key=lambda z:counts[z]) if n else None
+    return dict(games=len(group),first_drift_tokens=fields["first_drift_tokens"],
+        **{s+"_"+k:fields[s+"_"+k] for s in ("first","later") for k in keys},**distribution)
+
 def analyses(stages):
-    costs=[];times=[];curves=[];costs_total=[]
+    costs=[];times=[];curves=[];costs_total=[];begins=[]
     for stage in stages:
         folder=E/stage/"derived"
         events=grouped([parse(e,("tokens","activate"),("ms",)) for e in records(folder,"events")],["method","episode"])
@@ -81,6 +111,7 @@ def analyses(stages):
         fields=["stage","profile","method","arm"]
         costs_total.extend(bins(units,fields,cost))
         costs.extend(bins(units,fields+["lag"],cost))
+        begins.extend(bins(units,fields+["lag"],opening))
         for extra in (["lag","opponent"],["opponent"]):
             group_fields=fields+extra
             for key,group in grouped(units,group_fields).items():
@@ -91,7 +122,11 @@ def analyses(stages):
                     row={k:info[k] for k in fields+["lag","opponent"]}
                     times.append(dict(**row,**item))
                     for pt in graph:curves.append(dict(**row,metric=measure,**pt))
-    return dict(cost=costs,cost_total=costs_total,followup=times,curves=curves)
+    for a,b in zip(costs,begins):
+        need(all(a[k]==b[k] for k in fields+["lag"]),"opening cells")
+        for k,u in [("tokens","tokens"),("requests","requests"),("executed","executed_count"),("applied_tokens","executed_tokens")]:
+            require_equal(b["first_"+k]+b["later_"+k],a[u],"cost partition")
+    return dict(cost=costs,cost_total=costs_total,followup=times,curves=curves,opening=begins)
 
 def census():
     records_out=[]
