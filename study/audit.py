@@ -8,12 +8,12 @@ EMASK={"".join(str(k>>i&1) for i in range(5)):k for k in range(32)}
 def seq(folder,name):
     for k,g in itertools.groupby(records(folder,name),key=lambda x:x["episode"]):yield k,list(g)
 
-def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lags=LAGS,shared=False,branch=False,model=None):
+def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lags=LAGS,shared=False,branch=False,model=None,opponents=OPP):
     player_meta(folder,"run",seed,start,n)
     e=Trace(folder)
     rows=list(records(folder,"games"))
     cs,ss=seq(folder,"calls"),seq(folder,"steps")
-    expected=set(itertools.product((seed,),range(start,start+n),OPP,profiles,selectors,arms,lags))
+    expected=set(itertools.product((seed,),range(start,start+n),opponents,profiles,selectors,arms,lags))
     need(len(rows)==len(expected),"batch size")
     forks={};out=[];audit=Counter();samples=[]
     for g in rows:
@@ -35,7 +35,11 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
         for it,s in enumerate(steps):
             t=it*5;i=int(s["pre"]);post=int(s["post"])
             if t==0:
-                charges=[0,1,0,0,1,0] if profile=="thin" else [16]*6 if profile=="base" else [int(profile[1:])]*6
+                if profile in ("last","spare"):
+                    charges=[0,1,0,0,int(profile=="spare"),0]
+                    need(e.nb[i]==e.nr[i]==1 and e.blue[i]==18 and e.red[i]==100 and
+                        np.allclose(e.xy[i,[0,5]], [[-2,0],[.1,0]]),"fixture setup")
+                else:charges=[0,1,0,0,1,0] if profile=="thin" else [16]*6 if profile=="base" else [int(profile[1:])]*6
                 need(e.pads[i].tolist()==charges and e.trace[i]=="cbf29ce484222325","bad initial state")
             need(t==int(s["tick"])==e.t[i] and e.t[post]==t+5 and (t==0 or last_state==i),"broken links")
             need(e.nb[i] and e.nr[i] and (e.hp[post]<=e.hp[i]).all() and (e.pads[post]<=e.pads[i]).all(),"transition")
@@ -125,6 +129,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
                     if model is not None:model(ep,c,tag,e,i,int(steps[max(0,it-4)]["pre"]),arm)
                 else:
                     proposal=POSTURES[(j-1)%5] if selector=="Cycle" else e.rule(i,shared) if selector=="Rule" else selector
+                    if selector=="Available":proposal="Hold" if e.pad[i]>=0 else "Push"; need(not c["at_issue"],"unavailable proposal")
                     require_equal(c["tag"],proposal,ep)
             prefix+=str(POSTURES.index(tag))
 

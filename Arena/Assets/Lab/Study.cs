@@ -54,6 +54,17 @@ namespace Lab
         {
             var w=new World(seed,style);
             if(profile=="thin")for(int i=0;i<6;i++)w.charge[i]=i==1||i==4?1:0;
+            else if(profile=="p4")Array.Fill(w.charge,4);
+            else if(profile=="last" || profile=="spare")
+            {
+                if(style!=Style.Evasive)throw new ArgumentException("handoff test");
+                for(int i=0;i<10;i++)w.a[i].hp=0;
+                w.a[0]=new Pawn{pos=new Vector2(-2,0),hp=18};
+                w.a[5]=new Pawn{pos=new Vector2(.1f,0),hp=100};
+                w.blue=18;w.red=100;w.redLive=w.blueLive=1;
+                Array.Clear(w.charge,0,6);w.charge[1]=1;
+                if(profile=="spare")w.charge[4]=1;
+            }
             else if(profile!="base")throw new ArgumentException("profile "+profile);
             return w;
         }
@@ -141,6 +152,7 @@ namespace Lab
                     switch(selector)
                     {
                         case "Cycle":pending.z=(Z)((id-1)%5);break;
+                        case "Available":pending.z=v.usable!=0?Z.Hold:Z.Push;break;
                         case "Rule":pending.z=View.Rule(q);break;
                         case "Model":
                             if(rpc!=null)work=rpc.Request(JsonUtility.ToJson(q));
