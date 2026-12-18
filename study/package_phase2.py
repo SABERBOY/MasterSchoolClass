@@ -8,10 +8,10 @@ from package_lab import binaries,PLAYER_PARTS,git,digest as raw_hash
 from fingerprints import audit
 
 PREFIX="NPC-Phase2/"
-BINARY_TARGETS=("study/Study","wall/Wall","prime/Prime")
+BINARY_TARGETS=("study/Study","wall/Wall","prime/Prime","factors/Factors")
 def players():
     members={f.relative_to(ROOT).as_posix():f for f in binaries()}
-    for ref,key in zip(BINARY_TARGETS,["D","G","J"]):
+    for ref,key in zip(BINARY_TARGETS,["D","G","J","K"]):
         folder,name=ref.split("/")
         src=ROOT/"build"/folder
         assembly=src/(name+"_Data")/"Managed/Assembly-CSharp.dll"
@@ -54,7 +54,7 @@ def create(out):
                 if not name.startswith(PREFIX) or set(Path(name).parts)&{"..","weights",".git",".cache",".venv",".venv-llm",".tools","runs","logs","__pycache__"} or "_BackUpThisFolder_" in name or name.lower().endswith((".docx",".log",".pyc")):raise ValueError(name)
             for name in ("README.md","output/pdf/NPC第二阶段实验报告.pdf","output/NPC-Phase2.html","phase2/index.html","phase2/traces/block66.js","evidence/manifest.sha256","results/manifest.sha256","study/verify.py","docs/31-第二阶段复现指南.md"):
                 if PREFIX+name not in names:raise KeyError(name)
-            for name in ("study/Study.exe","wall/Wall.exe","prime/Prime.exe","bridge/bridge-study.exe","Arena.exe","diagnostic/Probe.exe"):
+            for name in ("study/Study.exe","wall/Wall.exe","prime/Prime.exe","factors/Factors.exe","bridge/bridge-study.exe","Arena.exe","diagnostic/Probe.exe"):
                 if (PREFIX+"build/"+name in names)!=(package==win):raise ValueError(name)
             print(package.name,package.stat().st_size,"bytes",len(names),"entries",flush=True)
     stamp.write_text("".join(raw_hash(f)+"  "+("pdf/" if f==pdf else "")+f.name+"\n" for f in [source,win,html,pdf]),encoding="utf8",newline="\n")

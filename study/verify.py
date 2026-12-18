@@ -14,7 +14,8 @@ STAGES={
  "G":[("g_wall","g")],
  "H":[("h_stress","h")],
  "I":[("i_ablate","i")],
- "J":[("j_prime","j")]}
+ "J":[("j_prime","j")],
+ "K":[("k_audit","k")]}
 def invoke(out,label,script,options=()):
     start=time.perf_counter();log=out/f"{label}.txt"
     print(f"BEGIN {label}",flush=True)
@@ -26,13 +27,14 @@ def invoke(out,label,script,options=()):
         print(log.read_text(encoding="utf8",errors="replace")[-3500:])
         raise RuntimeError(f"{label} failed; {log}")
     print("PASS",label,round(time.perf_counter()-start,1),"s",flush=True)
-def replays(out,full=False):
+def replays(out,full=False,stages="ABCDEFGHIJK"):
     from online import replay_batch,FILES
     from common import E,BIN,load,need,compare,sha,play,lines,require_equal
     from a_check import preflight
     from d_collect import schedule
     from f_collect import crossed_schedule
     from h_stress import sparse_schedule
+    from k_collect import jobs_k,location,FACTOR_BIN
     if not BIN.is_file():raise FileNotFoundError(BIN)
     preflight(out/"player/checks",True)
     compare(E/"A/checks/cases",out/"player/checks/cases",["cases"])
@@ -52,10 +54,15 @@ def replays(out,full=False):
         if (E/"D").exists():batches.append("D/"+schedule()[-1]["name"]+"/v9e")
         if (E/"F").exists():batches.append("F/"+crossed_schedule()[-1]["name"]+"/v3")
         if (E/"H").exists():batches.append("H/"+sparse_schedule()[-1]["name"])
+    batches=[b for b in batches if ("B" if b.startswith("Loop/") else b.split("/")[0]) in stages]
+    if "K" in stages and (E/"K").is_dir():
+        tasks=jobs_k()
+        if not full:tasks=[next(t for t in tasks if t["job"]=="thin")]
+        batches.extend("K/"+location(t).as_posix() for t in tasks)
     count=0
     for j,name in enumerate(batches,1):
         src=E/name;dst=out/"player"/name
-        replay_batch(src,dst)
+        replay_batch(src,dst,binary=FACTOR_BIN if name.startswith("K/") else BIN)
         require_equal(load(src/"replay/identical.json"),load(dst/"identical.json"),"independent timestamps excluded")
         p=load(src/"plan.json")
         count+=p["n"]*4*len(p["profiles"])*len(p["lags"])*len(p["selectors"])*len(p["arms"])
@@ -84,7 +91,7 @@ def accept(a):
             from integrity import digest
             for f in (out/"reader").rglob("*"):
                 if f.is_file() and digest(f)!=digest(ROOT/"phase2"/f.relative_to(out/"reader")):raise ValueError(f"reader mismatch {f}")
-    if a.player or a.full or a.only_replay:replays(out,a.full)
+    if a.player or a.full or a.only_replay:replays(out,a.full,a.stages)
     if a.go:
         env=dict(os.environ,LAB_EVIDENCE=str(ROOT/"evidence"),GOTELEMETRY="off")
         subprocess.run(["go","test","-count=1","-v","./..."],cwd=ROOT/"sidecar",env=env,check=True)
@@ -95,12 +102,12 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,default=ROOT/"runs"/("verify-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f")))
     p.add_argument("--pilot",action="store_true",help="also recompute the first pilot with PyTorch and ONNX")
     p.add_argument("--model",action="store_true",help="also verify the optional local 7B weight files")
-    p.add_argument("--player",action="store_true",help="independent Windows replays on four representative batches")
-    p.add_argument("--full",action="store_true",help="replay all B, D, F and H online/scheduled script batches through Study.exe")
+    p.add_argument("--player",action="store_true",help="independent Windows replays on five representative batches")
+    p.add_argument("--full",action="store_true",help="replay all B D F H K model/scheduled script batches with Study and Factors")
     p.add_argument("--only-replay",action="store_true",help="skip secondary calculations")
     p.add_argument("--stages",default="".join(STAGES),help="which stages to recompute, e.g. ABC")
     p.add_argument("--go",action="store_true",help="run optional exact prompt tests with Go and local dependencies")
     p.add_argument("--in-progress",action="store_true",help="development only: publication ledger not yet generated")
     a=p.parse_args()
-    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGHIJ")
+    if not a.stages or len(set(a.stages))!=len(a.stages) or any(k not in STAGES for k in a.stages):p.error("expected a subset of ABCDEFGHIJK")
     accept(a)

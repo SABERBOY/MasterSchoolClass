@@ -128,6 +128,55 @@ class Evidence(unittest.TestCase):
         self.assertEqual(len(ids),48)
         self.assertEqual(set(ids),set(itertools.product(SEEDS,range(1009100,1009116))))
         self.assertTrue(all(set(r["arms"])==set(GATES) and r["profiles"]==["thin"] for r in frames))
+    def test_k_fixed_validation_split(self):
+        from k_collect import jobs_k,size_k,FACTORS
+        jobs=jobs_k()
+        self.assertEqual(len(jobs),120)
+        self.assertEqual(sum(size_k(k) for k in jobs),24192)
+        self.assertEqual(sum(size_k(k) for k in jobs if k["kind"]!="script"),14976)
+        for key in ("thin","p16d90"):
+            blocks=[k for k in jobs if k["job"]==key]
+            self.assertEqual(len(blocks),24)
+            self.assertEqual(set((j["seed"],s) for j in blocks for s in range(j["start"],j["start"]+j["n"])),
+                set(itertools.product(SEEDS,range(2070000,2070032))))
+            self.assertTrue(all(set(j["arms"])==set(FACTORS) for j in blocks))
+            self.assertEqual({j["arms"][0] for j in blocks},set(FACTORS))
+
+    def test_k_disabled_drift_cannot_reject_for_drift(self):
+        from k_collect import script_stats
+        root=E/"Kdev/switches/first"
+        for f in ("games","steps","states"):
+            with raw(root/(f+".csv")) as stream:
+                (self.scratch/(f+".csv")).write_text(stream.read(),encoding="utf8",newline="\n")
+        for f in ("runtime.json","complete.txt"):shutil.copyfile(root/f,self.scratch/f)
+        rows=list(records(root,"calls"))
+        for mode,reason in (("NoDrift","drift"),("NoCooldown","cooldown"),("Core","drift")):
+            c=next(r for r in rows if "_"+mode+"_" in r["episode"] and r["admission"]=="accepted")
+            c["admission"]=reason
+            table(self.scratch/"calls.csv",rows)
+            with self.assertRaisesRegex(ValueError,"arrival"):script_stats(self.scratch)
+            c["admission"]="accepted"
+
+    def test_k_factor_interaction_sign(self):
+        from k_audit import FACTORS,factor_rows
+        rows=[];paths={};events=[]
+        for sc in [1,2]:
+            for g in FACTORS:
+                ep=str(sc)+g
+                rows.append(dict(method="v9e",profile="thin",seed=17,scene=sc,opponent="Balanced",lag=30,
+                       arm=g,episode=ep,fallback=0,decisions=1,executed=1,policy_shifts=0,E2=0,stale=0,continued_bad=0,
+                       withdrawn=0,tokens=100,advantage=0,result=int(g=="NoDrift" and sc==1),digest=ep))
+                paths["v9e",ep]=[("Push","00000","a")]*6+[(g,"00001" if rows[-1]["result"] else "00000",str(rows[-1]["result"]))]
+                events.append(dict(episode=ep,method="v9e",profile="thin",tag="Push",snap=0,id=1,withdrawn=-1,
+                                   receive=30,opportunity=30,admission="accepted",resolution="executed"))
+        pairs,interactions,first,clusters=factor_rows((rows,events,None,paths))
+        self.assertEqual([v["win_delta"] for v in pairs],[-.5,0,0,.5,0,0])
+        self.assertEqual(interactions[0]["win_delta"],-.5)
+        self.assertTrue(len(first)==2 and all(x["tick"]==30 and x["prefix"]=="a" for x in first))
+        self.assertEqual([v["win"] for v in clusters],[-1,0])
+        paths["v9e","1Watch"][2]=("Push","00000","wrong")
+        with self.assertRaisesRegex(ValueError,"prefix"):factor_rows((rows,events,None,paths))
+
     def test_shadow_not_an_outcome(self):
         from h_stress import diagnostic
         a=dict(lag=15,ttl=0,receipt=0,drift=1,cooldown=0,use_timeout=0,drift_use=1,reason="drift",blocked=1,E2=0,origin=0,stale=0)

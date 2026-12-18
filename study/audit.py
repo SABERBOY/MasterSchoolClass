@@ -22,6 +22,9 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
         key=tuple(g[k] for k in GEOM)
         expected.remove(key)
         scene,opp,profile,selector,arm,lag=key[1:]
+        need(arm in (*ARMS,"A2","B4","NoDrift","NoCooldown","Core"),"unrecognised group")
+        drift_on=arm not in ("NoDrift","Core")
+        cooldown_on=arm not in ("NoCooldown","Core")
         ep=g["episode"]
         require_equal(ep,f"s{seed}_{scene}_{OPP.index(opp)}_{profile}_{selector}_{arm}_{lag}",ep)
         ce,calls=next(cs);se,steps=next(ss)
@@ -64,8 +67,8 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
                 elif arm!="A3":
                     if arm in ("Legacy","Bound") and old_fail:why=old_fail
                     elif arm not in ("Legacy","Bound") and new_fail:why=new_fail
-                    elif e.drift(origin,i)>=.266:why="drift"
-                    elif z!=tag and t-last<15:why="cooldown"
+                    elif drift_on and e.drift(origin,i)>=.266:why="drift"
+                    elif cooldown_on and z!=tag and t-last<15:why="cooldown"
                 require_equal((c["receive"],c["admission"]),(t,why),f"arrival {ep} {t} {e.drift(origin,i)}")
                 audit["at_"+why]+=1;h["delivered"]+=1
                 if why=="accepted":
@@ -83,7 +86,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
                     why=""
                     if arm not in ("Legacy","Receipt","A1","A3"):
                         why="timeout" if t-owner["snap"]>35 else old_fail if arm=="Bound" else fail
-                        if not why and e.drift(origin,i)>=.266:why="drift"
+                        if not why and drift_on and e.drift(origin,i)>=.266:why="drift"
                     how="blocked_"+why if why else "executed"
                     require_equal((owner["opportunity"],owner["resolution"],owner["closed"],owner["activation"]),(t,how,t,-1 if why else t),f"first {ep} {t}")
                     if why:
@@ -112,7 +115,7 @@ def verify(folder,seed,start,n,profiles=PROFILES,selectors=SCRIPTS,arms=ARMS,lag
                                 forks[uid]=dict(kind=kind,scene=scene,opponent=opp,profile=profile,tick=t,hash=e.trace[i],tags=tag+"|Rule",prefix=prefix,seed=seed,episode=ep,request=owner["id"],cause=old_fail)
                         if fail or old_fail or t>owner["receive"]:
                             samples.append(dict(episode=ep,request=owner["id"],tag=tag,snapshot=owner["snap"],receive=owner["receive"],activate=t,E1=old_fail,E2=fail,at_issue=owner["at_issue"],at_receipt=semantic(e,received,tag),micro=micro,trace=e.trace[i]))
-                elif arm in ("Watch","A2","B4") and fail:
+                elif arm in ("Watch","A2","B4","NoDrift","NoCooldown","Core") and fail:
                     require_equal(owner["withdrawn"],t,"guard release")
                     h["withdrawn"]+=1;owner=None
                 else:

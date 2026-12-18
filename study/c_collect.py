@@ -21,11 +21,11 @@ def verify_compatibility(root):
 def compatibility(root):
     threads(lambda s:play(root/f"seed{s}","bench",1002000,32,s,profiles="base,p4",fixed="no",middle="no"))
     verify_compatibility(root)
-def harvest(root,start,n,profiles,fixed=True,middle=True):
+def harvest(root,start,n,profiles,fixed=True,middle=True,*,binary=BIN):
     root.mkdir(parents=True,exist_ok=False)
     write(root/"cohort.json",dict(start=start,n=n,profiles=list(profiles),fixed=fixed,middle=middle))
     for batch in ["run","repeat"]:
-        threads(lambda s:play(root/batch/f"seed{s}","bench",start,n,s,profiles=argform(profiles),
+        threads(lambda s:play(root/batch/f"seed{s}","bench",start,n,s,binary=binary,profiles=argform(profiles),
                               fixed="yes" if fixed else "no",middle="yes" if middle else "no"))
 
 if __name__=="__main__":

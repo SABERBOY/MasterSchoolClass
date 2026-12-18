@@ -6,6 +6,7 @@ from online import FILES
 from a_extra import CONFIG
 from g_wall import response_file,clock_player,timetable
 from j_prime import schedule_j,relpath,prime_responses,prime_player,compare_loading
+from k_collect import FACTOR_BIN
 from datetime import datetime
 import argparse
 
@@ -23,11 +24,12 @@ def jobs(stages):
     if "C" in stages:
         for s in SEEDS:
             yield (f"C/compat/seed{s}","bench",1002000,32,s,dict(profiles="base,p4",fixed="no",middle="no"),["cells","timeline"])
-    for stage in "CDF":
+    for stage in "CDFK":
         if stage not in stages:continue
         for plan in sorted((E/stage).rglob("cohort.json")):
             c=load(plan);folder=plan.parent.relative_to(E).as_posix()
             opts=dict(profiles=argform(c["profiles"]),fixed="yes" if c["fixed"] else "no",middle="yes" if c["middle"] else "no")
+            if stage=="K":opts["binary"]=FACTOR_BIN
             cols=["cells","timeline"]+(["middle-"+p for p in c["profiles"]] if c["middle"] else [])
             for s in SEEDS:yield (f"{folder}/run/seed{s}","bench",c["start"],c["n"],s,opts,cols)
     if "E" in stages:
@@ -43,7 +45,7 @@ def jobs(stages):
 
 def run(out,stages,plan=False):
     runs=list(jobs(stages));names=set()
-    expected={"A":15,"B":2,"C":9,"D":9,"E":3,"F":3,"G":6,"J":12}
+    expected={"A":15,"B":2,"C":9,"D":9,"E":3,"F":3,"G":6,"J":12,"K":3}
     for rel,job,start,n,s,params,cols in runs:
         need(rel not in names,"duplicate job")
         names.add(rel);src=E/rel
@@ -92,9 +94,9 @@ def run(out,stages,plan=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--stages",default="ABCDEFGJ")
+    p.add_argument("--stages",default="ABCDEFGJK")
     p.add_argument("--plan",action="store_true")
     p.add_argument("--out",type=Path,default=ROOT/"runs"/("independent-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f")))
     args=p.parse_args()
-    if not args.stages or any(v not in "ABCDEFGJ" for v in args.stages) or len(set(args.stages))!=len(args.stages):p.error("expected a subset of ABCDEFGJ")
+    if not args.stages or any(v not in "ABCDEFGJK" for v in args.stages) or len(set(args.stages))!=len(args.stages):p.error("expected a subset of ABCDEFGJK")
     run(args.out.resolve(),args.stages,args.plan)

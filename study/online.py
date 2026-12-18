@@ -33,7 +33,7 @@ def collect_batch(out,kind,start,n,seed,profiles=("base",),arms=("Watch",),lags=
     replay_batch(out,out/"replay")
     write(out/"done.json",dict(utc_end=datetime.utcnow().isoformat()+"Z",gpu=gpu()))
 
-def replay_batch(src,dest):
+def replay_batch(src,dest,binary=BIN):
     plan=load(src/"plan.json");cfg=settings(plan);kw={}
     if plan["kind"]!="script":
         rr=lines(src/"rpc.jsonl")
@@ -44,7 +44,7 @@ def replay_batch(src,dest):
             evidence.append(dict(episode=q["episode"],id=q["request_id"],tick=q["snapshot_tick"],tag=r["tag"]))
         f=dest.with_name(dest.name+"-responses.csv")
         table(f,evidence);kw["replies"]=f.resolve()
-    play(dest,"run",plan["start"],plan["n"],plan["seed"],**cfg,wire="shared",**kw)
+    play(dest,"run",plan["start"],plan["n"],plan["seed"],binary=binary,**cfg,wire="shared",**kw)
     write(dest/"identical.json",compare(src/"original",dest,FILES))
 
 def batch_b(out):

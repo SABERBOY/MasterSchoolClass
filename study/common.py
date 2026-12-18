@@ -19,9 +19,9 @@ SCRIPTS=("Push","Hold","Cycle")
 BIN=ROOT/"build/study/Study.exe"
 E=ROOT/"evidence"
 
-def play(out,job,start,n,seed,**kw):
+def play(out,job,start,n,seed,*,binary=BIN,**kw):
     args=[str(x) for k,v in kw.items() for x in ("--"+k,v)]
-    return launch(out,"study-"+job,start,n,ROOT/f"results/ppo{seed}/policy.bin",args,BIN)
+    return launch(out,"study-"+job,start,n,ROOT/f"results/ppo{seed}/policy.bin",args,binary)
 
 def threads(fun,jobs=SEEDS,n=3):
     with ThreadPoolExecutor(max_workers=n) as pool:return list(pool.map(fun,jobs))
