@@ -1,0 +1,186 @@
+"""Check the displayed numeric cells of selected handwritten research tables against the published data.
+This check supplements the raw record audits, not a test of the accompanying interpretations.
+"""
+from book import unique,readback
+from common import *
+from supplement import paired_maps
+import re,functools
+
+NEW="p16d90"
+MAPS=("base",NEW)
+THREE=("base","p4",NEW)
+VIEW={"原图":"base","新图":NEW,"p4":"p4","双区各 1":"thin"}
+@functools.lru_cache(None)
+def tables(number):
+    p,=(ROOT/"docs").glob(f"{number}-*.md")
+    paragraphs=p.read_text(encoding="utf-8-sig").splitlines()
+    result=[]
+    for is_table,group in itertools.groupby(paragraphs,lambda line:line.startswith("|")):
+        if is_table:
+            head,_,*data=[s.strip("|").split("|") for s in group]
+            need(all(len(r)==len(head) for r in data),p.name)
+            result.append(data)
+    return result
+
+count=0
+def numbers(text):
+    q=text.replace("−","-").replace(",","")
+    return re.findall(r"[-+]?\d+(?:\.\d+)?",q)
+def check(number,index,skip,expected):
+    global count
+    actual=tables(number)[index];wanted=list(expected)
+    require_equal(len(actual),len(wanted),f"row count in {number}.{index}")
+    for j,(fields,values) in enumerate(zip(actual,wanted),1):
+        cells=numbers(" | ".join(fields[skip:]))
+        context=f"doc {number} table {index+1} row {j} {' '.join(fields[:skip])}"
+        require_equal(len(cells),len(values),context+" columns")
+        for c,v in zip(cells,values):
+            places=len(c.split(".")[1]) if "." in c else 0
+            tolerance=0.5*(10**(-places))+1e-9 if type(v)!=int else 1e-9
+            need(abs(float(c)-v)<=tolerance,context+f" printed {c} but archive has {v}")
+            count+=1
+
+def vals(r,keys):return [r[k] for k in keys.split()]
+def rates(r,keys):return [v*100 for v in vals(r,keys)]
+def difference(r):return rates(r,"win_delta win_lo win_hi")
+def wdl(r):return [r["wins"],r["draws"],r["games"]-r["wins"]-r["draws"]]
+def one(stage,**kwargs):return unique(stage,**kwargs)
+
+def reasks():
+    base="E/derived/"
+    coverage=[];impact=[]
+    for p,l in itertools.product(THREE,LAGS):
+        r=one(base+"profile_lag",profile=p,lag=l)
+        c=one(base+"coverage",profile=p,lag=l)
+        coverage.append([l/10,c["issued"],*vals(r,"calls E1 E2 changed action_changed drift_high")])
+        impact.append([l/10,*vals(r,"old_minus_new_neg old_minus_new_same old_minus_new_pos"),
+            -r["old_minus_new_avg"],-r["old_minus_new_equal_game"],r["old_minus_rule_avg"]])
+    check(33,0,1,coverage);check(33,1,1,impact)
+    row=one(base+"decisions",episode="s17_1003001_1_p4_Model_A3_5",id=4)
+    branches=[a for a in readback("E/seed17/original/branches") if a["case_id"]==row["case_id"]]
+    check(33,2,1,[[int(v["actions"]),v["score"],v["score"]-row["old_score"]] for v in branches])
+
+def crossed():
+    root="F/derived/"
+    methods=["v3","v9e","Rule","Push","Flank","Hold"]
+    def get(p,m,**kw):
+        return one(root+"profile_method_arm"+"".join("_"+k for k in kw),profile=p,method=m,**kw)
+    a=[get(p,m) for p,m in itertools.product(MAPS,methods[:2])]
+    check(35,0,1,[[*vals(r,"issued delivered accepted executed zero"),*rates(r,"proposed_dominant accepted_dominant executed_dominant")] for r in a])
+    check(35,1,1,[[*[r[p+tag] for tag in POSTURES for p in ("proposed_","executed_")],
+                *vals(r,"p50_ms p95_ms tokens_per_game")] for r in a])
+    estimates=[];pairs=[]
+    for m in methods:
+        original=get("base",m);selected=get(NEW,m)
+        estimates.append([*wdl(original),original["win_fraction"]*100,*wdl(selected),selected["win_fraction"]*100,
+              *rates(one(root+"rates",profile=NEW,method=m),"lo hi")])
+    check(35,2,1,estimates)
+    for p,m in itertools.product(MAPS,["v3",*methods[2:]]):
+        t=one(root+"paired_total",profile=p,y=m)
+        pairs.append([*vals(t,"x_only y_only"),*difference(t),*vals(t,"tag_different action_different advantage_delta")])
+    check(35,3,2,pairs)
+    delays=[];changes=[]
+    for lag in LAGS:
+        t=get(NEW,"v9e",lag=lag)
+        delays.append([lag/10,*[get(NEW,m,lag=lag)["wins"] for m in methods[:3]],
+            *[v for control in ("v3","Rule") for v in difference(one(root+"paired_lag",profile=NEW,lag=lag,y=control))],
+            t["fallback_fraction"]*100,t["zero"],t["shifts"]])
+        changes.append([lag/10,*[v for m in ("v9e","Rule") for v in difference(one(root+"map_effects",method=m,lag=lag))],
+             *[v for y in ("v3","Rule") for v in rates(one(root+"interaction",lag=lag,y=y),"difference lo hi")]])
+    check(35,4,0,delays);check(35,6,0,changes)
+    layers=[]
+    for v in SEEDS+tuple(OPP):
+        opt={"seed" if type(v)==int else "opponent":v}
+        a,b,c=[get(NEW,m,**opt) for m in methods[:3]]
+        layers.append([a["games"],a["wins"],b["wins"],c["wins"],b["wins"]-a["wins"],b["wins"]-c["wins"]])
+    check(35,5,1,layers)
+    native={r["method"]:r for r in paired_maps() if r["clock"]=="native"}
+    check(35,7,1,[[*vals(native[m],"n y_wins x_wins x_only y_only"),*difference(native[m])] for m in
+                  ["B1","B2","B3","Surround","Flank","Hold","Retreat"]])
+
+
+def controls():
+    a=[]
+    for row in tables(21)[1]:
+        m=one("A/derived/profile_arm",profile=VIEW[row[0]],arm={"TTL":"A1","无门控":"A3"}.get(row[1],row[1]))
+        a.append(vals(m,"executed E1 E2 stale continued_bad wins"))
+    check(21,1,2,a)
+    check(21,2,1,[vals(one("A/derived/fork_summary",kind=k),"n mean median positive zero negative same_action") for k in ("lost","retarget")])
+    support=[]
+    for p in ("base","p4","thin"):
+        r=one("AX/derived/available/paired",profile=p)
+        def get(g):return one("AX/derived/available/profile_arm",profile=p,arm=g)
+        support.append([*vals(get("A3"),"E2 executed"),*vals(get("A1"),"E2 executed"),get("Full")["continued_bad"],
+                        get("Watch")["withdrawn"],*difference(r),100*r["fallback_delta"]])
+    check(21,3,1,support)
+
+def selector():
+    direct=[];ranked=[]
+    for row in tables(26)[0]:
+        ver=row[0]
+        r=one("B8/results/screen" if ver.startswith("v8") else "B/screen-results/screen",version=ver)
+        direct.append([*[r[t] for t in POSTURES],*vals(r,"changed constructed_hold"),r.get("synthetic",r.get("synthetic_match"))])
+    check(26,0,1,direct)
+    for r in readback("B9/screen-results/screen"):
+        ranked.append([*[r[t] for t in POSTURES],*vals(r,"all_no reverse_same n synthetic"),10])
+    stats=load(E/"B9/val-results/decision.json");s=stats["selected"]
+    ranked.extend([[stats["baseline"][t] for t in POSTURES],[*[s[t] for t in POSTURES],*vals(s,"all_no reverse_same n")]])
+    check(26,1,1,ranked)
+    q=load(E/"B9/forks/outcomes.json")
+    check(26,2,1,[vals(r,"tag_changed action_changed better same worse mean median") for r in q["comparisons"]])
+    paths=[]
+    for m in ("v3","v9e","Rule","Push"):
+        r=one("Loop/derived/profile_method_arm",method=m)
+        paths.append([*[one("Loop/derived/profile_method_arm_seed",method=m,seed=t)["wins"] for t in SEEDS],
+                      *vals(r,"wins issued accepted executed"),*rates(r,"proposed_dominant executed_dominant")])
+    check(26,3,1,paths)
+
+def env():
+    caps=[]
+    for n in (16,8,4):
+        row=[n]
+        for dmg in (55,75,90):
+            r=one("C/screen/derived/eligibility",capacity=n,damage_pct=dmg)
+            b=one("C/screen/derived/methods",profile=r["profile"],method="B3")
+            row.extend([b["wins"],r["rate"]*100])
+        caps.append(row)
+    check(28,0,0,caps)
+    root="C/confirmation/derived/"
+    native=[]
+    for m in ("B1","B2","B3","Surround","Flank","Hold","Retreat"):
+        a,b=[one(root+"methods",profile=p,method=m) for p in MAPS]
+        native.append([a["wins"],b["wins"],100*b["rate"]])
+    check(28,1,1,native)
+    check(28,2,1,[vals(one(root+"profile_method_opponent",profile=NEW,method="B3",opponent=o),"wins switched") for o in OPP])
+    effects=[]
+    for z in POSTURES:
+        rows0=[x for x in readback(root+"middle") if x["profile"]==NEW and x["z"]==z]
+        need(len(rows0)==6,"pose windows")
+        differences=[x["effect"] for x in rows0]
+        effects.append([rows0[0]["threshold"],min(differences),max(differences)])
+    check(28,3,1,effects)
+
+def combined():
+    d="D/derived/"
+    event=[]
+    for t in tables(30)[1]:
+        r=one(d+"profile_method_arm",profile=VIEW[t[0]],arm=t[1],method="v9e")
+        event.append(vals(r,"issued executed E1 E2 continued_bad continued_total withdrawn zero wins games"))
+    check(30,1,2,event)
+    all_results=[];delays=[]
+    for k in ("Watch","A1","A3","A2","B4","Rule","Push"):
+        args=dict(profile=NEW,arm="Watch" if k in ("Rule","Push") else k,method=k if k in ("Rule","Push") else "v9e")
+        a=one(d+"profile_method_arm",**args)
+        all_results.append([*[one(d+"profile_method_arm_lag",**args,lag=l)["wins"] for l in LAGS],
+                    *wdl(a),a["executed"],*rates(a,"step_coverage fallback_fraction"),a["tokens_per_game"]])
+    check(30,2,1,all_results)
+    for l in LAGS:
+        r=one(d+"incidence_lag",profile=NEW,arm="Watch",method="v9e",lag=l)
+        delays.append([l/10,*vals(r,"issued admit_ended delivered admit_drift admit_cooldown executed avg_fallback_s switch_matches response_events response_censored recovery_events recovery_censored")])
+    check(30,3,0,delays)
+
+
+if __name__=="__main__":
+    for audit in (controls,selector,env,combined,reasks,crossed):
+        audit()
+        print(audit.__name__,"verified numeric entries to date",count)

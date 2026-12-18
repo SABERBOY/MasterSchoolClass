@@ -325,7 +325,7 @@ def crossed():
     dist=[(mapname[pr]+" · "+m,unit(m,pr),"executed_") for pr in maps for m in methods[:2]]
     page("扩到 32 个场景，重新检查偏好","F　·　模型与环境交叉",
          "两个模型都在相同的 32 个开发场景、3 个训练权重、4 类对手和 3 档延迟下对战。地图间只改减伤。每个版本在每张地图各 1,152 局。","F/derived/profile_method_arm、profile_method_arm_lag　·　研究记录 35",
-         nums(("实际模型对局",count(summary["live"]),"每次决策真实生成"),
+           nums(("实际模型对局",count(summary["live"]),"发出的模型请求均真实生成"),
               ("同延迟脚本",count(summary["scripts"]),"含侧移和固守"),
               ("原生对照",count(summary["native"]),"不注入延迟，单独统计")),
          h("同一条指令依次经过提出、接收通过、实际执行"),

@@ -1,0 +1,506 @@
+[
+  {
+    "name": "block01-s17-1008000",
+    "seed": 17,
+    "start": 1008000,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block02-s43-1008000",
+    "seed": 43,
+    "start": 1008000,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block03-s97-1008000",
+    "seed": 97,
+    "start": 1008000,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block04-s43-1008004",
+    "seed": 43,
+    "start": 1008004,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block05-s17-1008004",
+    "seed": 17,
+    "start": 1008004,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block06-s97-1008004",
+    "seed": 97,
+    "start": 1008004,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block07-s17-1008008",
+    "seed": 17,
+    "start": 1008008,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block08-s97-1008008",
+    "seed": 97,
+    "start": 1008008,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block09-s43-1008008",
+    "seed": 43,
+    "start": 1008008,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block10-s43-1008012",
+    "seed": 43,
+    "start": 1008012,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block11-s97-1008012",
+    "seed": 97,
+    "start": 1008012,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block12-s17-1008012",
+    "seed": 17,
+    "start": 1008012,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block13-s97-1008016",
+    "seed": 97,
+    "start": 1008016,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block14-s17-1008016",
+    "seed": 17,
+    "start": 1008016,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block15-s43-1008016",
+    "seed": 43,
+    "start": 1008016,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block16-s43-1008020",
+    "seed": 43,
+    "start": 1008020,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block17-s97-1008020",
+    "seed": 97,
+    "start": 1008020,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block18-s17-1008020",
+    "seed": 17,
+    "start": 1008020,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block19-s17-1008024",
+    "seed": 17,
+    "start": 1008024,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block20-s97-1008024",
+    "seed": 97,
+    "start": 1008024,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block21-s43-1008024",
+    "seed": 43,
+    "start": 1008024,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Rule",
+      "Push",
+      "Flank",
+      "Hold"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block22-s97-1008028",
+    "seed": 97,
+    "start": 1008028,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Push",
+      "Flank",
+      "Hold",
+      "Rule"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  },
+  {
+    "name": "block23-s43-1008028",
+    "seed": 43,
+    "start": 1008028,
+    "n": 4,
+    "profiles": [
+      "p16d90",
+      "base"
+    ],
+    "controls": [
+      "Flank",
+      "Hold",
+      "Rule",
+      "Push"
+    ],
+    "order": [
+      "v3",
+      "v9e",
+      "script"
+    ]
+  },
+  {
+    "name": "block24-s17-1008028",
+    "seed": 17,
+    "start": 1008028,
+    "n": 4,
+    "profiles": [
+      "base",
+      "p16d90"
+    ],
+    "controls": [
+      "Hold",
+      "Rule",
+      "Push",
+      "Flank"
+    ],
+    "order": [
+      "v9e",
+      "v3",
+      "script"
+    ]
+  }
+]

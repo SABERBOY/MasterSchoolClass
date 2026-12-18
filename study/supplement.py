@@ -138,9 +138,35 @@ def census():
             require_equal((r["requests"],r["tokens"]),(sum(u["issued"] for u in units),sum(u["tokens"] for u in units)),"G bill")
     return dict(rpc_files=records_out,rpc_stages=totals,rpc_total=[summary(records_out)])
 
+def paired_maps():
+    """Post-read presentation of F's fixed map contrast, including baselines without scheduled delay."""
+    from paired import contrast
+    rows=[]
+    for name,k in [("native","native"),("scheduled","units")]:
+        keys=["scene","seed","opponent"]+([] if name=="native" else ["lag"])
+        data=list(records(E/"F/derived",k))
+        expected_count=4864 if name=="native" else 13824
+        need(len(data)==expected_count,"crossed data count")
+        for (method,),g in sorted(grouped(data,["method"]).items()):
+            pairs=[]
+            for sub in grouped(g,keys).values():
+                pair={r["profile"]:r for r in sub}
+                need(len(sub)==2 and set(pair)=={"base","p16d90"},"map pair")
+                pairs.append((pair["p16d90"],pair["base"]))
+            r=contrast(pairs,dict(advantage=lambda t:float(t["advantage"])))
+            n=1152 if name=="scheduled" else 128 if method=="B1" else 384
+            require_equal((r["n"],r["scenes"]),(n,32),"map denominator")
+            if name=="scheduled":
+                split=[v for v in records(E/"F/derived","map_effects") if v["method"]==method]
+                for metric in ("x_wins","y_wins","x_only","y_only","same_digest"):
+                    require_equal(sum(int(v[metric]) for v in split),r[metric],"per-lag map measure")
+            rows.append(dict(clock=name,method=method,x="p16d90",y="base",**r))
+    need(len(rows)==13,"map coverage")
+    return rows
+
 def run(out,save=False):
     out.mkdir(parents=True,exist_ok=False)
-    tables={**analyses(["Loop","D","F","H"]),**census()}
+    tables={**analyses(["Loop","D","F","H"]),**census(),"paired_maps":paired_maps()}
     for name,rows in tables.items():table(out/(name+".csv"),rows)
     for name in ("D","F","Loop","H"):
         actual=sum(v["tokens"] for v in tables["cost"] if v["stage"]==name)

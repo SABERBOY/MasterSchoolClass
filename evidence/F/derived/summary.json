@@ -1,0 +1,12 @@
+{
+  "all_games": 18688,
+  "live": 4608,
+  "scripts": 9216,
+  "native": 4864,
+  "actor_assembly": "248e41dd20efbebbf1ba76db396b5d5924212ef01148c6874af1d851a5184e94",
+  "actual_requests": 28048,
+  "scored_items": 84432,
+  "separate_warmup_items": 288,
+  "tokens": 15469075,
+  "episode_replays": 18688
+}
