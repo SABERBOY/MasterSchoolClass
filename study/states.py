@@ -78,7 +78,11 @@ class Trace:
         if (i,shared) not in self.decisions:
             b,r,d,p=map(float,(self.blue[i],self.red[i],self.gap[i],self.pad_d[i]))
             if shared:b,r,d,p=math.ceil(b),math.ceil(r),one(d),one(p)
-            tag="Retreat" if b<.65*r and d<5 else "Push" if d>10 or b>r+70 else "Hold" if 0<=p<3.6 else "Surround" if d<5 else "Flank"
+            # Native Experiment.Rule uses a float32 coefficient. The shared wire instead
+            # compares integer products. Red=84 and Blue=float32(54.6) distinguish them.
+            weak=b*100<r*65 if shared else b<float(np.float32(.65))*r
+            near=p<3.6 if shared else p<float(np.float32(3.6))
+            tag="Retreat" if weak and d<5 else "Push" if d>10 or b>r+70 else "Hold" if p>=0 and near else "Surround" if d<5 else "Flank"
             self.decisions[i,shared]=tag
         return self.decisions[i,shared]
 
