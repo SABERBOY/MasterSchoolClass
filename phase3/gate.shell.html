@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>门控与执行 · 第三阶段逐局记录</title>
+<link rel="stylesheet" href="gate.css">
+</head>
+<body>
+<header>
+<div class="container mast">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="1" y="1" width="34" height="34" rx="10" stroke="#74dec2"/><path d="M7 21H13L17 9L21 27L25 17H30" stroke="#74dec2" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<strong>战术 NPC</strong><span class="idx">实验档案 03</span><span class="spacer"></span><span id="scope"></span></div>
+</header>
+<main class="container">
+<section class="intro">
+<div><p class="eyebrow">M &nbsp;/&nbsp; 逐局证据</p>
+<h1>门控改变了哪一步</h1>
+<p>两侧从同一初始状态出发。沿时间轴查看收件、实际执行和五名队员的动作，定位两条轨迹首次分开的时刻。</p></div>
+<div class="counter"><b id="size">—</b><span>符合筛选的配对</span></div>
+</section>
+<section class="panel filters" aria-label="筛选比赛">
+<div class="selects">
+<label>比较方案<select id="arm"></select></label>
+<label>实验环境<select id="map"></select></label>
+<label>逻辑延迟<select id="lag"></select></label>
+<label>微策略权重<select id="seed"></select></label>
+<label>对手<select id="opp"></select></label>
+<label>过程与结果<select id="outcome"></select></label>
+</div>
+<div class="choices"><button id="prev" aria-label="上一组配对">‹</button><select id="game" aria-label="具体比赛"></select><button id="next" aria-label="下一组配对">›</button>
+<button id="reset">清除筛选</button></div>
+<div class="identity small" id="identity" aria-live="polite"></div>
+</section>
+<div class="note" id="empty" hidden role="status"></div>
+<div id="pair">
+<section class="panel player">
+<div class="events" id="events"></div>
+<div class="time"><button id="play" class="fill">播放</button><button id="back" aria-label="前一步">−</button>
+<input type="range" min="0" step="1" id="scrub" value="0" aria-label="回放时间">
+<button id="forward" aria-label="后一步">＋</button><output id="time"></output></div>
+</section>
+<section class="arenas" aria-label="对局状态">
+<article class="panel" id="left"></article><article class="panel" id="right"></article>
+</section>
+<div class="legend"><span><i class="blue"></i>我方</span><span><i class="red"></i>对手</span><span><i class="pad"></i>可用保护区</span><span><i class="zone"></i>中心控制区</span><span>箭头为我方本步动作</span></div>
+<section class="panel detail">
+<div class="bar"><div><p class="eyebrow">请求记录</p><h2>从建议到执行</h2></div><button id="download">导出本组记录</button></div>
+<p class="explain">点选请求可跳到送达时刻。未送达的请求会跳到发出时刻。展开任意一行查看五个分值、时钟和开销。</p>
+<div id="ledger"></div>
+</section>
+</div>
+<details class="panel help"><summary>如何解读这些记录</summary>
+<p>每个刻度为 0.5 秒。画面显示决策前的状态，箭头给出下一步动作。队员位置保留两位小数，生命值显示到一位。某一侧先结束时保留终局状态。所有比赛都在 Unity 中实际运行，这里只播放存档。</p>
+<p>五个节点分别为两种方案首次出现接收判定差异、指令持有编号差异、有人使用时的姿态差异、实际五人动作差异、决策后状态摘要差异。仅在状态尚未分开时比较前四项。显示“无”表示在这段共同前史中没有发现差异。状态摘要覆盖所有物理步，首个不同动作并不一定造成轨迹差异。</p>
+<p>Watch 沿用旧门控。Core 留下顺序、超时、可执行前提、首用检查和后续撤回。其余候选的依据见实验方案。每次提议对五种姿态各问一次。分值为模型对“适合”与“不适合”的对数概率差，不能当作获胜概率。时间是实测请求耗时，送达遵循人为设置的模拟延迟。</p>
+<p>变胜指对照未胜、候选获胜，失胜为反向。短期消耗和胜负由整个后续过程共同决定。这里展示的是开发或验证实验，不包含正式测试。</p></details>
+<footer>本地实验记录　·　Unity / PPO / Qwen2.5-7B　·　不发送数据</footer>
+</main>
+<!--BATCHES-->
+<script src="gate.js"></script>
+</body>
+</html>

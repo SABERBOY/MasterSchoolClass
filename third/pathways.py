@@ -81,6 +81,7 @@ def pathsummary(rows):
                 advantage_delta=mean(x['diff'] for x in rows))
 
 def pathways(out,src,design,games,events):
+    out.mkdir(parents=True,exist_ok=True)
     write(out/'consistency.json',consistent(events))
     calls=defaultdict(list)
     for e in events:calls[e['episode']].append(e)
