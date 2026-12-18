@@ -1,0 +1,8 @@
+{
+  "seed": 17,
+  "reference": "K/set01-s17-2070000/thin",
+  "games": 240,
+  "proof": {
+    "branches": "487244f0ede6740adccf9bc6ad566aec06bfa1804d6aae4640e1c0260fd498ed"
+  }
+}
