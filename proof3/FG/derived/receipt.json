@@ -1,0 +1,24 @@
+{
+  "games": 36,
+  "replays": 36,
+  "requests": 240,
+  "attempts": 122,
+  "warm_attempts": 6,
+  "warm_requests": 27,
+  "model_calls": 0,
+  "identical": 24,
+  "pairs": 24,
+  "p99_pass": {
+    "Student": true,
+    "Unavailable": true,
+    "Deadline": true
+  },
+  "exact_tables": 24,
+  "tables": 24,
+  "first": 116,
+  "arrived": 116,
+  "decisions": 1158,
+  "frames": 34681,
+  "E2": 0,
+  "local_zero_ms": 106
+}

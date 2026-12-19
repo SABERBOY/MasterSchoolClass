@@ -1,0 +1,245 @@
+[
+  {
+    "stage": "FG",
+    "block": "b01-s17-1021800",
+    "order": 1,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b01-s17-1021800",
+    "order": 2,
+    "job": "Unavailable",
+    "kind": "Unavailable",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b01-s17-1021800",
+    "order": 3,
+    "job": "Deadline",
+    "kind": "Deadline",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b02-s43-1021800",
+    "order": 4,
+    "job": "Unavailable",
+    "kind": "Unavailable",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b02-s43-1021800",
+    "order": 5,
+    "job": "Deadline",
+    "kind": "Deadline",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b02-s43-1021800",
+    "order": 6,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b03-s97-1021800",
+    "order": 7,
+    "job": "Deadline",
+    "kind": "Deadline",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b03-s97-1021800",
+    "order": 8,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "FG",
+    "block": "b03-s97-1021800",
+    "order": 9,
+    "job": "Unavailable",
+    "kind": "Unavailable",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021800,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  }
+]

@@ -41,7 +41,13 @@ def report(out,src,keep):
     table(d/'batches.csv',batches);table(d/'router.csv',failure_rows)
     table(d/'games.csv',[r for g in allparts.values() for r in g[0]])
     table(d/'events.csv',[r for g in allparts.values() for r in g[1]])
-    timing=[];matches=[]
+    timing=[];matches=[];cross=[]
+    for t in design0:
+        if t['kind']=='Student':continue
+        a=base/location(t)/'original';b=a.parent.parent/'Student'/'original'
+        checks={key:int(normhash(a/(key+'.csv'))==normhash(b/(key+'.csv'))) for key in FILES}
+        cross.append(dict(kind=t['kind'],seed=t['seed'],**checks,all_equal=int(all(checks.values()))))
+    table(d/'cross.csv',cross)
     for k in TYPES:
         for mode in ('original','replay'):
             p=allparts[k,mode];r=measured(p)
@@ -68,6 +74,7 @@ def report(out,src,keep):
             requests=sum(r['issued'] for r in real),attempts=sum(r['failed_http'] for r in real),
             warm_attempts=sum(r['warm_attempts'] for r in batches),warm_requests=len(design0)*3,model_calls=0,
             identical=sum(x['identical'] for x in matches),pairs=len(matches),p99_pass={r['kind']:bool(r['under']) for r in real},
+            exact_tables=sum(sum(x[k] for k in FILES) for x in cross),tables=len(cross)*len(FILES),
             first=sum(r['failed_first'] for r in real),arrived=sum(r['failed_delivered'] for r in real),
             decisions=sum(x['decisions'] for x in real),frames=sum(x['frames'] for x in real),E2=sum(x['E2'] for x in real),
             local_zero_ms=sum(x['source']=='Local' and x['sidecar_ms']==0 for x in failure_rows))
