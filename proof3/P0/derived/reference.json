@@ -1,0 +1,26 @@
+{
+  "requests": 5161,
+  "input": 4196686,
+  "output": 51610,
+  "tokens": 4248296,
+  "invocations": 25805,
+  "ms": 1220232.6039999968,
+  "repeat": 0,
+  "cross": 1823,
+  "p50": 236.499,
+  "p95": 243.784,
+  "p99": 247.86099999999996,
+  "games": 864,
+  "simulation_s": 13183.0,
+  "unique_prompts": 3338,
+  "warm": {
+    "requests": 36,
+    "invocations": 180,
+    "input": 29286,
+    "output": 360
+  },
+  "within_tokens": 0,
+  "ended_tokens": 467578,
+  "unused_tokens": 929043,
+  "rejected_tokens": 430808
+}
