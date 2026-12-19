@@ -1,0 +1,17 @@
+{
+  "proposals": {
+    "v9e": 10598,
+    "Fusion": 10670,
+    "Shelter": 10521,
+    "State": 10376
+  },
+  "identical_inputs": {
+    "v9e": 3126,
+    "Fusion": 4207,
+    "Shelter": 3315,
+    "State": 3286
+  },
+  "five_vote_requests": 31789,
+  "unique_prompts": 15412,
+  "mismatch": 0
+}
