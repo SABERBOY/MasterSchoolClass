@@ -54,6 +54,8 @@ def view(path):
 def first_change(x,y,steps,tickets):
     a,b=[(r['label'],r['episode']) for r in [x,y]]
     left,right=steps[a],steps[b]
+    different_gates=x['arm']!=y['arm']
+    owner_split=False
     ci=[{e['snap']:e for e in tickets[k]} for k in [a,b]]
     cr=[{e['receive']:e for e in tickets[k] if e['receive']>=0} for k in [a,b]]
     r={k:x[k] for k in ('profile','label','scene','seed','opponent','lag','episode','block','result')}
@@ -76,9 +78,12 @@ def first_change(x,y,steps,tickets):
                 r['different_tags']+=1
                 if r['first_tag']<0:r.update(first_tag=t,proposal=p['tag'],ref_proposal=q['tag'])
         if t in cr[0] and cr[0][t]['admission']!=cr[1][t]['admission'] and r['first_admission']<0:r['first_admission']=t
+        if u['owner']!=v['owner']:owner_split=True
         if u['tag']!=v['tag'] and int(u['micro']) and r['first_posture']<0:r['first_posture']=t
         if u['actions']!=v['actions'] and r['first_action']<0:
-            need(r['first_tag']>=0 and r['first_tag']+x['lag']<=t and r['first_posture']>=0 and
+            from_tag=r['first_tag']>=0 and r['first_tag']+x['lag']<=t
+            from_gate=different_gates and (r['first_admission']>=0 or owner_split)
+            need((from_tag or from_gate) and r['first_posture']>=0 and
                  u['tag']!=v['tag'] and int(u['micro'])>0,'action order')
             r.update(first_action=t,tag=u['tag'],ref_tag=v['tag'],actions=u['actions'],ref_actions=v['actions'],
                      source=u['source'],ref_source=v['source'],pre=u['pre'])
@@ -88,11 +93,11 @@ def first_change(x,y,steps,tickets):
             break
     if r['first_split']<0:need(x['digest']==y['digest'] and x['result']==y['result'] and len(left)==len(right),'equal history')
     r['identical']=int(x['digest']==y['digest'])
-    r['first_effect_delay']=(r['first_action']-r['first_tag'])/10 if r['first_action']>=0 else None
+    r['first_effect_delay']=(r['first_action']-r['first_tag'])/10 if r['first_action']>=0 and not different_gates else None
     return r
 
 def paths_info(rows):
-    a=[x for x in rows if x['first_action']>=0]
+    a=[x for x in rows if x['first_effect_delay'] is not None]
     return dict(pairs=len(rows),**{k:sum(x[k] for x in rows) for k in ('shared_requests','different_tags','gain','loss','identical')},
         **{k:sum(x[k]>=0 for x in rows) for k in ('first_tag','first_admission','first_posture','first_action','first_split')},
         masked=sum(x['first_tag']>=0 and x['first_action']<0 for x in rows),
@@ -108,6 +113,7 @@ def paths(out,src,design,games,events,pairs):
         for t in tasks:
             for ep,rows in view(src/location(t)/'original').items():
                 label=t['kind'] if t['kind']!='script' else ep.split('_')[-3]
+                if t['stage']=='Q':label=t['job']
                 need((label,ep) not in steps,'duplicate key')
                 steps[label,ep]=rows
         for x,y in pairs:
@@ -126,7 +132,7 @@ def reread(out,src,design,events):
     ranks=[]
     for t in design:
         if t['kind']=='script':continue
-        k=t['kind']
+        k=t['job'] if t['stage']=='Q' else t['kind']
         for x in lines(src/location(t)/'rpc.jsonl')[2:]:
             q=x['query'];r=x['reply'];e=labels_ledger.pop((k,q['episode'],q['request_id']))
             h=signature(qfields(q))

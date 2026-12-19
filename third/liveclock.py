@@ -15,14 +15,26 @@ import time
 PILOT=1021100
 CLOCK=1021104
 PRIME=1009000
+EXTRA=1021120
 def modes(k):
+    if k=='Route58':return ['Fusion',k,'Route65','State']
     return ['Fusion',k,'Student','One' if k!='One' else 'State']
+def selector(stage):
+    if stage=='PW2':
+        need(load(D/'P2s/derived/decision.json')['passed'],'qualified supplement')
+        return 'Route58'
+    return entrant()
+def clock_backend(stage):
+    if stage=='PW2':
+        from middle import Mid
+        return Mid()
+    return Budget()
 def protocol(stage,k):
     trial=stage=='PW0'
-    need(stage in ('PW0','PW1'),'wall stage')
+    need(stage in ('PW0','PW1','PW2') and (stage=='PW2')==(k=='Route58'),'wall stage')
     tasks=[];j=0
     for i in range(1 if trial else 8):
-        scene=PILOT if trial else CLOCK+i
+        scene=PILOT if trial else (EXTRA if stage=='PW2' else CLOCK)+i
         for seed in ([17] if trial else SEED_ORDER[i%len(SEED_ORDER)]):
             names=circle(modes(k),j)
             if (j//len(names))%2:names.reverse()
@@ -81,8 +93,8 @@ def operate(path,t,policy):
     write(path/'done.json',dict(utc_end=now(),gpu=gpu()))
 
 def live(out,stage):
-    if stage=='PW1':need(load(D/'PW0/derived/receipt.json')['integrity'],'pilot first')
-    design=protocol(stage,entrant());policy=Budget()
+    if stage!='PW0':need(load(D/'PW0/derived/receipt.json')['integrity'],'pilot first')
+    design=protocol(stage,selector(stage));policy=clock_backend(stage)
     if not out.exists():fresh(out);write(out/'schedule.json',design)
     require_equal(load(out/'schedule.json'),design,'realtime design')
     for t in design:
@@ -197,10 +209,10 @@ def save_clocks(src,dest,tasks,d):
     equivalent(d,dest/'derived')
 
 def wall_report(out,stage,base,keep):
-    k=entrant();tasks=protocol(stage,k);src=base or D/stage
+    k=selector(stage);tasks=protocol(stage,k);src=base or D/stage
     require_equal(load(src/'schedule.json'),tasks,'frozen timing')
     data=out/'derived';data.mkdir()
-    policy=Budget();batches=[]
+    policy=clock_backend(stage);batches=[]
     allparts=defaultdict(lambda:[[] for _ in range(5)])
     byseed=defaultdict(lambda:[[] for _ in range(5)])
     for t in tasks:
@@ -232,7 +244,7 @@ def wall_report(out,stage,base,keep):
     if base is None:equivalent(data,src/'derived')
 
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('action',choices=['collect','report']);p.add_argument('stage',choices=['PW0','PW1'])
+    p=ArgumentParser();p.add_argument('action',choices=['collect','report']);p.add_argument('stage',choices=['PW0','PW1','PW2'])
     p.add_argument('out',type=Path);p.add_argument('--source',type=Path);p.add_argument('--keep',action='store_true')
     a=p.parse_args()
     if a.action=='collect':live(a.out.resolve(),a.stage)

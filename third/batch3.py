@@ -104,6 +104,9 @@ def read_batch(path,t,deep=False,extra=None):
         method=g['selector'] if not live else kind
         g['method']=method
         g['label']=g['arm'] if t['stage'].startswith('M') else method
+        if t['stage']=='Q':
+            require_equal(z['job'],g['arm']+'-'+method,'factorial cell')
+            g['label']=z['job']
         key={k:g[k] for k in ('block','job','episode','arm','seed','scene','opponent','profile','lag','method','label')}
         ce,cc=next(c1);se,ss=next(c2);te,tt=next(c3)
         need(ce==se==te==ep and len(tt)==len(ss),'episode join')
