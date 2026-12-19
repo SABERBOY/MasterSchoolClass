@@ -1,0 +1,13 @@
+{
+  "proposals": {
+    "Fusion": 2601,
+    "Route58": 2606
+  },
+  "identical_inputs": {
+    "Fusion": 962,
+    "Route58": 975
+  },
+  "five_vote_requests": 4228,
+  "unique_prompts": 1699,
+  "mismatch": 0
+}

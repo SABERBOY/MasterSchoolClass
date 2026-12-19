@@ -1,0 +1,416 @@
+[
+  {
+    "block": "b01-s17-1021300",
+    "start": 1021300,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021300",
+    "start": 1021300,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021300",
+    "start": 1021300,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021300",
+    "start": 1021300,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021300",
+    "start": 1021300,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021300",
+    "start": 1021300,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021304",
+    "start": 1021304,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021304",
+    "start": 1021304,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021304",
+    "start": 1021304,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021304",
+    "start": 1021304,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021304",
+    "start": 1021304,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021304",
+    "start": 1021304,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021308",
+    "start": 1021308,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021308",
+    "start": 1021308,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021308",
+    "start": 1021308,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021308",
+    "start": 1021308,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021308",
+    "start": 1021308,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1c",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021308",
+    "start": 1021308,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1c",
+    "job": "Route58",
+    "kind": "Route58",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

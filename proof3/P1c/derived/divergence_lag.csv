@@ -1,0 +1,4 @@
+profile,label,ref,lag,pairs,shared_requests,different_tags,gain,loss,identical,first_tag,first_admission,first_posture,first_action,first_split,masked,mean_first_difference_to_action
+p16d90,Route58,Fusion,5,144,914,9,2,1,135,9,0,9,9,9,0,0.5
+p16d90,Route58,Fusion,15,144,909,11,3,0,134,11,0,10,10,10,1,1.5
+p16d90,Route58,Fusion,30,144,702,4,0,0,140,4,1,4,4,4,0,3.125
