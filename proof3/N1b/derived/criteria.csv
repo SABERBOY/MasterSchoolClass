@@ -1,0 +1,4 @@
+label,profile,ref,games,wins,ref_wins,win_delta,cover_delta,soft_delta,worst_lag,top,classes,E2,continued_bad,history_ok,win_ok,lag_ok,feasible,coverage_ok,soft_ok,diversity_ok,passed,eligible,check_loss
+Score,p16d90,v9e,864,673,653,0.02314814814814814,-0.011424081235592132,-0.0006790330494551161,0.00347222222222221,0.6875675675675675,5,0,0,True,True,True,True,True,True,True,True,True,0.05518818849503225
+State,p16d90,v9e,864,682,653,0.03356481481481477,-0.003700247166981141,-0.00285683425431206,-0.00347222222222221,0.5529986052998606,5,0,0,True,True,True,True,True,True,True,True,False,0.05591993660500926
+Fusion,p16d90,v9e,864,681,653,0.03240740740740733,-0.007772539493381303,-0.0027030012011062393,0.0,0.59772565742715,5,0,0,True,True,True,True,True,True,True,True,True,0.05334728203576132

@@ -1,0 +1,19 @@
+{
+  "proposals": {
+    "v9e": 5213,
+    "Score": 5129,
+    "State": 5100,
+    "Fusion": 5161,
+    "v3": 5219
+  },
+  "identical_inputs": {
+    "v9e": 1491,
+    "Score": 1934,
+    "State": 1477,
+    "Fusion": 1823,
+    "v3": 2180
+  },
+  "five_vote_requests": 15503,
+  "unique_prompts": 7757,
+  "mismatch": 0
+}

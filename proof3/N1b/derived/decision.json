@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "eligible": [
+    "Fusion",
+    "Score"
+  ],
+  "selected": "Fusion",
+  "main": "p16d90",
+  "reference": "v9e",
+  "ablation": "State",
+  "fits": "6020afa1213410f5f6296b3e3d2ec9ed1accbc1888032df806df9f0bcd197d1f"
+}
