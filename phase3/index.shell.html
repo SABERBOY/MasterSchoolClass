@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>战术 NPC · 第三阶段实验档案</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="1" y="1" width="34" height="34" rx="10" stroke="#74dec2"/><path d="M7 21H13L17 9L21 27L25 17H30" stroke="#74dec2" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<strong>战术 NPC</strong><span>实验档案 03</span>
+<nav><a href="../third/README.md">复核指南</a><a class="pdf" href="../output/pdf/NPC第三阶段实验报告.pdf">实验报告 PDF ↗</a></nav>
+</div>
+</header>
+<main class="wrap">
+<section class="lead">
+<p class="kicker">UNITY &nbsp; / &nbsp; 5 对 5 &nbsp; / &nbsp; QWEN 2.5 · 7B</p>
+<h1>从一条指令到一场对局</h1>
+<p>在主图上，先检查门控是否拦错，再判断选得好不好，最后量出代价。三轮各用独立场景，不能把胜率差直接相加。</p>
+</section>
+<section class="studies" aria-label="三轮独立验证">
+<a href="gate.html"><div><b>M2</b><span>门控</span><i>↗</i></div><strong>21.28% <em>→</em> 11.69%</strong><p>软拒率下降，实际覆盖从 69.92% 升至 79.10%。胜率差的区间仍跨零。</p><small>对照 4,608 组轨迹</small></a>
+<a href="decision.html"><div><b>N2</b><span>决策</span><i>↗</i></div><strong>75.43% <em>→</em> 82.12%</strong><p>融合排序较原五问多胜 154 局。单用公开状态的模型也达到相近胜率。</p><small>复查 29,473 个干预时刻</small></a>
+<a href="#prices" class="chosen"><div><b>P2</b><span>开销</span><i>↓</i></div><strong>19,555 <em>→</em> 13,181</strong><p>每模拟分钟节省 32.59% 词元。主路由在完整策略的历史上复现了 99.52% 的选择。</p><small>查阅 2,304 个配对组合</small></a>
+</section>
+<section id="prices">
+<div class="title"><div><p class="kicker">P2 &nbsp; / &nbsp; P2s &nbsp; · &nbsp; 逐局账本</p><h2>少问一次，改变了什么</h2></div>
+<p>主图 · Shield · 受控延迟<br>64 个场景 × 3 个权重 × 4 个对手 × 3 档延迟</p></div>
+<p id="status" role="status">正在本地解压 20,736 局结果…</p>
+<noscript>请在启用 JavaScript 的现代浏览器中打开，或查看上方 PDF。</noscript>
+<div id="reader" hidden>
+<div class="well">
+<div class="filters">
+<label>与完整 Fusion 配对<select id="arm"></select></label>
+<label>逻辑延迟<select id="lag"></select></label>
+<label>训练权重<select id="seed"></select></label>
+<label>对手<select id="opp"></select></label>
+<label>过程或结果<select id="outcome"></select></label>
+<button id="reset">还原全部</button>
+</div>
+<p id="method"></p>
+<div class="inline"><b id="count" aria-live="polite"></b><button id="save">导出配对 CSV ↓</button></div>
+<p id="empty" hidden>没有满足这些条件的组合。请更改范围或还原全部。</p>
+<div id="totals">
+<div id="kpis"></div>
+<p id="footnote" class="small"></p>
+<div class="split">
+<div><h3>词元用在了哪里</h3><div id="key"></div><div id="bars"></div></div>
+<div><h3>改变沿途发生在哪一步</h3><div id="outcomes"></div></div>
+</div>
+<details id="more">
+<summary>查看同一批组合下全部 9 个方案</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="全部方案开销"><table id="summary"></table></div>
+<p class="small">Route58 是补充试验。两次分析共用 Fusion 和 Route65，这里每局只计一次。Rule 和 Push 由引擎产生，未经过侧车。选择一致率仅在做过同输入复算的方法上给出。</p>
+</details>
+</div>
+</div>
+<section id="detail" class="well">
+<div class="inline"><h3>并排查看一次对局</h3><button id="events">导出本局请求 CSV ↓</button></div>
+<div class="chooser">
+<button id="prev" aria-label="上一场">‹</button><select id="game" aria-label="挑选一组对局"></select><button id="next" aria-label="下一场">›</button>
+<button class="solid" id="jump">下一处动作分歧</button></div>
+<p id="first" class="note"></p>
+<div class="runs" id="runs"></div>
+<div id="projection">
+<h3>如果始终沿用 Fusion 的历史</h3><p class="small" id="replay"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="相同输入下的选择"><table id="project"></table></div>
+</div>
+</section>
+</div>
+</section>
+<section class="help">
+<h3>如何复核这本账</h3>
+<div>
+<p><b>对齐的是开局条件</b>每组使用同一场景、训练权重、对手和延迟。平局计入分母。两条轨迹一旦分开，各自的后续提议不能再按序号视为同一局面。</p>
+<p><b>计入所有实际请求</b>生成次数按实际提问计。每模拟分钟以总词元或总耗时除以仿真总时长。分母不含预热、回放及旁路试算。侧车只计服务内部耗时。</p>
+<p><b>筛选结果用于追踪机制</b>固定的主检验和以场景为单位的区间见实验报告。这里的子集可能很小，尤其按结果筛选后，不能用来推断总体效果。</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>第三阶段 · 验证集与开发区复核</span><a href="#prices">回到筛选 ↑</a></footer>
+<script src="prices.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
