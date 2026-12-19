@@ -1,0 +1,2 @@
+ArgumentException: closed loop: outside phase three blocks
+  at Lab.Study.Series (System.Int32 first, System.Int32 n) [0x00140] in <eeb192763eb14cd383c26abf9797eb3b>:0

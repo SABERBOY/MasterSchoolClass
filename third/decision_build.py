@@ -29,7 +29,7 @@ def decision_project(folder):
         if prior.is_file():require_equal(normhash(lab/f),normhash(prior),'unaltered controlled runtime')
     return project
 
-def checks(out,reference=None):
+def checks(out,reference=None,binary=DECISION):
     studies=[D/'M1a'/f's{s}' for s in SEEDS]+[D/'M1b'/f'b{j:02d}-s{s}-1010100'/k for j,s in enumerate(SEEDS,1) for k in MAPS]
     rows=[];assembly=set()
     for folder in studies:
@@ -39,9 +39,9 @@ def checks(out,reference=None):
         else:
             if z['kind']=='script':
                 from online import settings
-                play(path,'run',z['start'],z['n'],z['seed'],wire='shared',binary=DECISION,**settings(z))
+                play(path,'run',z['start'],z['n'],z['seed'],wire='shared',binary=binary,**settings(z))
                 write(path/'identical.json',compare(folder/'original',path,FILES))
-            else:replay_batch(folder,path,binary=DECISION)
+            else:replay_batch(folder,path,binary=binary)
             proof=path
         assembly.add(player_meta(proof,'run',z['seed'],z['start'],z['n'])['assembly'])
         recorded=load(proof/'identical.json')

@@ -88,6 +88,7 @@ def read_batch(path,t,deep=False,extra=None):
         require_equal(m['assembly'],z['assembly'],'assembly')
         require_equal(m['actor'],z['actor'],'actor')
     proof='routing/checks.json' if routing else 'M1a/derived/summary.json'
+    if t['stage']=='NX':proof='transfer_build/checks.json'
     require_equal(z['assembly'],load(D/proof)['assembly'],'fixed binary')
     require_equal(load(rep/'identical.json'),compare(unit,rep,FILES) if deep else
         {k:normhash(unit/(k+'.csv')) for k in FILES},'replay')

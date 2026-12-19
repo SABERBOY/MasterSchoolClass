@@ -12,10 +12,17 @@ import grpc
 BASELINE=('v3','v9e')
 REV='b25037543e9394b818fdfca67ab2a00ecc7dd641'
 
-def player_id():
-    a=load(D/'routing/checks.json')
-    require_equal(a['assembly'],sha(DECISION.parent/'Decision_Data/Managed/Assembly-CSharp.dll'),'decision player')
-    need(a['games']==13536,'parity required')
+def player(z):
+    if z.get('stage')=='NX':
+        from transfer import TRANSFER
+        return TRANSFER
+    return DECISION
+
+def player_id(z=None):
+    exe=player(z or {})
+    a=load(D/('routing/checks.json' if exe==DECISION else 'transfer_build/checks.json'))
+    require_equal(a['assembly'],sha(exe.parent/(exe.stem+'_Data/Managed/Assembly-CSharp.dll')),'decision player')
+    need(a['games']==(13536 if exe==DECISION else 13920),'parity required')
     return a['assembly']
 
 @contextmanager
@@ -84,7 +91,7 @@ class Policy:
         return [self.binary,'-prompt','v9e','-decision',self.path(k)]
     def prepare(self,z):
         k=z['kind'];props=self.properties(k)
-        z.update(props,launcher=normhash(T/'serve.py'),assembly=player_id())
+        z.update(props,launcher=normhash(T/'serve.py'),assembly=player_id(z))
         if k!='script':z['bridge']=sha(self.arguments(k)[0])
         self.check_plan(z)
         if z['model_revision'] is not None:
@@ -102,7 +109,7 @@ class Policy:
         else:scores=raw_check(x,r['original'])
         rank_check(self.frozen(k),q,scores,r)
 
-def replay(src,dest,policy):
+def replay(src,dest,policy,override=None):
     z=load(src/'plan.json');kw={}
     policy.check_plan(z)
     w=TraceWire(src,z,policy)
@@ -113,7 +120,7 @@ def replay(src,dest,policy):
             rows.append(dict(episode=ep,id=i,tick=x['query']['snapshot_tick'],tag=x['reply']['tag']))
         f=dest.with_name(dest.name+'-responses.csv')
         table(f,rows);kw['replies']=f.resolve()
-    play(dest,'run',z['start'],z['n'],z['seed'],binary=DECISION,wire='shared',**settings(z),**kw)
+    play(dest,'run',z['start'],z['n'],z['seed'],binary=override or player(z),wire='shared',**settings(z),**kw)
     write(dest/'identical.json',compare(src/'original',dest,FILES))
 
 def dispatch(path,t,policy):
@@ -129,7 +136,7 @@ def dispatch(path,t,policy):
                 r=call(query(i),timeout=65)
                 need(r['backend']==z['backend'] and r['tag'] in POSTURES,'warm-up')
             kw.update(port=policy.port,backend=z['backend'])
-        play(path/'original','run',t['start'],t['n'],t['seed'],binary=DECISION,wire='shared',timing='yes',**settings(z),**kw)
+        play(path/'original','run',t['start'],t['n'],t['seed'],binary=player(z),wire='shared',timing='yes',**settings(z),**kw)
     replay(path,path/'replay',policy)
     for name in ('original','replay'):
         require_equal(player_meta(path/name,'run',t['seed'],t['start'],t['n'])['assembly'],z['assembly'],'decision assembly')
