@@ -1,0 +1,1202 @@
+[
+  {
+    "block": "b01-s17-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021200",
+    "start": 1021200,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021204",
+    "start": 1021204,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021208",
+    "start": 1021208,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 43,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 97,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Shelter",
+    "kind": "Shelter",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "SkipHold",
+    "kind": "SkipHold",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021212",
+    "start": 1021212,
+    "n": 4,
+    "seed": 17,
+    "stage": "PX",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "base",
+      "p16d90",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "proposals": {
+    "Shelter": 10294,
+    "SkipHold": 10294,
+    "Fusion": 10217,
+    "Route65": 10189
+  },
+  "identical_inputs": {
+    "Shelter": 3099,
+    "SkipHold": 3099,
+    "Fusion": 3913,
+    "Route65": 3938
+  },
+  "five_vote_requests": 35340,
+  "unique_prompts": 11103,
+  "mismatch": 0
+}
