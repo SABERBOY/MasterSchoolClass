@@ -42,9 +42,13 @@ def free():
         sock.bind(('127.0.0.1',PORT))
 
 @contextmanager
-def exclusive(path,letter):
+def exclusive(path,letter,*,low_memory_probe=False):
     free()
-    original=spec(letter);cmd=list(original)
+    original=spec(letter)
+    if low_memory_probe:
+        need(letter=='A','separate FGL session')
+        original[original.index('--cpu-offload-gb')+1]='4'
+    cmd=list(original)
     for k in (0,4):cmd[k]=str(ROOT/cmd[k])
     with (path/'server.log').open('xb') as f:
         proc=subprocess.Popen(cmd,cwd=ROOT,env=env_local(),stdout=f,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
