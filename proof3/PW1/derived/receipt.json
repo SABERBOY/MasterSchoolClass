@@ -1,0 +1,22 @@
+{
+  "integrity": true,
+  "games": 384,
+  "replay_games": 384,
+  "requests": 2519,
+  "calls": 6064,
+  "tokens": 999218,
+  "warm_requests": 288,
+  "warm_calls": 552,
+  "warm_tokens": 91176,
+  "seconds": 12236.853047200417,
+  "decisions": 11630,
+  "frames": 348963,
+  "replay_frames": 348926,
+  "p99_pass": {
+    "Fusion": true,
+    "One": true,
+    "Route65": true,
+    "Student": true
+  },
+  "entrant": "Route65"
+}
