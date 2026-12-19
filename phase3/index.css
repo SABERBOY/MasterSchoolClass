@@ -1,5 +1,6 @@
 :root{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:#173641;background:#f3f6f4;--a:#006b60;--sea:#097968;--sky:#365f88;--ink:#14333e;--gray:#53686f;--line:#d8e3e0;--soft:#e3f4ee;--neg:#923e0c}
 *{box-sizing:border-box}
+.seemore{margin:18px 0 0!important;color:var(--gray);font-size:14px}.seemore a{font-weight:700;display:inline-block;padding:5px 0}
 body{margin:0;font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(30px,4vw,46px);line-height:1.32;letter-spacing:.015em;margin:7px 0}

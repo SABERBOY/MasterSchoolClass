@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>36 组条件对照 · 战术 NPC</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div><a href="index.html">← 实验档案 03</a><span>补充复核　/　主图</span></div></header>
+<main>
+<div class="intro">
+<p class="eyebrow">S　·　对局配对分析</p>
+<h1>换一组条件，差异还在吗</h1>
+<p>按微策略权重、对手和延迟拆分主图结果。同一比较使用相同开局，点击数值可查看两组的分母。</p>
+</div>
+<section class="filters">
+<label>比较方法<select id="pair"></select></label>
+<label>显示指标<select id="metric"></select></label>
+<button id="save">导出 36 组 CSV ↓</button>
+</section>
+<section class="summary" id="summary" aria-live="polite"></section>
+<div class="study">
+<section>
+<h2>逐条件对照</h2>
+<p id="legend"></p>
+<div class="matrix" id="matrix"></div>
+</section>
+<aside>
+<section class="card">
+<h2>这组对局发生了什么</h2>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>逐一删去某类条件</h2>
+<label>重算范围<select id="omit"></select></label>
+<div id="impact" aria-live="polite"></div>
+<p class="hint">绿色表示改善，棕色表示退化。删组保留所选比较中其余全部配对，不受左侧选中格影响。各组的分子、分母分别相加后再计算。</p>
+</section>
+</aside>
+</div>
+<footer>
+<strong>怎样读这份补充分析</strong>
+<p>删组范围只描述样本组成变化，不能代替置信区间。36 个组合共享起始场景，方向计数不能当作独立检验。不同阶段使用不同场景，禁止直接相加。</p>
+<p>胜率分母包含平局。软拒率分母为实际送达的提议，执行覆盖分母为有成员可由微策略接手的决策时点。成本按每模拟分钟折算，不含预热。基准组不调用模型时，页面省略相对成本降幅，原值保留在 CSV 中。</p>
+<p class="src">数据来自 proof3/S/derived/details.csv　·　6 个比较，412 个删组结果，216 个条件组合</p>
+</footer>
+</main>
+<script>const DATA=/*DATA*/;
+/*LOGIC*/</script>
+</body>
+</html>
