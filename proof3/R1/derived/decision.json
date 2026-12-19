@@ -1,0 +1,19 @@
+{
+  "overall": {
+    "n": 5140,
+    "held": 603,
+    "held_used": 267,
+    "changed": 187,
+    "changed_used": 86,
+    "before": 17725,
+    "after": 14710,
+    "tokens_before": 2917225,
+    "tokens_after": 2419762,
+    "saving": 0.17052609928956453,
+    "before_correct": 5108,
+    "correct": 4921,
+    "agreement": 0.9573929961089495
+  },
+  "min_lag": 0.9542586750788643,
+  "passed": false
+}
