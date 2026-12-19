@@ -81,7 +81,7 @@ class Models:
         one=pick(predict(self.one,obs,single(probe,self.index)))
         local=pick(predict(self.state,obs,None));zero=np.zeros(len(z),dtype=int)
         actions=dict(Fusion=(ref,zero+5),State=(local,zero),Student=(z,zero),One=(one,zero+1))
-        for k in ROUTES:
+        for k in self.cuts:
             ask=delta<=self.cuts[k]
             actions[k]=(np.where(ask,ref,z),ask.astype(int)*5)
         return actions,delta

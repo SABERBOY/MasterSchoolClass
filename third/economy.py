@@ -22,7 +22,7 @@ def dev_acquire(out):
     need(all(r['requests']==128 and r['mutations'] for r in checks),'preflight')
     collect(out,design1(),Budget(),dispatch)
 
-def shared_inputs(src,tasks,events,active,out):
+def shared_inputs(src,tasks,events,active,out,models=None):
     """Compare every physically generated question that occurred more than once.
     Compute candidates on all teacher observations separately; never use as a cost observation.
     """
@@ -50,7 +50,7 @@ def shared_inputs(src,tasks,events,active,out):
     comparison=dict(invocations=n,distinct=len(texts),one_questions=len(seen_one),common=len(seen_one&seen_five),
          distinct_full_questions=len(seen_five),different_answers=0,host=len(host))
     write(out/'overlap.json',comparison)
-    m=Models();tab,delta=m.panel(np.asarray(obs),np.asarray(probe));ref=tab['Fusion'][0]
+    m=models or Models();tab,delta=m.panel(np.asarray(obs),np.asarray(probe));ref=tab['Fusion'][0]
     require_equal([POSTURES[z] for z in ref],[e['tag'] for e in host],'teacher labels')
     costs=np.array(tok)
     def rowinfo(rows):

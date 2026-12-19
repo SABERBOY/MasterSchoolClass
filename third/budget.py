@@ -84,6 +84,7 @@ def check_single(x,j):
     return scores
 
 class Budget(Cover):
+    available=AUTH
     modes=dict(Cover.modes,**{k:('local' if k=='Student' else 'hybrid') for k in AUTH})
     def __init__(self):
         super().__init__()
@@ -94,25 +95,25 @@ class Budget(Cover):
         require_equal(self.budget['config'],normhash(self.file),'config file')
     def properties(self,k):
         p=super().properties(k)
-        if k in AUTH:p.update(estimator=self.budget['config'],budget_mode=k)
+        if k in self.available:p.update(estimator=self.budget['config'],budget_mode=k)
         return p
     def arguments(self,k):
-        if k not in AUTH:return super().arguments(k)
+        if k not in self.available:return super().arguments(k)
         return [PBIN,'-prompt','v9e','-budget',self.file,'-router',k]
     def check_plan(self,z):
         k=z['kind']
-        if k not in AUTH:return super().check_plan(z)
+        if k not in self.available:return super().check_plan(z)
         props=self.properties(k)
         require_equal({f:z[f] for f in props},props,'policy')
         require_equal(z['bridge'],self.budget['binary'],'cost sidecar')
         require_equal(z['launcher'],normhash(T/'serve.py'),'model service')
     def __call__(self,x,z,j):
         k=z['kind']
-        if k not in AUTH:return super().__call__(x,z,j)
+        if k not in self.available:return super().__call__(x,z,j)
         r=x['reply'];q=x['query'];m=self.m
         need(not x['error'] and r['backend']==self.modes[k],'budget backend')
         obs=wireinput(q);rule=POSTURES[int(prior(obs,None,'State').argmax())]
-        if k in ROUTES or k=='Student':
+        if k in m.cuts or k=='Student':
             values=predict(m.student,obs,None)
             margin=gap(values)[0]
         else:margin=None

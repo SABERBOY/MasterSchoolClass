@@ -1,0 +1,12 @@
+{
+  "label": "Route58",
+  "cut": 0.0094268285,
+  "config": "65aa43ef28facb4aaecb6e85132ee1d7bc6d9bcc3c048f4b27771e7a1a062ca4",
+  "lock": "df45b74996f85807e1ac7948c453cacd44280aeb499f3816d0decc481667ed4b",
+  "n": 4622,
+  "correct": 4587,
+  "calls": 13330,
+  "loss": 0.053470999406740626,
+  "delta": 0.00012371737097930519,
+  "binary": "9b51ff90d845c7245fea370f7d5feeb52ae6aaaaec3f668eeb46106cc4264162"
+}

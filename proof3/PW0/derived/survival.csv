@@ -1,0 +1,17 @@
+profile,label,lag,opponent,metric,time_s,at_risk,events,censored,km_event,event_before_terminal,terminal_without_event
+p16d90,Fusion,all,Balanced,response,8.0,1,1,0,1.0,1.0,0.0
+p16d90,Fusion,all,Balanced,recovery,2.0,1,1,0,1.0,1.0,0.0
+p16d90,Fusion,all,Counter,response,3.5,1,1,0,1.0,1.0,0.0
+p16d90,Fusion,all,Counter,recovery,2.0,1,1,0,1.0,1.0,0.0
+p16d90,One,all,Balanced,response,8.0,1,1,0,1.0,1.0,0.0
+p16d90,One,all,Balanced,recovery,2.0,1,1,0,1.0,1.0,0.0
+p16d90,One,all,Counter,response,3.5,1,1,0,1.0,1.0,0.0
+p16d90,One,all,Counter,recovery,3.5,1,1,0,1.0,1.0,0.0
+p16d90,Route65,all,Balanced,response,8.0,1,1,0,1.0,1.0,0.0
+p16d90,Route65,all,Balanced,recovery,2.0,1,1,0,1.0,1.0,0.0
+p16d90,Route65,all,Counter,response,3.5,1,1,0,1.0,1.0,0.0
+p16d90,Route65,all,Counter,recovery,2.0,1,1,0,1.0,1.0,0.0
+p16d90,Student,all,Balanced,response,8.0,1,1,0,1.0,1.0,0.0
+p16d90,Student,all,Balanced,recovery,2.0,1,1,0,1.0,1.0,0.0
+p16d90,Student,all,Counter,response,3.5,1,1,0,1.0,1.0,0.0
+p16d90,Student,all,Counter,recovery,3.5,1,1,0,1.0,1.0,0.0

@@ -134,7 +134,7 @@ def wall_block(src,t,policy,tmp,deep):
             ep=row['episode'];g=sets[ep];ss=steps[ep]
             cs=[event for event in events if event['episode']==ep]
             row.update({f:g[f] for f in ['scene','lag','profile','digest','advantage','rejected','drift','cooldown','hard','withdrawn',
-                'blocked','eligible','proposal_steps','continued_bad','actual_switches']})
+                'blocked','eligible','proposal_steps','continued_bad','actual_switches','switches','first_switch']})
             row.update(label=k,win=int(g['result']==1),invocations=sum(r['invocations'] for r in cs),
                tokens=sum(r['tokens'] for r in cs),rpc_ms=sum((r['elapsed_rpc_ms'] or 0) for r in cs),
                timeout=sum(r['admission']=='timeout' for r in cs))

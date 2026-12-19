@@ -1,0 +1,31 @@
+{
+  "requests": 128,
+  "tokens": 84552,
+  "invocations": 510,
+  "Full": 102,
+  "Local": 26,
+  "warm": {
+    "requests": 2,
+    "invocations": 5,
+    "input": 801,
+    "output": 10
+  },
+  "blocked": [
+    "Full-source",
+    "Full-tag",
+    "Full-tokens",
+    "Full-ranks",
+    "Full-backend",
+    "Full-wire",
+    "Full-original",
+    "Full-scores",
+    "Full-value",
+    "Local-source",
+    "Local-tag",
+    "Local-tokens",
+    "Local-ranks",
+    "Local-backend",
+    "Local-wire",
+    "Local-original"
+  ]
+}
