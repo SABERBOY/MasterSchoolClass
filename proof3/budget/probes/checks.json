@@ -1,0 +1,215 @@
+[
+  {
+    "mode": "Student",
+    "requests": 128,
+    "tokens": 0,
+    "invocations": 0,
+    "Local": 128,
+    "mean_ms": 0.008210937500000001,
+    "warm": {
+      "requests": 2,
+      "invocations": 0,
+      "input": 0,
+      "output": 0
+    },
+    "mutations": [
+      "Local-source",
+      "Local-tag",
+      "Local-tokens",
+      "Local-ranks",
+      "Local-backend",
+      "Local-wire",
+      "Local-original"
+    ]
+  },
+  {
+    "mode": "One",
+    "requests": 128,
+    "tokens": 21546,
+    "invocations": 128,
+    "Probe": 128,
+    "mean_ms": 49.8932578125,
+    "warm": {
+      "requests": 2,
+      "invocations": 2,
+      "input": 331,
+      "output": 4
+    },
+    "mutations": [
+      "Probe-source",
+      "Probe-tag",
+      "Probe-tokens",
+      "Probe-ranks",
+      "Probe-backend",
+      "Probe-wire",
+      "Probe-original",
+      "Probe-scores",
+      "Probe-value"
+    ]
+  },
+  {
+    "mode": "Route10",
+    "requests": 128,
+    "tokens": 21546,
+    "invocations": 130,
+    "Full": 26,
+    "Local": 102,
+    "mean_ms": 49.564078125,
+    "warm": {
+      "requests": 2,
+      "invocations": 0,
+      "input": 0,
+      "output": 0
+    },
+    "mutations": [
+      "Full-source",
+      "Full-tag",
+      "Full-tokens",
+      "Full-ranks",
+      "Full-backend",
+      "Full-wire",
+      "Full-original",
+      "Full-scores",
+      "Full-value",
+      "Local-source",
+      "Local-tag",
+      "Local-tokens",
+      "Local-ranks",
+      "Local-backend",
+      "Local-wire",
+      "Local-original"
+    ]
+  },
+  {
+    "mode": "Route25",
+    "requests": 128,
+    "tokens": 43212,
+    "invocations": 260,
+    "Full": 52,
+    "Local": 76,
+    "mean_ms": 96.82000000000001,
+    "warm": {
+      "requests": 2,
+      "invocations": 0,
+      "input": 0,
+      "output": 0
+    },
+    "mutations": [
+      "Full-source",
+      "Full-tag",
+      "Full-tokens",
+      "Full-ranks",
+      "Full-backend",
+      "Full-wire",
+      "Full-original",
+      "Full-scores",
+      "Full-value",
+      "Local-source",
+      "Local-tag",
+      "Local-tokens",
+      "Local-ranks",
+      "Local-backend",
+      "Local-wire",
+      "Local-original"
+    ]
+  },
+  {
+    "mode": "Route50",
+    "requests": 128,
+    "tokens": 79596,
+    "invocations": 480,
+    "Full": 96,
+    "Local": 32,
+    "mean_ms": 176.4707421875,
+    "warm": {
+      "requests": 2,
+      "invocations": 0,
+      "input": 0,
+      "output": 0
+    },
+    "mutations": [
+      "Full-source",
+      "Full-tag",
+      "Full-tokens",
+      "Full-ranks",
+      "Full-backend",
+      "Full-wire",
+      "Full-original",
+      "Full-scores",
+      "Full-value",
+      "Local-source",
+      "Local-tag",
+      "Local-tokens",
+      "Local-ranks",
+      "Local-backend",
+      "Local-wire",
+      "Local-original"
+    ]
+  },
+  {
+    "mode": "Route65",
+    "requests": 128,
+    "tokens": 91180,
+    "invocations": 550,
+    "Full": 110,
+    "Local": 18,
+    "mean_ms": 200.5918125,
+    "warm": {
+      "requests": 2,
+      "invocations": 5,
+      "input": 801,
+      "output": 10
+    },
+    "mutations": [
+      "Full-source",
+      "Full-tag",
+      "Full-tokens",
+      "Full-ranks",
+      "Full-backend",
+      "Full-wire",
+      "Full-original",
+      "Full-scores",
+      "Full-value",
+      "Local-source",
+      "Local-tag",
+      "Local-tokens",
+      "Local-ranks",
+      "Local-backend",
+      "Local-wire",
+      "Local-original"
+    ]
+  },
+  {
+    "mode": "SkipHold",
+    "requests": 128,
+    "tokens": 75040,
+    "invocations": 450,
+    "Full": 90,
+    "HoldRule": 38,
+    "mean_ms": 164.52003125,
+    "warm": {
+      "requests": 2,
+      "invocations": 5,
+      "input": 826,
+      "output": 10
+    },
+    "mutations": [
+      "Full-source",
+      "Full-tag",
+      "Full-tokens",
+      "Full-ranks",
+      "Full-backend",
+      "Full-wire",
+      "Full-original",
+      "Full-scores",
+      "Full-value",
+      "HoldRule-source",
+      "HoldRule-tag",
+      "HoldRule-tokens",
+      "HoldRule-ranks",
+      "HoldRule-backend",
+      "HoldRule-wire",
+      "HoldRule-original"
+    ]
+  }
+]

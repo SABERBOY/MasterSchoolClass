@@ -70,7 +70,7 @@ def first_change(x,y,steps,tickets):
             p,q=[d[t] for d in ci]
             require_equal((p['hash'],p['snap_rule']),(q['hash'],q['snap_rule']),'same information')
             r['shared_requests']+=1
-            if p['score_key'] and q['score_key']:
+            if p['invocations']==q['invocations']==5:
                 require_equal((p['prompt_key'],p['score_key']),(q['prompt_key'],q['score_key']),'same votes')
             if p['tag']!=q['tag']:
                 r['different_tags']+=1
@@ -135,7 +135,7 @@ def reread(out,src,design,events):
                 require_equal(used[key],r['tag'],'identical observation, different choice')
                 reps[k]+=1
             used[key]=r['tag'];visible[k]+=1
-            if e['score_key']:
+            if e['invocations']==5:
                 p=e['prompt_key']
                 if p in scores:require_equal(scores[p],e['score_key'],'raw model consistency')
                 scores[p]=e['score_key']
@@ -146,7 +146,7 @@ def reread(out,src,design,events):
                          vector=h,**dict(zip(POSTURES,r['ranks']))))
     need(not labels_ledger,'rank join')
     write(out/'consistency.json',dict(proposals=dict(visible),identical_inputs=dict(reps),
-         five_vote_requests=sum(bool(e['score_key']) for e in events),unique_prompts=len(scores),mismatch=0))
+         five_vote_requests=sum(e['invocations']==5 for e in events),unique_prompts=len(scores),mismatch=0))
     table(out/'ranks.csv',ranks)
     aggregate(out,'revisions',ranks,choice_stats,{'':'profile label','_lag':'profile label lag',
          '_tag':'profile label original tag','_route':'profile label source'})
