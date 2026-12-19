@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>六路决策比较 · 战术 NPC 实验档案</title>
+<link rel="stylesheet" href="decision.css">
+</head>
+<body>
+<header><div class="wrap head">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="1" y="1" width="34" height="34" rx="10" stroke="#74dec2"/><path d="M7 21H13L17 9L21 27L25 17H30" stroke="#74dec2" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<strong>战术 NPC</strong><span class="idx">实验档案 03</span><span class="space"></span><span id="scope"></span>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><p class="eyebrow">N &nbsp;/&nbsp; 同一局面，六条分支</p><h1>这一步，换个姿态会怎样</h1>
+<p class="note">五个姿态各保持至多 2.5 秒，再用即时规则续局。第六条从送达当步就使用即时规则。</p></div>
+<label>原始轨迹<select id="set"></select></label></section>
+<div class="filters">
+<label>模拟延迟<select id="lag"></select></label><label>训练权重<select id="seed"></select></label>
+<label>对手<select id="opp"></select></label><label>问题重合<select id="seen"></select></label>
+<label>Fusion 对照<select id="ref"></select></label><label>改选结果<select id="change"></select></label>
+<button class="reset" id="reset">重置</button></div>
+<div class="totals" id="totals" aria-live="polite"></div>
+<p class="legend" id="conditions">正在解压本地记录…</p>
+<section id="work" hidden>
+<div class="tools">
+<button id="prev" aria-label="上一个">←</button>
+<label class="inline">第 <input type="number" id="pos" aria-label="记录序号" min="1" step="1"> <span id="count"></span></label>
+<button id="next" aria-label="下一个">→</button>
+<label class="search"><input id="jump" type="search" spellcheck="false" placeholder="输入场景号或时刻编号" aria-label="定位当前历史的场景或时刻"><button id="find">定位</button></label>
+<button id="save">导出此条 JSON</button></div><div id="message" role="status"></div>
+<div class="heading"><h2 id="match"></h2><span id="admit"></span></div>
+<div class="summary" id="comparison"></div>
+<div class="grid">
+<section class="panel scene"><div class="mini"><h3>送达时的局面</h3><span id="time"></span></div>
+<div id="board"></div><div class="team"><span class="blue">● 蓝方</span><span class="red">● 红方</span><span>绿圈数字为剩余保护量</span></div>
+<p id="actual"></p>
+<div class="line"></div>
+<h3>发出请求时的输入</h3>
+<div class="features" id="features"></div></section>
+<section class="panel actions">
+<div class="mini"><h3>分支终局</h3><span>选择一行看首步动作</span></div>
+<div class="table" id="table"></div><div class="detail" id="detail"></div>
+<div class="info" id="explain"></div></section>
+</div>
+<div id="ids"></div>
+</section>
+<details><summary>怎么读分数和分母</summary>
+<p>原始五问对每个固定姿态分别询问是否合适，显示 Y 与 N 的对数概率差。Fusion 使用这五个值和同一时刻的八项公开观测，预测五项相对效用。两列分值各自取最高，数值不跨列比较。模型没有收到送达后的状态和终局。</p>
+<p>终局优势等于蓝方总生命减红方总生命再加控制分。效用等于胜局指示的 65% 加上归一化终局优势的 35%。优势按 ±500 截断再缩放至 0–1。机会损失等于五个固定姿态的最佳效用减所选效用，同分并列。选“发出时规则”会固定它当时给出的姿态，表末的即时规则则能在之后每一步重新决策。</p>
+<p>上方按当前筛选的时刻计转胜与失胜，平均机会损失先在每局内求均值，再对有记录的对局等权。终局前没送达、无人微控或前提不满足的时刻不进入比较。短时强制姿态用于评估原建议，正常对局仍受门控和回退控制。每条分支都保持行为树接管。部分成员动作相同，姿态标签不一定会改变动作。</p>
+<p>“见过”指同一完整提示出现在拟合或调参时的监督样本。不同历史会访问不同局面，查看一组时不会把另一组的同名对局叠加。筛选后的子组仅作描述。对手类型、训练权重、延迟、场景号与轨迹编号只供复核。</p>
+</details>
+<footer>第三阶段开发与验证数据　·　Unity 离线分支复跑　·　正式测试区未启用</footer>
+</main>
+<script>window.NROWS=[];
+<!--MAP-->
+</script>
+<!--DATA-->
+<script src="decision.js"></script></body></html>
