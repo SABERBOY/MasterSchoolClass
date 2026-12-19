@@ -1,0 +1,15 @@
+{
+  "proposals": {
+    "Route58": 13766,
+    "Fusion": 13773,
+    "Route65": 13764
+  },
+  "identical_inputs": {
+    "Route58": 5107,
+    "Fusion": 5076,
+    "Route65": 5091
+  },
+  "five_vote_requests": 31537,
+  "unique_prompts": 8929,
+  "mismatch": 0
+}

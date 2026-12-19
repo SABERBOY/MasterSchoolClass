@@ -1,0 +1,9 @@
+{
+  "label": "Route65",
+  "reference": "Fusion",
+  "screen": true,
+  "lower_win": -0.0021701388888888395,
+  "lower_tokens_min_saving": 0.31562468895050605,
+  "lower_rpc_min_saving": 0.31586939739891184,
+  "passed": true
+}

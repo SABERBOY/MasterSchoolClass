@@ -1,0 +1,9 @@
+{
+  "games": 2304,
+  "issued": 13766,
+  "tokens": 6967151,
+  "invocations": 42355,
+  "warm_requests": 96,
+  "warm_tokens": 38928,
+  "warm_invocations": 240
+}

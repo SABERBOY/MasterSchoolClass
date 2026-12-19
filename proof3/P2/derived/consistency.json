@@ -1,0 +1,21 @@
+{
+  "proposals": {
+    "Fusion": 13773,
+    "Route65": 13764,
+    "Student": 13692,
+    "One": 13723,
+    "State": 13597,
+    "v9e": 13952
+  },
+  "identical_inputs": {
+    "Fusion": 5076,
+    "Route65": 5091,
+    "Student": 5359,
+    "One": 5225,
+    "State": 4011,
+    "v9e": 4041
+  },
+  "five_vote_requests": 37018,
+  "unique_prompts": 16943,
+  "mismatch": 0
+}
