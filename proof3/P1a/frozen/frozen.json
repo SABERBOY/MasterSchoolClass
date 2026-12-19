@@ -1,0 +1,51 @@
+{
+  "selected": {
+    "Student": {
+      "mode": "Student",
+      "method": "boost",
+      "target": "scores",
+      "index": -1,
+      "question": "",
+      "n": 3171,
+      "matched": 2617,
+      "pooled": 0.8252917060864081,
+      "equal_game": 0.8308063271604939,
+      "lag5": 0.8098415346121768,
+      "lag15": 0.8154917319408181,
+      "lag30": 0.8614823815309842,
+      "digest": "92b6ff97da738d4310a1905956997e2f7c3b42d25b1783c818d8bb4434cb0cfc"
+    },
+    "One": {
+      "mode": "One",
+      "method": "ridge001",
+      "target": "scores",
+      "index": 0,
+      "question": "Surround",
+      "n": 3171,
+      "matched": 2539,
+      "pooled": 0.8006937874487543,
+      "equal_game": 0.8077284501763669,
+      "lag5": 0.7773144286905754,
+      "lag15": 0.7885117493472585,
+      "lag30": 0.8517618469015796,
+      "digest": "94eb4495af0ee5866565b40c0754937e0f51d4369ba4f39a0473b37f588abaa5"
+    }
+  },
+  "teacher": "c381a1d6805ae9def17331df0302d22bfbf32fc11e169b0fd73b747294fe0cb1",
+  "cuts": {
+    "Route10": 0.0009288888,
+    "Route25": 0.002798921,
+    "Route50": 0.0070723143,
+    "Route65": 0.0124155161
+  },
+  "fit": 15418,
+  "tune": 3171,
+  "boost": {
+    "iterations": 100,
+    "depth": 5,
+    "minimum": 24,
+    "step": 0.1,
+    "bins": 32
+  },
+  "source": "693bd4185ac6f4aa8299febceec8f1085c32b956d9c441e2c6f9fca020462fb3"
+}
