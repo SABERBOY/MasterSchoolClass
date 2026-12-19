@@ -1,0 +1,3746 @@
+[
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1021000",
+    "start": 1021000,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1021004",
+    "start": 1021004,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1021008",
+    "start": 1021008,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1021012",
+    "start": 1021012,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1021016",
+    "start": 1021016,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 43,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 97,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route65",
+    "kind": "Route65",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route50",
+    "kind": "Route50",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route25",
+    "kind": "Route25",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Route10",
+    "kind": "Route10",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "One",
+    "kind": "One",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Student",
+    "kind": "Student",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1021020",
+    "start": 1021020,
+    "n": 4,
+    "seed": 17,
+    "stage": "P1b",
+    "job": "script",
+    "kind": "script",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Rule",
+      "Push"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]
