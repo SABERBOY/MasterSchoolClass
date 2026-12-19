@@ -1,0 +1,9 @@
+{
+  "error": "RpcException: Status(StatusCode=DeadlineExceeded, Detail=\"Deadline Exceeded\")",
+  "order": 95,
+  "complete_orders": 94,
+  "trace": "9e7938e0f71970a01fc13fa9c8e7b7ab846f3a325923fd294213edb507f0324b",
+  "acquisition": "2b773efc4e88378f17342c64633a84672fa57f91c154f218d8e9b551f016aef8",
+  "tail": "Fusion",
+  "isolated": "2026-12-19T18:51:09.641452+00:00"
+}

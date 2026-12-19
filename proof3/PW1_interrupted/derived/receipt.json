@@ -1,0 +1,22 @@
+{
+  "warm": 3,
+  "warm_generations": 15,
+  "warm_tokens": 2483,
+  "issued": 16,
+  "returned": 15,
+  "rpc_failures": 1,
+  "final_rpc_ms": 65001.051,
+  "max_returned_ms": 38764.5502,
+  "steps": 107,
+  "frames": 3210,
+  "ai99": 0.37930199999999986,
+  "max_ai": 0.3981,
+  "peak_memory": 15625,
+  "gpu50": 97.0,
+  "completed_games": 2,
+  "started": 3,
+  "scheduled": 4,
+  "confirmed_generations": 79,
+  "confirmed_tokens": 12983,
+  "generation_unknown": 1
+}
