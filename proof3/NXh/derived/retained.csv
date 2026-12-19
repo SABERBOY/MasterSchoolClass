@@ -1,0 +1,5 @@
+profile,host,total,delivered,matched,ineligible,excluded_lease,selected,contributing_games
+base,Fusion,3531,3170,3143,27,0,3143,576
+base,v9e,3549,3199,3193,6,0,3193,576
+thin,Fusion,3471,3109,2043,1066,647,1396,440
+thin,v9e,3498,3114,1792,1322,436,1356,426
