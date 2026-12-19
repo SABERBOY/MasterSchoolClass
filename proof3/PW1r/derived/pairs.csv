@@ -1,0 +1,9 @@
+scope,kind,n,old_wins,wins,gain,loss,same
+paired,Fusion,40,37,38,1,0,26
+paired,One,40,36,36,0,0,39
+paired,Route65,40,36,36,2,2,15
+paired,Student,40,38,38,0,0,40
+unbroken,Fusion,36,34,35,1,0,22
+unbroken,One,36,32,32,0,0,35
+unbroken,Route65,36,33,33,2,2,13
+unbroken,Student,36,34,34,0,0,36

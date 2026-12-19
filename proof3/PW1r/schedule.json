@@ -1,0 +1,1082 @@
+[
+  {
+    "stage": "PW1",
+    "block": "b15-s43-1021108",
+    "order": 57,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021108,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b15-s43-1021108",
+    "order": 58,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021108,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b15-s43-1021108",
+    "order": 59,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021108,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b15-s43-1021108",
+    "order": 60,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021108,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b16-s43-1021109",
+    "order": 61,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b16-s43-1021109",
+    "order": 62,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b16-s43-1021109",
+    "order": 63,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b16-s43-1021109",
+    "order": 64,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b17-s97-1021109",
+    "order": 65,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b17-s97-1021109",
+    "order": 66,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b17-s97-1021109",
+    "order": 67,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b17-s97-1021109",
+    "order": 68,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b18-s17-1021109",
+    "order": 69,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b18-s17-1021109",
+    "order": 70,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b18-s17-1021109",
+    "order": 71,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b18-s17-1021109",
+    "order": 72,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021109,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b19-s17-1021110",
+    "order": 73,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b19-s17-1021110",
+    "order": 74,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b19-s17-1021110",
+    "order": 75,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b19-s17-1021110",
+    "order": 76,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b20-s97-1021110",
+    "order": 77,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b20-s97-1021110",
+    "order": 78,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b20-s97-1021110",
+    "order": 79,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b20-s97-1021110",
+    "order": 80,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b21-s43-1021110",
+    "order": 81,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b21-s43-1021110",
+    "order": 82,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b21-s43-1021110",
+    "order": 83,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b21-s43-1021110",
+    "order": 84,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021110,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b22-s97-1021111",
+    "order": 85,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b22-s97-1021111",
+    "order": 86,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b22-s97-1021111",
+    "order": 87,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b22-s97-1021111",
+    "order": 88,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b23-s43-1021111",
+    "order": 89,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b23-s43-1021111",
+    "order": 90,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b23-s43-1021111",
+    "order": 91,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b23-s43-1021111",
+    "order": 92,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b24-s17-1021111",
+    "order": 93,
+    "job": "Student",
+    "kind": "Student",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b24-s17-1021111",
+    "order": 94,
+    "job": "Route65",
+    "kind": "Route65",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b24-s17-1021111",
+    "order": 95,
+    "job": "Fusion",
+    "kind": "Fusion",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "PW1",
+    "block": "b24-s17-1021111",
+    "order": 96,
+    "job": "One",
+    "kind": "One",
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1021111,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  }
+]
