@@ -1,0 +1,10 @@
+{
+  "changes": {
+    "ranker.go": "0088a34ea218c89618ff695ebafac35b026b114efb49a1f44e98696cd6e82f4e",
+    "ranker_test.go": "5f3f3a3112ba524a226905dbe8955a03c6af7176affbd12af9ccad050378e3df",
+    "main.go": "cd5d8ecb5566c2a92507f07f7eeda1213be529181c04ece72b1b6e79c05e1406"
+  },
+  "binary": "9c7683a9c38096ef7fc6e84de4dabf31822ef7851f7985b2ad2b8084d3c750b4",
+  "tests": "3a21097a964690276d6a1222f891b2db47d35ebc8bb2aa976d54b974b9bf0c88",
+  "inputs": 765
+}

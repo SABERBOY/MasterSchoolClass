@@ -1,0 +1,13 @@
+{
+  "requests": 64,
+  "tokens": 52969,
+  "calls": 320,
+  "local_rule": 19,
+  "changed": 19,
+  "warm": {
+    "requests": 2,
+    "invocations": 10,
+    "input": 1627,
+    "output": 20
+  }
+}
