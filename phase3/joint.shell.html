@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>联合对照 · 战术 NPC 实验</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap nav"><strong>战术 NPC</strong><span>第三阶段 · Q</span><nav><a href="index.html">← 实验档案</a></nav></div></header>
+<main class="wrap">
+<section class="lead">
+<p class="kicker">01 &nbsp; / &nbsp; 同一批开局 · 2 种门控 × 4 种选择</p>
+<h1>把三步改动放回同一场对局</h1>
+<p>每个组合都从相同开局独立运行。先看八组的结果，再沿着同一对照查到第一次动作分歧。Q 使用新的开发场景，不能代替三次独立验证。</p>
+</section>
+<p id="status" role="status">正在读取本地数据…</p><noscript>请启用 JavaScript，或离线阅读 PDF。</noscript>
+<div id="reader" hidden>
+<section class="well" aria-label="条件">
+<div class="filters">
+<label>地图<select id="map"><option value="p16d90">主图 · p16d90</option><option value="thin">压力图 · thin</option></select></label>
+<label>延迟<select id="lag"></select></label><label>权重<select id="seed"></select></label><label>对手<select id="opp"></select></label>
+<label>当前指标<select id="metric"><option value="0">胜率</option><option value="1">软拒率</option><option value="2">执行覆盖</option><option value="3">词元 / 模拟分钟</option><option value="4">侧车毫秒 / 模拟分钟</option></select></label>
+<button type="button" id="reset">还原条件</button>
+</div>
+<div class="inline" id="topline"><strong id="count" aria-live="polite"></strong><span id="direction" class="sub"></span></div>
+<div id="board"></div>
+<p id="what" class="sub"></p>
+<div id="route" aria-label="比较顺序"></div>
+<p class="sub">方向为新方案减对照。百分比相减用百分点。每步从原始分子和分母重新计算，四舍五入后各步之和可能有尾差。点击步骤或选择器可切换下方比较。</p>
+</section>
+<section class="well" aria-labelledby="contrast">
+<div class="inline choice"><div><p class="kicker">02 &nbsp; / &nbsp; 配对结果</p><h2 id="contrast">哪些对局改变了</h2></div>
+<label>比较双方<select id="compare"></select></label><button type="button" id="save">导出配对 CSV ↓</button></div>
+<div id="dif"></div>
+<p id="ci" class="sub"></p>
+<div id="progression"></div>
+<p class="sub">同轨按整局状态摘要。共同历史截至两条世界轨迹第一次分离，此后同号请求可能来自不同观察。审批、提议、执行和动作分歧并不总按顺序全部发生。</p>
+</section>
+<section class="well" aria-labelledby="detailhead">
+<div class="inline choice"><div><p class="kicker">03 &nbsp; / &nbsp; 首次分歧</p><h2 id="detailhead">回到一个开局</h2></div>
+<label>案例范围<select id="kind"><option value="all">全部配对</option><option value="gain">新增胜局</option><option value="loss">失去胜局</option><option value="action">动作不同</option><option value="masked">建议不同，动作同</option><option value="same">全局同轨</option></select></label></div>
+<div class="move"><button type="button" id="prev">上一组</button><label><span>开局</span><select id="pick" aria-label="选择具体对局"></select></label><button type="button" id="next">下一组</button></div>
+<p id="range" role="status" class="sub"></p><div id="single"></div>
+</section>
+<section class="well glossary">
+<h3>八种组合读法</h3>
+<p><b>Watch</b> 沿用第二阶段漂移阈值和冷却。<b>Shield</b> 依据风险和当前接手情况判断，仍保留硬性约束。两种门控都在收到指令时运行。</p>
+<p><b>v9e</b> 使用五个候选的原始模型分数。<b>Fusion</b> 合并状态与这五个分值再排序。<b>Route65</b> 在学生分差小时才调用 Fusion。<b>State</b> 只使用公开状态，不调用大模型。与延迟规则、固定推进和即时组的对照见主报告。</p>
+<p>费用按游戏内模拟时长归一。侧车时长受同期整机负载影响，不能用来推导固定帧率。实机到达情况请看报告的 PW1、PW2 与 H。导出表每行一对，含原始对局编号、两组分子与分母、首次分歧 tick。1 tick 为 0.1 秒，−1 表示没有观察到。</p>
+</section>
+</div>
+<footer><a href="index.html">返回实验档案</a><span>本地数据 · 不请求网络或模型</span></footer>
+</main>
+<script>const packed="/*DATA*/";</script>
+<script>/*LOGIC*/</script>
+</body></html>

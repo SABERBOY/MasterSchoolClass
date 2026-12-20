@@ -1,0 +1,31 @@
+{
+  "tables": {
+    "games": {
+      "n": 768,
+      "sha256": "05bc9efa1ffd3d7c1ae56db368861e74176288c3c603d0bc61a59d33552e7335"
+    },
+    "events": {
+      "n": 4803,
+      "sha256": "74e181c400194a83a41c130ee009edd33cb858895c400570a5bef41e8c32da2a"
+    },
+    "paths": {
+      "n": 1632,
+      "sha256": "8b8fe184652fd53cf885a5819b11e25658601bc987aff19cb32111c0f7452355"
+    }
+  },
+  "gate": {
+    "shared_requests": 1469,
+    "different_tags": 0,
+    "first_admission": 237,
+    "first_posture": 235,
+    "first_action": 235,
+    "first_split": 235
+  },
+  "usage": {
+    "invocations": 15950,
+    "issued": 4803,
+    "tokens": 2634160,
+    "E2": 0,
+    "continued_bad": 0
+  }
+}
