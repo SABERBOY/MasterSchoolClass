@@ -1,0 +1,5 @@
+contrast,paid,unique_questions,probes,changed_values,max_delta,any_changed,changed_votes,original,choice,distinct_choice_inputs,arrival
+AC-AS,469,425,2345,0,0.0,0,0,0,0,0,0
+BC-AS,457,413,2285,1718,0.12500023732718546,457,3,1,5,3,0
+BC-BS,455,411,2275,1711,0.12500023732718546,455,3,1,5,3,1
+BS-AS,467,423,2335,0,0.0,0,0,0,0,0,1

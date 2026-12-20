@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>把五问同时发出 · 战术 NPC 推理与交付</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap nav"><strong>战术 NPC</strong><span>第三阶段 · R2 与 R3</span><nav><a href="index.html">← 实验档案</a></nav></div></header>
+<main class="wrap">
+<section class="lead">
+<p class="kicker">真实时钟 &nbsp; / &nbsp; 8 个开发开局 × 3 份权重 × 4 种对手 × 4 个配置</p>
+<h1>五问同时发出，能早一步行动吗？</h1>
+<p>固定 Route65、Shield 和主图。只有学生拿不准时才向模型发出五问。先比较等待，再查第一次收件、行动和终局。每格实跑 96 局，回放与预热另计。</p>
+</section>
+<p id="status" role="status">正在核对本地收件记录…</p><noscript>请启用 JavaScript，或离线阅读 PDF。</noscript>
+<div id="reader" hidden>
+<section class="well" aria-label="实战对照">
+<p class="kicker">01 &nbsp; / &nbsp; 实战 · R3</p>
+<h2>等了多久，多少请求赶上第一步？</h2>
+<p class="small">A 为原服务，B 为扩容服务。序列上限和每批词元上限依次为 1 / 512 和 5 / 1,024。S 逐问等待，C 同时发五问。首要比较在相同 B 容量内进行。</p>
+<div class="filters line">
+<label>对照 → 新配置<select id="pair"></select></label>
+<label>开局<select id="scene"></select></label>
+<label>权重<select id="seed"></select></label>
+<label>对手<select id="opp"></select></label>
+<label>对局条件<select id="condition"><option value="all">全部对局</option><option value="score">五问分值变化</option><option value="choice">首选变化</option><option value="delivery">交付时刻变化</option><option value="changed">成员动作变化</option><option value="same">世界轨迹相同</option><option value="gain">增加一胜</option><option value="loss">失去一胜</option></select></label>
+<button id="reset">还原条件</button>
+</div>
+<div class="inline line"><strong id="count" aria-live="polite"></strong><button id="save">导出四组请求 CSV</button></div>
+<p id="empty" hidden>没有满足条件的配对。可切换比较或还原条件。</p>
+<div id="overview">
+<div id="kpis"></div>
+<p class="small" id="interval"></p>
+<div class="inline line">
+<h3>从发出到答复可用的等待</h3>
+<label class="scope">请求路径<select id="route"><option value="Full">付费五问</option><option value="Local">本地学生</option><option value="all">全部请求</option></select></label>
+</div>
+<div class="scaleKey"><span>中位数 P50</span><span>P95</span><span>P99</span><span>500 毫秒</span></div>
+<div id="ruler"></div>
+<p class="small">竖线是一次决策间隔。交付依据 Unity 的实际记录判断。请求在终局前未能送达仍进入发出数。空白样本显示为横线。</p>
+<div id="summary" class="scroll" tabindex="0" aria-label="请求时长及去向"></div>
+<p class="small">路径只筛选图、上表与四组请求导出。顶部差值始终用付费五问。首界指发出后的第一个决策点。执行指至少一名成员实际使用过该建议。</p>
+<p class="note" id="lastStep"></p>
+<details><summary>核对四组完整对局的计算量与胜负</summary>
+<div class="scroll" id="totals" tabindex="0"></div>
+<p>按各组真实轨迹独立计费。每次付费请求生成 5 次。本地路径不发模型请求。开销按总模拟时长折算，预热与重放另列。五路时间有重叠不能证明服务端把它们合成了同一批。</p></details>
+</div>
+</section>
+<section class="well" id="detail">
+<p class="kicker">02 &nbsp; / &nbsp; 实战 · 逐局追查</p>
+<h2>从第一条相同输入追到动作</h2>
+<div class="chooser"><button id="prev" aria-label="上一对">‹</button><select id="game" aria-label="选择对局"></select><button id="next" aria-label="下一对">›</button><button id="tickets" class="solid">导出本对全部请求</button></div>
+<p id="first" class="note"></p>
+<div id="story" class="track"></div>
+<div id="runs" class="runs"></div>
+<p class="small">时刻按模拟秒，等待按实际毫秒。蓝绿色为共同输入，橙色标出第一次交付或首选分歧。此后的请求不能直接按序号比较。两侧各列整局，含本地和付费路径。</p>
+<div class="line" id="specific" hidden>
+<h3 id="specificTitle"></h3>
+<div class="scroll" id="differences" tabindex="0"></div>
+<p class="small" id="explain"></p>
+</div>
+<details><summary>查看共同历史中的每次检查</summary><div class="scroll" id="checks" tabindex="0"></div>
+<p>逐条核对请求输入及五道题、去时长的逐问答案和分值、排序、首选、词元和交付时刻。相同分值也可能在不同时间交付。本地路径没有五问分值。</p></details>
+</section>
+<section class="well">
+<p class="kicker">03 &nbsp; / &nbsp; 独立测量 · R2</p>
+<h2>同一批题面，服务本身有多快？</h2>
+<p class="small">另取 864 组合题面，四种配置各测试两轮。这里只测固定输入的五问总耗时，独立于上方实战筛选。每组 1,728 次五问，首选变化按融合排序与原记录比较。</p>
+<div class="scroll" id="fixed" tabindex="0"></div>
+<p id="fixedNote" class="note"></p>
+</section>
+<section class="help"><h2>解释范围</h2>
+<div><p><b>相同输入与相同开局</b>R2 重复同一批题面，R3 从同一开局独立运行。不同轨迹可能改变生成次数，不能用等待推算词元节省。</p>
+<p><b>八个开局</b>描述区间按开局整簇配对重抽 10,000 次。筛选后仅展示样本值。对局条件由实测结果决定，不能用这样的子集估计总体效果。</p>
+<p><b>硬件与时间</b>按 A、B、B、A 顺序启动服务。每一段交替安排串行与并发。自然负载未随机化，跨配置观察包含运行时段差异。</p></div></section>
+</div>
+</main>
+<footer class="wrap"><span>记录 92 至 92e · 不含任何在线请求</span><a href="index.html">返回实验档案</a></footer>
+<script>const packed="/*DATA*/";</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

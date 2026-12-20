@@ -1,0 +1,22 @@
+{
+  "games": 384,
+  "replay_games": 384,
+  "requests": 2534,
+  "full": 1878,
+  "calls": 9390,
+  "tokens": 1538758,
+  "decisions": 12183,
+  "frames": 365575,
+  "E2": 0,
+  "continued_bad": 0,
+  "warm_requests": 288,
+  "warm_calls": 480,
+  "warm_tokens": 77856,
+  "real_time_p99": {
+    "AC": 0.3174550000000004,
+    "AS": 0.31405000000000016,
+    "BC": 0.31618399999999997,
+    "BS": 0.3236
+  },
+  "pairings": 384
+}

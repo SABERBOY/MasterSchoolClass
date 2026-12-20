@@ -61,7 +61,7 @@ async function main(){
    const reload=await inspect();assert.equal(reload.head,g.head);assert.equal(reload.h,g.h);
    const links=await page.locator("a").evaluateAll(links=>links.map(k=>k.getAttribute("href")));
    for(const f of links)if(!f.startsWith("#")&&(process.argv.includes("--final")||!/(pdf|\.md)$/.test(f)))assert(fs.existsSync(path.resolve(path.dirname(doc),f)),f);
-   assert.deepEqual(errors,[]);receipts.push({w,h,one,case:g.h,events:ev.length-1,links});await page.close();
+   assert.deepEqual(errors,[]);receipts.push({w,h,one:one||justFile,case:g.h,events:ev.length-1,links});await page.close();
    console.log("PASS",w,g.h,ev.length-1);
   }
   fs.writeFileSync(path.join(out,"check.json"),JSON.stringify(receipts,null,2));

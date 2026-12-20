@@ -97,7 +97,7 @@ async function main(){
    const a=await inspect(384);assert.equal(a.h,g.h);assert.equal(a.note,g.note);
    if(!d.preview)for(const f of await page.locator("a").evaluateAll(links=>links.map(k=>k.getAttribute("href"))))
      assert(fs.existsSync(path.resolve(path.dirname(doc),f)),f);
-   assert.deepEqual(errors,[]);receipts.push({w,h,one,checked,case:g.h,events:g.active,totals:init.totals,bars:init.bars});
+   assert.deepEqual(errors,[]);receipts.push({w,h,one:one||justFile,checked,case:g.h,events:g.active,totals:init.totals,bars:init.bars});
    await page.close();console.log("PASS",w,checked,init.totals);
   }
   fs.writeFileSync(path.join(out,"check.json"),JSON.stringify(receipts,null,2));

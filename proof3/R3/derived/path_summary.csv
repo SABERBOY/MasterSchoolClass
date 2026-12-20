@@ -1,0 +1,5 @@
+kind,games,same,common,delivery_change,changed_action,gain,loss
+AC-AS,96,96,633,0,0,0,0
+BC-AS,96,91,621,0,5,0,0
+BC-BS,96,90,619,1,6,0,0
+BS-AS,96,95,631,1,1,0,0

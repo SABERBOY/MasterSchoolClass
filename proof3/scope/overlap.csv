@@ -1,0 +1,8 @@
+phase,measured_batches,review_batches,overlapping_pairs,overlap_seconds
+PW0,4,1728,0,0
+PW1,96,1728,0,0
+PW1r,40,1728,0,0
+PW2,96,1728,0,0
+PW2r,96,1728,0,0
+R3,96,1728,0,0
+H2,30,1728,0,0

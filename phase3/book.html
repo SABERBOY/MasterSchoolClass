@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>战术指令何时放行，何时值得再问 · 第三阶段实验报告</title>
+<style>@page{size:A4;margin:0}
+:root{--ink:#112f3a;--body:#21414b;--quiet:#4e656e;--a:#006d60;--line:#d6e2df;--mint:#e6f4ef;--rust:#8c3d10;--sand:#fdf1e3;--blue:#345e89}
+*{box-sizing:border-box}
+body,html{margin:0;background:#e9eeec;color:var(--ink);font:10.65pt/1.74 "Segoe UI","Microsoft YaHei","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;text-rendering:geometricPrecision;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article{width:210mm;height:296.8mm;padding:13mm 15.8mm 0;margin:7mm auto;background:white;position:relative;break-after:page;page-break-after:always;box-shadow:0 2mm 8mm #1729371a}
+article:last-child{break-after:auto;page-break-after:auto}
+@media print{article{margin:0;box-shadow:none}html,body{background:white}}
+header,footer,.banner,.bars .label,.line{display:flex;justify-content:space-between;align-items:center}
+header{font-size:9.5pt;font-weight:600;letter-spacing:.45pt;color:var(--a);border-bottom:.32mm solid var(--line);padding-bottom:3mm}
+header i{display:inline-block;width:5mm;height:3mm;background:var(--a);margin-right:2.3mm;border-radius:.5mm}
+header span+span{font-weight:400;color:var(--quiet);letter-spacing:0}
+footer{position:absolute;left:15.8mm;right:15.8mm;bottom:10mm;border-top:.28mm solid var(--line);padding-top:2.5mm;color:var(--quiet);font-size:8.7pt}
+footer strong{color:var(--a);font-size:10pt;letter-spacing:.2pt;white-space:nowrap;flex-shrink:0}
+main{padding-top:6.6mm}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:22pt;line-height:1.35;letter-spacing:.1pt;margin-bottom:3.5mm}
+h2{font-size:13.3pt;line-height:1.5;margin:5mm 0 1.9mm}
+h3{font-size:11.2pt;line-height:1.45;margin:0 0 1.2mm}
+p{color:var(--body);text-align:justify;line-break:strict;overflow-wrap:break-word}
+p+p{margin-top:2.1mm}
+b,strong{font-weight:700;color:var(--ink)}
+.small,.cap,.caption{font-size:9.25pt;line-height:1.66;color:var(--quiet)}
+.cap{font-size:9pt;letter-spacing:.8pt;font-weight:600;color:var(--a);margin-bottom:1.9mm}
+.lead{font-size:11.35pt;line-height:1.76;color:#244852;margin:0 0 4.5mm}
+.note,.warn,.formula{background:var(--mint);border-left:.9mm solid var(--a);border-radius:.5mm;padding:3mm 4.2mm;margin-top:4.4mm}
+.note b,.formula b{color:#005f53}
+.warn{background:var(--sand);border-color:#bb6727}
+.warn b{color:var(--rust)}
+.formula{background:#eff4f6;border-color:#4e7387;font-size:10.45pt}
+.formula p{color:#224650}
+.cols,.stats,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.2mm;margin-top:4.4mm}
+.cols section{border-top:.55mm solid #638995;padding-top:2.5mm}
+.cols section:last-child{border-color:var(--a)}
+.cols p,.steps p{font-size:10pt}
+.steps,.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.1mm}
+.stats section,.steps section{background:#f1f5f4;padding:3mm 3.4mm;border-radius:1.6mm}
+.steps section{border-top:.65mm solid var(--a);border-radius:.5mm}
+.stats section:first-child{background:var(--mint)}
+.stats strong{display:block;font-size:19.3pt;line-height:1.4;letter-spacing:.1pt;color:var(--a)}
+.stats small{display:block;color:var(--quiet);font-size:9.1pt;line-height:1.6}
+.stats span{display:block;font-weight:600;font-size:10pt}
+table{width:100%;border-collapse:collapse;font-size:9.65pt;line-height:1.46;color:var(--body);margin:2.4mm 0}
+th,td{text-align:right;padding:1.95mm 1.85mm;border-bottom:.25mm solid #dce6e2;vertical-align:middle}
+th{background:#eaf0f0;color:#38515a;font-size:9.3pt;font-weight:600;border-top:.35mm solid #adc2c0}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600;color:var(--ink)}
+tr.key td{background:#e3f4ed;color:#005c51;font-weight:600}
+tr.caution td{color:var(--rust);background:#fff6ec}
+table.tight{font-size:9.1pt}
+.tight th,.tight td{padding:1.6mm 1.25mm}
+.tight th{font-size:8.95pt}
+table.prose th,table.prose td{text-align:left;vertical-align:top}
+.prose td:first-child{white-space:nowrap}
+.cover main{padding-top:10mm}
+.cover h1{font-size:30pt;line-height:1.38;margin:3mm 0}
+.cover .lead{font-size:12pt}
+.banner{background:var(--ink);color:#fff;padding:5.3mm 6mm;border-radius:2mm;align-items:flex-start;margin:5mm 0;gap:4mm}
+.banner>div{flex:1}
+.banner b{display:block;font-size:19pt;color:white;margin:.6mm 0}
+.banner span,.banner small{font-size:9.5pt;color:#bde4da;display:block}
+.banner>div+div{border-left:.23mm solid #5b7a80;padding-left:5mm}
+.toc{margin-top:5mm}
+.toc .line{border-bottom:.26mm solid var(--line);padding:2.7mm 0;gap:4mm}
+.toc b{min-width:27mm;color:var(--a)}
+.toc span{flex:1}
+.toc strong{font-size:9.5pt;color:var(--quiet)}
+.chart{margin:2.6mm 0}
+.chart svg{display:block;width:100%;height:auto;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.figure-title{display:flex;justify-content:space-between;align-items:center;margin:3.5mm 0 1mm;font-size:10.5pt}
+.figure-title span{font-size:9pt;color:var(--quiet)}
+.big{font-size:12pt}
+code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:9.5pt;color:#255467}
+em{font-style:normal;color:var(--a)}
+#p2 main,#p4 main,#p6 main{padding-top:5mm}
+#p2 h2,#p4 h2,#p6 h2{margin:3.5mm 0 1.5mm}
+#p2 p:not(.cap),#p4 p:not(.cap),#p6 p:not(.cap){line-height:1.6}
+#p2 td,#p4 td{padding-top:1.5mm;padding-bottom:1.5mm}
+#p6 .tight th,#p6 .tight td{padding:1.15mm 1.25mm}
+#p6 .chart{margin:1.6mm 0}
+#p6 .lead{margin-bottom:2.9mm}
+#p7 .cols{margin:6mm 0 3.5mm}
+#p7 td,#p7 th{padding:2.5mm 2mm}
+#p7 h2{margin-top:6.8mm}
+#p7 .warn{margin-top:6.8mm}
+</style></head><body>
+<article class="cover" id="p1">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>研究摘要</span></header>
+<main><p class="cap">硕士论文实验记录　·　第三阶段</p>
+<h1>战术指令何时放行，<br>何时值得再问</h1><p class="lead">一套五人小队、三份固定微策略。逐步更换收件门控、姿态选择和模型调用方式，分开测量决策后果与实际开销。</p>
+<div class="banner">
+<div><span>门控 · 软拒率相对降幅</span><b>45.05%</b><small>从 21.28% 降至 11.69%</small></div>
+<div><span>决策 · 胜率差</span><b>+6.68 点</b><small>融合排序比原五问多胜 154 局</small></div>
+<div><span>成本 · 词元降幅</span><b>32.59%</b><small>每模拟分钟少用约 6,374 词元</small></div>
+</div>
+<h2>结论适用到哪里</h2>
+<p>主图中，保留即时规则的风险提示能减少不必要的回退，实际执行覆盖提高 9.19 个百分点。用可见状态和五个模型分值重新排序后，主图的选择和胜率都改善了。将容易判断的请求交给本地学生，能以较少的模型计算复现多数融合决策。</p>
+<p>增加模型调用是否值得，取决于目标。只看胜负，纯状态方法和固定推进都有竞争力。换回原图，融合排序甚至落后于原五问。实机拥挤时，完成推理与赶上下一次决策也会成为两件不同的事。</p>
+<div class="toc">
+<div class="line"><b>实验设计</b><span>同一对局怎样比较，何时才算真正执行</span><strong>02 - 03</strong></div>
+<div class="line"><b>门控与选择</b><span>独立验证、同局面干预和跨图退化</span><strong>04 - 07</strong></div>
+<div class="line"><b>推理预算</b><span>筛选、独立复验、额外提问和确定性固守</span><strong>08 - 11</strong></div>
+<div class="line"><b>组合与设备</b><span>联合试验、真实交付、限时回退与五问并发</span><strong>12 - 20</strong></div>
+<div class="line"><b>论文边界</b><span>零调用对照、样本核算与复现方法</span><strong>21 - 25</strong></div>
+</div>
+<p class="small" style="margin-top:5mm">原开题项目　Delay-Aware Asynchronous Large Language Model and Behavior Tree/Reinforcement Learning Coordination for Real-Time Tactical NPCs</p></main>
+<footer><span>研究阶段为开发和独立验证。正式测试场景尚未启用。</span><strong>01　/　25</strong></footer></article>
+<article class="" id="p2">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>研究设计　/　01</span></header>
+<main><p class="cap">开题 4.2 - 4.4　·　可归因的比较</p>
+<h1>对齐开局，把三个问题分开</h1><p class="lead">先固定五问模型改门控，锁定门控后改选择，锁定选择后降开销。三次主验证各换一批场景。最后在同一批开局重新组合，检验三步是否互相影响。</p>
+<div class="steps"><section><h3>低层执行</h3><p>Unity 每 0.1 秒更新世界。行为树负责紧急接管和动作限制，有人可用时由条件 PPO 接手。</p></section><section><h3>高层选择</h3><p>每 0.5 秒检查一次。高层只看公开状态。每队同时最多一条请求在途，提议可能被终局截断。</p></section><section><h3>真实计算</h3><p>Go 侧车经 gRPC 接收请求，调用本机量化模型。受控延迟与真实时钟分开采集，回放不再发问。</p></section></div>
+<h2>每个方案下怎样组成一对</h2>
+<p>同场景编号、PPO 权重、对手、地图和延迟组成匹配键。三个训练种子为 17、43、97。对手分别为固定进攻、固定回避、按条件切换的均衡型和追踪持续损失的反制型。受控组统一在 0.5、1.5、3 秒后交付答案。胜率分母含平局。</p>
+<table class=""><thead><tr><th>阶段</th><th>场景编号</th><th>地图</th><th>每格局数</th><th>比较的变化</th></tr></thead><tbody><tr class=""><td>M2</td><td>2080000 - 2080031</td><td>主图、压力图</td><td>1,152</td><td>门控</td></tr>
+<tr class="key"><td>N2</td><td>2081000 - 2081063</td><td>主图</td><td>2,304</td><td>姿态选择</td></tr>
+<tr class=""><td>NX</td><td>2081200 - 2081215</td><td>原图、压力图</td><td>576</td><td>迁移</td></tr>
+<tr class="key"><td>P2 与 P2s</td><td>2090000 - 2090063</td><td>主图</td><td>2,304</td><td>计算预算</td></tr>
+<tr class=""><td>Q</td><td>1021600 - 1021631</td><td>主图、压力图</td><td>1,152</td><td>开发区组合复查</td></tr>
+</tbody></table>
+<p class="small">每格指单一地图、单一方案下的所有匹配键。补充方案使用同一组对照。即时 B1、B2、B3 不随模拟延迟复制，N2 和 P2 各另跑 1,792 局。</p>
+<h2>地图与模型</h2>
+<p>主图 p16d90 的六个保护区各有 16 格，保护时承伤降低 10%。原图保留六个区，减伤 45%。压力图 thin 只有两处各 1 格，其余四处为空。三图结论分开报告。</p>
+<p>模型为 Qwen2.5-7B-Instruct-AWQ，温度 0，推理种子 17。原五问 v9e 对包围、推进、侧翼、固守和撤退分别询问是否适合。取每问首个词元的 log P(Y) − log P(N)，选择分值最高者。模型不能见地图编号、对手类别、权重、延迟或未来状态。</p>
+<div class="note"><p><b>严格区分四份账。</b> 一次高层提议可能用 0、1 或 5 次生成。一次收件可能未实际使用。一局能提供多个分支起点。回放用于检查可重复性，不增加独立样本量。</p></div></main>
+<footer><span>开题 4.2.2、4.2.3、4.3、4.4　·　记录 51、54、61、68、79、86</span><strong>02　/　25</strong></footer></article>
+<article class="" id="p3">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>M　/　门控设计</span></header>
+<main><p class="cap">M0 - M1　·　验证前的诊断与选择</p>
+<h1>先确认拒绝是否真的必要</h1><p class="lead">原门控 Watch 在主图上拒绝了很多尚能执行的建议。把漂移高直接算作失效，会让任何提高漂移阈值的方案显得更好。判据因此落在角色实际行动时。</p>
+<div class="cols"><section><h3>E1 · 原绑定变化</h3><p>发出时指向的对象或路径条件已经改变。角色还能换目标继续执行时，也可能触发这个较严的指标。</p></section><section><h3>E2 · 最低可执行条件</h3><p>按同一请求号定位首个真实微控步，检查当前目标、可用保护区或可达路径。随后仍逐步复核，另计撤回和持续失效。</p></section></div>
+<h2>用旧历史拆开两个拒绝原因</h2>
+<p>从第二阶段 K 提取 Watch 的 2,304 局，避免拿新验证集调门槛。每个可行动时刻都用同一前史分别施加原建议和即时规则，再延长到终局。先还原 720 局旧记录，随后重放 5,476 条短分支和 10,952 条延长分支。</p>
+<table class=""><thead><tr><th>旧门控收件情况</th><th>主图</th><th>压力图</th></tr></thead><tbody><tr class=""><td>实际送达</td><td>6,357</td><td>6,461</td></tr>
+<tr class=""><td>仅漂移 / 仅冷却 / 同时</td><td>776 / 253 / 308</td><td>751 / 268 / 413</td></tr>
+<tr class=""><td>漂移或冷却，去重</td><td>1,337</td><td>1,432</td></tr>
+<tr class="key"><td>改为追踪实际用过的提议后</td><td>1,085</td><td>1,164</td></tr>
+</tbody></table>
+<h2>Shield 改了哪些判定</h2>
+<p><b>硬约束。</b> 先看顺序、年龄与前提。年龄超过 35 tick 即 3.5 秒才超时，恰好 3.5 秒仍要继续检查。若行为树临时接管，第一次真正使用时复核。指令已经使用但前提消失时撤回。</p>
+<p><b>情境与冷却。</b> 漂移达到 0.266 后，只有建议与本地即时规则冲突，且出现保护区固守、撤退、己方减员或生命差恶化至少 50 中任一情形，才以漂移拒绝。1.5 秒冷却从已用提议的姿态切换计时，避免被临时回退反复重置。</p>
+<p class="small">漂移分数由双方生命变化、人数变化、队心移动、间距变化的归一量加权，权重为 0.30、0.25、0.25、0.20。门控使用规则先验，解释时必须保留这部分贡献。</p>
+<div class="note"><p><b>开发区先验收。</b> 140 个边界用例覆盖三份权重。两轮脚本测试分别 11,520 和 21,504 局。后者识别出 8,932 次 4 秒超时与 9 次延后首次使用超时。七种门控再跑 6,048 局真实模型开发试验。Shield、Pulse、Context 通过，按预定顺序选 Shield。</p></div></main>
+<footer><span>记录 51 - 59　·　third/unity/ThirdGate.cs　·　proof3/M0、M1a、M1c、M1b</span><strong>03　/　25</strong></footer></article>
+<article class="" id="p4">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>M　/　独立验证</span></header>
+<main><p class="cap">M2　·　6,912 局及逐局回放</p>
+<h1>少拦截之后，实际执行增加了</h1><p class="lead">主图每局回退从 3.10 秒缩短到 1.64 秒，实际覆盖从 69.92% 升至 79.10%。新门控相对旧门控只多胜 3 局。压力图多胜 100 局，效果随保护资源条件而变。</p>
+<table class=""><thead><tr><th>地图与门控</th><th>胜局</th><th>软拒率</th><th>实际覆盖</th><th>回退秒/局</th><th>撤回</th><th>首用 E2</th></tr></thead><tbody><tr class=""><td>主图 · Watch</td><td>864</td><td>21.28%</td><td>69.92%</td><td>3.10</td><td>0</td><td>0</td></tr>
+<tr class="key"><td>主图 · Shield</td><td>867</td><td>11.69%</td><td>79.10%</td><td>1.64</td><td>0</td><td>0</td></tr>
+<tr class=""><td>主图 · Core</td><td>838</td><td>0.00%</td><td>89.53%</td><td>0.00</td><td>0</td><td>0</td></tr>
+<tr class=""><td>压力图 · Watch</td><td>756</td><td>21.45%</td><td>67.46%</td><td>3.45</td><td>66</td><td>0</td></tr>
+<tr class="key"><td>压力图 · Shield</td><td>856</td><td>2.65%</td><td>84.53%</td><td>0.73</td><td>145</td><td>0</td></tr>
+<tr class=""><td>压力图 · Core</td><td>866</td><td>0.00%</td><td>86.50%</td><td>0.41</td><td>152</td><td>0</td></tr>
+</tbody></table>
+<p class="small">每行 1,152 局。软拒率分母为全部送达，含被硬约束拒绝者。覆盖分母为有微控成员的决策步。回退时长不含启动。Core 仅保留硬约束与安全接管，作为宽松参照。</p>
+<h2>在同一开局上比较 Shield 与 Watch</h2>
+<figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 120" role="img" aria-label="分组差异与百分之九十五场景簇区间"><text x="0" y="15" fill="#47626c" text-anchor="start" font-size="13">比较对象</text><text x="670" y="15" fill="#47626c" text-anchor="end" font-size="13">差值和区间（百分点）</text><path d="M178.0 23V96" stroke="#d4e2df" stroke-width="1"/><text x="178.0" y="114" fill="#536971" text-anchor="middle" font-size="12">-5</text><path d="M246.5 23V96" stroke="#596e7b" stroke-width="1.35"/><text x="246.5" y="114" fill="#536971" text-anchor="middle" font-size="12">0</text><path d="M315.0 23V96" stroke="#d4e2df" stroke-width="1"/><text x="315.0" y="114" fill="#536971" text-anchor="middle" font-size="12">5</text><path d="M383.5 23V96" stroke="#d4e2df" stroke-width="1"/><text x="383.5" y="114" fill="#536971" text-anchor="middle" font-size="12">10</text><path d="M452.0 23V96" stroke="#d4e2df" stroke-width="1"/><text x="452.0" y="114" fill="#536971" text-anchor="middle" font-size="12">15</text><text x="0" y="43" fill="#173642" text-anchor="start" font-size="13.5">主图 · 胜率</text><path d="M231.03993055555557 39H271.4739583333334 M231.03993055555557 34v10 M271.4739583333334 34v10" stroke="#456688" stroke-width="2.2"/><circle cx="250.0677083333333" cy="39" r="5" fill="#456688" stroke="white" stroke-width="1.1"/><text x="670" y="43" fill="#456688" text-anchor="end" font-size="13.7">+0.26  [-1.13, +1.82]</text><text x="0" y="77" fill="#173642" text-anchor="start" font-size="13.5">压力图 · 胜率</text><path d="M314.28645833333326 73H417.75 M314.28645833333326 68v10 M417.75 68v10" stroke="#006e61" stroke-width="2.2"/><circle cx="365.42361111111114" cy="73" r="5" fill="#006e61" stroke="white" stroke-width="1.1"/><text x="670" y="77" fill="#006e61" text-anchor="end" font-size="13.7">+8.68  [+4.95, +12.50]</text></svg></figure>
+<p>按场景整簇重抽，主图转胜 42、失胜 39，胜率差的区间跨零。压力图转胜 160、失胜 60。主图三个延迟档净胜变化分别为 0、−8、+11 局。只看总胜率会漏掉 1.5 秒档的下降。</p>
+<h2>为什么认为过度拒绝缓解了</h2>
+<p>主图和压力图的软拒率分别相对降低 45.05% 和 87.66%，实际覆盖提升 9.19 和 17.06 个百分点。两图仍分别有 729 和 168 次漂移拒绝。Shield 冷却没有实际拦截，暂时不能把收益归因于冷却。两图均未发现持续最低条件失效。</p>
+<p>主图 Shield 的 5,506 次接收中，真正用过 5,484 次。原绑定变化 E1 仍有 1,149 次。允许改目标之后，E1 与 E2 回答的是不同问题，不能据零 E2 声称所有意图都原样实现。</p>
+<div class="warn"><p><b>还有错拒。</b> 在 Watch 历史的 2,679 个可比时刻直接改变决定，主图 Shield 仍会拒绝的 691 处若放行五步再改用规则，70 处转胜、46 处失胜。压力图 Core 比 Shield 多胜 10 局。当前证据支持工程筛选通过，未证明该门控达到最优。</p></div></main>
+<footer><span>记录 60　·　M2 的 groups、pairs、tests 表　·　M2b 同历史分支</span><strong>04　/　25</strong></footer></article>
+<article class="" id="p5">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>N　/　同局面实验</span></header>
+<main><p class="cap">N0、N1　·　从原始提问到监督排序</p>
+<h1>把同一局面实际走六遍</h1><p class="lead">一次提议错在哪里，单看整局胜负回答不了。先用真实对局保存请求发出时的可见状态，再回到送达前的同一时刻，逐一执行五种姿态和一条即时规则。</p>
+<div class="stats"><section><span>真实五问来源</span><strong>4,320 局</strong><small>120 个开发场景</small></section><section><span>可比较时刻</span><strong>23,211</strong><small>已排除未送达与无人接手</small></section><section><span>实际分支</span><strong>139,266</strong><small>每条另跑一次查一致性</small></section></div>
+<h2>发出时预测，送达时检验</h2>
+<p>每份请求只用蓝红双方总生命和人数、队伍间距、到有效保护区的距离，以及近两秒生命优势变化和接近量。历史中有 26,074 次提议，2,726 次终局未交付，137 次送达时无人微控。只在五种姿态都可执行时做共同比较。</p>
+<p>保持一种姿态最多 2.5 秒，随后改由即时规则继续到终局。第六支从当前步就使用即时规则。所有分支都保留个人紧急接管。若任何固定姿态发生前提失效，该时刻整组只用于诊断。</p>
+<div class="formula"><p><b>分支效用</b>　U = 0.65 × 是否获胜 + 0.35 × (0.5 + 截断后的终局优势 / 1,000)。终局优势限制在 ±500 内。<b>机会损失</b>为五个固定姿态中的最高 U 减去所选 U。先在每局内取均值，再对各局等权平均。分值越低，越接近该干预下能选出的最佳结果。</p></div>
+<h2>重排五种姿态，保持模型权重不变</h2>
+<p>前 80 个场景拟合，16 个调参，24 个做开发检查。三类输入各有 15 个配置。Fusion 联合八项状态与五个原分值，采用二次特征岭回归，正则 0.01，先验权重 0。原模型没有微调。检查区的 4,622 个时刻给出下面的结果。</p>
+<table class="tight"><thead><tr><th>比较方法</th><th>输入</th><th>局均机会损失</th><th>最高提议占比</th></tr></thead><tbody><tr class=""><td>v9e</td><td>原五问取最高</td><td>0.06202</td><td>37.1%</td></tr>
+<tr class=""><td>固定推进</td><td>不读状态</td><td>0.05286</td><td>100.0%</td></tr>
+<tr class=""><td>Score</td><td>仅模型分值</td><td>0.05519</td><td>71.5%</td></tr>
+<tr class=""><td>State</td><td>仅公开状态</td><td>0.05592</td><td>48.3%</td></tr>
+<tr class="key"><td>Fusion</td><td>公开状态和分值</td><td>0.05335</td><td>67.0%</td></tr>
+</tbody></table>
+<p class="small">新开局 N1b 再实跑 6,048 局，每组 864 局。两种含模型的候选中，Fusion 胜 681，Score 胜 673，选前者验证。纯状态胜 682，延迟规则胜 685。筛选没有按目标胜率修改对照组。</p></main>
+<footer><span>记录 61 - 69　·　N0/derived/coverage.json　·　N1a/frozen　·　N1b/derived</span><strong>05　/　25</strong></footer></article>
+<article class="" id="p6">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>N　/　独立验证</span></header>
+<main><p class="cap">N2　·　18,432 局及 1,792 局即时参照</p>
+<h1>融合排序多赢了 154 局</h1><p class="lead">64 个新场景中，融合排序比原五问多胜 6.68 个百分点。把模型分值从同配置的排序器中移除，差值缩小到 1.00 点，区间跨零。尚不能把提升单独归因于语言模型。</p>
+<table class="tight"><thead><tr><th>主图 · 每行 2,304 局</th><th>胜 / 平</th><th>胜率</th><th>实际覆盖</th><th>软拒率</th></tr></thead><tbody><tr class=""><td>v9e</td><td>1,738 / 20</td><td>75.43%</td><td>79.87%</td><td>10.95%</td></tr>
+<tr class="key"><td>Fusion</td><td>1,892 / 18</td><td>82.12%</td><td>79.00%</td><td>10.74%</td></tr>
+<tr class=""><td>StateLikeFusion</td><td>1,869 / 14</td><td>81.12%</td><td>78.68%</td><td>10.78%</td></tr>
+<tr class=""><td>State</td><td>1,900 / 15</td><td>82.47%</td><td>79.21%</td><td>10.56%</td></tr>
+<tr class=""><td>StateFree</td><td>1,851 / 17</td><td>80.34%</td><td>78.64%</td><td>10.73%</td></tr>
+<tr class=""><td>Rule</td><td>1,810 / 17</td><td>78.56%</td><td>79.74%</td><td>10.54%</td></tr>
+<tr class=""><td>Push</td><td>1,835 / 14</td><td>79.64%</td><td>77.97%</td><td>10.86%</td></tr>
+<tr class=""><td>v3</td><td>1,829 / 11</td><td>79.38%</td><td>79.15%</td><td>10.58%</td></tr>
+</tbody></table>
+<p class="small">StateLikeFusion 沿用融合模型超参数，State 独立选参，StateFree 放开多样性筛选。Rule 和 Push 使用相同受控延迟。v3 直接回答姿态。即时选择器 B3 未施加此延迟，胜 635 / 768。</p>
+<h2>Fusion 胜率减去各对照</h2>
+<figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 154" role="img" aria-label="分组差异与百分之九十五场景簇区间"><text x="0" y="15" fill="#47626c" text-anchor="start" font-size="13">比较对象</text><text x="670" y="15" fill="#47626c" text-anchor="end" font-size="13">差值和区间（百分点）</text><path d="M178.0 23V130" stroke="#d4e2df" stroke-width="1"/><text x="178.0" y="148" fill="#536971" text-anchor="middle" font-size="12">-4</text><path d="M256.2857142857143 23V130" stroke="#596e7b" stroke-width="1.35"/><text x="256.2857142857143" y="148" fill="#536971" text-anchor="middle" font-size="12">0</text><path d="M354.1428571428571 23V130" stroke="#d4e2df" stroke-width="1"/><text x="354.1428571428571" y="148" fill="#536971" text-anchor="middle" font-size="12">5</text><path d="M452.0 23V130" stroke="#d4e2df" stroke-width="1"/><text x="452.0" y="148" fill="#536971" text-anchor="middle" font-size="12">10</text><text x="0" y="43" fill="#173642" text-anchor="start" font-size="13.5">相对原五问</text><path d="M347.1773313492063 39H427.87549603174614 M347.1773313492063 34v10 M427.87549603174614 34v10" stroke="#006e61" stroke-width="2.2"/><circle cx="387.1016865079365" cy="39" r="5" fill="#006e61" stroke="white" stroke-width="1.1"/><text x="670" y="43" fill="#006e61" text-anchor="end" font-size="13.7">+6.68  [+4.64, +8.77]</text><text x="0" y="77" fill="#173642" text-anchor="start" font-size="13.5">相对同配置纯状态</text><path d="M250.3395337301588 73H302.15625 M250.3395337301588 68v10 M302.15625 68v10" stroke="#456688" stroke-width="2.2"/><circle cx="275.82316468253975" cy="73" r="5" fill="#456688" stroke="white" stroke-width="1.1"/><text x="670" y="77" fill="#456688" text-anchor="end" font-size="13.7">+1.00  [-0.30, +2.34]</text><text x="0" y="111" fill="#173642" text-anchor="start" font-size="13.5">相对独立选出的状态组</text><path d="M212.96354166666652 107H286.01661706349205 M212.96354166666652 102v10 M286.01661706349205 102v10" stroke="#456688" stroke-width="2.2"/><circle cx="249.4900793650794" cy="107" r="5" fill="#456688" stroke="white" stroke-width="1.1"/><text x="670" y="111" fill="#456688" text-anchor="end" font-size="13.7">-0.35  [-2.21, +1.52]</text></svg></figure>
+<p>相对原五问，332 局从非胜变胜，178 局反向。场景配对符号秩检验经 Holm 校正后 p = 7.82 × 10⁻⁸。与同配置状态组比较则为 105 / 82，校正后 p = 0.322。Fusion 的每档首选均覆盖五类，最集中一档的最高单类为 61.13%。首用与持续 E2 均为零。</p>
+<h2>哪种延迟下改善较明显</h2>
+<table class="tight"><thead><tr><th>延迟</th><th>Fusion / 原五问胜局</th><th>转胜 / 失胜</th><th>胜率差和 95% 区间（点）</th><th>覆盖</th></tr></thead><tbody><tr class=""><td>0.5 秒</td><td>609 / 593</td><td>93 / 77</td><td>+2.08 [−1.82, +6.12]</td><td>96.74%</td></tr>
+<tr class=""><td>1.5 秒</td><td>624 / 556</td><td>128 / 60</td><td>+8.85 [+5.47, +12.24]</td><td>86.11%</td></tr>
+<tr class=""><td>3.0 秒</td><td>659 / 589</td><td>111 / 41</td><td>+9.11 [+5.86, +12.37]</td><td>53.10%</td></tr>
+</tbody></table>
+<p class="small">每档每组 768 局。3 秒档近半数可微控步处于启动或回退。更长延迟下的相对提高无法证明等待本身有益。三份权重的 Fusion 胜率为 78.78%、84.77%、82.81%，样本标准差 3.05 点。</p></main>
+<footer><span>记录 68、70、71　·　N2 的 groups、pairs、tests、variation、paired_native 表</span><strong>06　/　25</strong></footer></article>
+<article class="" id="p7">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>N　/　后果与迁移</span></header>
+<main><p class="cap">N2h、NX、N3　·　反例与外推限制</p>
+<h1>同一种改动，有时转胜，有时失胜</h1><p class="lead">回到两种策略各自经历过的历史，融合排序的局均机会损失都低于原五问。换到保护资源更强的原图，实际整局结果却发生反转。</p>
+<table class="tight"><thead><tr><th>主图的来源历史</th><th>时刻</th><th>原五问</th><th>Fusion</th><th>损失差与 95% 区间</th></tr></thead><tbody><tr class="key"><td>原五问</td><td>12,482</td><td>0.07691</td><td>0.06213</td><td>−0.01478 [−0.01879, −0.01088]</td></tr>
+<tr class=""><td>融合排序</td><td>12,369</td><td>0.07159</td><td>0.06333</td><td>−0.00825 [−0.01183, −0.00473]</td></tr>
+</tbody></table>
+<p class="small">两组分别重现 74,892 和 74,214 条分支。每组 2,304 局，场景相同，不能相加为两倍独立样本。</p>
+<div class="cols"><section><h3>第 3 个请求 · 4.5 秒送达</h3><p>生命 378 对 369，队距 3.5，五人可以微控。原始包围最终优势 −89.2，负。改选推进后为 +84.8，胜。</p></section><section><h3>第 4 个请求 · 7.0 秒送达</h3><p>生命 241 对 237，队距 5.3，三人可以微控。原始固守最终优势 +48.0，胜。改选侧翼后为 −30.5，负。</p></section></div>
+<p class="small" style="margin-top:2mm">取原五问历史最先出现的两种反例。场景 2081000、权重 17、进攻型、延迟 0.5 秒。每次都从原始历史独立复原，后例没有接续前例的改动。</p>
+<h2>跨图复验的方向不同</h2>
+<table class="tight"><thead><tr><th>独立验证</th><th>Fusion / 原五问</th><th>转胜 / 失胜</th><th>胜率差与 95% 区间（点）</th></tr></thead><tbody><tr class=""><td>主图，2,304 局/组</td><td>1,892 / 1,738</td><td>332 / 178</td><td>+6.68 [+4.64, +8.77]</td></tr>
+<tr class="caution"><td>原图，576 局/组</td><td>518 / 553</td><td>15 / 50</td><td>−6.08 [−9.38, −3.13]</td></tr>
+<tr class=""><td>压力图，576 局/组</td><td>465 / 447</td><td>65 / 47</td><td>+3.13 [−2.26, +9.72]</td></tr>
+</tbody></table>
+<p>原图规则组已胜 566 / 576。迁移验证覆盖 8,064 局。针对原图保护机会，事后追加 10,368 局开发试验。即时规则给出固守就覆盖 Fusion 的 Shelter，相对 Fusion 在原图多胜 56 局，主图少胜 2 局，压力图多胜 31 局。压力图执行中撤回却从 8 次升到 102 次。</p>
+<div class="warn"><p><b>反应快也可能恢复慢。</b> 在 N2 固定换挡的均衡型对手中，每组 576 局。换挡后 3 秒内出现姿态变化的比例从 48.09% 提高到 59.20%，持续恢复率却从 50.69% 降至 43.23%。未恢复就结束的局保留为右删失。不能把姿态变化等同于有效适应。</p></div></main>
+<footer><span>记录 70 - 75　·　N2h、NX、NXh、N3　·　N2/derived/adaptation.csv</span><strong>07　/　25</strong></footer></article>
+<article class="" id="p8">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>P　/　预算设计</span></header>
+<main><p class="cap">P0、P1　·　先确定需要保留的能力</p>
+<h1>把容易判断的请求留在本地</h1><p class="lead">成本阶段的目标是用较少计算复现已选定的融合策略。若只按一批对局的最高胜率选方法，可能会选中固定推进或零调用方法，回答的是另一个问题。</p>
+<h2>先看原账单</h2>
+<p>在 N1b 的 864 局 Fusion 中，5,161 次请求没有一次在同局出现完全相同的五问。21.87% 的词元对应从未实际执行的提议。已知终局和门控结果只能用来事后解释账单。先抽取 144 份请求真实重问，再比较以下算法。</p>
+<div class="steps"><section><h3>Student</h3><p>100 棵提升树只读八项公开状态，模仿融合模型的五维排序。学生本身不调用大模型。</p></section><section><h3>One</h3><p>真实询问一次包围，再结合公开状态，以二次岭回归估计全部姿态的排序。</p></section><section><h3>Route</h3><p>学生前两名分数相差很小时才询问全部五项，否则直接采用本地首选。分差并非概率。</p></section></div>
+<h2>固定阈值后，换开局实跑</h2>
+<p>只在 N0 的拟合与调参区选择学生和门槛。P1b 用 24 个新场景，每组 864 局。下表的一致率在完整教师的 5,140 份请求上复算，后三列用候选独立跑出的轨迹。共 8,640 局，表中节选七组。</p>
+<table class="tight"><thead><tr><th>方法</th><th>首选一致</th><th>胜</th><th>生成次数</th><th>词元/模拟分</th><th>侧车毫秒/局</th></tr></thead><tbody><tr class=""><td>Fusion</td><td>参照</td><td>716</td><td>25,700</td><td>19,505</td><td>1,428.12</td></tr>
+<tr class=""><td>Student</td><td>80.175%</td><td>717</td><td>0</td><td>0</td><td>0.07</td></tr>
+<tr class=""><td>One</td><td>75.817%</td><td>711</td><td>5,088</td><td>3,982</td><td>284.16</td></tr>
+<tr class=""><td>Route10</td><td>85.311%</td><td>720</td><td>2,480</td><td>1,899</td><td>139.52</td></tr>
+<tr class=""><td>Route25</td><td>92.374%</td><td>716</td><td>7,135</td><td>5,434</td><td>399.72</td></tr>
+<tr class="caution"><td>Route50</td><td>98.424%</td><td>717</td><td>14,065</td><td>10,677</td><td>784.35</td></tr>
+<tr class="key"><td>Route65</td><td>99.377%</td><td>720</td><td>17,790</td><td>13,488</td><td>991.12</td></tr>
+</tbody></table>
+<p class="small">沿用五条候选的开发标准。全部同输入至少 98.5% 一致，各档至少 97%。还要检查每局和每模拟分钟实耗、胜率、执行覆盖、多样性与有效性。Route50 为 5,059 / 5,140，按未舍入值未达标。</p>
+<div class="note"><p><b>固定 Route65。</b> 只有它通过全部条件。分差不超过 0.0124155161 时调用五问。“65”来自调参区第 65 百分位，无法保证新场景恰有 65% 的请求付费。后加 Route58 在另一批 864 局通过，继续作为补充比较。</p></div></main>
+<footer><span>记录 76 - 83　·　P1a/frozen、P1b/derived/criteria.csv、P1c、mid</span><strong>08　/　25</strong></footer></article>
+<article class="" id="p9">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>P　/　独立验证</span></header>
+<main><p class="cap">P2、P2s　·　20,736 局，复用对照只计一次</p>
+<h1>少用约三分之一词元，净少胜一局</h1><p class="lead">主路由相对完整融合的胜率差为 −0.043 个百分点，场景簇区间为 [−0.217, +0.087]。每模拟分钟词元和侧车用时的降幅下界均超过 30%，达到事先设定的工程条件。</p>
+<table class="tight"><thead><tr><th>方法</th><th>胜局</th><th>胜率</th><th>首选一致</th><th>生成次数</th><th>词元/模拟分</th></tr></thead><tbody><tr class=""><td>Fusion</td><td>1,958</td><td>84.98%</td><td>参照</td><td>68,865</td><td>19,555</td></tr>
+<tr class="key"><td>Route65</td><td>1,957</td><td>84.94%</td><td>99.52%</td><td>46,465</td><td>13,181</td></tr>
+<tr class=""><td>Route58</td><td>1,956</td><td>84.90%</td><td>99.18%</td><td>42,355</td><td>12,028</td></tr>
+<tr class=""><td>Student</td><td>1,957</td><td>84.94%</td><td>79.22%</td><td>0</td><td>0</td></tr>
+<tr class=""><td>One</td><td>1,969</td><td>85.46%</td><td>76.95%</td><td>13,723</td><td>3,993</td></tr>
+<tr class=""><td>State</td><td>1,954</td><td>84.81%</td><td>42.02%</td><td>0</td><td>0</td></tr>
+<tr class=""><td>v9e</td><td>1,862</td><td>80.82%</td><td>未复算</td><td>69,760</td><td>19,003</td></tr>
+<tr class=""><td>Rule</td><td>1,887</td><td>81.90%</td><td>未复算</td><td>0</td><td>0</td></tr>
+<tr class=""><td>Push</td><td>1,951</td><td>84.68%</td><td>未复算</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p class="small">每行 2,304 局，主图、同门控。补充 Route58 单独新增 2,304 局。表内未重复其他对照。实际消耗按每种方法真实运行的总词元除以其模拟总分钟数，预热和回放排除。</p>
+<h2>成本与行为都要核对</h2>
+<table class="tight"><thead><tr><th>相对 Fusion</th><th>每模拟分钟词元降幅</th><th>每模拟分钟侧车用时降幅</th><th>转胜 / 失胜</th></tr></thead><tbody><tr class="key"><td>Route65</td><td>32.59% [31.56, 33.61]</td><td>32.60% [31.59, 33.60]</td><td>1 / 2</td></tr>
+<tr class=""><td>Route58</td><td>38.49% [37.35, 39.61]</td><td>38.57% [37.44, 39.68]</td><td>3 / 5</td></tr>
+</tbody></table>
+<p>Route65 在 Fusion 的 13,773 次输入中有 13,707 次选择相同。闭环运行时它实际发出 13,764 次提议，9,293 次全问，4,471 次完全本地。沿共同前史有 63 局提议不同，62 局五人动作发生改变，2,242 局全程状态一致。实际覆盖下降约 0.05 点。</p>
+<p>权重 17、43、97 的胜率分别为 82.03%、89.45%、83.33%，样本标准差 3.96 点。Route58 的选择一致率略低，动作变化局数增至 103。其净胜率差为 −0.087 点，95% 区间 [−0.391, +0.174]。</p>
+<div class="warn"><p><b>目标决定结论。</b> 若只看主图胜率，纯本地学生与 Route65 同为 1,957 胜，但相互比较有 57 局转胜和 57 局失胜。One 又多胜 12 局。无显著胜率差不能证明策略等价，也无法证明五问不可替代。</p></div></main>
+<footer><span>记录 84 - 85　·　P2 的 groups、agreement、paths、savings　·　P2s/derived/unique.json</span><strong>09　/　25</strong></footer></article>
+<article class="" id="p10">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>P　/　边际价值</span></header>
+<main><p class="cap">P2h、R1　·　对原始推理记录的独立复核</p>
+<h1>省下的计算来自哪些请求</h1><p class="lead">主路由少用 3,700,160 个词元，其中被门控拒绝的部分少了 818,640 个。终局时仍未送达的部分仅少 14,903 个。下一步应判断能否事先识别这些请求。</p>
+<table class="tight"><thead><tr><th>实际账单</th><th>Fusion</th><th>Route65</th><th>One</th></tr></thead><tbody><tr class=""><td>总词元</td><td>11,339,413</td><td>7,639,253</td><td>2,297,822</td></tr>
+<tr class=""><td>门控拒绝</td><td>1,122,153</td><td>303,513</td><td>227,856</td></tr>
+<tr class=""><td>终局未送达</td><td>1,211,405</td><td>1,196,502</td><td>247,576</td></tr>
+<tr class="key"><td>从未执行合计</td><td>2,400,725</td><td>1,564,614</td><td>491,289</td></tr>
+<tr class=""><td>侧车秒/模拟分钟</td><td>5.622</td><td>3.789</td><td>1.132</td></tr>
+<tr class=""><td>单次付费中位毫秒</td><td>236.43</td><td>235.90</td><td>47.27</td></tr>
+</tbody></table>
+<p class="small">未执行合计已含拒绝、终局未送达和其他原因，不能再次累加。侧车为请求处理内部耗时。付费表示实际执行模型推理，未核算货币或电费。</p>
+<h2>更容易分歧的时刻，五问有没有带来更多胜利</h2>
+<p>在完整融合轨迹和原五问轨迹上分别做六支干预，共 147,666 条，逐条复跑。只看完整融合历史的 12,193 处可比时刻，Route65 会把 2,364 个师生分歧中的 2,299 个交给教师，覆盖 97.25%。</p>
+<table class=""><thead><tr><th>完整融合历史</th><th>可比时刻</th><th>师生分歧</th><th>仅教师胜</th><th>仅学生胜</th></tr></thead><tbody><tr class="key"><td>会向模型询问</td><td>7,734</td><td>2,299</td><td>74</td><td>75</td></tr>
+<tr class=""><td>保留学生选择</td><td>4,459</td><td>65</td><td>2</td><td>2</td></tr>
+</tbody></table>
+<p>同一时刻换用学生或教师，教师独胜和学生独胜相近。原五问历史的付费子集中两者分别为 62 和 77。路由擅长复现教师决策，但这些分支未支持额外提问必然提升胜率。</p>
+<h2>一条实际未通过的降本方案</h2>
+<p>提前登记仅检查“任一方只剩一人便采用学生”。在 P1b 的 5,140 份完整历史上重算，预计再省 17.05% 词元。会跳过的 603 份中有 267 份原本被使用，86 份实际采用过的建议将改变。</p>
+<div class="warn"><p><b>停止候选。</b> 首选一致率只有 95.74%，三个延迟档都低于 97%。该数字来自开发轨迹反事实计算，不能作为真实闭环节省量或胜率。没有在验证集上继续试阈值。</p></div></main>
+<footer><span>记录 84、86、87、87b、87c　·　P2h/derived/tradeoff_65.csv　·　R1/derived</span><strong>10　/　25</strong></footer></article>
+<article class="" id="p11">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>PX　/　开发复验</span></header>
+<main><p class="cap">PX　·　16 个新开局，三图各四种方法</p>
+<h1>确定会固守时，可以提前结束选择</h1><p class="lead">在已经采用固守覆盖规则的系统上，先算规则与先问模型得到的结果逐步相同。是否要采用该规则是另一个问题。按三图分别算，节省比例相差超过 26 个百分点。</p>
+<div class="cols"><section><h3>Shelter · 先支付</h3><p>每次真实调用五问并计算融合排序。如果请求时的同精度即时规则给出固守，就用固守代替原建议。</p></section><section><h3>SkipHold · 先判定</h3><p>直接计算同一条即时规则。若已确定固守，立即返回。其余情况调用原五问，用同一融合排序。</p></section></div>
+<h2>逐条验证相同，逐笔只计实耗</h2>
+<table class=""><thead><tr><th>图</th><th>跳过 / 请求</th><th>原词元</th><th>新词元</th><th>词元降幅</th><th>耗时降幅</th></tr></thead><tbody><tr class=""><td>原图</td><td>927 / 3,490</td><td>2,901,280</td><td>2,146,613</td><td>26.01%</td><td>25.93%</td></tr>
+<tr class="key"><td>主图</td><td>1,149 / 3,373</td><td>2,783,633</td><td>1,850,869</td><td>33.51%</td><td>33.52%</td></tr>
+<tr class=""><td>压力图</td><td>255 / 3,431</td><td>2,852,171</td><td>2,644,786</td><td>7.27%</td><td>7.31%</td></tr>
+</tbody></table>
+<p>1,728 对的游戏结局、请求表、动作步骤和状态表全部相同。10,294 份提议中跳过 2,331 次五问，其他 7,963 次的原始问题、分值及排序均相同。两种降幅按每模拟分钟计。合计少生成 11,655 次、少用 1,894,816 词元。没有在该比较中改变交付 tick。</p>
+<h2>若把强制固守加到原始 Fusion</h2>
+<table class="tight"><thead><tr><th>每种 576 局</th><th>Fusion 胜</th><th>固守版胜</th><th>动作改变</th><th>覆盖变化</th><th>胜率差（点）</th></tr></thead><tbody><tr class=""><td>原图</td><td>530</td><td>571</td><td>543</td><td>−0.04 点</td><td>+7.12</td></tr>
+<tr class=""><td>主图</td><td>517</td><td>514</td><td>553</td><td>+1.45 点</td><td>−0.52</td></tr>
+<tr class="caution"><td>压力图</td><td>494</td><td>525</td><td>194</td><td>−5.98 点</td><td>+5.38</td></tr>
+</tbody></table>
+<p>压力图的撤回由 14 次升至 133 次。两种固守实现相互等效，不意味着相对原始融合也等效。原图的 571 胜接近上限，不能据此推断通用适应能力。</p>
+<h2>再看主路由的迁移</h2>
+<p>不加固守时，Route65 在原图、主图、压力图的同输入一致率为 99.45%、99.76%、99.12%。每模拟分钟词元分别降低 29.29%、32.37%、36.80%。原图未达到 30% 的主图成本标准。</p>
+<p class="small">每个地图 16 个新场景，所有 6,912 局另做同标签回放。相对 Fusion 的胜局变化为 −2、−1、+2 局。三图场景相同，不能把它们当 48 个独立初始条件。</p></main>
+<footer><span>记录 75、79、88　·　PX 的 equivalence、paired_rpc、savings、pairs 与 divergence</span><strong>11　/　25</strong></footer></article>
+<article class="" id="p12">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>Q　/　联合试验</span></header>
+<main><p class="cap">2 种门控 × 4 种选择　·　另取 32 个开发开局</p>
+<h1>三个改动合起来怎样</h1><p class="lead">同一开局依次走过各组合，每种方法在每张图各 1,152 局。主图和压力图使用相同编号，分开分析。受控交付按模拟时刻执行。</p>
+<h2>每张图上分别只换一个因素</h2>
+<table class="tight"><thead><tr><th>门控与选择</th><th>主图胜</th><th>软拒率</th><th>执行覆盖</th><th>词元 / 分</th><th>压力图胜</th><th>软拒率</th><th>执行覆盖</th></tr></thead><tbody><tr class="key"><td>Watch-v9e</td><td>875</td><td>21.58%</td><td>70.09%</td><td>18,966</td><td>693</td><td>21.65%</td><td>67.58%</td></tr>
+<tr class=""><td>Watch-Fusion</td><td>918</td><td>21.90%</td><td>68.58%</td><td>19,300</td><td>834</td><td>25.68%</td><td>61.07%</td></tr>
+<tr class=""><td>Watch-Route65</td><td>915</td><td>21.92%</td><td>68.53%</td><td>13,056</td><td>838</td><td>25.72%</td><td>61.17%</td></tr>
+<tr class=""><td>Watch-State</td><td>927</td><td>22.18%</td><td>68.29%</td><td>0</td><td>851</td><td>24.50%</td><td>63.24%</td></tr>
+<tr class=""><td>Shield-v9e</td><td>852</td><td>11.27%</td><td>79.48%</td><td>18,903</td><td>786</td><td>2.30%</td><td>85.13%</td></tr>
+<tr class=""><td>Shield-Fusion</td><td>895</td><td>11.17%</td><td>78.91%</td><td>19,409</td><td>894</td><td>2.30%</td><td>83.46%</td></tr>
+<tr class="key"><td>Shield-Route65</td><td>889</td><td>11.18%</td><td>78.87%</td><td>13,148</td><td>900</td><td>2.37%</td><td>83.60%</td></tr>
+<tr class=""><td>Shield-State</td><td>939</td><td>10.71%</td><td>79.05%</td><td>0</td><td>938</td><td>2.00%</td><td>84.62%</td></tr>
+</tbody></table>
+<p class="small">词元按主图每模拟分钟核算。State 直接用公开状态选姿态。各组合均以收到、首次执行和持续使用为三个不同环节。差值取未舍入数据。</p>
+<h2>从 Watch 与 v9e 到 Shield 与 Route65</h2>
+<table class="tight"><thead><tr><th>地图</th><th>改门控</th><th>改选择</th><th>改路由</th><th>合计</th><th>合计的 95% 区间</th><th>词元降幅</th></tr></thead><tbody><tr class="key"><td>主图</td><td>-2.00</td><td>+3.73</td><td>-0.52</td><td>+1.22</td><td>-2.95 至 +5.47</td><td>30.68%</td></tr>
+<tr class=""><td>压力图</td><td>+8.07</td><td>+9.38</td><td>+0.52</td><td>+17.97</td><td>+12.07 至 +24.22</td><td>37.57%</td></tr>
+</tbody></table>
+<p class="small">胜率变化单位为百分点。三段之和等于首尾差。词元降幅相对于起点，按各组总时长分别计算。</p>
+<div class="cols"><section><h3>顺序会影响解释</h3><p>主图使用 Fusion 后，换门控的胜率差相比 v9e 又变了 +0.00 点。三段只对应上表这条路径，其他组合需要单算。</p></section><section><h3>同样要看零调用</h3><p>主图首尾比较新增 159 胜、失去 145 胜。若固定 Shield，Route65 与 State 的胜率差为 -4.34 点。</p></section></div>
+<div class="warn"><p>第 60 批缺少完成标记，单独封存后原位重跑。重启前后 574 份交互除用时外相同。原有四表与重跑相符，只计完成的 96 局。两次侧车合计耗时分别为 327.37 秒与 100.78 秒，反映了实际时段差异。</p></div></main>
+<footer><span>记录 86、89d–89g、90　·　Q / derived / groups、chain、pairs、interaction、savings</span><strong>12　/　25</strong></footer></article>
+<article class="" id="p13">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>PW　/　真实时钟</span></header>
+<main><p class="cap">PW1、PW2　·　异步交付</p>
+<h1>主线程足够快，回复能及时到吗</h1><p class="lead">每批先做两次公共预热，再在加载界面完成首次交互并重置。收到时刻由真实运行决定。两轮各用八个新开局、三权重和四个对手，每种方法 96 局。</p>
+<div class="stats"><section><span>独立计时对局</span><strong>768</strong><small>补测与先导另列</small></section><section><span>主线程 AI 样本</span><strong>23,604</strong><small>37 次达到或超过 0.5 ms</small></section><section><span>引擎帧数</span><strong>708,232</strong><small>无图形输出，目标 60 帧/秒</small></section></div>
+<h2>首个接收机会与真实经过时间</h2>
+<table class="tight"><thead><tr><th>轮次与方法</th><th>胜</th><th>发出</th><th>首界 / 送达</th><th>超 500</th><th>往返 P99</th><th>AI P99</th><th>帧 P99</th></tr></thead><tbody><tr class=""><td>PW1 Fusion</td><td>78</td><td>635</td><td>364 / 601</td><td>259</td><td>1,315.9</td><td>0.378</td><td>16.74</td></tr>
+<tr class=""><td>PW1 Route65</td><td>76</td><td>625</td><td>442 / 589</td><td>169</td><td>1,330.7</td><td>0.345</td><td>16.74</td></tr>
+<tr class=""><td>PW1 Student</td><td>76</td><td>620</td><td>599 / 599</td><td>0</td><td>1.1</td><td>0.345</td><td>16.75</td></tr>
+<tr class=""><td>PW1 One</td><td>75</td><td>639</td><td>606 / 613</td><td>7</td><td>505.2</td><td>0.342</td><td>16.74</td></tr>
+<tr class=""><td>PW2 Fusion</td><td>85</td><td>620</td><td>0 / 558</td><td>620</td><td>1,351.6</td><td>0.385</td><td>16.73</td></tr>
+<tr class=""><td>PW2 Route58</td><td>83</td><td>626</td><td>202 / 566</td><td>421</td><td>1,352.2</td><td>0.348</td><td>16.73</td></tr>
+<tr class=""><td>PW2 Route65</td><td>84</td><td>630</td><td>167 / 570</td><td>463</td><td>1,348.3</td><td>0.350</td><td>16.73</td></tr>
+<tr class=""><td>PW2 State</td><td>82</td><td>612</td><td>592 / 592</td><td>0</td><td>1.3</td><td>0.349</td><td>16.73</td></tr>
+</tbody></table>
+<p>PW2 中，两个路由赶上首界的 369 次送达全部来自本地学生。三种方法实际送达的 1,325 份完整五问全部在第三界处理。相对 Fusion，Route65 和 Route58 每模拟分钟词元分别减少 27.04% 和 33.05%。</p>
+<p class="small">时间列均为毫秒。“超 500”按发出至可见大于 500 毫秒计，在途至终局的也纳入。首界分母只含实际送达。轮换次序、预热消耗、各权重及具体批次见两组 batches 与 timing_seed。PW1 中止的一次尝试独列于下页。</p>
+<div class="cols"><section><h3>间隔怎样形成</h3><p>回复可能在数毫秒内就绪，仍要等待下一次 500 毫秒决策。AI 计时含观察、轮询、门控、微控和发送，包含系统抢占。</p></section><section><h3>性能目标如何判</h3><p>每一方法对所有决策计时取 P99，含首帧，目标小于 0.5 毫秒。本表 8 / 8 组达到目标。单个批次和最大值要另看。</p></section></div>
+<div class="note"><p>两轮真实完成了 4,594 份提议的首次执行，E2 为 0。整机 GPU 读数含其他应用。路径变化会改变后续请求，不可把两轮不同开局的胜率差归因于单一硬件因素。</p></div></main>
+<footer><span>记录 79、82、89、91　·　PW1、PW2 / derived / timing.csv 与 batches.csv</span><strong>13　/　25</strong></footer></article>
+<article class="" id="p14">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>PW1r、FG　/　故障与复测</span></header>
+<main><p class="cap">从超时到恢复　·　三个独立观察</p>
+<h1>总胜数相同，过程也相同吗</h1><p class="lead">PW1 第 95 批的一次请求超过外层 65 秒时限。该批的两局与第三局片段单列，确认 79 次局内生成，12,983 词元，另有一次用量未知。没有删去拥挤时段。</p>
+<h2>核对重启，再复测同一批对手</h2>
+<p>保留前 94 批。原配置重启后，64 份旧输入、320 个分值与原始记录一致。按原顺序补齐第 95、96 批。另取首次出现持续高负载后的十个完整区组，保持开局、权重、对手和顺序，独立计时再跑 160 局。两次都处于高负载。</p>
+<table class=""><thead><tr><th>PW1r 配对</th><th>局数</th><th>首次胜</th><th>再测胜</th><th>新增胜</th><th>失去胜</th><th>轨迹一致</th></tr></thead><tbody><tr class=""><td>Fusion</td><td>40</td><td>37</td><td>38</td><td>1</td><td>0</td><td>26</td></tr>
+<tr class="key"><td>Route65</td><td>40</td><td>36</td><td>36</td><td>2</td><td>2</td><td>15</td></tr>
+<tr class=""><td>Student</td><td>40</td><td>38</td><td>38</td><td>0</td><td>0</td><td>40</td></tr>
+<tr class=""><td>One</td><td>40</td><td>36</td><td>36</td><td>0</td><td>0</td><td>39</td></tr>
+</tbody></table>
+<p class="small">同轨按逐局状态摘要计算。Route65 两次都赢了 36 局，其中 2 局新胜、2 局失胜。重新计时会改变接收边界。每轮内部按该轮送达时刻回放，四张离散表均相同。</p>
+<p>Route65 首轮在 227 次送达中有 80 次赶上首界，复测降至 68 次。首轮 14 次付费请求及时赶到，复测没有一次。原版五问路径一贯占用更长时间，纯本地学生的 40 局则全部复现相同轨迹。</p>
+<h2>整组最多等 350 毫秒，之后用学生</h2>
+<div class="cols"><section><h3>受控故障 · FG</h3><p>本地测试端注入服务不可用和延迟。36 局含 12 局纯本地。122 次受影响提议中 116 次赶上首界，6 次先到终局。相对学生的 24 对均同轨。没有模型生成。</p></section><section><h3>低显存实测 · FGL</h3><p>同一模型卸载 4 GiB。8 对后按方案停止，完整五问中位 25.95 秒，保护路径为 351 毫秒。8 次回退碰巧都与完整首选相同，8 次上游用量未知。</p></section></div>
+<div class="warn"><p><b>扩大到 64 份，出现首选损失。</b> 恢复原配置，在实际高负载下重问 64 份应付费输入，全部截止。历史完整首选只保留 49 份。确认 45 次生成、7,558 词元，64 次用量未知。下一步需要独立收齐每个已经发出的上游请求。</p></div></main>
+<footer><span>记录 88b、88g、88h、89、89b、89c　·　PW1r / derived / pairs.csv 与 FG_live / derived / receipt.json</span><strong>14　/　25</strong></footer></article>
+<article class="" id="p15">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>PW2r　/　同开局复测</span></header>
+<main><p class="cap">配对时序　·　与上次的 384 局一一对齐</p>
+<h1>同一个答案，换个时刻收到</h1><p class="lead">按完全相同的顺序再跑一次。两轮都不加人为延迟。以下先比较所有发出的五问，再看各方法的全量结果，最后追到第一处交付差异。</p>
+<h2>完整五问走到了哪个边界</h2>
+<table class="tight"><thead><tr><th>五问</th><th>发出</th><th>送达</th><th>首界</th><th>第二界</th><th>第三界</th><th>更晚</th><th>终局未达</th></tr></thead><tbody><tr class=""><td>首轮</td><td>1,504</td><td>1,325</td><td>0</td><td>0</td><td>1,325</td><td>0</td><td>179</td></tr>
+<tr class="key"><td>复测</td><td>1,558</td><td>1,470</td><td>1,324</td><td>5</td><td>141</td><td>0</td><td>88</td></tr>
+</tbody></table>
+<h2>各组复测，含本地分支</h2>
+<table class="tight"><thead><tr><th>各 96 局</th><th>两轮胜局</th><th>首界 / 送达</th><th>未达</th><th>往返 P50</th><th>往返 P99</th><th>AI P99</th><th>词元 / 分</th></tr></thead><tbody><tr class=""><td>Fusion</td><td>85 → 83</td><td>563 / 610</td><td>31</td><td>262.8</td><td>1,219.7</td><td>0.320</td><td>20,562</td></tr>
+<tr class="key"><td>Route65</td><td>84 → 82</td><td>554 / 604</td><td>32</td><td>255.4</td><td>1,211.0</td><td>0.322</td><td>15,236</td></tr>
+<tr class=""><td>Route58</td><td>83 → 82</td><td>561 / 610</td><td>29</td><td>245.6</td><td>1,213.1</td><td>0.324</td><td>14,012</td></tr>
+<tr class=""><td>State</td><td>82 → 82</td><td>592 / 592</td><td>20</td><td>0.4</td><td>1.0</td><td>0.331</td><td>0</td></tr>
+</tbody></table>
+<p class="small">耗时单位为毫秒，胜局箭头左为首轮、右为复测。相对本轮 Fusion，每模拟分钟Route65 省 25.90%，Route58 省 31.86%。本轮开局与首轮相同，不能增加独立样本数。</p>
+<h2>交付变化有没有传到动作与结果</h2>
+<table class="tight"><thead><tr><th>方法</th><th>共同请求</th><th>送达变</th><th>动作变</th><th>送达变动作同</th><th>世界同轨</th><th>增胜</th><th>失胜</th></tr></thead><tbody><tr class=""><td>Fusion</td><td>140</td><td>89</td><td>85</td><td>4</td><td>11</td><td>2</td><td>4</td></tr>
+<tr class=""><td>Route65</td><td>256</td><td>86</td><td>80</td><td>6</td><td>16</td><td>3</td><td>5</td></tr>
+<tr class=""><td>Route58</td><td>277</td><td>86</td><td>80</td><td>6</td><td>16</td><td>2</td><td>3</td></tr>
+<tr class=""><td>State</td><td>612</td><td>0</td><td>0</td><td>0</td><td>96</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>对齐到首次交付或选择差异为止，共 1,285 份请求可核对。输入变化 0 份，五问分值变化 0 份，首选变化 0 份。分歧后两条轨迹分别核算，避免把相同的请求序号误当成相同的输入。</p>
+<div class="warn"><p>真实运行的两段时间没有随机分配负载。这里只能报告设备、时间和行为共同变化的情况。受控延迟试验和下一页的主动等待试验分别回答其他问题。</p></div></main>
+<footer><span>记录 89e、91、91c　·　PW2r 的 rounds、routes、paired_paths、common 与 savings</span><strong>15　/　25</strong></footer></article>
+<article class="" id="p16">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>H　/　限时与恢复</span></header>
+<main><p class="cap">H1、H2　·　固定请求与 120 局墙钟实测</p>
+<h1>回退之后，后台还花了多少</h1><p class="lead">每个候选都交给本机模型。代理在收到每一问后至少等 220 毫秒，五问合计至少 1.1 秒。Fast 限整组 350 毫秒，Patient 限 1,400 毫秒，截止时都用本地学生。</p>
+<h2>固定 64 份付费输入，轮换复问</h2>
+<table class="tight"><thead><tr><th>策略</th><th>完成五问</th><th>首选相同</th><th>返回 P50</th><th>结清 P50</th><th>可见词元</th><th>后台词元</th></tr></thead><tbody><tr class=""><td>Route65</td><td>64</td><td>64</td><td>1,159.75</td><td>1,159.76</td><td>52,799</td><td>52,799</td></tr>
+<tr class="key"><td>Fast</td><td>0</td><td>49</td><td>351.02</td><td>463.24</td><td>10,739</td><td>21,350</td></tr>
+<tr class=""><td>Patient</td><td>64</td><td>64</td><td>1,163.79</td><td>1,163.80</td><td>52,799</td><td>52,799</td></tr>
+</tbody></table>
+<p>完整路径和 Patient 的首选均复现 64 次。Fast 等待第二问时全部截止，15 份首选改变，另有 10,611 个词元未写回客户端。实省 59.56%，只看已返回分项会误算成 79.66%。</p>
+<p class="small">时间单位为毫秒。64 个未写回的分项中，9 个在客户端回退前已到代理，55 个在其后才到。代理全部收齐才结束该次记录。这个比例不能回填之前未设代理的试验。</p>
+<h2>每种 24 局，全部按原交付时刻再回放</h2>
+<table class="tight"><thead><tr><th>策略</th><th>胜</th><th>首界 / 送达</th><th>截止</th><th>跳过</th><th>生成</th><th>后台词元</th><th>往返 P99</th><th>AI P99</th></tr></thead><tbody><tr class=""><td>Route65</td><td>19</td><td>46 / 153</td><td>0</td><td>0</td><td>610</td><td>99,677</td><td>1,289.5</td><td>0.381</td></tr>
+<tr class=""><td>Patient</td><td>19</td><td>46 / 153</td><td>0</td><td>0</td><td>610</td><td>99,677</td><td>1,280.3</td><td>0.368</td></tr>
+<tr class=""><td>Fast</td><td>20</td><td>164 / 164</td><td>125</td><td>0</td><td>250</td><td>41,438</td><td>351.3</td><td>0.344</td></tr>
+<tr class="key"><td>Pause</td><td>20</td><td>164 / 164</td><td>51</td><td>74</td><td>102</td><td>16,854</td><td>351.3</td><td>0.319</td></tr>
+<tr class=""><td>Student</td><td>20</td><td>164 / 164</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1.2</td><td>0.352</td></tr>
+</tbody></table>
+<p>Pause 与 Fast 有同一个截止时限。超时后仅在当局暂停接下来的两次付费请求。74 份跳过的请求逐一对上了 24,584 个省下的词元。两组模拟时长相同，每分钟用量下降 59.33%。</p>
+<div class="cols"><section><h3>持续拥挤时</h3><p>两种短时限策略和纯本地学生的四张行为表完全一致。只有学生从开始就没有调用模型。</p></section><section><h3>多等一个时段</h3><p>Patient 与 Route65 的四表及 610 个上游回复相同。各完成 122 份教师选择，其中 15 份赶不上终局。</p></section></div>
+<p class="small">这些数据只涉及两个新开局。主动控制了最短响应时间。多一胜不能推出胜率改善，也无法从持续拥挤推断服务恢复时的行为。</p></main>
+<footer><span>记录 91b、91d、91e　·　H1、H1_settle、H2、H2_pairs</span><strong>16　/　25</strong></footer></article>
+<article class="" id="p17">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>H3　/　限时与恢复</span></header>
+<main><p class="cap">同输入复测　·　864 段开发历史</p>
+<h1>只慢一次，还要暂停两次吗</h1><p class="lead">每段历史首次需要完整教师时，让每问至少等 220 毫秒。此后取消额外等待，交替实测立即重试与暂停。两边使用相同的 350 毫秒时限。</p>
+<div class="stats"><section><span>暂停节省的后台词元</span><strong>54.52%</strong><small>共省 1,361,027 个</small></section><section><span>前两次机会可完成</span><strong>97.63%</strong><small>立即重试 1,608 / 1,647</small></section><section><span>完成而被跳过时首选变了</span><strong>30.91%</strong><small>前两次 497 / 1,608</small></section></div>
+<h2>撤去额外等待后，按原应询问教师的顺序比较</h2>
+<table class="tight"><thead><tr><th>机会</th><th>输入数</th><th>立即完成</th><th>暂停组完成</th><th>跳过且对照完成</th><th>其中首选变</th><th>两组首选变</th></tr></thead><tbody><tr class="key"><td>第一次</td><td>858</td><td>838</td><td>0</td><td>838</td><td>274</td><td>274</td></tr>
+<tr class="key"><td>第二次</td><td>789</td><td>770</td><td>0</td><td>770</td><td>223</td><td>223</td></tr>
+<tr class=""><td>第三次</td><td>575</td><td>567</td><td>567</td><td>0</td><td>0</td><td>6</td></tr>
+<tr class=""><td>再往后</td><td>459</td><td>455</td><td>445</td><td>5</td><td>4</td><td>7</td></tr>
+</tbody></table>
+<p>第三次机会，两组都重新发问 575 次，各完成 567 份。其中只有 559 份是双方同时完成的相同输入。按整段历史看，Fast 有 855 段恢复完整五问，Pause 有 567 段。289 段在第三次机会到来前已经结束。</p>
+<h2>每组保留全部 5,140 份输入，含 1,595 份天然本地选择</h2>
+<table class="tight"><thead><tr><th>方法</th><th>完整</th><th>截止</th><th>跳过</th><th>生成</th><th>未回写词元</th><th>后台词元</th><th>P99 毫秒</th></tr></thead><tbody><tr class=""><td>Fast</td><td>2,630</td><td>915</td><td>0</td><td>15,133</td><td>150,295</td><td>2,496,202</td><td>351.21</td></tr>
+<tr class=""><td>Pause</td><td>1,012</td><td>881</td><td>1,652</td><td>6,873</td><td>144,809</td><td>1,135,175</td><td>351.21</td></tr>
+</tbody></table>
+<p>相对历史 Fusion，立即重试的首选一致率为 96.07%，暂停后降到 86.34%。两组共 22,006 次真实生成，已返回的模型分值均能复现。两条路径共出现 510 次首选分歧。</p>
+<p><b>这些变化能传到动作吗？</b> 前两次机会中 1,374 个可比时点经 Shield 单次门控，383 处首动作不同。暂停相对立即重试的局部分支增胜 11 次、失胜 12 次。同一局可以多次干预。</p>
+<div class="warn"><p>若重视及时恢复，应保留重试。若只求节约，可比较纯本地方案。分支在短窗后都改用即时规则，不能直接预测整局策略胜率。</p></div></main>
+<footer><span>记录 91f、91g、92b　·　H3 / derived / missed、groups、pairs、episodes　·　HRh / derived / impact</span><strong>17　/　25</strong></footer></article>
+<article class="" id="p18">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>R2　/　端点基准</span></header>
+<main><p class="cap">同题面配对　·　实测 34,560 次生成，预热另计</p>
+<h1>把五问一起发，能省多少等待</h1><p class="lead">每局取一份输入，共 864 份。原配置 A 限 1 条并行序列、每批 512 词元。配置 B 将两个上限一起改为 5 和 1,024。两者都禁用前缀缓存。</p>
+<h2>每格 1,728 份五问，客户端计到五份都已解码</h2>
+<table class="tight"><thead><tr><th>服务与客户端</th><th>P50 毫秒</th><th>P95</th><th>P99</th><th>超过 500 毫秒</th><th>实耗词元</th></tr></thead><tbody><tr class="key"><td>A 依次发送</td><td>230.29</td><td>267.27</td><td>285.21</td><td>0</td><td>1,423,498</td></tr>
+<tr class=""><td>A 并发</td><td>227.12</td><td>248.30</td><td>262.58</td><td>0</td><td>1,423,498</td></tr>
+<tr class=""><td>B 依次发送</td><td>229.63</td><td>264.37</td><td>283.42</td><td>0</td><td>1,423,498</td></tr>
+<tr class="key"><td>B 并发</td><td>142.10</td><td>149.99</td><td>154.30</td><td>0</td><td>1,423,498</td></tr>
+</tbody></table>
+<p>从 A 依次发送换到 B 并发，累计等待降幅为 38.92%，按 24 个开局整簇重抽的 95% 区间为 [38.75%, 39.09%]。同一输入下耗时差的中位数为 -87.31 毫秒，1,728 次更快。</p>
+<p class="small">四个独立启动的服务依次为 A、B、B、A。前两段正序，后两段倒序，每份输入交替先发方式。并发指五个连接同时提交。测量不含 Unity 和 Go 侧车，也不能据此确定引擎内部的合批方式。</p>
+<h2>与原始开发回答逐项比较</h2>
+<table class="tight"><thead><tr><th>相异次数</th><th>Y/N</th><th>分值</th><th>原首选</th><th>融合首选</th><th>用量</th></tr></thead><tbody><tr class=""><td>A 依次发送</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr class=""><td>A 并发</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr class=""><td>B 依次发送</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr class=""><td>B 并发</td><td>3</td><td>6,429</td><td>4</td><td>6</td><td>0</td></tr>
+</tbody></table>
+<p class="small">Y/N、分值与用量各以每行 8,640 问为分母。分值取两项对数概率差，首选以 1,728 份为分母。各配置内正反两轮同法重问，合计 422 问分值不同。</p>
+<p>只改 A 的发问方式，逐问结果相同，累计等待缩短 2.11%。四次服务启动的预热共 4 份超过 500 毫秒。B 并发的六次融合首选变化对应三个题面，放回同一历史后有 3 处首动作变化，均未换胜。</p>
+<div class="warn"><p>存在逐项差异，沿用原实验装置。四种配置都花了相同词元。不能把等待降幅与 P2 的词元降幅相乘。下一页在实战里核对首界交付。</p></div></main>
+<footer><span>记录 87b、92、92b　·　R2 / derived / groups、decisions　·　HRh / derived / impact</span><strong>18　/　25</strong></footer></article>
+<article class="" id="p19">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>R3　/　并发实战</span></header>
+<main><p class="cap">原生时钟　·　384 局实测和 384 局逐条回放</p>
+<h1>等得更短，能赶上更早的决策吗</h1><p class="lead">主图 8 个新开发开局，每个开局使用 3 份权重、4 种对手。固定 Shield 和 Route65。A 为原容量，B 为扩容，S 逐问等待，C 同时发五问。主比较为 BC 减 BS。</p>
+<div class="stats"><section><span>付费请求中位等待差</span><strong>−118.91 ms</strong><small>8 个开局中位值下降</small></section><section><span>付费首界比例差</span><strong>+0.18 点</strong><small>2 个开局比例提高</small></section><section><span>付费五问次数</span><strong>1,878</strong><small>另有 656 次本地选择</small></section></div>
+<h2>等待从客户端发出计至答复可用，单位为毫秒</h2>
+<table class="tight"><thead><tr><th>配置</th><th>付费</th><th>P50</th><th>P95</th><th>P99</th><th>最慢</th><th>超 500</th><th>首界 / 发出</th><th>比例</th></tr></thead><tbody><tr class=""><td>AS</td><td>469</td><td>266.48</td><td>330.26</td><td>456.16</td><td>484.21</td><td>0</td><td>438 / 469</td><td>93.39%</td></tr>
+<tr class=""><td>AC</td><td>469</td><td>265.04</td><td>313.00</td><td>446.60</td><td>479.50</td><td>0</td><td>438 / 469</td><td>93.39%</td></tr>
+<tr class="key"><td>BS</td><td>471</td><td>268.85</td><td>316.69</td><td>419.80</td><td>517.56</td><td>1</td><td>439 / 471</td><td>93.21%</td></tr>
+<tr class="key"><td>BC</td><td>469</td><td>149.94</td><td>300.23</td><td>374.07</td><td>435.78</td><td>0</td><td>438 / 469</td><td>93.39%</td></tr>
+</tbody></table>
+<p>以开局整簇配对重抽 10,000 次，付费中位等待差为 −118.91 [−121.39, −116.65] 毫秒。首界交付比例差为 +0.18 [−0.03, +0.56] 个百分点。这里对两边的等待分别取中位数，再相减。</p>
+<p class="small">首界指发出后第一个半秒决策点。分母包括终局未送达。A、B、B、A 依次独立启动，各段串行和并发先后各半。区间仅描述 8 个开局，不能控制机器自然负载。</p>
+<h2>按各组实际轨迹，含本地选择，预热单列</h2>
+<table class="tight"><thead><tr><th>配置</th><th>发出</th><th>生成</th><th>词元</th><th>词元 / 分</th><th>AI P99</th><th>帧 P99</th><th>胜局</th></tr></thead><tbody><tr class=""><td>AS</td><td>633</td><td>2,345</td><td>384,289</td><td>15,139</td><td>0.314</td><td>16.70</td><td>80 / 96</td></tr>
+<tr class=""><td>AC</td><td>633</td><td>2,345</td><td>384,289</td><td>15,139</td><td>0.317</td><td>16.70</td><td>80 / 96</td></tr>
+<tr class="key"><td>BS</td><td>635</td><td>2,355</td><td>385,881</td><td>15,162</td><td>0.324</td><td>16.70</td><td>80 / 96</td></tr>
+<tr class="key"><td>BC</td><td>633</td><td>2,345</td><td>384,299</td><td>15,185</td><td>0.316</td><td>16.70</td><td>80 / 96</td></tr>
+</tbody></table>
+<p class="small">时长单位为毫秒。词元除以实际模拟分钟。每个付费请求均产生 5 次生成。共 9,390 次、1,538,758 个词元，另有预热 480 次、77,856 个词元。</p>
+<div class="warn"><p>中位等待缩短 44.23%，首界交付率只多 0.18 个百分点，区间跨零。每组有 31 个五问发在终局前最后一步，回得再快也没有下一次决策机会。</p></div></main>
+<footer><span>记录 92c 至 92e　·　R3 / derived / services、effects、routes、timing、by_scene、summary</span><strong>19　/　25</strong></footer></article>
+<article class="" id="p20">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>R3　/　动作核对</span></header>
+<main><p class="cap">同一批实战　·　每次只对齐有共同前史的请求</p>
+<h1>六对动作改变，一对提前收到指令</h1><p class="lead">首选或交付时刻首次不同时，计入该请求后停止配对。两边独立跑到终局。</p>
+<h2>相同开局的四种比较，每行 96 对</h2>
+<table class="tight"><thead><tr><th>对照 → 新</th><th>共同</th><th>付费</th><th>逐问变</th><th>首选变</th><th>交付变</th><th>动作变</th><th>同轨</th><th>增 / 失胜</th></tr></thead><tbody><tr class="key"><td>BS → BC</td><td>619</td><td>455</td><td>455</td><td>5</td><td>1</td><td>6</td><td>90</td><td>0 / 0</td></tr>
+<tr class=""><td>AS → BC</td><td>621</td><td>457</td><td>457</td><td>5</td><td>0</td><td>5</td><td>91</td><td>0 / 0</td></tr>
+<tr class=""><td>AS → AC</td><td>633</td><td>469</td><td>0</td><td>0</td><td>0</td><td>0</td><td>96</td><td>0 / 0</td></tr>
+<tr class=""><td>AS → BS</td><td>631</td><td>467</td><td>0</td><td>0</td><td>1</td><td>1</td><td>95</td><td>0 / 0</td></tr>
+</tbody></table>
+<p class="small">前四个数值按请求统计，后四个按对局统计。逐问变指去掉用时后至少一问记录不同。同轨指世界状态轨迹一致。四行复用相同对局，不能相加。</p>
+<p>服务 B 的 455 个共同五问中有 5 个改变首选，交付时刻相同。另有 1 个两边都选推进，等待从 517.56 降至 317.01 毫秒，早半秒生效。合计 6 对改变动作。</p>
+<h2>每组独立记账，保留终局前没能到达的答复</h2>
+<table class="tight"><thead><tr><th>配置</th><th>五问送达</th><th>未达</th><th>首界 / 已达</th><th>拒绝</th><th>执行</th><th>本地首界 / 发出</th><th>本地执行</th></tr></thead><tbody><tr class=""><td>AS</td><td>438</td><td>31</td><td>100.00%</td><td>2</td><td>430</td><td>164 / 164</td><td>164</td></tr>
+<tr class=""><td>AC</td><td>438</td><td>31</td><td>100.00%</td><td>2</td><td>430</td><td>164 / 164</td><td>164</td></tr>
+<tr class="key"><td>BS</td><td>440</td><td>31</td><td>99.77%</td><td>2</td><td>432</td><td>164 / 164</td><td>164</td></tr>
+<tr class="key"><td>BC</td><td>438</td><td>31</td><td>100.00%</td><td>1</td><td>431</td><td>164 / 164</td><td>164</td></tr>
+</tbody></table>
+<p>执行指至少一次支配成员动作。首用失效 0 次，持续失效 0 次。未达的 124 份共耗 101,689 个词元。终局时刻只能事后确定，不能预先扣除。</p>
+<div class="cols"><section><h3>从原服务直接改到 B 并发</h3><p>BC 减 AS，等待差 −116.54 [−121.31, −112.16] 毫秒，首界差 0.00 [−0.04, +0.04] 点。</p></section><section><h3>只改原服务上的客户端</h3><p>AC 减 AS，等待差 −1.44 [−6.65, +2.63] 毫秒，首界差 0.00 [0.00, 0.00] 点。</p></section></div>
+<div class="warn"><p>四组均为 80 胜、14 负、2 平，不能证明方法等效。复现主实验仍用原装置。</p></div></main>
+<footer><span>记录 92e　·　R3 / derived / common、paths、routes、effects　·　fan_cases / differences、resolution</span><strong>20　/　25</strong></footer></article>
+<article class="" id="p21">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>Z　/　增量价值</span></header>
+<main><p class="cap">开发复验　·　64 个新开局，另跑 9,216 局</p>
+<h1>在纯状态之上，五个分值有多大用处</h1><p class="lead">看过 Q 后，原样锁定四个方法，换开局复验。去掉五项评分的同配置状态组沿用 Fusion 的训练样本和正则设置。State 的系数与该组相同，额外给规则推荐的姿态加 0.02 分。</p>
+<table class="tight"><thead><tr><th>每组 2,304 局</th><th>胜</th><th>平</th><th>胜率</th><th>执行覆盖</th><th>E1</th><th>词元 / 分</th><th>AI P99</th></tr></thead><tbody><tr class=""><td>Fusion</td><td>1,768</td><td>19</td><td>76.74%</td><td>78.74%</td><td>1,857</td><td>19,480</td><td>0.311</td></tr>
+<tr class=""><td>同配置状态</td><td>1,760</td><td>12</td><td>76.39%</td><td>78.10%</td><td>1,795</td><td>0</td><td>0.140</td></tr>
+<tr class="key"><td>State</td><td>1,804</td><td>9</td><td>78.30%</td><td>78.95%</td><td>1,974</td><td>0</td><td>0.142</td></tr>
+<tr class=""><td>Route65</td><td>1,758</td><td>19</td><td>76.30%</td><td>78.71%</td><td>1,835</td><td>13,194</td><td>0.271</td></tr>
+</tbody></table>
+<p class="small">固定主图和 Shield。两种纯状态方法的模型调用都是零，仍有计算时间。AI P99 单位为毫秒。四组 E2 与持续失效均为零。</p>
+<h2>两项预定的胜率比较，以及两项描述对照</h2>
+<figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 188" role="img" aria-label="分组差异与百分之九十五场景簇区间"><text x="0" y="15" fill="#47626c" text-anchor="start" font-size="13">比较对象</text><text x="670" y="15" fill="#47626c" text-anchor="end" font-size="13">差值和区间（百分点）</text><path d="M178.0 23V164" stroke="#d4e2df" stroke-width="1"/><text x="178.0" y="182" fill="#536971" text-anchor="middle" font-size="12">-5</text><path d="M246.5 23V164" stroke="#d4e2df" stroke-width="1"/><text x="246.5" y="182" fill="#536971" text-anchor="middle" font-size="12">-3</text><path d="M315.0 23V164" stroke="#d4e2df" stroke-width="1"/><text x="315.0" y="182" fill="#536971" text-anchor="middle" font-size="12">-1</text><path d="M349.25 23V164" stroke="#596e7b" stroke-width="1.35"/><text x="349.25" y="182" fill="#536971" text-anchor="middle" font-size="12">0</text><path d="M383.5 23V164" stroke="#d4e2df" stroke-width="1"/><text x="383.5" y="182" fill="#536971" text-anchor="middle" font-size="12">1</text><path d="M452.0 23V164" stroke="#d4e2df" stroke-width="1"/><text x="452.0" y="182" fill="#536971" text-anchor="middle" font-size="12">3</text><text x="0" y="43" fill="#173642" text-anchor="start" font-size="13.5">融合 − 同配置状态</text><path d="M312.0863715277775 39H413.1714409722222 M312.0863715277775 34v10 M413.1714409722222 34v10" stroke="#456688" stroke-width="2.2"/><circle cx="361.1423611111114" cy="39" r="5" fill="#456688" stroke="white" stroke-width="1.1"/><text x="670" y="43" fill="#456688" text-anchor="end" font-size="13.7">+0.35  [-1.09, +1.87]</text><text x="0" y="77" fill="#173642" text-anchor="start" font-size="13.5">路由 − State</text><path d="M212.48784722222214 73H344.7903645833332 M212.48784722222214 68v10 M344.7903645833332 68v10" stroke="#9a4c20" stroke-width="2.2"/><circle cx="280.8689236111111" cy="73" r="5" fill="#9a4c20" stroke="white" stroke-width="1.1"/><text x="670" y="77" fill="#9a4c20" text-anchor="end" font-size="13.7">-2.00  [-3.99, -0.13]</text><text x="0" y="111" fill="#173642" text-anchor="start" font-size="13.5">融合 − State</text><path d="M227.3532986111111 107H359.6558159722222 M227.3532986111111 102v10 M359.6558159722222 102v10" stroke="#456688" stroke-width="2.2"/><circle cx="295.734375" cy="107" r="5" fill="#456688" stroke="white" stroke-width="1.1"/><text x="670" y="111" fill="#456688" text-anchor="end" font-size="13.7">-1.56  [-3.56, +0.30]</text><text x="0" y="145" fill="#173642" text-anchor="start" font-size="13.5">路由 − 融合</text><path d="M318.0325520833332 141H346.2769097222222 M318.0325520833332 136v10 M346.2769097222222 136v10" stroke="#9a4c20" stroke-width="2.2"/><circle cx="334.3845486111111" cy="141" r="5" fill="#9a4c20" stroke="white" stroke-width="1.1"/><text x="670" y="145" fill="#9a4c20" text-anchor="end" font-size="13.7">-0.43  [-0.91, -0.09]</text></svg></figure>
+<p>加入五项评分后，113 对增胜、105 对失胜。净增 8 胜，场景胜率检验调整后 p = 1。Route65 比 State 少赢 46 局。其均差重抽区间低于零，符号秩检验调整后 p = 0.318。两项都未满足方案中区间与检验须同时通过的条件，不能证明等价。</p>
+<h2>为何多赢的一组，终局平均分反而低</h2>
+<p>Route65 的终局优势均值比 State 高 6.35 分 [3.10, 9.56]，调整后 p = 0.0023。分解后，控制分高 9.09 分，双方余血差反而低 2.74 分。全部对局都以一方或双方全灭结束，控制分只抬高均分，没有直接决定胜负。</p>
+<div class="note"><p>在这批数据上，Route65 相对 Fusion 每模拟分钟省 32.27% 词元，净少胜 10 局。若只要求胜率和低开销，State 应作为优先对照。主图与其他图的差异仍需保留。</p></div></main>
+<footer><span>记录 90b–90e　·　Z / derived / pairs、tests、evaluation、savings　·　direct / outcomes</span><strong>21　/　25</strong></footer></article>
+<article class="" id="p22">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>S　/　样本组成</span></header>
+<main><p class="cap">补充分析　·　不增加独立局数</p>
+<h1>拿掉一份权重，优势还在吗</h1><p class="lead">同一个结果可能来自许多场景里很小的变化，也可能由某一位对手决定。逐一去掉一个条件，用保留的全部配对重算。表中是点估计范围，不能代替置信区间。</p>
+<h2>主图三批数据，共 412 次删组重算</h2>
+<table class="tight"><thead><tr><th>比较</th><th>删一权重</th><th>删一对手</th><th>删一延迟</th><th>删一场景</th></tr></thead><tbody><tr class="key"><td>M　软拒降幅</td><td>39.84 ~ 53.22</td><td>43.02 ~ 47.15</td><td>38.83 ~ 59.04</td><td>44.35 ~ 45.92</td></tr>
+<tr class=""><td>M　覆盖差</td><td>+8.35 ~ +10.64</td><td>+8.73 ~ +9.60</td><td>+4.08 ~ +13.71</td><td>+9.01 ~ +9.40</td></tr>
+<tr class=""><td>M　胜率差</td><td>+0.26</td><td>−0.12 ~ +0.81</td><td>−1.04 ~ +1.43</td><td>−0.27 ~ +0.54</td></tr>
+<tr class="key"><td>N　对原五问</td><td>+4.88 ~ +8.72</td><td>+5.09 ~ +7.93</td><td>+5.47 ~ +8.98</td><td>+6.39 ~ +6.97</td></tr>
+<tr class="caution"><td>N　对同配状态</td><td>−0.20 ~ +2.34</td><td>+0.29 ~ +1.39</td><td>+0.65 ~ +1.56</td><td>+0.79 ~ +1.19</td></tr>
+<tr class=""><td>N　对延迟规则</td><td>+0.85 ~ +6.32</td><td>+2.37 ~ +4.69</td><td>+2.28 ~ +6.05</td><td>+3.31 ~ +3.84</td></tr>
+<tr class="key"><td>P　词元降幅</td><td>32.41 ~ 32.71</td><td>30.81 ~ 34.18</td><td>30.06 ~ 35.24</td><td>32.43 ~ 32.80</td></tr>
+<tr class=""><td>P　再比原五问</td><td>+1.11 ~ +5.92</td><td>+3.30 ~ +5.32</td><td>+2.99 ~ +5.79</td><td>+3.62 ~ +4.59</td></tr>
+</tbody></table>
+<p class="small">两项降幅按百分比，其余均为百分点差。M 是 Shield 对 Watch。N 各行为 Fusion 与相应方法的胜率差。同配状态保留相同超参数，移除模型分值。P 比较 Route65 与 Fusion 的每模拟分钟词元，末行是 P2 上再比 Fusion 与原五问的胜率。范围两端舍入到同值时仅列一次。</p>
+<h2>逐格看相同权重、相同对手、相同延迟</h2>
+<div class="steps"><section><h3>门控效果</h3><p>36 格里，软拒率 24 格下降，12 格相同。胜率 10 格升、8 格降、18 格不变。覆盖增加未必转化为净胜。</p></section><section><h3>重排效果</h3><p>对原五问有 27 格多胜，8 格少胜。对同配状态组，删去权重 17 后，+1.00 点的胜率差转为 −0.20 点。</p></section><section><h3>预算效果</h3><p>36 格每模拟分钟词元均下降，从 18.54% 到 44.28%。其中 24 格达到 30%。不能把总体门槛写成逐格保证。</p></section></div>
+<div class="note"><p><b>统计单位。</b> 各格共用同一批起始场景。主区间以场景整簇重抽 10,000 次，保持配对。响应次数、微控成员和回放均不能当作新的独立对局。以上为主结果已知后的追加分析。</p></div></main>
+<footer><span>记录 88d、88e　·　S/derived/range.csv、changes.csv　·　离线条件对照图</span><strong>22　/　25</strong></footer></article>
+<article class="" id="p23">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>核算　/　样本</span></header>
+<main><p class="cap">去重与核验　·　14 项受控试验与 5 项实机测量</p>
+<h1>哪些数字可以相加</h1><p class="lead">按实际运行的对局计数。两种策略在同一开局各跑一次，计两局，但只贡献一个开局。一次回放也会走到终局，只记作核对。</p>
+<div class="stats"><section><span>受控时钟</span><strong>124,992 局</strong><small>592,592 份提议被实际使用</small></section><section><span>真实时钟与同局复测</span><strong>1,328 局</strong><small>其中 544 局属于同开局复测</small></section><section><span>另计的干预分支</span><strong>556,794</strong><small>含追加的 27,228 条 HRh 分支</small></section></div>
+<h2>逐组汇总，模型局指局内实际发过生成请求</h2>
+<table class="tight"><thead><tr><th>组别</th><th>对局</th><th>模型局</th><th>提议</th><th>真实生成</th><th>词元</th></tr></thead><tbody><tr class=""><td>M1b · M2</td><td>12,960</td><td>12,960</td><td>79,212</td><td>396,060</td><td>65,563,917</td></tr>
+<tr class=""><td>N0 · N1b</td><td>10,368</td><td>7,776</td><td>62,114</td><td>213,104</td><td>35,672,921</td></tr>
+<tr class=""><td>N2 · NX · N3</td><td>36,864</td><td>14,400</td><td>221,658</td><td>382,795</td><td>64,777,341</td></tr>
+<tr class=""><td>P1b · P1c</td><td>9,504</td><td>5,444</td><td>56,062</td><td>93,398</td><td>15,394,498</td></tr>
+<tr class=""><td>P2 · P2s · PX</td><td>27,648</td><td>18,430</td><td>164,387</td><td>417,868</td><td>69,041,031</td></tr>
+<tr class=""><td>Q · Z</td><td>27,648</td><td>18,429</td><td>167,732</td><td>489,195</td><td>80,792,209</td></tr>
+<tr class=""><td>PW0 · PW1 · PW2</td><td>784</td><td>588</td><td>5,121</td><td>13,858</td><td>2,278,844</td></tr>
+<tr class=""><td>PW1r · PW2r</td><td>544</td><td>408</td><td>3,565</td><td>10,305</td><td>1,693,121</td></tr>
+</tbody></table>
+<p>受控组共 751,165 份提议，1,992,420 次生成，331,241,917 个词元。P2s 沿用 P2 的两组对照，只新增 2,304 局。两类时钟的正式游戏均未发现首用 E2 或持续最低条件失效。该结果受模拟前提和观测范围限制。</p>
+<h2>不放入上表的计算</h2>
+<p>并发实战 R3 另有 384 局、9,390 次生成、1,538,758 个词元。干预分支共 529,566 条加 27,228 条 HRh，每条另有重放。主动延迟 H2 的 120 局单列，后台实际生成含超时后回报。</p>
+<p>即时参照另有 3,584 局。门控脚本试验为 11,520 和 21,504 局。固定输入复问、故障注入、端点、预热与中断副本均另计。用量按已知的实际计算登记，不能换算为整机能耗。</p>
+<p class="small">在五批关键实验的 71,424 份起点中，256 个开局编号对应 256 套不同站位。它们共享同一生成过程。回放、相关分支、同一套站位的不同对手和权重均不作为独立开局。</p></main>
+<footer><span>记录 90d、90e、93　·　overview / cohorts、interventions　·　scope / boundaries　·　layouts / positions</span><strong>23　/　25</strong></footer></article>
+<article class="" id="p24">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>判断　/　适用范围</span></header>
+<main><p class="cap">研究结论　·　工程验收与论文推断</p>
+<h1>按使用目标选择方法</h1><p class="lead">在同一仿真、固定权重和实验负载内，可以决定下一轮先用哪种控制器。换地图、换模型或换硬件时，仍需重新测量。</p>
+<h2>三项判断各有独立的参照物</h2>
+<table class="tight"><thead><tr><th>问题</th><th>原先要求的关键条件</th><th>看到的结果</th></tr></thead><tbody><tr class=""><td>减少错拒</td><td>两图软拒相对降幅至少 20%<br>覆盖至少多 1 点，回退减少</td><td>主图软拒降 45.05%，覆盖多 9.19 点<br>压力图降 87.66%，覆盖多 17.06 点</td></tr>
+<tr class=""><td>改善选择</td><td>高于原五问，区间下限大于 0<br>校正后场景胜率 p 低于 0.05</td><td>差值 +6.68 点，区间下限 +4.64 点<br>校正后 p 约为 7.82 × 10⁻⁸</td></tr>
+<tr class=""><td>降低成本</td><td>两项节省区间下限至少 30%<br>胜率差下限高于 −2 点</td><td>词元下限 31.56%，耗时下限 31.59%<br>胜率差下限 −0.22 点</td></tr>
+</tbody></table>
+<p class="small">“点”表示百分点。完整判据另含时延分层、覆盖、前提失效与类别限制。统计单位为开局，重抽 10,000 次保留组内全部匹配关系。区间取 2.5% 与 97.5% 分位。多项检验按预先划分的比较组分别实施 Holm 校正。</p>
+<h2>三个可操作的选择</h2>
+<p><b>保留高层模型行为。</b> 在主图优先用 Shield 与 Route65。它保留了绝大多数教师首选，同时减少运行时计算。追求更低预算可另看 Route58，不能把两个阈值都写成事先指定的主方案。</p>
+<p><b>只看胜负和运行成本。</b> 保留 State 与固定推进的对照。State 不需要在线生成，在 Q 主图比同门控 Route65 多赢 50 局。它的开发数据仍来自前期模型实验。离线训练、标注和部署费用要分开讨论。</p>
+<p><b>必须及时响应。</b> 将主线程耗时、五问延迟、首个可用决策边界和实际执行分别记录。持续慢响应下可先用本地学生。短时变慢后固定暂停会错过可用回答。</p>
+<div class="warn"><p>正式测试区尚未启用。监督校准的收益无法单独归于语言模型。联合方案在主图的胜率差仍跨零。原图的方向相反，不能据此宣称跨图通用。</p></div></main>
+<footer><span>判断规则见记录 52、68、77、79、81、90b　·　对照与反例见记录 60、71、73、84、90、90c、91g</span><strong>24　/　25</strong></footer></article>
+<article class="" id="p25">
+<header><span><i></i>实时战术 NPC　/　实验 03</span><span>复现　/　索引</span></header>
+<main><p class="cap">本机离线档案　·　从汇总追到单次指令</p>
+<h1>从一份原始请求复查结论</h1><p class="lead">阅读包可离线查看图表。源数据包可以独立复算，Windows 包还可用原播放器回放。三个包均不含 Qwen 权重，核查既有证据无需启动推理服务。</p>
+<h2>先定位一次决定</h2>
+<p>打开 output/NPC-Phase3.html。先看三个主结果，再选一局查看请求号、快照、实收、执行和计费。门控页可追到首步微策略动作，决策页能查看同一时刻的六种干预。稳健性页可去掉一种对手或种子，联合页逐格换方法。交付页比较两轮计时，并发页查看四种配置的等待与动作。</p>
+<h2>从归档重算</h2>
+<table class="tight"><thead><tr><th>用途</th><th>在项目根目录运行的命令</th></tr></thead><tbody><tr class=""><td>核对文件</td><td>python -X utf8 third/integrity3.py</td></tr>
+<tr class=""><td>重算全部</td><td>python -X utf8 -u third/reconstruct3.py</td></tr>
+<tr class=""><td>另一套统计实现</td><td>python -X utf8 third/direct3.py tmp/raw-check</td></tr>
+<tr class=""><td>抽取播放器回放</td><td>python -X utf8 third/playback3.py tmp/mix --clock</td></tr>
+<tr class=""><td>全部受控回放</td><td>python -X utf8 third/archive_play.py tmp/full</td></tr>
+</tbody></table>
+<p class="small">解压到较短且可写的路径。复算使用 Python 3.10 和 study/requirements-offline.txt 中三个依赖。最后两项需要 Windows 包及新的输出路径。全量回放耗时较长，使用已存回答和相同交付时点。实时时钟重放不用于重新估计模型延迟。</p>
+<h2>逐级找到原始证据</h2>
+<p><b>记录。</b> third/README.md 串起第 51 节以来的设计、筛选、中断与修复。proof3 下的阶段目录用 schedule.json 定位批次，用 plan.json 确认模型、执行器与参数。</p>
+<p><b>单局。</b> 在批次原件中按 episode 和请求编号连接 rpc、calls、steps、states 与 games。检查原问答分值、终局未交付、接收和真正执行。大表按 gzip 压缩，脚本可直接读取。</p>
+<p><b>复查。</b> derived 下的 groups 与 pairs 可还原每项差值。direct 从原件重算 29,952 局，复核 66 个效应和 24 项检验。archive_play 保存全部受控对局再次回放后四表一致的凭证。</p></main>
+<footer><span>归档说明见 third/README.md　·　内容校验见 proof3/manifest.sha256　·　版本见 archive-version.txt</span><strong>25　/　25</strong></footer></article>
+</body></html>

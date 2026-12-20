@@ -16,7 +16,8 @@ async function main(){
   p.on("console",m=>{if(m.type()==="error")issues.push(m.text())});
   p.on("pageerror",e=>issues.push(e.message));
   p.on("request",r=>{if(/^https?:/.test(r.url()))issues.push(r.url())});
-  const actual=fs.existsSync(path.join(src,'gate.html'))?(doc==='index.html'?path.join(src,'gate.html'):path.resolve('output/NPC-Phase3-Gate.html')):path.join(src,doc);
+  const actual=fs.statSync(src).isFile()?src:fs.existsSync(path.join(src,'gate.html'))?
+    (doc==='index.html'?path.join(src,'gate.html'):path.resolve(src,'../output/NPC-Phase3-Gate.html')):path.join(src,doc);
   await p.goto(pathToFileURL(actual).href);
   const wait=()=>p.waitForFunction(()=>document.querySelectorAll(".chart").length===2&&!document.querySelector("#pair").hidden);
   const width=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+w);
@@ -51,8 +52,8 @@ async function main(){
   }
   await p.click('#reset');await wait();assert.equal(await p.locator('#game option').count(),count);
   await width();assert.deepEqual(issues,[]);
-  records.push({w,h,doc,count,tick:Number(tick),exported:Object.keys(obj.games).length});
-  console.log('pass',w,doc,count);await p.close();
+  records.push({w,h,doc:path.basename(actual),count,tick:Number(tick),exported:Object.keys(obj.games).length});
+  console.log('pass',w,path.basename(actual),count);await p.close();
  }
  }finally{await browser.close()}
  fs.writeFileSync(path.join(out,'passes.json'),JSON.stringify(records,null,2))

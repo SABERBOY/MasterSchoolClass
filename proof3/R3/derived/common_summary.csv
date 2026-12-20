@@ -1,0 +1,5 @@
+kind,requests,paid,input_changed,scores_changed,selection_changed,route_changed,ranks_changed,usage_changed,delivery_changed
+AC-AS,633,469,0,0,0,0,0,0,0
+BC-AS,621,457,0,457,5,0,457,0,0
+BC-BS,619,455,0,455,5,0,455,0,1
+BS-AS,631,467,0,0,0,0,0,0,1

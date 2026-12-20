@@ -1,0 +1,2786 @@
+[
+  {
+    "stage": "R3",
+    "block": "b1-01-s17-1024000",
+    "order": 1,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-01-s17-1024000",
+    "order": 2,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-02-s43-1024000",
+    "order": 3,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-02-s43-1024000",
+    "order": 4,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-03-s97-1024000",
+    "order": 5,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-03-s97-1024000",
+    "order": 6,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-04-s43-1024001",
+    "order": 7,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-04-s43-1024001",
+    "order": 8,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-05-s17-1024001",
+    "order": 9,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-05-s17-1024001",
+    "order": 10,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-06-s97-1024001",
+    "order": 11,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-06-s97-1024001",
+    "order": 12,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-07-s17-1024002",
+    "order": 13,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-07-s17-1024002",
+    "order": 14,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-08-s97-1024002",
+    "order": 15,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-08-s97-1024002",
+    "order": 16,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-09-s43-1024002",
+    "order": 17,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-09-s43-1024002",
+    "order": 18,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-10-s43-1024003",
+    "order": 19,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-10-s43-1024003",
+    "order": 20,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-11-s97-1024003",
+    "order": 21,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-11-s97-1024003",
+    "order": 22,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-12-s17-1024003",
+    "order": 23,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b1-12-s17-1024003",
+    "order": 24,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 1,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-01-s17-1024003",
+    "order": 25,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-01-s17-1024003",
+    "order": 26,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-02-s97-1024003",
+    "order": 27,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-02-s97-1024003",
+    "order": 28,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-03-s43-1024003",
+    "order": 29,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-03-s43-1024003",
+    "order": 30,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024003,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-04-s43-1024002",
+    "order": 31,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-04-s43-1024002",
+    "order": 32,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-05-s97-1024002",
+    "order": 33,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-05-s97-1024002",
+    "order": 34,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-06-s17-1024002",
+    "order": 35,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-06-s17-1024002",
+    "order": 36,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024002,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-07-s97-1024001",
+    "order": 37,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-07-s97-1024001",
+    "order": 38,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-08-s17-1024001",
+    "order": 39,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-08-s17-1024001",
+    "order": 40,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-09-s43-1024001",
+    "order": 41,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-09-s43-1024001",
+    "order": 42,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024001,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-10-s97-1024000",
+    "order": 43,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-10-s97-1024000",
+    "order": 44,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-11-s43-1024000",
+    "order": 45,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-11-s43-1024000",
+    "order": 46,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-12-s17-1024000",
+    "order": 47,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b2-12-s17-1024000",
+    "order": 48,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 2,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024000,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-01-s97-1024004",
+    "order": 49,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-01-s97-1024004",
+    "order": 50,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-02-s17-1024004",
+    "order": 51,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-02-s17-1024004",
+    "order": 52,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-03-s43-1024004",
+    "order": 53,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-03-s43-1024004",
+    "order": 54,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-04-s43-1024005",
+    "order": 55,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-04-s43-1024005",
+    "order": 56,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-05-s97-1024005",
+    "order": 57,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-05-s97-1024005",
+    "order": 58,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-06-s17-1024005",
+    "order": 59,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-06-s17-1024005",
+    "order": 60,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-07-s17-1024006",
+    "order": 61,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-07-s17-1024006",
+    "order": 62,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-08-s97-1024006",
+    "order": 63,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-08-s97-1024006",
+    "order": 64,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-09-s43-1024006",
+    "order": 65,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-09-s43-1024006",
+    "order": 66,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-10-s97-1024007",
+    "order": 67,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-10-s97-1024007",
+    "order": 68,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-11-s43-1024007",
+    "order": 69,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-11-s43-1024007",
+    "order": 70,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-12-s17-1024007",
+    "order": 71,
+    "job": "BC",
+    "kind": "BC",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b3-12-s17-1024007",
+    "order": 72,
+    "job": "BS",
+    "kind": "BS",
+    "server": "B",
+    "leg": 3,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-01-s17-1024007",
+    "order": 73,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-01-s17-1024007",
+    "order": 74,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-02-s43-1024007",
+    "order": 75,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-02-s43-1024007",
+    "order": 76,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-03-s97-1024007",
+    "order": 77,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-03-s97-1024007",
+    "order": 78,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024007,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-04-s43-1024006",
+    "order": 79,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-04-s43-1024006",
+    "order": 80,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-05-s97-1024006",
+    "order": 81,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-05-s97-1024006",
+    "order": 82,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-06-s17-1024006",
+    "order": 83,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-06-s17-1024006",
+    "order": 84,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024006,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-07-s17-1024005",
+    "order": 85,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-07-s17-1024005",
+    "order": 86,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-08-s97-1024005",
+    "order": 87,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-08-s97-1024005",
+    "order": 88,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-09-s43-1024005",
+    "order": 89,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-09-s43-1024005",
+    "order": 90,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024005,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-10-s43-1024004",
+    "order": 91,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-10-s43-1024004",
+    "order": 92,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 43,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-11-s17-1024004",
+    "order": 93,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-11-s17-1024004",
+    "order": 94,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 17,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-12-s97-1024004",
+    "order": 95,
+    "job": "AC",
+    "kind": "AC",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  },
+  {
+    "stage": "R3",
+    "block": "b4-12-s97-1024004",
+    "order": 96,
+    "job": "AS",
+    "kind": "AS",
+    "server": "A",
+    "leg": 4,
+    "setup": "prepared",
+    "clock": "wall",
+    "start": 1024004,
+    "n": 1,
+    "seed": 97,
+    "profiles": [
+      "p16d90"
+    ],
+    "arms": [
+      "Shield"
+    ],
+    "lags": [
+      -1
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "prep_scene": 1009000,
+    "prep_count": 1,
+    "common_warm": 2
+  }
+]

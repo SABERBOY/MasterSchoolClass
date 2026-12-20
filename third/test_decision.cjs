@@ -10,7 +10,7 @@ async function main(){
  const browser=await chromium.launch(cfg),receipts=[];
  try{
   for(const [w,h,one] of [[1390,1100,false],[830,1130,true],[390,844,false],[320,740,true]]){
-   const doc=one?fs.existsSync(path.join(src,"single.html"))?path.join(src,"single.html"):path.resolve(src,"../output/NPC-Phase3-Decision.html"):path.join(src,"decision.html");
+   const doc=fs.statSync(src).isFile()?src:one?fs.existsSync(path.join(src,"single.html"))?path.join(src,"single.html"):path.resolve(src,"../output/NPC-Phase3-Decision.html"):path.join(src,"decision.html");
    const page=await browser.newPage({viewport:{width:w,height:h},acceptDownloads:true});
    const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("request",r=>{if(/^https?:/.test(r.url()))errors.push("HTTP "+r.url())});
    await page.goto(pathToFileURL(doc).href);
@@ -45,7 +45,7 @@ async function main(){
     await page.fill("#jump","no-match");await page.press("#jump","Enter");assert((await page.textContent("#message")).includes("未找到"));
     runs.push({n:a.n,kpis:a.kpis,example:r.case_id});
    }
-   assert.deepEqual(errors,[]);receipts.push({w,h,one,runs});await page.close();console.log("ok",w,runs.map(x=>x.n));
+   assert.deepEqual(errors,[]);receipts.push({w,h,one:one||fs.statSync(src).isFile(),runs});await page.close();console.log("ok",w,runs.map(x=>x.n));
   }
  }finally{await browser.close()}
  fs.writeFileSync(path.join(out,"checks.json"),JSON.stringify(receipts,null,2)+"\n");

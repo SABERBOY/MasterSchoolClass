@@ -112,6 +112,7 @@ def build(destination,one):
             ('href="sensitivity.html"','href="NPC-Phase3-Robustness.html"'),
             ('href="joint.html"','href="NPC-Phase3-Joint.html"'),
             ('href="arrival.html"','href="NPC-Phase3-Arrival.html"'),
+            ('href="service.html"','href="NPC-Phase3-Service.html"'),
             ('href="../output/pdf/','href="pdf/'),
             ('<a href="../third/README.md">复核指南</a>',''),
             ('<link rel="stylesheet" href="index.css">','<style>'+css+'</style>'),

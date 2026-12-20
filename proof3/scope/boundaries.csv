@@ -1,0 +1,13 @@
+component,units,games,replays,transactions,confirmed_generations,confirmed_tokens,warm_generations,warm_tokens,unconfirmed
+controlled,game,124992,124992,751165,1992420,331241917,8049,1337598,0
+repeat,game,544,544,3565,10305,1693121,830,136510,0
+wall,game,784,784,5121,13858,2278844,1175,193495,0
+R3,game,384,384,2534,9390,1538758,480,77856,0
+H1,fixed,,,192,768,126948,12,1950,0
+H2,game,120,120,858,1572,257646,84,13668,0
+H3,fixed,,,10280,22006,3631377,179,29357,0
+R2,fixed,,,6912,34560,5693992,480,79416,0
+FG,fixture,36,36,240,0,0,0,0,0
+FG_live,lower_bound,,,64,45,7558,,,64
+PW1_interrupted,excluded,,,16,79,12983,15,2483,1
+Q_interrupted,excluded,,,572,1820,300389,5,811,0
