@@ -150,4 +150,4 @@ if __name__=='__main__':
     if a.keep:
         savearchive(a.source,DEST)
         savearchive(folder,DEST/'derived')
-    equivalent(folder,DEST/'derived')
+    if a.keep or not a.source:equivalent(folder,DEST/'derived')

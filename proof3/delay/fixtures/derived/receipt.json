@@ -1,0 +1,21 @@
+{
+  "inputs": 64,
+  "requests": 192,
+  "backend_calls": 768,
+  "backend_tokens": 126948,
+  "cancelled_calls": 64,
+  "cancelled_tokens": 10611,
+  "known_calls": 704,
+  "known_tokens": 116337,
+  "skips": 0,
+  "warm": {
+    "backend_calls": 12,
+    "backend_tokens": 1950,
+    "cancelled_calls": 1,
+    "cancelled_tokens": 163,
+    "known_calls": 11,
+    "known_tokens": 1787,
+    "skips": 0
+  },
+  "live": false
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "0883cf1ca08a5ab3d6d915531f7f38f10a62bb78bbf83b44f26441af4189904c",
+  "sources": {
+    "annotated.go": "5888913d0cfbcca898ceab2f93b6e099b72176fafd3882271462eab48a1f6c5e",
+    "annotated_test.go": "4fbec7a566590de6a274c971fca0d6d6d8f1637ac007dbb545dac038b58f69bc",
+    "archive_test.go": "69b8e2a4cbe01feb490e8a4ec595ab73cd7d7ccf4c398dcd6b5ad717c052a6fa",
+    "budget.go": "1dd7208376bd62ef9e0b6ae01eaabd61b67defdb7532025043e82c6ce274d553",
+    "budget_test.go": "95a382fd91ab9a34d9288ef93030f8168f9f65e93a09bb574c6de0a7908f1668",
+    "cards.go": "97e5b92f5508623c97da79882164943bf33ff7c226d0f2e4ff2017cd59196785",
+    "delay.go": "3fe775c8dafc9d2165cfab281a193433b9fe7ab9a6bb7106f59a5a004b135597",
+    "delay_test.go": "8b1daa90addeb8b5b654b24f9a5a83151c9fe8e6553f31f5dcaccb5190f83429",
+    "examples.go": "5dc929970a9679be36b737ad554414f7862f3faa36c2a6758b82b2c6919135ae",
+    "main.go": "b27de2772fe54be8394fe97e95f1989c864efa73c3e63a5c620f13c0c0ec7cbb",
+    "main_test.go": "8be2f91c154c6ed80ef926504d22b31589c761dbc72b924ed640b30336559a74",
+    "probe.go": "49fd6ae2b3d43b2b786abbbc310a5091886d4f49b7500394b58581873b1ae9d2",
+    "probe_test.go": "64a3faede05f922bc04ac1c7dd699d8446efc7e2614af9aec0a37e25a1bf6e29",
+    "ranker.go": "665ead530e9f15cda8e3bee0ce34ff96a445ec0a2220715ccce3c558d8582b54",
+    "ranker_test.go": "5f3f3a3112ba524a226905dbe8955a03c6af7176affbd12af9ccad050378e3df",
+    "screen.go": "0c86f66f1fb5d4f01cda9ba68542559335d68b2d3c8947307f179d02eecca019",
+    "study.go": "30c4e397ffc4d9001050018c17e798e7ca3d8b5c88a98d6ef3b0fac50cc7e6f0",
+    "study_test.go": "8adf052cd38feedfb228c28ea0e6fe54fe54eee9170084df52a76551ec6694e9"
+  },
+  "binary": "e5c0a0bb01efcdde76a03ec8c67b2af3b25310ac7b81b75d39ad541df357f087",
+  "floor_ns": 220000000,
+  "timeout_ms": {
+    "Fast": 350,
+    "Pause": 350,
+    "Patient": 1400
+  },
+  "count": 2,
+  "tests": "b98f0d3c5a5fe69ec9fb10f119e5ee6b183027e6f1dcac126d95513f552fd717",
+  "routes": "372ca6b5c381d8fd4de4c0980c556be68c1385f655a3776606df2a207225d787"
+}

@@ -1,0 +1,15 @@
+{
+  "replay_only": true,
+  "model_calls": 0,
+  "distinct": 245,
+  "tamper_rejected": 3,
+  "pause": {
+    "backend_calls": 6,
+    "backend_tokens": 984,
+    "cancelled_calls": 3,
+    "cancelled_tokens": 489,
+    "known_calls": 3,
+    "known_tokens": 495,
+    "skips": 3
+  }
+}
