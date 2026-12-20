@@ -1,0 +1,10 @@
+warm,kind,group,calls,tokens,writes,first_ms,last_ms,release_after,response_after
+0,Fast,available_before_return,9,1480,0,-59.3573,-4.8969,9,0
+0,Fast,observed_after_return,55,9131,0,5.4136,151.9579,55,55
+0,Fast,visible,64,10739,64,-294.6948,-96.7071,0,0
+0,Patient,visible,320,52799,320,-1113.3648,-0.5084,0,0
+0,Route65,visible,320,52799,320,-1105.5228,-0.5114,0,0
+1,Fast,observed_after_return,1,163,0,79.8834,79.8834,1,1
+1,Fast,visible,1,165,1,-101.9874,-101.9874,0,0
+1,Patient,visible,5,811,5,-937.6437,-62.0801,0,0
+1,Route65,visible,5,811,5,-964.0675,-0.7614,0,0

@@ -1,0 +1,36 @@
+{
+  "methods": {
+    "Route65": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "c4a423d67515208463762178b75573924b704423a505f958c9d852932c3499c9",
+      "bridge": "9b51ff90d845c7245fea370f7d5feeb52ae6aaaaec3f668eeb46106cc4264162",
+      "launcher": "08be8a1979257c9789948cddd145ad77327aacb2a75aaf60b67efdfcd60e92c4",
+      "floor_ns": 220000000,
+      "timeout_ms": null,
+      "paid_pause": 0
+    },
+    "Fast": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "c4a423d67515208463762178b75573924b704423a505f958c9d852932c3499c9",
+      "bridge": "c964658c9366d2edf91914d7f053ab64386fbcec85d1957fed08639994f9d29f",
+      "launcher": "08be8a1979257c9789948cddd145ad77327aacb2a75aaf60b67efdfcd60e92c4",
+      "floor_ns": 220000000,
+      "timeout_ms": 350,
+      "paid_pause": 0
+    },
+    "Patient": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "c4a423d67515208463762178b75573924b704423a505f958c9d852932c3499c9",
+      "bridge": "e5c0a0bb01efcdde76a03ec8c67b2af3b25310ac7b81b75d39ad541df357f087",
+      "launcher": "08be8a1979257c9789948cddd145ad77327aacb2a75aaf60b67efdfcd60e92c4",
+      "floor_ns": 220000000,
+      "timeout_ms": 1400,
+      "paid_pause": 0
+    }
+  },
+  "utc": "2026-12-20T15:38:20.991437+00:00",
+  "live": true
+}
