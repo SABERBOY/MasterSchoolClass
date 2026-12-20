@@ -1,12 +1,12 @@
 """Count delivered cohorts once. Separate game measurements from replays, interventions and warm-ups."""
 from lab3 import *
 MAIN_RUNS="M1b M2 N0 N1b N2 NX N3 P1b P1c P2 P2s PX Q".split()
-WALL="PW0 PW1 PW1r PW2".split()
+WALL="PW0 PW1 PW1r PW2 PW2r".split()
 
 def ledger(out,subset=False):
     totals=[];seen=set();known={}
     for name in MAIN_RUNS+WALL:
-        if subset and name in ['Q','PW1','PW1r','PW2']:continue
+        if subset and name in ['Q','PW1','PW1r','PW2','PW2r']:continue
         d=D/name/'derived';clock=name in WALL
         m=load(d/('receipt.json' if clock else 'unique.json' if name=='P2s' else 'summary.json'))
         games=list(records(d,'games'))
@@ -25,14 +25,14 @@ def ledger(out,subset=False):
         n=len(games)
         require_equal(n,len({(r['label'],r['episode']) for r in games}),'unique games')
         charts={int(r['scene']) for r in games}
-        if name in ('PW1r','P2s'):need(charts<=seen,'repeated cohort')
+        if name in ('PW1r','PW2r','P2s'):need(charts<=seen,'repeated cohort')
         else:need(not charts.intersection(seen),'overlapping initial conditions')
         seen.update(charts)
         def s(f):return sum(int(x[f]) for x in games)
         require_equal((n,s('invocations'),s('tokens'),s('issued')),
               (m['games'],m['calls' if clock else 'invocations'],m['tokens'],m['requests' if clock else 'issued']),'usage '+name)
         if name!='P2s':require_equal(n,m['replay_games'],'review size')
-        totals.append(dict(stage=name,kind='repeat' if name=='PW1r' else 'wall' if clock else 'controlled',
+        totals.append(dict(stage=name,kind='repeat' if name in ('PW1r','PW2r') else 'wall' if clock else 'controlled',
             start=min(charts),stop=max(charts),scenes=len(charts),games=n,replays=n,
             model_games=sum(int(x['invocations'])>0 for x in games),
             requests=s('issued'),generations=s('invocations'),tokens=s('tokens'),executed=s('executed'),ticks=s('ticks'),
