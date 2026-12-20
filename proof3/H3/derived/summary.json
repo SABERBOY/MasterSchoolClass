@@ -1,0 +1,73 @@
+{
+  "pairs": {
+    "n": 5140,
+    "episodes": 864,
+    "missed": 1613,
+    "changed_miss": 501,
+    "different": 510,
+    "fast_full": 2630,
+    "pause_full": 1012,
+    "fast_tokens": 2496202,
+    "pause_tokens": 1135175,
+    "saving": 0.5452391272821671
+  },
+  "window": {
+    "n": 1647,
+    "episodes": 858,
+    "missed": 1608,
+    "changed_miss": 497,
+    "different": 497,
+    "fast_full": 1608,
+    "pause_full": 0,
+    "fast_tokens": 1356922,
+    "pause_tokens": 0,
+    "saving": 1.0
+  },
+  "episodes": {
+    "n": 864,
+    "has_0": 864,
+    "has_1": 858,
+    "has_2": 789,
+    "has_3": 575,
+    "fast_restored": 855,
+    "pause_restored": 567
+  },
+  "measurements": {
+    "queries": 10280,
+    "histories": 864,
+    "full": 3642,
+    "cut": 1796,
+    "skip": 1652,
+    "same": 9376,
+    "calls": 22006,
+    "known": 3336273,
+    "hidden": 295104,
+    "backend": 3631377,
+    "probe_change": 0,
+    "rank_change": 0,
+    "over500": 0,
+    "p50": 229.734,
+    "p95": 350.958115,
+    "p99": 351.20911,
+    "maximum": 351.9093
+  },
+  "warm": {
+    "queries": 36,
+    "histories": 1,
+    "full": 35,
+    "cut": 1,
+    "skip": 0,
+    "same": 36,
+    "calls": 179,
+    "known": 29193,
+    "hidden": 164,
+    "backend": 29357,
+    "probe_change": 0,
+    "rank_change": 0,
+    "over500": 0,
+    "p50": 244.29014999999998,
+    "p95": 274.073725,
+    "p99": 327.6009549999999,
+    "maximum": 351.4327
+  }
+}

@@ -1,0 +1,11 @@
+label,ref,scope,n,max_abs,changed_votes,changed_scores,changed_logpairs,changed_usage,changed_raw,changed_fusion
+A-concurrent,A-concurrent,repeat,864,0.0,0,0,0,0,0,0
+A-serial,A-serial,repeat,864,0.0,0,0,0,0,0,0
+B-concurrent,B-concurrent,repeat,864,0.10937523797474569,1,422,422,0,0,0
+B-serial,B-serial,repeat,864,0.0,0,0,0,0,0,0
+A-serial,A-concurrent,within_pass,1728,0.0,0,0,0,0,0,0
+B-concurrent,A-concurrent,within_pass,1728,0.2812500596046448,3,6429,6429,0,4,6
+B-serial,A-concurrent,within_pass,1728,0.0,0,0,0,0,0,0
+B-concurrent,A-serial,within_pass,1728,0.2812500596046448,3,6429,6429,0,4,6
+B-serial,A-serial,within_pass,1728,0.0,0,0,0,0,0,0
+B-serial,B-concurrent,within_pass,1728,0.2812500596046448,3,6429,6429,0,4,6
