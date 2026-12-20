@@ -1,0 +1,7 @@
+kind,ref,matches,same,gain,loss,exact_blocks,tokens,base_tokens,saving,minute_saving
+Pause,Fast,24,24,0,0,6,16854,41438,0.5932718760557942,0.5932718760557942
+Patient,Route65,24,24,0,0,6,99677,99677,0.0,0.0
+Fast,Student,24,24,0,0,6,41438,0,,
+Pause,Student,24,24,0,0,6,16854,0,,
+Fast,Route65,24,0,3,2,0,41438,99677,0.5842772154057606,0.593898083745944
+Student,Route65,24,0,3,2,0,0,99677,1.0,1.0

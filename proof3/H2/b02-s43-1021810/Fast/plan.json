@@ -1,0 +1,42 @@
+{
+  "kind": "Fast",
+  "start": 1021810,
+  "n": 1,
+  "seed": 43,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    -1
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "wall",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "hybrid",
+  "utc_start": "2026-12-20T15:53:29.922242Z",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 1531 MiB, 98 %",
+  "offload": 0,
+  "bridge": "c964658c9366d2edf91914d7f053ab64386fbcec85d1957fed08639994f9d29f",
+  "launcher": "08be8a1979257c9789948cddd145ad77327aacb2a75aaf60b67efdfcd60e92c4",
+  "stage": "H2",
+  "block": "b02-s43-1021810",
+  "order": 6,
+  "job": "Fast",
+  "setup": "prepared",
+  "prep_scene": 1009000,
+  "prep_count": 1,
+  "common_warm": 2,
+  "estimator": "c4a423d67515208463762178b75573924b704423a505f958c9d852932c3499c9",
+  "floor_ns": 220000000,
+  "timeout_ms": 350,
+  "paid_pause": 0,
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}

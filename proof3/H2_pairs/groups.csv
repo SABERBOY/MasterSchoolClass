@@ -1,0 +1,5 @@
+kind,other,requests,games,calls,other_calls,tokens,other_tokens,used
+Fast,Student,174,24,250,0,41438,0,160
+Patient,Route65,168,24,610,610,99677,99677,148
+Pause,Fast,174,24,102,250,16854,41438,160
+Pause,Student,174,24,102,0,16854,0,160

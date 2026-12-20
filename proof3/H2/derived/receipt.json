@@ -1,0 +1,25 @@
+{
+  "games": 120,
+  "replays": 120,
+  "requests": 858,
+  "warm_requests": 90,
+  "backend_calls": 1572,
+  "backend_tokens": 257646,
+  "cancelled_calls": 176,
+  "cancelled_tokens": 28970,
+  "known_calls": 1396,
+  "known_tokens": 228676,
+  "skips": 74,
+  "warm": {
+    "backend_calls": 84,
+    "backend_tokens": 13668,
+    "cancelled_calls": 12,
+    "cancelled_tokens": 1956,
+    "known_calls": 72,
+    "known_tokens": 11712,
+    "skips": 0
+  },
+  "E2": 0,
+  "decisions": 4067,
+  "frames": 122031
+}
