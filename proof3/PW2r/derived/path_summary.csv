@@ -1,0 +1,5 @@
+kind,n,gain,loss,same,common,delivery_change,changed_action,delivered_to_action,no_action
+Fusion,96,2,4,11,140,89,85,85,4
+Route58,96,2,3,16,277,86,80,80,6
+Route65,96,3,5,16,256,86,80,80,6
+State,96,0,0,96,612,0,0,0,0

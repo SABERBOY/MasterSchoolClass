@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>答案到达以后 · 战术 NPC 实机复测</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap nav"><strong>战术 NPC</strong><span>第三阶段 · PW2 与 PW2r</span><nav><a href="index.html">← 实验档案</a></nav></div></header>
+<main class="wrap">
+<section class="lead">
+<p class="kicker">01 &nbsp; / &nbsp; 原生墙钟 · 相同的 384 对开局与方法</p>
+<h1>答案早点到，动作会变吗？</h1>
+<p>四种方法、八个开局、三份权重和四个对手。首轮与复测使用同一张顺序表。两次都让设备自然运行，模型时延没有人为设定。</p>
+</section>
+<p id="status" role="status">正在读取本地记录…</p><noscript>请启用 JavaScript，或离线阅读 PDF。</noscript>
+<div id="reader" hidden>
+<section class="well" aria-label="筛选与计数">
+<div class="filters">
+<label>比较方法<select id="methodpick"></select></label>
+<label>权重<select id="seed"></select></label>
+<label>对手<select id="opp"></select></label>
+<label>场景<select id="scene"></select></label>
+<label>对局条件<select id="condition"><option value="all">全部配对</option><option value="early">首次分歧时复测较早</option><option value="late">首次分歧时复测较晚</option><option value="action">动作改变</option><option value="quiet">送达改变，动作相同</option><option value="same">世界轨迹相同</option><option value="gain">复测增加一胜</option><option value="loss">复测失去一胜</option></select></label>
+<button id="reset">还原条件</button>
+</div>
+<div class="inline line"><strong id="count" aria-live="polite"></strong><button id="save">导出筛选配对 CSV</button></div>
+<p id="empty" hidden>没有符合这些条件的配对。可以切换方法或还原条件。</p>
+<div id="overview">
+<div id="kpis"></div>
+<div class="inline"><h3>发出的请求在哪个边界被处理</h3>
+<label class="scope">按路径查看<select id="route"><option value="all">所有请求</option><option value="paid">只看完整五问</option><option value="free">只看本地路径</option></select></label></div>
+<div id="key"></div>
+<div id="chart"></div>
+<p class="small">图中分母为各轮发出总数。首界指发出后第一个 0.5 秒决策点。终局未达的请求仍计费。路径选择只作用于本图，配对筛选影响整页。</p>
+<div id="summary" class="scroll" tabindex="0"></div>
+<p class="small">表内指标覆盖全部路径，首界比例只用实际送达作分母。P99 取本组客户端逐次往返的第 99 百分位。每分钟开销按本组总模拟时长计算，不含预热。胜局分母包括平局。</p>
+</div>
+</section>
+<section class="well" id="detail">
+<p class="kicker">02 &nbsp; / &nbsp; 从共同输入追到第一次差异</p>
+<h2>同一开局的两段记录</h2>
+<div class="chooser"><button id="prev" aria-label="上一对">‹</button><select id="game" aria-label="选择配对"></select><button id="next" aria-label="下一对">›</button><button id="tickets" class="solid">导出本对请求 CSV</button></div>
+<p id="first" class="note" aria-live="polite"></p>
+<div class="track" id="chain"></div>
+<p class="small" id="compare"></p>
+<div class="runs" id="runs"></div>
+<p class="small">蓝绿色行可按共同输入核对。橙色行标出首次交付或选择分歧。此后两边的请求分别阅读，即使序号相同也不能据此认定输入相同。时刻按模拟秒，往返按实测毫秒。首用指实际有角色执行该提议。</p>
+<details><summary>查看共同输入的核对结果</summary><div class="scroll" id="checks" tabindex="0"></div><p>只比较共同历史上的请求。计时本身可以不同。分数核对包含每次五问的去时长记录，本地请求没有五问分值。</p></details>
+</section>
+<section class="help"><p class="kicker">03 &nbsp; / &nbsp; 怎样解释</p>
+<div><p><b>可比的单位</b>固定主图、Shield、方法、场景、权重与对手。两轮分别独立采集，再按各自记录到的交付时刻回放。图中只列原始实测。</p>
+<p><b>同一条建议也可能有不同后果</b>先查是否同一个输入、分值和首选，再看是否赶上同一个边界。门控可能拒绝，已通过的提议也可能被紧急接管打断。</p>
+<p><b>和负载有关的限制</b>本次没有随机分配快慢环境。设备占用、时段与运行次序可能共同影响时延。只看换胜的对局不能估计总体效果。</p></div>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>记录 89e、91、91c · 逐局原始数据随源数据包提供</span><a href="index.html">返回实验档案</a></footer>
+<script>const packed="/*DATA*/";</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>
