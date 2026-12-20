@@ -1,0 +1,15 @@
+{
+  "inputs": 64,
+  "confirmed": 45,
+  "unobserved": 64,
+  "attempts": 109,
+  "known_tokens": 7558,
+  "equal": 49,
+  "sources": {
+    "DeadlineStudent": 64
+  },
+  "max_diff": 0.0,
+  "p50": 350.47799999999995,
+  "p95": 350.9423,
+  "maximum": 351.673
+}

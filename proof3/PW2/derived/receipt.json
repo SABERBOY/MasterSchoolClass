@@ -1,0 +1,22 @@
+{
+  "integrity": true,
+  "games": 384,
+  "replay_games": 384,
+  "requests": 2488,
+  "calls": 7520,
+  "tokens": 1234574,
+  "warm_requests": 288,
+  "warm_calls": 600,
+  "warm_tokens": 98520,
+  "seconds": 12733.88683010108,
+  "decisions": 11974,
+  "frames": 359269,
+  "replay_frames": 359282,
+  "p99_pass": {
+    "Fusion": true,
+    "Route58": true,
+    "Route65": true,
+    "State": true
+  },
+  "entrant": "Route58"
+}

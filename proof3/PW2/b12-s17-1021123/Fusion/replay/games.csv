@@ -1,0 +1,5 @@
+episode,seed,scene,opponent,profile,selector,arm,lag,result,finish,ticks,switches,first_switch,changes,preemptions,issued,digest
+s17_1021123_0_p16d90_Model_Shield_-1,17,1021123,Aggressive,p16d90,Model,Shield,-1,1,elimination,130,0,-1,1,9,5,b42fe67094d46e16
+s17_1021123_1_p16d90_Model_Shield_-1,17,1021123,Evasive,p16d90,Model,Shield,-1,1,elimination,150,0,-1,0,0,5,15822413db4c182f
+s17_1021123_2_p16d90_Model_Shield_-1,17,1021123,Balanced,p16d90,Model,Shield,-1,1,elimination,190,1,45,5,0,8,7f790eeac5263d94
+s17_1021123_3_p16d90_Model_Shield_-1,17,1021123,Counter,p16d90,Model,Shield,-1,1,elimination,135,1,110,1,5,5,04751578e0cbd5c0

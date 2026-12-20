@@ -1,0 +1,40 @@
+{
+  "kind": "Route58",
+  "start": 1021122,
+  "n": 1,
+  "seed": 43,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    -1
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "wall",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "hybrid",
+  "utc_start": "2026-12-19T23:45:32.319429Z",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 2239 MiB, 86 %",
+  "offload": 0,
+  "bridge": "9b51ff90d845c7245fea370f7d5feeb52ae6aaaaec3f668eeb46106cc4264162",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "stage": "PW2",
+  "block": "b09-s43-1021122",
+  "order": 34,
+  "job": "Route58",
+  "setup": "prepared",
+  "prep_scene": 1009000,
+  "prep_count": 1,
+  "common_warm": 2,
+  "estimator": "65aa43ef28facb4aaecb6e85132ee1d7bc6d9bcc3c048f4b27771e7a1a062ca4",
+  "budget_mode": "Route58",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}
