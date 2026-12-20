@@ -1,12 +1,12 @@
 """Count delivered cohorts once. Separate game measurements from replays, interventions and warm-ups."""
 from lab3 import *
-MAIN_RUNS="M1b M2 N0 N1b N2 NX N3 P1b P1c P2 P2s PX Q".split()
+MAIN_RUNS="M1b M2 N0 N1b N2 NX N3 P1b P1c P2 P2s PX Q Z".split()
 WALL="PW0 PW1 PW1r PW2 PW2r".split()
 
 def ledger(out,subset=False):
     totals=[];seen=set();known={}
     for name in MAIN_RUNS+WALL:
-        if subset and name in ['Q','PW1','PW1r','PW2','PW2r']:continue
+        if subset and name in ['Q','Z','PW1','PW1r','PW2','PW2r']:continue
         d=D/name/'derived';clock=name in WALL
         m=load(d/('receipt.json' if clock else 'unique.json' if name=='P2s' else 'summary.json'))
         games=list(records(d,'games'))
