@@ -1,0 +1,7 @@
+{
+  "inputs": 64,
+  "generations": 320,
+  "tokens": 52719,
+  "labels_equal": 64,
+  "score_change_max": 0.0
+}
