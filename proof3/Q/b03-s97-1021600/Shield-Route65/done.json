@@ -1,0 +1,5 @@
+{
+  "utc_end": "2026-12-20T04:02:14.687607+00:00",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 3245 MiB, 18 %",
+  "n": 96
+}

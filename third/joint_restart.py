@@ -22,7 +22,9 @@ def compare_retry(old,base,out):
     require_equal(load(D/'resume4/derived/summary.json'),dict(inputs=64,generations=320,tokens=52719,labels_equal=64,score_change_max=0.0),'anchor check')
     need(z['utc_start']<load(D/'resume4/plan.json')['utc']<current['utc_start'],'restart order')
     w=TraceWire(old,z,extra)
-    g,ev,*_=read_batch(new,t,True,extra)
+    # The controlled release stores the original, the replay metadata and the four
+    # digests. Live collection additionally has the second copy of the four logs.
+    g,ev,*_=read_batch(new,t,base.resolve()!=(D/'Q').resolve(),extra)
     left=lines(old/'rpc.jsonl');right=lines(new/'rpc.jsonl')
     require_equal((len(w.rows),len(g),len(ev),len(left),len(right)),(572,96,572,574,574),'batch')
     rows=[]

@@ -1,0 +1,25 @@
+{
+  "proposals": {
+    "Watch-v9e": 14200,
+    "Watch-Fusion": 14055,
+    "Watch-Route65": 14059,
+    "Watch-State": 14016,
+    "Shield-v9e": 14192,
+    "Shield-Fusion": 14072,
+    "Shield-Route65": 14069,
+    "Shield-State": 13967
+  },
+  "identical_inputs": {
+    "Watch-v9e": 4595,
+    "Watch-Fusion": 4396,
+    "Watch-Route65": 4397,
+    "Watch-State": 4328,
+    "Shield-v9e": 4334,
+    "Shield-Fusion": 5597,
+    "Shield-Route65": 5644,
+    "Shield-State": 4649
+  },
+  "five_vote_requests": 74521,
+  "unique_prompts": 24318,
+  "mismatch": 0
+}

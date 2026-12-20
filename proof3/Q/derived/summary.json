@@ -1,0 +1,11 @@
+{
+  "games": 18432,
+  "batches": 192,
+  "replay_games": 18432,
+  "issued": 112630,
+  "invocations": 372605,
+  "tokens": 61612431,
+  "warm_requests": 384,
+  "warm_invocations": 1200,
+  "warm_tokens": 197040
+}
