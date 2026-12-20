@@ -1,0 +1,26 @@
+{
+  "live": false,
+  "new_model_calls": 0,
+  "paired": {
+    "n": 16,
+    "episodes": 3,
+    "missed": 4,
+    "changed_miss": 0,
+    "different": 0,
+    "fast_full": 6,
+    "pause_full": 2,
+    "fast_tokens": 5933,
+    "pause_tokens": 2659,
+    "saving": 0.5518287544244058
+  },
+  "streams": {
+    "n": 3,
+    "has_0": 3,
+    "has_1": 2,
+    "has_2": 2,
+    "has_3": 2,
+    "fast_restored": 2,
+    "pause_restored": 2
+  },
+  "caught": 4
+}

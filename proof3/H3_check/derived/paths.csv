@@ -1,0 +1,17 @@
+episode,id,scene,seed,opponent,lag,band,ordinal,early,fast,pause,fast_tag,pause_tag,original,different,missed,changed_miss,fast_full,pause_full,fast_tokens,pause_tokens
+s17_1021000_0_p16d90_Model_Shield_15,1,1021000,17,Aggressive,15,local,0,0,Local,Local,Push,Push,Push,0,0,0,0,0,0,0
+s17_1021000_0_p16d90_Model_Shield_15,2,1021000,17,Aggressive,15,first_slow,1,0,DeadlineStudent,DeadlineStudent,Push,Push,Push,0,0,0,0,0,328,328
+s17_1021000_0_p16d90_Model_Shield_15,3,1021000,17,Aggressive,15,local,0,0,Local,Local,Push,Push,Push,0,0,0,0,0,0,0
+s17_1021000_0_p16d90_Model_Shield_15,4,1021000,17,Aggressive,15,after1,2,1,Full,PausedStudent,Push,Push,Push,0,1,0,1,0,811,0
+s17_1021000_0_p16d90_Model_Shield_15,5,1021000,17,Aggressive,15,after2,3,1,Full,PausedStudent,Surround,Surround,Surround,0,1,0,1,0,826,0
+s17_1021000_0_p16d90_Model_Shield_15,6,1021000,17,Aggressive,15,retry,4,0,Full,Full,Surround,Surround,Surround,0,0,0,1,1,831,831
+s17_1021000_0_p16d90_Model_Shield_5,1,1021000,17,Aggressive,5,local,0,0,Local,Local,Push,Push,Push,0,0,0,0,0,0,0
+s17_1021000_0_p16d90_Model_Shield_5,2,1021000,17,Aggressive,5,first_slow,1,0,DeadlineStudent,DeadlineStudent,Push,Push,Push,0,0,0,0,0,328,328
+s17_1021000_0_p16d90_Model_Shield_5,3,1021000,17,Aggressive,5,local,0,0,Local,Local,Push,Push,Push,0,0,0,0,0,0,0
+s17_1021000_0_p16d90_Model_Shield_5,4,1021000,17,Aggressive,5,after1,2,1,Full,PausedStudent,Push,Push,Push,0,1,0,1,0,811,0
+s17_1021000_0_p16d90_Model_Shield_5,5,1021000,17,Aggressive,5,after2,3,1,Full,PausedStudent,Surround,Surround,Surround,0,1,0,1,0,826,0
+s17_1021000_0_p16d90_Model_Shield_5,6,1021000,17,Aggressive,5,retry,4,0,Full,Full,Surround,Surround,Surround,0,0,0,1,1,836,836
+s43_1021003_0_p16d90_Model_Shield_30,1,1021003,43,Aggressive,30,local,0,0,Local,Local,Push,Push,Push,0,0,0,0,0,0,0
+s43_1021003_0_p16d90_Model_Shield_30,2,1021003,43,Aggressive,30,local,0,0,Local,Local,Push,Push,Push,0,0,0,0,0,0,0
+s43_1021003_0_p16d90_Model_Shield_30,3,1021003,43,Aggressive,30,local,0,0,Local,Local,Push,Push,Push,0,0,0,0,0,0,0
+s43_1021003_0_p16d90_Model_Shield_30,4,1021003,43,Aggressive,30,first_slow,1,0,DeadlineStudent,DeadlineStudent,Push,Push,Push,0,0,0,0,0,336,336
