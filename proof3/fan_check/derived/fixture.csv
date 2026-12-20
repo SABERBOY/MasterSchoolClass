@@ -1,0 +1,3 @@
+method,cases,full,local,returned,overlap,actual_inference
+AS,24,12,12,60,0,0
+AC,24,12,12,60,12,0

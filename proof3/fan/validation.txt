@@ -1,0 +1,46 @@
+prepared 9b51ff90d845c7245fea370f7d5feeb52ae6aaaaec3f668eeb46106cc4264162 765 1785
+go version go1.27.5 windows/amd64
+
+all modules verified
+
+=== RUN   TestAnnotated
+--- PASS: TestAnnotated (0.00s)
+=== RUN   TestArchivedWire
+    archive_test.go:115: Matched 262 files, 158207 requests, 663615 prompts including warmups
+--- PASS: TestArchivedWire (6.76s)
+=== RUN   TestRouter
+    budget_test.go:41: verified routing 1785
+--- PASS: TestRouter (0.05s)
+=== RUN   TestFanTeacher
+=== RUN   TestFanTeacher/reverse
+=== RUN   TestFanTeacher/tie
+=== RUN   TestFanTeacher/partial
+=== RUN   TestFanTeacher/http
+=== RUN   TestFanTeacher/network
+--- PASS: TestFanTeacher (0.09s)
+    --- PASS: TestFanTeacher/reverse (0.02s)
+    --- PASS: TestFanTeacher/tie (0.02s)
+    --- PASS: TestFanTeacher/partial (0.02s)
+    --- PASS: TestFanTeacher/http (0.02s)
+    --- PASS: TestFanTeacher/network (0.02s)
+=== RUN   TestVisibility
+--- PASS: TestVisibility (0.00s)
+=== RUN   TestParse
+--- PASS: TestParse (0.00s)
+=== RUN   TestInFlight
+--- PASS: TestInFlight (0.00s)
+=== RUN   TestNoHiddenRankingFields
+--- PASS: TestNoHiddenRankingFields (0.00s)
+=== RUN   TestRankTieAndFailure
+--- PASS: TestRankTieAndFailure (0.00s)
+=== RUN   TestThirdParity
+    ranker_test.go:68: verified cross-language cases 765
+--- PASS: TestThirdParity (0.01s)
+=== RUN   TestStudyEncoding
+--- PASS: TestStudyEncoding (0.00s)
+PASS
+ok  	local/arena	6.923s
+
+
+tool build/fan/Fan.exe 00e87d726ef281435da1d538b6537735afabf6eb2447af577514cf829cd6f4cd
+R3 client 00e87d726ef281435da1d538b6537735afabf6eb2447af577514cf829cd6f4cd

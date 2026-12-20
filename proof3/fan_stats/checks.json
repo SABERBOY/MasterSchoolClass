@@ -1,0 +1,15 @@
+{
+  "status": "historical_only",
+  "requests": 630,
+  "full": 463,
+  "fields": [
+    "p50",
+    "first",
+    "tokens_min",
+    "win"
+  ],
+  "draws": 200,
+  "no_paid": 1,
+  "path_checks": 3,
+  "inference": 0
+}

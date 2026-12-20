@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "mutations": 6,
+  "fixtures": [
+    {
+      "method": "AS",
+      "cases": 24,
+      "full": 12,
+      "local": 12,
+      "returned": 60,
+      "overlap": 0,
+      "actual_inference": 0
+    },
+    {
+      "method": "AC",
+      "cases": 24,
+      "full": 12,
+      "local": 12,
+      "returned": 60,
+      "overlap": 12,
+      "actual_inference": 0
+    }
+  ],
+  "design": "4415909c8d670bcdaab682faa20222892ea249c48d40a3351d3652226ea24cc9"
+}
