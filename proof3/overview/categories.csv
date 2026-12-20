@@ -1,0 +1,4 @@
+kind,games,replays,model_games,requests,generations,tokens,executed,ticks,invalid,continued_bad,warm_requests,warm_calls,warm_tokens
+controlled,124992,124992,77439,751165,1992420,331241917,592592,19122500,0,0,3144,8049,1337598
+repeat,544,544,408,3565,10305,1693121,3346,85200,0,0,408,830,136510
+wall,784,784,588,5121,13858,2278844,4706,120740,0,0,588,1175,193495

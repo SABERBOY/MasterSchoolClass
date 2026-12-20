@@ -1,0 +1,40 @@
+{
+  "controlled": {
+    "kind": "controlled",
+    "games": 124992,
+    "replays": 124992,
+    "model_games": 77439,
+    "requests": 751165,
+    "generations": 1992420,
+    "tokens": 331241917,
+    "executed": 592592,
+    "ticks": 19122500,
+    "invalid": 0,
+    "continued_bad": 0,
+    "warm_requests": 3144,
+    "warm_calls": 8049,
+    "warm_tokens": 1337598
+  },
+  "wall_and_remeasurements": {
+    "games": 1328,
+    "replays": 1328,
+    "model_games": 996,
+    "requests": 8686,
+    "generations": 24163,
+    "tokens": 3971965,
+    "executed": 8052,
+    "ticks": 205940,
+    "invalid": 0,
+    "continued_bad": 0,
+    "warm_requests": 996,
+    "warm_calls": 2005,
+    "warm_tokens": 330005
+  },
+  "instant": 3584,
+  "interventions": 529566,
+  "script_fixtures": {
+    "M1a": 11520,
+    "M1c": 21504
+  },
+  "unique_scene_numbers": 513
+}

@@ -1,0 +1,31 @@
+{
+  "Fusion": {
+    "backend": "calibrated",
+    "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "estimator": "c381a1d6805ae9def17331df0302d22bfbf32fc11e169b0fd73b747294fe0cb1",
+    "bridge": "002699f0e270ba6581442a0af37684a616a82b25e3a304ebd945765b73d47daa",
+    "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+  },
+  "StateLikeFusion": {
+    "backend": "local",
+    "model_revision": null,
+    "estimator": "6b8c6b943e0ae9237f8a3fc6f61e3a5c3ac57dffe849e5391e4c9a8611a1dec1",
+    "bridge": "002699f0e270ba6581442a0af37684a616a82b25e3a304ebd945765b73d47daa",
+    "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+  },
+  "State": {
+    "backend": "local",
+    "model_revision": null,
+    "estimator": "78cee6198ff0d4ab5480d9dc70ffa0a4b0ad78542adea9f39c3c657ee360de0a",
+    "bridge": "002699f0e270ba6581442a0af37684a616a82b25e3a304ebd945765b73d47daa",
+    "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+  },
+  "Route65": {
+    "backend": "hybrid",
+    "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "estimator": "c4a423d67515208463762178b75573924b704423a505f958c9d852932c3499c9",
+    "budget_mode": "Route65",
+    "bridge": "9b51ff90d845c7245fea370f7d5feeb52ae6aaaaec3f668eeb46106cc4264162",
+    "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+  }
+}
