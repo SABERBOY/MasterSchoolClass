@@ -13,7 +13,7 @@ run("index",async ({page,w,assert,inspect,snapshot})=>{
    select.selectedIndex=j;select.dispatchEvent(new Event("change"));rows.push(plotRows());
    if(/undefined|Infinity|NaN/.test($("#effectsIndex").textContent))throw Error("plot "+j);
   }
-  if(rows.join(",")!==(DATA.btest?"5,4,6,12,10,12":"5,4"))throw Error("plots "+rows);
+  if(rows.join(",")!==(DATA.btest?"5,4,6,12,14,14,10,12,7,8":"5,4"))throw Error("plots "+rows);
   for(const el of $$("#indexCategories button")){
    el.click();
    const list=DATA.ledger.filter(z=>el.dataset.id==="all"||z.stage.startsWith(el.dataset.id));

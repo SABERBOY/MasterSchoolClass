@@ -35,4 +35,9 @@ def data():
         decision=load(P/'C3/decision.json'),transfer=rows('C3/tests'),stress=rows('C5/bootstrap',
             where=lambda r:r['ref'] and r['part']=='held' and r['metric']=='win' and r['setting']=='all'))
     require_equal([len(v[k]) for k in ('btest','bmain','alternatives','transfer','stress')],[12,6,14,10,12],'overview tests')
+    v.update(substitutes=rows('B3joint/tests'),visible=rows('C7joint/tests'),reading=load(P/'C7joint/decision.json'),
+             combined=rows('C9/tests'),questions=load(P/'consistency/proof.json'))
+    require_equal([len(v[k]) for k in ('substitutes','visible','combined')],[28,7,8],'overview evidence')
+    require_equal({r['label'] for r in v['substitutes'] if r['evidence']=='positive'},{'CoverRule','FusionRule'},'wins over matched means')
+    need(all(r['ref'].startswith('Mean') for r in v['substitutes'] if r['evidence']=='positive'),'correct rival')
     return v
