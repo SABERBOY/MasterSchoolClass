@@ -1,0 +1,76 @@
+{
+  "assembly": "aab05267f296242af5d0e3feb67cbb05cf6fe2e5a0708e612ccf11824a614cfc",
+  "games": 13920,
+  "additional": [
+    {
+      "reference": "N2/b01-s17-2081000/v9e",
+      "games": 48,
+      "files": {
+        "games": "27a21c8f61daf88ca336e49647ddfb3574a623b00ced9e3de218686ebd380d3a",
+        "calls": "69108818384089ff536daa9f09648066afcbffaf821b0a92876380d815492f27",
+        "steps": "bf223d6ec3d1e1f743c44e2c47df579ea9a2158b7cb8be6ace4818f7e18f1590",
+        "states": "360866fe0b3751230c6b70420fc585a014e093bd381a5365d8682b76d10d8781"
+      }
+    },
+    {
+      "reference": "N2/b01-s17-2081000/Fusion",
+      "games": 48,
+      "files": {
+        "games": "006ab29f3a887c92b5ed6356c8584d28099d6934b6477d146c175b91739c6412",
+        "calls": "a39057029f6f6e431db6f4fcfbe10ef73d8e2a576aaa965081aae9b3659d806e",
+        "steps": "9a3703c50edc739098dbc8cc4e79536353522b78c110db275318afb9112cdcc7",
+        "states": "44b2b59dcb4093fd7cc6f060919a349ac6619ecf9a59dfabb1af3702596827ca"
+      }
+    },
+    {
+      "reference": "N2/b01-s17-2081000/State",
+      "games": 48,
+      "files": {
+        "games": "eb3742b5017fc6b96e214133885b7a892be2f1deaeccb6ea58f1ccc9f37d7ba7",
+        "calls": "899a0bbad7c73707bc539fd36ce4724ed8846102822b8494d3bafe0d5848b0e6",
+        "steps": "04bea98eea66e78efe3bfcc9e1c4d33ab3956a6b531453c4686efc8ab0f2f0f1",
+        "states": "12f0c7df639b9fadd3a34ca7c8ce55745fdbebcff09d678f00c87be99198459a"
+      }
+    },
+    {
+      "reference": "N2/b01-s17-2081000/StateFree",
+      "games": 48,
+      "files": {
+        "games": "f2e1c718b8704cb27a4fdfe01fa0631e8853290cb761c0d95576716bb1256706",
+        "calls": "c80cd98bfa370d7d2aa0b79ab29f4ad330dd7cf136b53fadd92139306565721a",
+        "steps": "8ad57dde0fac08cf95c087f2eddbcec9fefa72878a7fa2484e8ac3ea02d2044f",
+        "states": "37a9b3768a5bee544ebad5ee7bf1daae0084f1bc00db0a926fb8dad0e3a84764"
+      }
+    },
+    {
+      "reference": "N2/b01-s17-2081000/StateLikeFusion",
+      "games": 48,
+      "files": {
+        "games": "b306b9aacc8dfb0d5c3621323a8f1df22bdc803ede64858db6b8c8174b556af0",
+        "calls": "e1c66ca9c3762480b85aec3c95b1ba772d24ca0b747bc65733ba78eb01bd21be",
+        "steps": "b9441cee432cf1917b05aa22bac4a28b43190fe3b9ef70b2f4b1a18ba3694e15",
+        "states": "bd7109fcde0dacf7f1432eb65ea92706ecdcb8a8c05ad3c46ff8a6f8876631e4"
+      }
+    },
+    {
+      "reference": "N2/b01-s17-2081000/v3",
+      "games": 48,
+      "files": {
+        "games": "e82e6c4658ffe6ad524f8c80f3e646778f27f895e5c7359804ed03186d153708",
+        "calls": "b5b5ee639597f5363ec359408c3f9d61af63ef70c28f6ec672762fc1bb53c2a1",
+        "steps": "9a3318fae57233e8b158ad0de86b2d78329db2518d7ad419d5508987894aaf7f",
+        "states": "bb550af282eaab815c59953f00a2b28f7bf6ee5d4887e922988e32eb164778fa"
+      }
+    },
+    {
+      "reference": "N2/b01-s17-2081000/script",
+      "games": 96,
+      "files": {
+        "games": "e74900bd1d329fcab846df902b29e6f508ba428b3097dc4ed75a9aa2be475996",
+        "calls": "44ee9ad99db6bb7b2d0e6f08aaec6f4f0a296f49161861560c6dda7a8a974435",
+        "steps": "a730423af677aa04597492eb31f395d40d1afa61d787c52307a059258c1e5f27",
+        "states": "0c57f71fca85908f20d913751670518eb63b2f49ffbbf6881e1b54d755ae33ad"
+      }
+    }
+  ]
+}

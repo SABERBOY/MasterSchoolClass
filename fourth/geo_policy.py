@@ -121,7 +121,7 @@ def go_sources(src):
     } else if head.Kind!="" {''')])
     subprocess.run([str(GO),'fmt','main.go',*files],cwd=src,env=goenv(),check=True)
 
-def examples(out,progs):
+def examples(out,progs,score=decisions):
     # Synthetic numeric boundaries only. No measured outcomes enter the parity fixture.
     r=np.random.default_rng(6395);n=512
     x=np.column_stack([r.integers(1,501,n),r.integers(1,501,n),r.integers(1,6,n),r.integers(1,6,n),
@@ -132,7 +132,7 @@ def examples(out,progs):
                      r.integers(-60,61,n),r.integers(20,90,n)])
     a[x[:,5]<0,1:]=[0,0,0,0,0,-1]
     z=r.normal(0,10,(n,5))
-    values=[decisions(m,x,a,z) for m in progs.values()]
+    values=[score(m,x,a,z) for m in progs.values()]
     cases=[dict(obs=x[i].tolist(),cover=a[i].tolist(),scores=z[i].tolist(),
            path=[h[i] for h,y in values],values=[y[i].tolist() for h,y in values],
            picks=pick(np.stack([y[i] for h,y in values])).tolist()) for i in range(n)]

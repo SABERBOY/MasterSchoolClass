@@ -28,9 +28,10 @@ def fieldcode(g,c,d):
 def fieldkeys(g):return tuple(fieldcode(g,c,d) for c,d in FIELD_FACTORS)
 def profiles5(shard):return tuple(m for g in parts(shard) for m in fieldkeys(g))
 
-def generate_fields():
-    rng=np.random.Generator(np.random.PCG64(95901))
+def generate_fields(seed=95901,reserved=()):
+    rng=np.random.Generator(np.random.PCG64(seed))
     seen={tuple(map(tuple,sites(k)[:3].tolist())) for k in MAPS4}
+    seen.update(reserved)
     output=[ORIGINAL];trials=[]
     while len(output)<=24:
         v=tuple((int(rng.integers(-18,-5))/2,int(rng.integers(lo,hi+1))/2) for lo,hi in [(-18,-10),(-3,3),(10,18)])

@@ -1,0 +1,111 @@
+{
+  "protocol": "9010976c5bd6ccb74686f2d8940f1a6d3aa156f56d83a258f340e8ef763af0fb",
+  "seeds": [
+    96901,
+    96903,
+    96905,
+    96907
+  ],
+  "geometries": 25,
+  "held": 24,
+  "draws": 24,
+  "excluded": 0,
+  "profiles": 100,
+  "methods": [
+    "StateLikeFusion",
+    "State",
+    "StrongS",
+    "Resource",
+    "Spatial",
+    "Route"
+  ],
+  "contrasts": [
+    [
+      "Route",
+      "State"
+    ],
+    [
+      "Route",
+      "Resource"
+    ],
+    [
+      "Route",
+      "StrongS"
+    ],
+    [
+      "Route",
+      "Spatial"
+    ],
+    [
+      "Route",
+      "StateLikeFusion"
+    ],
+    [
+      "Resource",
+      "State"
+    ],
+    [
+      "Spatial",
+      "Resource"
+    ],
+    [
+      "StrongS",
+      "State"
+    ]
+  ],
+  "shapes": {
+    "C10": [
+      1043200,
+      96,
+      8
+    ],
+    "C110": [
+      1043300,
+      24,
+      24
+    ],
+    "C111": [
+      1043300,
+      24,
+      24
+    ],
+    "C112": [
+      1043300,
+      24,
+      24
+    ],
+    "C113": [
+      1043300,
+      24,
+      24
+    ],
+    "C114": [
+      1043300,
+      24,
+      24
+    ],
+    "C115": [
+      1043300,
+      24,
+      24
+    ],
+    "C116": [
+      1043300,
+      24,
+      24
+    ]
+  },
+  "batches": 666,
+  "jobs": {
+    "C10": "d2b9e8ac70f3ddc0ec269b3442921d8cfb29b8d502ab1880829a25f209c47de7",
+    "C110": "991c1e40b0bbb517f9f23d0e098888de1e01db295d50e9367c932e477049ee21",
+    "C111": "d03fbd3366140489567ad87ae3e2bc0ea2fa3427cb845fbcf40ac3fcbefcb680",
+    "C112": "0d37900b946cd4c952f9a1914947b7da2b4f499b6e08e9ee7336e2d79f72a796",
+    "C113": "fcbc237b1cfb1c2fc1bd96bb71e93e58ae49b07dd24df2c36b9547b50acc69f4",
+    "C114": "8107ce6e3e409a7560a6ec8c134fd098c9de560e21e3e4da6411bccf21ec2f9d",
+    "C115": "d874d14fc31b991d946c1496a75c6439d775ed2ac03041ccaa9615767a9f3adf",
+    "C116": "69576edec787d0def3f70056dc8ab084777eab2227af91fa3632bc3d7f5fa0ea"
+  },
+  "layout": "58dad2d0fe693ae68f34400b07e55ed2a4915968bfb3fffb010d276a8ae8e43c",
+  "games": 663552
+}
