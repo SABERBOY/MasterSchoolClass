@@ -1,0 +1,16 @@
+profile,label,ref,lag,n,hits,base,gain,loss,hp_net,control_net,discordant_orders,hp_first,hp_second
+p16d90,FirstBonus,State,5,6912,5811,5800,316,305,11.0,0.0,0,11,11
+p16d90,FirstBonus,State,15,6912,5604,5625,264,285,-21.0,0.0,0,-21,-21
+p16d90,FirstBonus,State,30,6912,5767,5776,45,54,-9.0,0.0,0,-9,-9
+p16d90,FirstBonus,StateLikeFusion,5,6912,5811,5593,813,595,218.0,0.0,0,218,218
+p16d90,FirstBonus,StateLikeFusion,15,6912,5604,5657,673,726,-53.0,0.0,0,-53,-53
+p16d90,FirstBonus,StateLikeFusion,30,6912,5767,5790,127,150,-23.0,0.0,0,-23,-23
+p16d90,LaterBonus,StateLikeFusion,5,6912,5672,5593,415,336,79.0,0.0,0,79,79
+p16d90,LaterBonus,StateLikeFusion,15,6912,5701,5657,324,280,44.0,0.0,0,44,44
+p16d90,LaterBonus,StateLikeFusion,30,6912,5784,5790,49,55,-6.0,0.0,0,-6,-6
+p16d90,State,LaterBonus,5,6912,5800,5672,779,651,128.0,0.0,0,128,128
+p16d90,State,LaterBonus,15,6912,5625,5701,649,725,-76.0,0.0,0,-76,-76
+p16d90,State,LaterBonus,30,6912,5776,5784,141,149,-8.0,0.0,0,-8,-8
+p16d90,State,StateLikeFusion,5,6912,5800,5593,828,621,207.0,0.0,0,207,207
+p16d90,State,StateLikeFusion,15,6912,5625,5657,701,733,-32.0,0.0,0,-32,-32
+p16d90,State,StateLikeFusion,30,6912,5776,5790,155,169,-14.0,0.0,0,-14,-14

@@ -1,0 +1,36 @@
+{
+  "kind": "HoldBonus",
+  "start": 1032072,
+  "n": 24,
+  "seed": 17,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    30,
+    5,
+    15
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "22798e2da50f5aacd7f4dc5d50ce07eb5a4e9df05dddd014fa4fd4e426794759",
+  "backend": "local",
+  "utc_start": "2026-12-21T02:59:01.515071Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8188 MiB, 93 %",
+  "offload": 0,
+  "bridge": "4ceaa5797a392c4364c34cf8224ec49c2695db37c1445ee320f155963bea68a5",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b12-s17-1032072",
+  "stage": "A6",
+  "job": "HoldBonus",
+  "estimator": "805c3cdef6b794a087f387232ce4c28947e5b25f2a87c5605a23ac2bd659b8c7",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}

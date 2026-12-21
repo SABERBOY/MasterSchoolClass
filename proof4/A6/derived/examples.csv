@@ -1,0 +1,5 @@
+label,ref,sign,episode,scene,opponent,seed,lag,id,trigger,base,margin,snap,hash,first_receipt,State_win,State_choice,State_use,HoldBonus_win,HoldBonus_choice,HoldBonus_use,FirstBonus_win,FirstBonus_choice,FirstBonus_use,OtherBonus_win,OtherBonus_choice,OtherBonus_use,StateLikeFusion_win,StateLikeFusion_choice,StateLikeFusion_use,LaterBonus_win,LaterBonus_choice,LaterBonus_use
+FirstBonus,StateLikeFusion,1,s17_1032000_1_p16d90_Model_Shield_15,1032000,Evasive,17,15,2,Hold,Push,0.013074107798291726,20,93d080da891da9c6,35,1,Hold,35,1,Hold,35,1,Hold,35,1,Push,35,0,Push,35,1,Push,35
+FirstBonus,StateLikeFusion,-1,s17_1032001_1_p16d90_Model_Shield_5,1032001,Evasive,17,5,2,Hold,Push,0.009065753799942983,20,a893963ed85d4d7e,25,1,Hold,25,1,Hold,25,0,Hold,25,1,Push,25,1,Push,25,1,Push,25
+FirstBonus,State,1,s17_1032001_2_p16d90_Model_Shield_15,1032001,Balanced,17,15,2,Hold,Push,0.007390851005507647,20,04f9dc948cf3fa84,35,0,Hold,35,1,Hold,35,1,Hold,35,1,Push,35,1,Push,35,1,Push,35
+FirstBonus,State,-1,s17_1032001_1_p16d90_Model_Shield_5,1032001,Evasive,17,5,2,Hold,Push,0.009065753799942983,20,a893963ed85d4d7e,25,1,Hold,25,1,Hold,25,0,Hold,25,1,Push,25,1,Push,25,1,Push,25

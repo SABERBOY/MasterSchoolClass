@@ -1,0 +1,6 @@
+profile,label,ref,n,hits,base,gain,loss,hp_net,control_net,discordant_orders,hp_first,hp_second
+p16d90,FirstBonus,State,20736,17182,17201,625,644,-19.0,0.0,0,-19,-19
+p16d90,FirstBonus,StateLikeFusion,20736,17182,17040,1613,1471,142.0,0.0,0,142,142
+p16d90,LaterBonus,StateLikeFusion,20736,17157,17040,788,671,117.0,0.0,0,117,117
+p16d90,State,LaterBonus,20736,17201,17157,1569,1525,44.0,0.0,0,44,44
+p16d90,State,StateLikeFusion,20736,17201,17040,1684,1523,161.0,0.0,0,161,161

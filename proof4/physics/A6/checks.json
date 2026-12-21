@@ -1,0 +1,9 @@
+{
+  "stage": "A6",
+  "games": 124416,
+  "steps": 3760991,
+  "hits": 18734954,
+  "alternate_errors": 71861,
+  "max_residual": 6.561279296590783e-05,
+  "meter": null
+}

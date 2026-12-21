@@ -1,0 +1,30 @@
+{
+  "name": "A6detail",
+  "sources": {
+    "A6": "6f4739080cb5ec223476284f183efb7b667a79580d34318777738da214f4bfe8"
+  },
+  "comparisons": [
+    [
+      "FirstBonus",
+      "StateLikeFusion"
+    ],
+    [
+      "State",
+      "LaterBonus"
+    ],
+    [
+      "LaterBonus",
+      "StateLikeFusion"
+    ],
+    [
+      "FirstBonus",
+      "State"
+    ],
+    [
+      "State",
+      "StateLikeFusion"
+    ]
+  ],
+  "pairs": 103680,
+  "values": 165
+}
