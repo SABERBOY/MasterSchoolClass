@@ -54,7 +54,7 @@ def compile_pages(full=True):
     transfer.field_layout()
     if full:
         additional()
-        final.inventory();final.safety()
+        final.inventory();final.safety();final.openings()
     final.constraints()
     cover(PAGES.copy())
     PAGES.insert(0,PAGES.pop())

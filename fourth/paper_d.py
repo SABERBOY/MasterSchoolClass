@@ -63,5 +63,31 @@ def constraints():
     body+=cols(('先检查关键结果','打开交互页面按条件筛选，记下阶段、方法、地图和开局。在 proof4 的原始批次查请求、收件、动作、世界和终局。'),
                ('再选择重建深度','精简 Python 环境可重算统计与报告。Windows 包可让播放器再次执行。重做模型生成需要另备同版模型和服务。'))
     body+=box('优先保留全部已测条件，包括负结果。新的正式比较应在查看新终局前锁定样本、基线、指标和允许的退化范围，并报告模型在强本地替代之上的增量。')
-    page(D4,'limits','复核   |   03','结论的适用范围与复核入口',intro,body,
+    page(D4,'limits','复核   |   04','结论的适用范围与复核入口',intro,body,
         '第 94、111、117、126、136、142 节　·　fourth / notes、REPRODUCE.md','slim')
+
+def openings():
+    z=data('openings/panels');checked=data('openings/seeds')
+    total=sum(r['games'] for r in z)
+    need(len(set(r['scene'] for r in checked))==len(set(r['digest'] for r in checked))==len(checked),'worlds')
+    require_equal(total,load(P/'census/summary.json')['games'],'games and initial states')
+    blocks=['A1','A2','A3a','A3b','A6','A10','B','C0','C1','C2','C3','C5']
+    titles=['四组与增补','初次及以后','训练轨迹','训练目标','固定时机复验','训练重抽','战术与替代','源图接线','多图拟合','源域选型','留出验证','布局复验']
+    contents=[]
+    for code,title in zip(blocks,titles):
+        batch=[r for r in z if r['panel']==code]
+        v=batch[0]
+        member='、'.join(r['stage'] for r in batch)
+        if code=='C5':member='C50 – C56'
+        if code=='C3':member='C3 本地与实问'
+        contents.append([member,title,str(v['first'])+' – '+str(v['last']),n(v['openings']),n(sum(r['games'] for r in batch))])
+    lead=f'{n(total)} 局受控比赛用了 {n(len(checked))} 个不同开局。对每场比赛按编号重算十名角色的位置和生命值，逐一匹配实际记录。相同编号内配对，独立复验另取编号。'
+    body=heading('编号复用与样本数量','不含原生组、重放、支线干预和历史诊断')
+    body+=tab('共用开局的任务|用途|场景编号|开局|对局',contents,mark=[2,6],style='tight')
+    body+=p('A3a 有意复用上阶段 80 个拟合开局，比较不同策略产生的训练记录。其余受控开局与第三阶段可读任务表无编号或初态交叉。相同起点不要求地图资源相同。')
+    changes=sum(r['early_rounding_changed'] for r in checked)
+    body+=heading('数值检查','按角色顺序把 x、y、生命值编码成 30 个单精度数')
+    body+=p(f'初始偏移的乘积如果先舍入到单精度，{n(changes)} 个开局会出现末位差异。依照实际运行行为保留中间精度到坐标写入时再舍入，全部吻合。两种计算都保留以便复查。')
+    body+=box('同一个开局在不同处理间反复出现，可以减少初始差异。估计不确定性时将该开局下的所有条件共同重抽，C5 还同时重抽布局。')
+    page(D4,'opens','复核   |   03','如何区分配对与重复计算？',lead,body,
+        '第 146 节　·　openings / panels、seeds　·　independent 下各组 ledger','slim')

@@ -42,3 +42,53 @@ def treatment():
     body+=p('例如，一局刚刚失去 35 点净生命，仍领先 80 点，防护点在身边。按第一行归为承压。只有承压组和全程组会在这次请求调用模型，其他定向组按同档纯状态策略处理。')
     page(B,'treatment','B1 / B3 / B8   |   配对设计','一次只在一种战术情境启用模型',lead,body,
          '第 98、109、133、134、141 节　·　B0 / contexts　·　按发送时状态分类')
+
+def stored():
+    z=[r for r in data('local_routes/B8/routes') if r['label']=='all']
+    detail=[r for r in data('local_routes/B8/origins') if r['source']=='Stored']
+    hit=get(z,source='Stored')
+    miss=get(z,source='Unseen')
+    count=hit['issued']+miss['issued']
+    need(len(detail)==8 and all(r['opening']==1 and r['tag']==r['rule']=='Push' for r in detail),'opening proposals')
+    need(set(r['admission'] for r in detail)=={'accepted','drift'},'receipt outcomes')
+    lead='把 A1 实际问过的五个分值存起来，遇到完全相同的文字才调用这条记录。新对局中反复命中的都是开局问题，接战后没有一次命中。'
+    body=heading('如何确认是同一道题？','历史共 27,579 次真实五问，14,835 种题面')
+    body+=p('固定权重、解码和五条系统提示，逐个检查用户文字。表内只有五个 Y−N 分值。命中时用旧分值和当前状态重新计算 F。未命中或情境外都用 S。整个实验不往表里写新答案。')
+    body+=heading('B8 的 48,384 局查表实验','14 组，每组 3,456 局')
+    body+=tab('路径|提议|送达|实际用到|至少使用一次的局数',[
+        [label,*[n(get(z,source=k)[j]) for j in ['issued','received','executed','games_used']]]
+        for k,label in [('Outside','范围外走状态'),('Stored','范围内命中'),('Unseen','范围内未命中')]],mark=[1])
+    body+=small('同一局可以经过多条路径，右列不能相加。全部局内和预热生成都是零。A1 已经支付的历史推理成本仍需另计。')
+    body+=box(f'{n(count)} 份进入查表范围的提议中，命中 {n(hit["issued"])} 份，占 {pct(hit["issued"]/count)}。其中 {n(hit["executed"])} 份实际控制角色，另外 {n(hit["issued"]-hit["executed"])} 份收到时已经出现状态漂移。')
+    body+=heading('命中的答案会带来不同战术吗？','仅四种启用方式查到过旧题')
+    body+=tab('命中组|时点|提议 / 当时规则|命中|使用|漂移拒绝',[
+       [cn(k),'开局','推进 / 推进',n(get(data('local_routes/B8/routes'),label=k,source='Stored')['issued']),
+        n(get(detail,label=k,admission='accepted')['requests']),n(get(detail,label=k,admission='drift')['requests'])]
+       for k in ['BookFusion','BookFusionRule','BookApproachOnly','BookApproachRule']])
+    body+=p('四组反复命中的是同一批条件。同一个初始状态能在延迟、对手和微策略间重复出现。每次命中都选了发送时规则也会推荐的推进，不能把命中次数解释成新策略的数量。')
+    body+=small('B8 还保留一次日志故障。首批未清空未使用的文字模板，修正后从头重做。修正前后 192 局的四张行为表和 1,131 份含预热回复逐一核对，仅忽略耗时。故障批不另计局。')
+    page(B,'lookup','B8   |   完整文字匹配','旧答案能覆盖哪些新局面？',lead,body,
+        '第 133、142、145 节　·　local_routes / B8　·　book_event / check / identity','slim')
+
+def replacing():
+    z=load(P/'replacement/heads.json')
+    source=load(P/'context/coefficients.json')
+    for k in ['Fusion','State']:require_equal(source[k],z[k],'unchanged '+k)
+    require_equal([len(z[k]['linear']) for k in ['Fusion','Proxy']],[231,66],'substitution inputs')
+    v=z['Mean']
+    require_equal([TAGS[int(np.argmax(v[k]))] for k in CONTEXTS],
+      ['Retreat','Flank','Push','Hold','Surround','Flank'],'context-level strongest signal')
+    lead='从 S 换到 F 同时改变了输入、回归系数和列数。要单独问当前这一次真实打分值不值得，可以固定 F 的全部系数，只换本次提供的五个数。'
+    body=heading('两种不需要在线提问的分值','都只用 N0 拟合期的 15,418 个时刻')
+    body+=cols(('Mean　只看是哪类情境','按原本的对局权重，在每类情境内求五个平均分值。所有同类局势共享一组常数，只保留粗略的战术倾向。'),
+               ('Proxy　从状态预测分值','用纯状态的十项变换和 66 列二次项，拟合五个原始分值。不给它胜负或理想姿态标签，允许同一情境下的不同反应。'))
+    body+=heading('同一情境内的平均 Y−N','末列仅指原始均分最高的动作')
+    body+=tab('局势|包围|推进|侧翼|固守|撤退|最高项',[
+       [CTXS[k],*[sign(x) for x in v[k]],cn(TAGS[int(np.argmax(v[k]))])] for k in CONTEXTS])
+    body+=p('例如，承压时最高项为撤退，但平均值仍为负。它表示五项之中模型对撤退的反对最弱。保留这组均值就能传递一部分局面差别。')
+    body+=box('替代组依然把当前状态与五个替代分值送进同一套 231 列的融合器。因此，均值向量固定并不等于动作固定。不能把上表的最高项直接当作角色的实际动作。')
+    body+=heading('如何判断当次评分的贡献？','同一规则设置与同一启用范围内比较')
+    body+=p('分别看原始分值差多远、融合后的首选是否改变、游戏中是否走出不同动作、最终净转胜多少。还要检查代理预测是否超出原有训练分数范围。')
+    body+=small('替代组保留过去模型在拟合期提供的信息。胜负相近说明本次实问相对这些特定替代的增量尚不明确，不能据此断言历史模型训练没有用。')
+    page(B,'replacing','B3   |   固定融合系数','只换当次评分，其他条件保持一致',lead,body,
+         '第 109、141 节　·　replacement / heads、limits　·　context / coefficients','slim')
