@@ -1,0 +1,9938 @@
+[
+  {
+    "block": "b01-s17-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1032000",
+    "start": 1032000,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1032024",
+    "start": 1032024,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1032048",
+    "start": 1032048,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1032072",
+    "start": 1032072,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1032096",
+    "start": 1032096,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1032120",
+    "start": 1032120,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1032144",
+    "start": 1032144,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1032168",
+    "start": 1032168,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1032192",
+    "start": 1032192,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1032216",
+    "start": 1032216,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1032240",
+    "start": 1032240,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1032264",
+    "start": 1032264,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1032288",
+    "start": 1032288,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1032312",
+    "start": 1032312,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1032336",
+    "start": 1032336,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1032360",
+    "start": 1032360,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b49-s17-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b49-s17-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b49-s17-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b49-s17-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b49-s17-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b49-s17-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b50-s43-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b50-s43-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b50-s43-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b50-s43-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b50-s43-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b50-s43-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b51-s97-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b51-s97-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b51-s97-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b51-s97-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b51-s97-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b51-s97-1032384",
+    "start": 1032384,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b52-s43-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b52-s43-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b52-s43-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b52-s43-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b52-s43-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b52-s43-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b53-s17-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b53-s17-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b53-s17-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b53-s17-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b53-s17-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b53-s17-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b54-s97-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b54-s97-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b54-s97-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b54-s97-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b54-s97-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b54-s97-1032408",
+    "start": 1032408,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b55-s17-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b55-s17-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b55-s17-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b55-s17-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b55-s17-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b55-s17-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b56-s97-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b56-s97-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b56-s97-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b56-s97-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b56-s97-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b56-s97-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b57-s43-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b57-s43-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b57-s43-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b57-s43-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b57-s43-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b57-s43-1032432",
+    "start": 1032432,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b58-s43-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b58-s43-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b58-s43-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b58-s43-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b58-s43-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b58-s43-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b59-s97-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b59-s97-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b59-s97-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b59-s97-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b59-s97-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b59-s97-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b60-s17-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b60-s17-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b60-s17-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b60-s17-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b60-s17-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b60-s17-1032456",
+    "start": 1032456,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b61-s97-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b61-s97-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b61-s97-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b61-s97-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b61-s97-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b61-s97-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b62-s17-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b62-s17-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b62-s17-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b62-s17-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b62-s17-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b62-s17-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b63-s43-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b63-s43-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b63-s43-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b63-s43-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b63-s43-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b63-s43-1032480",
+    "start": 1032480,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b64-s43-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b64-s43-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b64-s43-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b64-s43-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b64-s43-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b64-s43-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b65-s97-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b65-s97-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b65-s97-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b65-s97-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b65-s97-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b65-s97-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b66-s17-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b66-s17-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b66-s17-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b66-s17-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b66-s17-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b66-s17-1032504",
+    "start": 1032504,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b67-s17-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b67-s17-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b67-s17-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b67-s17-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b67-s17-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b67-s17-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b68-s97-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b68-s97-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b68-s97-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b68-s97-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b68-s97-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b68-s97-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b69-s43-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b69-s43-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b69-s43-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b69-s43-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b69-s43-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b69-s43-1032528",
+    "start": 1032528,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b70-s97-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b70-s97-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b70-s97-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b70-s97-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b70-s97-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b70-s97-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 97,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b71-s43-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b71-s43-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b71-s43-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b71-s43-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b71-s43-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b71-s43-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 43,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b72-s17-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b72-s17-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "OnlyPush",
+    "kind": "OnlyPush",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b72-s17-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalFirst",
+    "kind": "LocalFirst",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b72-s17-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b72-s17-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalMixRule",
+    "kind": "LocalMixRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b72-s17-1032552",
+    "start": 1032552,
+    "n": 24,
+    "seed": 17,
+    "stage": "A7",
+    "job": "LocalLater",
+    "kind": "LocalLater",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

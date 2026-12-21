@@ -1,0 +1,5 @@
+label,ref,pairs,shared_requests,different_tags,gain,loss,identical,first_tag,first_admission,first_posture,first_action,first_split,masked,mean_first_difference_to_action
+LocalFirst,FirstBonus,20736,106280,14747,431,329,10242,13395,401,10571,10494,10494,2901,1.378549647417572
+LocalLater,LaterBonus,20736,105300,7562,378,397,14258,7299,187,6495,6478,6478,821,1.376196356900278
+LocalMix,StateLikeFusion,20736,110975,13638,368,263,11448,12311,353,9358,9288,9288,3023,1.3624031007751938
+LocalMixRule,State,20736,112119,4184,197,208,17015,4149,61,3736,3721,3721,428,1.568261220102123
