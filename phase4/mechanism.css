@@ -1,0 +1,19 @@
+.mechanism .keys{margin:12px 0 15px;gap:16px}
+.keys>div{padding:20px;background:#f1f5f2;border-left:4px solid #207365;border-radius:6px}
+.keys>div+div{border-color:#a46032;background:#faf3eb}
+.keys h3{font-size:17px;margin-bottom:7px}
+.mechanism .effort{gap:3vw;margin:22px 0 27px}
+.mechanism .effort h3{font-size:17px;margin-bottom:16px}
+.mechanism .effort .note{margin-top:15px}
+.mechanism .chapter .note+.note{margin-top:12px}
+.mechanism .row .fld{max-width:100%}
+.mechanism .row .fld select{width:100%;min-width:190px}
+.mechanism .lead p:last-child{max-width:65ch}
+.mechanism #donorPlot{margin-top:24px}
+.mechanism #timingSummary,.mechanism #trainingDetail{margin-block:14px}
+.mechanism .twins>div{min-width:0}
+@media(max-width:880px){
+.mechanism .effort{grid-template-columns:1fr}
+.mechanism .keys{grid-template-columns:minmax(0,1fr)}
+.mechanism .keys>div{padding:14px}
+}

@@ -1,0 +1,30 @@
+.pairFields{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:12px 16px;margin:18px 0 25px}
+.pairFields select{width:100%}
+.fieldHint{margin-top:8px}
+.switches{display:flex;flex-wrap:wrap;gap:8px}
+#pairHead{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#c4dbd2;color:#123f3d;border:1px solid #c4dbd2;border-radius:10px;overflow:hidden}
+#pairHead>div{padding:12px 18px;background:#eaf4ef}
+#pairHead span{font-size:13px;display:block}
+#pairHead strong{font:700 clamp(20px,2vw,28px) var(--mono);display:block;margin:4px 0}
+#pairOrigin,#pairTable{margin-top:18px}
+#pairTable tbody tr:nth-child(4),#pairTable tbody tr:nth-child(9),#pairTable tbody tr:nth-child(12){border-bottom:2px solid #b9cfc5}
+#pairTable tbody th{font-weight:500}
+#pairTable tbody td:nth-child(4){background:#f3f7f3}
+@media(max-width:980px){
+.pairFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pairHead>div{padding:10px}
+}
+@media(max-width:720px){
+#pairHead{grid-template-columns:repeat(3,1fr)}
+#pairHead>div:last-child{grid-column:span 2}
+#pairHead span{font-size:12px}
+#pairTable th,#pairTable td{font-size:13px;padding:9px 8px}
+#pairTable th:first-child{position:sticky;left:0;background:#f7f8f4;max-width:110px;white-space:normal}
+.switches .button{padding:6px 9px;font-size:13px}
+}
+@media(max-width:490px){
+.pairFields{grid-template-columns:minmax(0,1fr)}
+.pairFields .fld{flex-direction:row;align-items:center}
+.pairFields .fld span{min-width:72px}
+.pairFields select{min-width:0;flex:1}
+}

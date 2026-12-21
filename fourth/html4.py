@@ -26,6 +26,9 @@ def packed(slug,payload,standalone,solo=False):
     style=read('reader.css')+'\n'+read(slug+'.css')
     body=read(slug+'.shell.html')
     js=read('ui4.js')+'\n'+read(slug+'.js')
+    if 'panels' in payload:
+        style+='\n'+read('panel.css')
+        js+='\n'+read('panel.js')+'\npairedBrowser("#comparison",DATA.panels);'
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

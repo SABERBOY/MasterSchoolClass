@@ -34,3 +34,58 @@ function table(head,rows){
 function linked(slug,params={}){return DATA.links[slug]+(Object.keys(params).length?"?"+new URLSearchParams(params):"")}
 const query4=new URLSearchParams(location.search);
 for(const a of $$("[data-reader]"))a.href=linked(a.dataset.reader);
+
+Object.assign(shortLabels,{VoteWin:"问答历史 · 胜负",VoteWinRule:"问答历史 · 胜负 +",LocalWin:"规则历史 · 胜负",LocalWinRule:"规则历史 · 胜负 +",Rule:"动态规则",Push:"固定推进"});
+function armName(k){
+ if(k.includes("-"))return "("+k.split("-").map(label).join(" − ")+")";
+ return label(k);
+}
+function contrastName(r){return esc(armName(r.label)+" − "+armName(r.ref))}
+function dots(rows,config={}){
+ const unit=config.unit??"百分点",scale=config.scale??100,digits=config.digits??2;
+ const show=v=>signed(v*scale,digits);
+ const limits=Math.max(.01,...rows.flatMap(x=>[Math.abs(x.lo)*scale,Math.abs(x.hi)*scale]));
+ const magnitude=10**Math.floor(Math.log10(limits));
+ const bound=config.bound||Math.ceil(limits/magnitude)*magnitude;
+ const left=x=>50+50*x*scale/bound;
+ const adjusted=rows.some(x=>x.holm!=null);
+ return `<div class="dotplot ${adjusted?"":"simple"}">
+  <div class="dotrow key"><span>${config.heading||"比较组 − 参照组"}</span><div class="axis"><span>−${bound}</span><span>0</span><span>+${bound}</span></div><span>差值和 95% 区间 · ${unit}</span>${adjusted?"<span>Holm p</span>":""}</div>
+  ${rows.map(x=>{
+    const emphasized=x.holm!=null&&x.holm<.05&&x.lo*x.hi>0;
+    const delta=x.delta??x.estimate;
+    const hue=emphasized?polarity(delta):"";
+    const detail=`${show(delta)} [${show(x.lo)}, ${show(x.hi)}]`;
+    if(![delta,x.lo,x.hi].every(Number.isFinite))throw new Error("missing dotplot data");
+    return `<div class="dotrow ${hue}"><span>${x.title||contrastName(x)}</span>
+     <div class="dotrail" aria-hidden="true"><i style="left:${left(x.lo)}%;width:${left(x.hi)-left(x.lo)}%"></i><b style="left:${left(delta)}%"></b></div>
+     <span class="num">${detail}</span>${adjusted?`<span class="num">${esc(pnum(x.holm))}</span>`:""}</div>`;
+  }).join("")}</div>`;
+}
+function showKPIs(sel,kpis){
+ $(sel).innerHTML=kpis.map(([a,b,c])=>`<div><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join("");
+}
+function countTable(rs){
+ return table(["方法","局数","胜","平","胜率","终局优势","提议","首用","局内生成","每局 token"],rs.map(r=>[
+  esc(label(r.label)),n(r.games),n(r.wins),n(r.draws),pct(r.win_fraction,2),signed(r.mean_advantage),n(r.issued),n(r.executed),n(r.invocations),fmt(r.tokens/r.games,1)]));
+}
+function chooseHook(id,choices,render,defaultKey){
+ const el=$(id);
+ options(el,choices,defaultKey);
+ el.addEventListener("change",()=>render(el.value));
+ render(el.value);
+}
+function barRows(rows,cap,unit="",digits=1){
+ return `<div class="simplebars">${rows.map(([k,v,cls])=>`<div class="barrow"><span>${k}</span><div class="bartrack"><div class="${cls||""}" style="width:${100*v/cap}%"></div></div><span class="num">${fmt(v,digits)}${unit}</span></div>`).join("")}</div>`;
+}
+function signedPoints(value){return `<span class="num ${polarity(value)}">${pp(value)}</span>`}
+function toggleSet(root,items,render,initial){
+ const el=$(root);
+ el.innerHTML=items.map(([key,title])=>`<button type="button" class="button" data-id="${esc(key)}" aria-pressed="false">${esc(title)}</button>`).join("");
+ function pick(key){
+  for(const btn of el.children)btn.setAttribute("aria-pressed",String(btn.dataset.id===key));
+  render(key);
+ }
+ el.onclick=e=>{const target=e.target.closest("button");if(target)pick(target.dataset.id)};
+ pick(initial||items[0][0]);
+}

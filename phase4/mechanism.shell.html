@@ -1,0 +1,82 @@
+<section class="lead">
+ <p class="eyebrow"><b>02 / 05</b> 从评分到胜负</p>
+ <h1>纯状态策略赢在哪里？</h1>
+ <p>先区分原始五问、校准和融合，再让不同方法在同一时刻作选择。最后回到整局，检查优势能否保留下来。</p>
+</section>
+<nav class="jumpbar" aria-label="本章内容">
+ <a href="#prior">原始差距</a><a href="#selection">姿态与时机</a><a href="#factor">交叉对照</a>
+ <a href="#sequence">固定与借序列</a><a href="#timing">时机复验</a><a href="#training">训练来源</a>
+ <a href="#missing">同题不同解</a><a href="#comparison">自选配对</a>
+</nav>
+<div class="stack">
+ <section id="summary" class="kpi4" aria-label="关键证据"></section>
+ <section class="paper pad chapter" id="prior">
+  <div class="row"><div><p class="eyebrow">A0　第三阶段的主图</p><h2>更换比较对象，差距会变多大？</h2></div><div class="buttons" id="oldFilter"></div></div>
+  <p class="note">同一组开局、权重、对手和延迟下，比较从开局到终局的胜率。右侧数字以百分点计。区间按开局整簇重抽，供回顾使用。</p>
+  <div id="oldPlot"></div>
+  <div id="oldMessage" class="inset"></div>
+  <details open><summary>四个决策器读到了什么</summary>
+   <div class="twins keys">
+    <div><h3>S0 和 S+　只读游戏状态</h3><p>八个可见数值经变换和二次展开得到 66 项。S0 用岭回归预测五个姿态的效用，S+ 再给发送时规则推荐的姿态加 0.02 分。</p></div>
+    <div><h3>F0 和 F+　加入五个模型分数</h3><p>同样八个数值，额外接收五个 Y−N 评分。融合后共 231 项。F+ 也给同一状态规则推荐项加 0.02 分。F0 和 F+ 共享已拟合系数。</p></div>
+   </div>
+   <p>“原始五问”在五份回答中直接取最高分。“五问校准”只用五问分值，和 S0 一样有 66 项。基础拟合来自同一批实际分支目标，S0 的历史采集阶段也用过模型。独立替换历史见 A3、A7。</p>
+  </details>
+ </section>
+ <section class="paper pad chapter" id="selection">
+  <div class="row"><div><p class="eyebrow">A4　同一轨迹的六种真实分支</p><h2>选对姿态，还是用对时机？</h2></div>
+   <label class="fld"><span>原始轨迹来源</span><select id="host"></select></label>
+  </div>
+  <p class="note" id="support"></p>
+  <div class="twins effort">
+   <div><h3>平均后悔值，越小越好</h3><div id="lossBars"></div><p class="note">在五个固定姿态中，终局混合效用的最大值减去所选值。先局内平均，再对各局等权。</p></div>
+   <div><h3>选择推进的比例</h3><div id="freqBars"></div><p class="note">用该轨迹中全部可用机会作分母。另跑的动态规则用于核验，图中“发送时规则”只取快照建议。</p></div>
+  </div>
+  <div class="row"><h3>把效用差分成两部分</h3><label class="fld"><span>比较方法</span><select id="mixSelect"></select></label></div>
+  <div id="mixPlot"></div><p class="note" id="mixNote"></p>
+  <details><summary>如何读这项诊断</summary>
+   <p>在同一局内随机重排一个方法建议的姿态，保留每个姿态出现的次数。用全部机会与候选终局直接计算所有重排的期望值。两种方法重排后的差是动作构成差。原差减去它，得到局内配合时机的差。两者相加逐局还原原差。</p>
+   <p>分支从相同的送达时刻开始，最多固定姿态 2.5 秒，之后回到统一规则。混合效用为 0.65 × 胜局指示 + 0.35 ×（0.5 + 限制在 ±500 内的终局优势 / 1,000）。它和完整策略持续决策得到的胜率回答不同问题。</p>
+  </details>
+ </section>
+ <section class="paper pad chapter" id="factor">
+  <div class="row"><div><p class="eyebrow">A1　四策略交叉</p><h2>让状态和融合都使用同一规则</h2></div><div class="buttons" id="factorMetric"></div></div>
+  <div id="factorTable"></div><div id="factorPlot"></div>
+  <p class="note">每组 64 个新开局 × 36 种条件。开局级胜率、终局优势、逐局 McNemar 及交互共 13 项 Holm 校正。交互为加分前后两种决策器胜率差的变化。</p>
+  <p class="inset slot" id="factorNote"></p>
+ </section>
+ <section class="paper pad chapter" id="sequence">
+  <p class="eyebrow">A5 / A8　整局对照</p>
+  <h2>一直提议同一姿态，还能赢多少？</h2>
+  <div id="fixedTable"></div>
+  <div class="row"><h3>防护、原始伤害与控制分</h3><div id="fireFilter" class="buttons"></div></div>
+  <div id="fireTable"></div>
+  <p class="note">正值有利蓝方。伤害差取红方受伤减蓝方受伤，防护取蓝方减红方，过量修正处理超过剩余生命的部分。终局优势由三项和控制分相加得到，表内逐项舍入。高层姿态固定时，底层微策略、门控和紧急接管仍然有效。</p>
+  <div id="donorPlot"></div><p id="donorNote" class="note"></p>
+  <details><summary>借序列保留了哪些信息</summary><p>从其他开发开局借来整条提议序列，保持原顺序，按微策略和延迟匹配。目标局若提前结束会少用后面的提议，若仍要继续，则重复最后一项。借序列组没有运行时问答，序列库本身来自历史记录。</p><div id="scriptTable"></div></details>
+ </section>
+ <section class="paper pad chapter" id="timing">
+  <div class="row"><div><p class="eyebrow">A0 / A2 / A6　时机</p><h2>哪一次加分有用？</h2></div><a data-reader="replay">逐步看两个反例 ↗</a></div>
+  <p class="note" id="firstNote"></p>
+  <div id="timingSummary"></div>
+  <div id="timingPlot"></div>
+  <p class="note">首次指第一个能被加分翻转的建议。时间交互等于“一直 − 仅后续”减去“仅首次 − 从不”。姿态交互按固守和其余姿态拆分。A2 与 A6 在不同开局上分别判断。</p>
+ </section>
+ <section class="paper pad chapter" id="training">
+  <p class="eyebrow">A3 / A7　历史采集</p>
+  <h2>把训练时的大模型也换掉</h2>
+  <p class="note">在同一批训练开局中用规则采集，保持混合效用、拟合方式和执行路径。两次验证使用不同开局。A7 的对照方直接来自 A6，不能把两批当成独立证据。</p>
+  <div id="trainChart"></div><div id="trainingDetail"></div>
+  <p class="note" id="trainNote"></p>
+ </section>
+ <section class="paper pad chapter" id="missing">
+  <div class="row"><div><p class="eyebrow">A9　首份请求</p><h2>同一个题面，有没有共同最优解？</h2></div><div id="infoFilter" class="buttons"></div></div>
+  <p id="obsNote" class="note"></p><div id="hiddenTable"></div><div id="obsDetail" class="inset"></div>
+ </section>
+ <section class="paper pad chapter" id="comparison"></section>
+ <section class="paper pad chapter">
+  <h2>核对口径</h2>
+  <p class="note">图中区间均为逐项 95% 开局重抽区间，未做同时校正。实心点是平均差，横线是区间。在有预设检验的图上，同时满足该族 Holm p 小于 0.05 与同向区间排除零的行加粗。胜率分母包括平局。不确定不等于证明相同。</p>
+  <p class="note">原始表位于 proof4 各实验目录。单批结果读 derived，联合分析直接读阶段目录。第 94 至 121 节记录预设、旧结果和核算边界，后续各节给出复验与误差处理。</p>
+ </section>
+</div>

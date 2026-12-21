@@ -97,3 +97,75 @@ footer{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{header,footer,.no-print{display:none}body{background:#fff}.paper{break-inside:avoid}.limit{width:100%}.scroll{overflow:visible}table{font-size:10px}th,td{padding:4px 5px}}
+
+.chapter .note+h3,.chapter p+h3,.chapter table+h3,.chapter .scroll+h3{margin-top:22px}
+.chapter .row h2,.chapter h2{margin-bottom:6px}
+.chapter .row{margin-bottom:12px}
+.chapter .row h2{margin:0}
+.chapter .note{max-width:92ch}
+.chapter .scroll{margin:14px 0 8px}
+.chapter .note+.scroll{margin-top:16px}
+.chapter .row .button{min-height:40px}
+.chapter .slot{margin:18px 0}
+.chapter details{padding-inline:0;margin-top:20px;padding-bottom:0}
+.chapter details p{font-size:15px;max-width:95ch}
+.chapter details p+p{margin-top:10px}
+.chapter .key{color:var(--quiet)}
+.jumpbar,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.jumpbar{margin-bottom:24px;gap:6px 24px}
+.jumpbar a{font-size:14px;text-underline-offset:5px}
+.dotplot{margin:16px 0;font-size:14px}
+.dotrow{display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(130px,1.6fr) 214px 78px;align-items:center;gap:22px;min-height:51px;border-bottom:1px solid var(--line);padding:6px 8px}
+.dotrow.key{font-size:13px;text-align:right;min-height:40px;border-top:1px solid var(--line);background:#f4f7f4}
+.dotrow .num{font-size:14px;text-align:right}
+.dotrow:not(.key):hover{background:#f7faf7}
+.dotrow.positive,.dotrow.negative{font-weight:650}
+.dotrow>span:first-child{text-align:left}
+.dotrow .axis{display:flex;justify-content:space-between;color:var(--quiet);font:13px var(--mono)}
+.dotrail{position:relative;height:32px;background:linear-gradient(to right,transparent 0,transparent calc(50% - .5px),#879897 calc(50% - .5px),#879897 calc(50% + .5px),transparent calc(50% + .5px));border-inline:1px solid #e2eae5}
+.dotrail i,.dotrail b{display:block;position:absolute;top:50%;height:2px;background:currentColor;transform:translateY(-50%)}
+.dotrail i{min-width:1px}
+.dotrail i:before,.dotrail i:after{position:absolute;content:"";width:1px;height:9px;background:currentColor;top:-3px}
+.dotrail i:before{left:0}
+.dotrail i:after{right:0}
+.dotrail b{transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.dotplot.simple .dotrow{grid-template-columns:minmax(175px,1fr) minmax(120px,2fr) 265px}
+.kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border-radius:13px;overflow:hidden;background:var(--line);border:1px solid var(--line)}
+.kpi4>div{display:flex;flex-direction:column;padding:18px 24px;background:white;justify-content:space-between}
+.kpi4>div span{font-size:14px;font-weight:600;color:var(--quiet)}
+.kpi4>div strong{display:block;margin:9px 0 4px;font:700 clamp(25px,2.3vw,36px) var(--mono);color:var(--teal);letter-spacing:-.025em}
+.kpi4>div small{font-size:13px}
+.barrow{display:grid;grid-template-columns:26% 1fr minmax(62px,19%);gap:10px;align-items:center;font-size:14px;margin-block:10px}
+.barrow .num{text-align:right}
+.bartrack{height:12px;background:#eef2ef;border-radius:2px}
+.bartrack>div{height:100%;background:#216b60;border-radius:2px}
+.bartrack>.alt{background:#b26837}
+.bartrack>.mute{background:#91a6a5}
+.inset{border-radius:12px;padding:18px 20px;background:#edf5f1;color:#163d3b;font-size:15px;line-height:1.8}
+.inset strong{color:#07594e}
+@media(max-width:980px){
+.kpi4>div{padding:14px 15px}
+.dotrow,.dotplot.simple .dotrow{font-size:13px;gap:10px;grid-template-columns:1fr 1.1fr 184px 64px}
+.dotplot.simple .dotrow{grid-template-columns:1fr 1.1fr 239px}
+.dotrow .num{font-size:13px}
+}
+@media(max-width:780px){
+.dotrow,.dotplot.simple .dotrow{grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:10px 3px}
+.dotrow>:nth-child(2){grid-row:3;grid-column:1/3}
+.dotrow>:nth-child(3){text-align:left;grid-column:1/3;grid-row:2}
+.dotrow>:nth-child(4){grid-column:2;grid-row:1}
+.dotrow:not(.key)>:nth-child(4):before{content:"p = "}
+.dotrow .axis{padding-top:6px}
+.dotrow.key{padding-inline:6px;text-align:left}
+.kpi4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi4>div{padding:14px 12px}
+.kpi4>div strong{font-size:23px}
+.chapter table{font-size:13px}
+.chapter th,.chapter td{padding:9px 8px}
+.chapter table th:first-child{position:sticky;left:0;background:#f7f8f4;max-width:104px;white-space:normal;overflow-wrap:anywhere}
+.barrow{grid-template-columns:30% 1fr 64px;font-size:13px}
+.chapter .row{gap:10px}
+.chapter .buttons .button{font-size:13px;padding:6px 9px}
+.inset{padding:14px;font-size:14px}
+.jumpbar{gap:8px 15px}
+}
