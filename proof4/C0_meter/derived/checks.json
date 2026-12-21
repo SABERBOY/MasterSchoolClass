@@ -1,0 +1,10 @@
+{
+  "stage": "C0",
+  "primary": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+  "validation": "6d0a508437b5044f29b922b3bee05d0f9d00c8421b8cecb589d66058c3ce8ecd",
+  "games": 1440,
+  "replay_tables": 24,
+  "hits": 215333,
+  "excess": 2298,
+  "spent": 28069
+}
