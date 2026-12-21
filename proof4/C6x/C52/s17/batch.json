@@ -1,0 +1,42 @@
+{
+  "stage": "C52",
+  "seed": 17,
+  "start": "2026-12-21T15:48:55.440923+00:00",
+  "end": "2026-12-21T15:49:30.864252+00:00",
+  "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+  "tables": {
+    "middle-p4d90FieldF": "fac494a2c445000cc9d9afec59fa8f4dd02ec3177b71299f05f889a5cd983a3e",
+    "middle-p4d55FieldF": "4e3822850b81cc6cf870d6907e98e2ffb853331898408137ec6bf63923e392b4",
+    "middle-p16d90FieldF": "9943bb123ebfaaf2ccfce9d529fc0f9c9560aa6ea0fd62a40f52c44690b37758",
+    "middle-p16d55FieldF": "e65b7b58904821530631fce1f165b1266f5d389e2e152848497624493aa05188",
+    "middle-p4d90FieldG": "a56520c916e85d6e5f133c9ae3c3ebea40556d1e31e4955a2b527de00073ac88",
+    "middle-p4d55FieldG": "2e638562c492f511f20c860962309f2619f0c1a9dbec29f2e63bd46e9607dcf1",
+    "middle-p16d90FieldG": "3021ce5ac16a2ceb77bd034fa7cec6389ede3c1ff115753ba71b23c430950c21",
+    "middle-p16d55FieldG": "f7df0aa94f3f522f4e4b75d2b5cf775938948a1260fca9c7163b26aa8631f23d",
+    "middle-p4d90FieldH": "943d5509c68cfe184d8e516d4ffc80a309e96db4ca2905444c51de8f2ac2f9b9",
+    "middle-p4d55FieldH": "5b44c513e03a0b3a2171ff63bf1ea2cd29fc6b02f88cdff35c7fd18b7e7c0a78",
+    "middle-p16d90FieldH": "b9d8bed82ec22fdd556272a7aac48cdef0749769e6bdb608611f19f0a3ca5754",
+    "middle-p16d55FieldH": "64ddac46f28b0be5d0e5ae15f1eb88f090c7d5dae51a780ce205190d9de73320",
+    "middle-p4d90FieldI": "1b6fca8e25c1b21fd1aca7a84b57836930b1cb8cb15391c5489c2003d064a070",
+    "middle-p4d55FieldI": "44a4249976142ed216ad7ad93b13cd6142fe4de5f32b4e3cb8f11643ef487022",
+    "middle-p16d90FieldI": "07ff39c83c7239febc5acd3b84417cf0f3112af0ee3f591b035a4bac61ab7354",
+    "middle-p16d55FieldI": "7a2011adb36f7e413aedf15bc09f58647a0de2ac2eb4d923043742957316764f"
+  },
+  "second": {
+    "job": "study-bench",
+    "start": 1043100,
+    "n": 24,
+    "seed": 17,
+    "player_seconds": 15.2370174,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 17.71181210000941,
+    "parity": [
+      "ACTOR_PARITY seed=17 n=256 max_logit_delta=7.62939453E-06"
+    ],
+    "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+    "actor": "22798e2da50f5aacd7f4dc5d50ce07eb5a4e9df05dddd014fa4fd4e426794759"
+  },
+  "source": "69e76a5e892d5dcb83565cd7be76f77f41854f03181bbb48ffd1339e40996d0c",
+  "n": 24576,
+  "queries": 0
+}

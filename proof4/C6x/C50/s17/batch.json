@@ -1,0 +1,30 @@
+{
+  "stage": "C50",
+  "seed": 17,
+  "start": "2026-12-21T15:47:42.644701+00:00",
+  "end": "2026-12-21T15:47:55.199922+00:00",
+  "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+  "tables": {
+    "middle-p4d90FieldA": "eadcc137bd51ed40683c98936e995dae646f754584cc2686c18044d0cb2047f8",
+    "middle-p4d55FieldA": "04f79a7970c3357627194fd4e4dcd6254052d46bbb836e81783b1e843b6f6616",
+    "middle-p16d90FieldA": "8b931c0539cb61ff6139aecff9994727e81da561bdd0b336764449e11504ccea",
+    "middle-p16d55FieldA": "7d3015e9dd0105dd442c3997766f21bcfa1ff17e89255787b087cf4fbe7ce924"
+  },
+  "second": {
+    "job": "study-bench",
+    "start": 1043100,
+    "n": 24,
+    "seed": 17,
+    "player_seconds": 3.7859296,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 6.27731859999767,
+    "parity": [
+      "ACTOR_PARITY seed=17 n=256 max_logit_delta=7.62939453E-06"
+    ],
+    "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+    "actor": "22798e2da50f5aacd7f4dc5d50ce07eb5a4e9df05dddd014fa4fd4e426794759"
+  },
+  "source": "a0113f083de2b21f5dc49624096670eb7c0a55afbf1e0618c2e7e81b7ab5fbd6",
+  "n": 6144,
+  "queries": 0
+}

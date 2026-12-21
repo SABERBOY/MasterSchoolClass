@@ -11,7 +11,7 @@ REQUIRED=['fourth/README.md','fourth/reconstruct4.py','fourth/playback4.py','fou
     'proof4/B9/best.csv','proof4/census/summary.json','proof4/census/accounting.csv','fourth/REPRODUCE.md',
     'proof4/openings/panels.csv','proof4/openings/seeds.csv','fourth/openings4.py',
     'proof4/C6/derived/support.csv','proof4/C6play/jobs.csv','proof4/C6joint/gaps.csv',
-    'proof4/C6x/derived/summary.json','proof4/C6xplay/jobs.csv','proof4/charge_player/build.json',
+    'proof4/C6x/derived/summary.json','proof4/C6xplay/jobs.csv','proof4/charge_player/build.json','proof4/independent/C6x/scores.csv',
     'proof4/route_player/build.json','proof4/route_index/plan.json','proof4/route_heads/receipt.json',
     'proof4/C10/derived/summary.json','proof4/C116/derived/summary.json','proof4/playbacks/C116/jobs.csv',
     'results/manifest.sha256','proof4/A1/derived/tests.csv','proof4/A5/tests.csv','proof4/A6/derived/tests.csv',

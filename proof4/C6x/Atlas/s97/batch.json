@@ -1,0 +1,35 @@
+{
+  "stage": "Atlas",
+  "seed": 97,
+  "start": "2026-12-21T15:47:42.612884+00:00",
+  "end": "2026-12-21T15:48:10.068401+00:00",
+  "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+  "tables": {
+    "middle-p16d90": "be64516abb51ec9b61de99f1247f354fdd3ab5f7e16c00408180f16ff248eb41",
+    "middle-base": "c0e3c11333d6ffb738a837c265fbeb7f8a492dbf743a00eba83a5740e8e7728a",
+    "middle-thin": "8f9d9a5bcf58bdaa4c8f6442016b0e3799a8c513814b34bbea8ccce90b1f6d99",
+    "middle-p8d75Inner": "dc49fa894a4d168dbc610ec95b2d0b81545c443a4f585e6708ff4a2244c671c6",
+    "middle-p4d70Bend": "9ab50de0feaa9703cd862ecef8f8a8aec990feb15d33af6e9b6252e2527e3efb",
+    "middle-p16d90Delta": "724c941fc8f273b5fcda1d91389c3d6e22084cb6df026c3619de356914937fbf",
+    "middle-p16d55Delta": "a652f329ba29fad9ac19c28391059d685afa48042aa1e54929bf25558bcf8fb4",
+    "middle-p16d90Deep": "a140c6d4956e711c793112238b30768dbb5f27de1db98db50587393d56cce6c1",
+    "middle-p6d70Stagger": "025eb02705ba427d121bd67adc532d7e8336165ee80d448602ef8039c4c9e94d"
+  },
+  "second": {
+    "job": "study-bench",
+    "start": 1043000,
+    "n": 32,
+    "seed": 97,
+    "player_seconds": 11.2480882,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 13.705167399995844,
+    "parity": [
+      "ACTOR_PARITY seed=97 n=256 max_logit_delta=1.52587891E-05"
+    ],
+    "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+    "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba"
+  },
+  "source": "a1b3f51bb9f1f0c31f634218014c2b8f2c77653809260b3d0eaffc6449fc1d6d",
+  "n": 18432,
+  "queries": 0
+}

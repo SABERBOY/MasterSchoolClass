@@ -1,0 +1,42 @@
+{
+  "stage": "C52",
+  "seed": 43,
+  "start": "2026-12-21T15:49:20.481821+00:00",
+  "end": "2026-12-21T15:49:56.116064+00:00",
+  "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+  "tables": {
+    "middle-p4d90FieldF": "b0b7c70faca7590104c9b9984784b57814d55e4f4e32d3cb3a4ad4618b012a0e",
+    "middle-p4d55FieldF": "eeefec6381323db9e246c317939c7193f0d03e98b45bd068e70484f35e7751c5",
+    "middle-p16d90FieldF": "989846a21aafcb3fb881d0df6cd465ebef42ccd1397523ed79266bcc12b6d2cf",
+    "middle-p16d55FieldF": "74b5d0e52caba2a0ba9ce278e7333a55a0bd319fe8cc2ab58f6d989f032476b0",
+    "middle-p4d90FieldG": "2a1b9e48ff7eb905464031ac8264458d0698c60dcb13c134232d8c1526437f16",
+    "middle-p4d55FieldG": "94c55ce079349d5d358088dcf2a157dd2393aa6e489ccf07131f4a1b4a16b54b",
+    "middle-p16d90FieldG": "d1b5468e27c07d94385882a4add783a74bd1a0202e795ed8d06c8e4057a52dd7",
+    "middle-p16d55FieldG": "82f13811dbd846c438f72ee5e233e2cb092b18f0782f472cf6e00edaa16d8bee",
+    "middle-p4d90FieldH": "20ecfc9347bd8bfda4d309602da7e935eb0e541386f7dd1e7f564599e9c4cf06",
+    "middle-p4d55FieldH": "78c2be465685eaed4e84da75adfad2708ecdda6cd95f594ff92f7e83beef1e71",
+    "middle-p16d90FieldH": "fcf6005f595658f4bf8646fdbb5f3d84b01a118578f1ed565c1f83139c41430e",
+    "middle-p16d55FieldH": "a2e6a32fca2b39db316358df7c2f315b4d658f011f471852068debc977ea0063",
+    "middle-p4d90FieldI": "bdf6e332976b73128c6ea18cdc85b8576a1a83f8907a76168d6024643b0714e0",
+    "middle-p4d55FieldI": "7e3d5b1ae5aa8523b035db1980453e6400e799fad283b2df6bb49661cb16e40e",
+    "middle-p16d90FieldI": "e5d25dc21d1bed73c5bd0bcce210baa4cdc766e5fbec4660ba6813a5960973a8",
+    "middle-p16d55FieldI": "a03bea52d82995d3c73f79131037bbeea36eb047899ace78d556a3c4a991a628"
+  },
+  "second": {
+    "job": "study-bench",
+    "start": 1043100,
+    "n": 24,
+    "seed": 43,
+    "player_seconds": 15.382050699999999,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 17.857126699993387,
+    "parity": [
+      "ACTOR_PARITY seed=43 n=256 max_logit_delta=7.62939453E-06"
+    ],
+    "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+    "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3"
+  },
+  "source": "d219139b2bb0d0740700426aa8fe1955e0e1397db0f943562987945843b29457",
+  "n": 24576,
+  "queries": 0
+}

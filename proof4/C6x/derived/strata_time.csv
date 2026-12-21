@@ -1,0 +1,3 @@
+origin,checks,normal_mean,refill_mean,fixed_mean,both_mean,normal_passed,refill_passed,fixed_passed,both_passed,refill_restored,fixed_restored,both_restored,refill_new_failure,fixed_new_failure,both_new_failure
+40,327,0.4184058568243948,0.4431356178423858,0.546606775432826,0.5360891540272801,318,310,326,326,6,9,9,14,1,1
+80,327,0.34885791009399053,0.47705036292640557,0.46578385192637295,0.5597938168504866,263,324,324,327,61,61,64,0,0,0

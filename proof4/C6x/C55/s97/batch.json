@@ -1,0 +1,42 @@
+{
+  "stage": "C55",
+  "seed": 97,
+  "start": "2026-12-21T15:52:19.062408+00:00",
+  "end": "2026-12-21T15:52:54.750555+00:00",
+  "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+  "tables": {
+    "middle-p4d90FieldR": "399e228e5b65e6dc5d51494337a16ac2f5432a94d7dadfcc9c4610853e83e1b6",
+    "middle-p4d55FieldR": "89e14cbfcb0e3d0faa71ed3bd5c66fcc218d5970df93524e9b1e8a069d2ad8b3",
+    "middle-p16d90FieldR": "ed3928030a9641f193b3b0d1fd69b67da57a44df8cc79e2f74e45fb422d4eed5",
+    "middle-p16d55FieldR": "40feb153e34d51a406bb268f20b8e0fe6a73ced48511eb7cfabb36b7c6a7a646",
+    "middle-p4d90FieldS": "92732938ae5aaf9965c41bc39000373fcd94ea0291809d68a61f1fe88d311453",
+    "middle-p4d55FieldS": "a0d26acbce8e2c2035e4dbca872d5d4dc02ff47ec4ee6a7ae36a2958d6601d21",
+    "middle-p16d90FieldS": "19eb6fc6ddf733fd152d71d22b65d26bea3ec1cdc32c14bfe3d5e51743daa847",
+    "middle-p16d55FieldS": "bc14d52663fa14718ab4bcf9d03abfca64b753b7a449f07586eb14feef3556e5",
+    "middle-p4d90FieldT": "b1431fceb03d7f87f341983885f6000ff51c8d09409820b2dd49e60e573d6123",
+    "middle-p4d55FieldT": "5a7bcbc261411f56c1b4e911626649e75af12d62dbe17bbf104725578c5ef8bb",
+    "middle-p16d90FieldT": "93c04307b73cb0b287c587863c682cd01fad5810eb312a21858f9dae651d0a8c",
+    "middle-p16d55FieldT": "bd9563ed2a80ee4325e3e3d7a920151215980b4393414b76cbfe84d7da15d41c",
+    "middle-p4d90FieldU": "769227495541b8cc0df1edf4c99d53de78471c5b78a814a9aa275e1973d251ea",
+    "middle-p4d55FieldU": "61112fc157789f71a25a4e0a0ef50e02ca1684315a0d80906ab62e481972cd38",
+    "middle-p16d90FieldU": "50d3071879cdba999a2eaf1f074f439893c92c6f11168590956b70efd0de7660",
+    "middle-p16d55FieldU": "e35252a7b09eaeffc3571f6c08d1a10296ceaa09041089ad39a43eb4c5678f26"
+  },
+  "second": {
+    "job": "study-bench",
+    "start": 1043100,
+    "n": 24,
+    "seed": 97,
+    "player_seconds": 15.3716533,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 17.826179800002137,
+    "parity": [
+      "ACTOR_PARITY seed=97 n=256 max_logit_delta=1.52587891E-05"
+    ],
+    "assembly": "7e3a1273ea564372281d25fa95e2994b270bf8e44527d9faeaf4bd4193322720",
+    "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba"
+  },
+  "source": "4b7573723ece43ccf0e08bdf2cb334840051deaa2409df2426b754e835840c07",
+  "n": 24576,
+  "queries": 0
+}

@@ -1,0 +1,30 @@
+{
+  "original": "f254f0246e13f3f54501809ca4e98f4986516e969e14cff04dcfd1692361b803",
+  "build": "21ac447e339d224c90a19285de31e54b85a6f00a2a117b371120545983c10477",
+  "plan": "d08e2d6d90c8d63be3736b0f134b5dccb9f3f4401ef7c24a5aee9d3ab6860571",
+  "modes": [
+    "normal",
+    "refill",
+    "fixed",
+    "both"
+  ],
+  "labels": [
+    "Push",
+    "Hold"
+  ],
+  "sections": [
+    "Atlas",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C54",
+    "C55",
+    "C56"
+  ],
+  "seeds": [
+    17,
+    43,
+    97
+  ]
+}
