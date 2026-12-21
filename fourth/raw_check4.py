@@ -192,10 +192,11 @@ def reverify_tests(stage,rs,base):
     reference=sorted(next(iter(pools.values())))
     for k in pools:same(sorted(pools[k]),reference,k+' pairs')
     products=[]
-    sources={'A1':{'tests':13},'A2':{'tests':20},'A3b':{'tests':11},'B1':{'main':18,'targeted':24,'heterogeneity':30}}
+    sources={'A1':{'tests':13},'A2':{'tests':20},'A3b':{'tests':11},'A5':{'tests':12},
+             'B1':{'main':18,'targeted':24,'heterogeneity':30}}
     for table_name,n in sources.get(stage,{}).items():
         work=[]
-        for r in readcsv(base/'derived',table_name):
+        for r in readcsv(base if stage=='A5' else base/'derived',table_name):
             r.setdefault('metric','win')
             c=theory(r);m='wins' if r['metric']=='win' else 'advantage'
             differences=[fsum(w*pools[label][key][m] for label,w in c.items()) for key in reference]
@@ -227,13 +228,25 @@ def summarize(stage,rs,products):
 def run(stage,out):
     check(out.is_relative_to(ROOT/'runs') or out.is_relative_to(ROOT/'tmp'),'write to new runs or tmp')
     out.mkdir(parents=True)
-    rs=recheck(stage,out);t=reverify_tests(stage,rs,P/stage)
+    if stage=='A5':
+        rs=[]
+        for name in ('A1','A5a','A5b'):
+            for r in readcsv(P/'independent'/name,'ledger'):
+                same(r['stage'],name,'linked audit stage')
+                for k in (*COUNTS,'wins','scene','seed','lag'):r[k]=int(r[k])
+                r['advantage']=float(r['advantage']);rs.append(r)
+        same(len(rs),16*2304,'full cross')
+        for _,v in groupby(sorted(rs,key=lambda x:x['episode']),key=lambda x:x['episode']):
+            x=list(v)
+            same((len(x),len(set(r['layout'] for r in x))),(16,1),'identical paired layouts')
+    else:rs=recheck(stage,out)
+    t=reverify_tests(stage,rs,P/stage)
     if t:table(out/'verified.csv',t)
     data=summarize(stage,rs,t)
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','B1'])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','B1'])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage
