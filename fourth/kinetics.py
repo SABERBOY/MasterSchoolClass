@@ -1,5 +1,6 @@
 """Outside Unity, rebuild each step's motion, hits, damage and possession. All input via retained tables."""
 from atlas import *
+from wire4 import distances
 from itertools import groupby
 
 F=np.float32;U=np.uint32
@@ -61,7 +62,7 @@ def fire(x,live,old,points,charges,factor,scenes,t):
     row=np.arange(len(x))[:,None]
     other=np.concatenate([5+nearest(x[:,:5],x[:,5:],live[:,5:]),nearest(x[:,5:],x[:,:5],live[:,:5])],axis=1)
     target=x[row,other]
-    d=np.sqrt(length2(target-x))
+    d=distances(target.reshape(-1,2),x.reshape(-1,2)).reshape(live.shape)
     hit=live&(d<=F(10))&(random_field(scenes,t,2)<=F(.90)-F(.033)*d)
     raw=(5+np.floor(4*random_field(scenes,t,3))).astype(np.int16)*hit
     applies=length2(target[:,:,None]-points[:,None])<=F(F(1.85)*F(1.85))

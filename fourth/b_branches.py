@@ -3,7 +3,7 @@ from b_report import TARGET as B1
 from b_build import *
 from potential import archive_runs
 from local_history import expanded,local_cases
-from batch3 import read_batch
+from wire4 import read_batch
 from collections import defaultdict
 
 DEST=P/'B2'

@@ -1,8 +1,8 @@
 """B3. Only the five supplied numbers change, never the utility coefficients."""
 from b_build import *
-from batch3 import read_batch
+from wire4 import read_batch,collect_data
 from ranker import linear
-from choice import publish,collect_data,export,adaptation,variation,reread
+from choice import publish,export,adaptation,variation,reread
 from a_report import validation
 from bridge4 import RECEIPT
 from situations import context

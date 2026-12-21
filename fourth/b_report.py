@@ -1,6 +1,7 @@
 """B1. Treatment at each visible context, honest intention-to-treat and exposure denominators."""
 from b_build import *
-from choice import paths,reread,adaptation,variation,read_batch,FIELDS
+from choice import paths,reread,adaptation,variation,FIELDS
+from wire4 import read_batch
 from reduce3 import export,publish,contrast
 from effects import get_pairs,paired_block,clusters,diff
 from itertools import combinations

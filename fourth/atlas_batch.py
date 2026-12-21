@@ -5,6 +5,7 @@ from batch3 import *
 from atlas import *
 from relay import dispatch,replay
 from reduce3 import collect_data
+from wire4 import CheckedWire
 
 def assembly4():
     x=load(RECEIPT4/'checks.json');b=load(RECEIPT4/'build.json')
@@ -20,7 +21,7 @@ def checked_player(z):
 
 dispatch4=bind(dispatch,player=checked_player,replay=bind(replay,player=checked_player))
 
-class AtlasWire(TraceWire):
+class AtlasWire(CheckedWire):
     def check(self,ep,c,active,e,i,prior,arm):
         super().check(ep,c,active,e,i,prior,arm)
         q=self.rows[ep,c['id']]['query']

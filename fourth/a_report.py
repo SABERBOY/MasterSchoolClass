@@ -1,6 +1,7 @@
 """A1. Locked full-loop factorial. No selection of policies on these outcomes."""
 from a_run import *
-from choice import report,FIELDS
+from choice import FIELDS
+from wire4 import report
 from reduce3 import publish
 from effects import get_pairs,clusters,diff
 from bridge4 import evaluated

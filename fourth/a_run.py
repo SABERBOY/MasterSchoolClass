@@ -2,7 +2,8 @@
 from base4 import *
 from bridge4 import Crossing
 from relay import matrix,collect,dispatch
-from choice import read_batch,paths,reread,export
+from choice import paths,reread,export
+from wire4 import read_batch
 
 A1=1030000
 PAIRS=COMPARE+[(S1,F0)]

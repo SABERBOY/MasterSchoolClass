@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/'third'))
 from integrity3 import check as previous,digest,model
 PDF=ROOT/'output/pdf/NPC第四阶段实验报告.pdf'
 RECEIPT=ROOT/'proof4/manifest.sha256'
-PLAYERS4={'atlas/Atlas':'atlas','meter/Meter':'meter'}
+PLAYERS4={'atlas/Atlas':'atlas','meter/Meter':'meter','distance/Distance':'dist_check/derived'}
 AUX4={'cross/Cross':'bridge','when/When':'when','borrow/Borrow':'donors','context/Context':'context',
       'proxy/Proxy':'replacement','layout/Layout':'atlas_base'}
 

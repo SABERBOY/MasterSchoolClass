@@ -1,9 +1,9 @@
 """A5a/b. Follow fixed and borrowed requests through the identical scheduling and safety path."""
 from donors import *
 from a_report import validation
-from batch3 import read_batch
+from wire4 import read_batch,collect_data
 from choice import adaptation,variation,export,reread,first_change,view,paths_info
-from reduce3 import collect_data,publish
+from reduce3 import publish
 from effects import get_pairs
 from a_run import schedule
 

@@ -1,8 +1,9 @@
 """A6, locked confirmation of A2 timing and posture effects. No retraining."""
 from temporal import *
 from time_report import first_opportunities,v_summary,cross
-from choice import read_batch,export,paths,adaptation,variation
-from reduce3 import collect_data,publish
+from choice import export,paths,adaptation,variation
+from reduce3 import publish
+from wire4 import read_batch,collect_data
 from a_report import validation
 from math import comb
 import gc

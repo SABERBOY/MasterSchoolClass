@@ -15,7 +15,7 @@ GROUPS={
  'A2':['time_report @'],
  'A3':['local_history audit @','refit fit @','refit audit @','meter A3a @'],
  'A4':['a_score @','score_report @','order_effect @'],
- 'A5':['donor_analysis A5a @','donor_analysis A5b @','donor_analysis all @'],
+ 'A5':['donor_analysis A5a @','donor_analysis A5b @','donor_analysis all @','distance_proof @'],
  'A6':['replication_review @'],
  'A7':['teacher_audit audit @','teacher_audit joint @'],
  'A8':['physical '+x+' @' for x in ('A3a','A1','A5a','A5b','A8','A6','A6detail')],

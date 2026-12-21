@@ -92,7 +92,8 @@ class AtlasTrace(Trace):
             protected|=(((self.xy-self.points[:,k,None,:])**2).sum(2)<=np.float32(RADIUS)**2)&(self.pads[:,k,None]>0)
         self.cover=protected&self.live
         v=self.points[np.arange(len(idx)),nearest]
-        align=((v-self.b)*(self.r-self.b)).sum(1)/np.maximum(self.gap,np.float32(1e-5))
+        from wire4 import distances
+        align=((v-self.b)*(self.r-self.b)).sum(1)/np.maximum(distances(self.b,self.r),np.float32(1e-5))
         radial=mag(v)
         self.public=np.column_stack((self.guard,np.where(nearest<0,0,self.pads[np.arange(len(idx)),nearest]),
             (self.pads>0).sum(1),self.cover[:,:5].sum(1),self.cover[:,5:].sum(1),
