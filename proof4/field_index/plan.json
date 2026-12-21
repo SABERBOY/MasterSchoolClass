@@ -1,0 +1,81 @@
+{
+  "geometries": 25,
+  "held": 24,
+  "draws": 24,
+  "excluded": 0,
+  "profiles": 100,
+  "points": 600,
+  "methods": [
+    "StateLikeFusion",
+    "State",
+    "HardS",
+    "StrongS",
+    "GuardS",
+    "Multi",
+    "Resource",
+    "Spatial"
+  ],
+  "contrasts": [
+    [
+      "GuardS",
+      "StateLikeFusion"
+    ],
+    [
+      "GuardS",
+      "State"
+    ],
+    [
+      "GuardS",
+      "HardS"
+    ],
+    [
+      "GuardS",
+      "StrongS"
+    ],
+    [
+      "Spatial",
+      "Multi"
+    ],
+    [
+      "Spatial",
+      "Resource"
+    ],
+    [
+      "Spatial",
+      "StateLikeFusion"
+    ],
+    [
+      "Spatial",
+      "State"
+    ],
+    [
+      "Resource",
+      "Multi"
+    ],
+    [
+      "HardS",
+      "StateLikeFusion"
+    ],
+    [
+      "StrongS",
+      "StateLikeFusion"
+    ],
+    [
+      "State",
+      "StateLikeFusion"
+    ]
+  ],
+  "scenes": 24,
+  "batches": 600,
+  "jobs": {
+    "C50": "db311eec7150d9c26cd70cea8db557935470627318747408cf5222537da32313",
+    "C51": "616027d5a181ab8d311d0c3e59af7603ddc1149844cd7ef592771c637edd2f05",
+    "C52": "2b9f631528aad4deb6aadee1c8247590fe5d1f2e59383b724ccc727b8fd63ba1",
+    "C53": "b4d4896a5cb0822fc3b93098de20bb156bf7c7e9e4528eb38f488c1d0d9bc6b0",
+    "C54": "43248fb0214a6ce482e69e46e5ec119452bb0c56a52b04af332fbcb9c1382b7a",
+    "C55": "b9420af80bc90db6d0e335c01cac09e9b29bead78aec1b59d493f3a3d6561f9f",
+    "C56": "90364e5923732e1c653dad09b65a2d80f9d7122a355556366c017635e8075c38"
+  },
+  "layout": "69f1130941dcf96abb5c32650ba8b82ee46b922744bff066fd99a3e16aaba9ff",
+  "games": 691200
+}
