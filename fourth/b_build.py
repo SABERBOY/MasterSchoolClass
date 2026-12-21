@@ -1,6 +1,7 @@
 """B. Frozen runtime policy family. Equal settings and actual model calls."""
 from situations import *
-from go3 import assembly,compile_go,edit,GO,goenv
+from go3 import compile_go,edit,GO,goenv
+from bridge4 import source as assembly
 from relay import Policy,raw_check,no_generation
 from local_history import allocations
 from trial import collect
