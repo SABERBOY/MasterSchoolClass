@@ -1,0 +1,132 @@
+"""Select illustrative pairs by fixed predicates. Save the enacted movements, proposals and matching raw origins."""
+from atlas import *
+from b_build import STATE,FULL,CONTEXTS,targeted
+from situations import context
+from donors import PAIR,RAW,PUSH
+from temporal import FIRST
+from argparse import ArgumentParser
+from typing import NamedTuple
+
+class Selection(NamedTuple):
+    stage:str;left:str;actor:str;right:str;control:str;map:str;exposure:bool=False
+
+def scopes():
+    yield Selection('A2','A2',FIRST,'A2',S0,MAIN)
+    for k,z in [(S1,F0),(S1,S0),(F0,S0),(F1,S1),(F1,F0)]:
+        yield Selection('A1','A1',k,'A1',z,MAIN)
+    for a,x,b,y in [('A1',S1,'A5b',RAW),('A5b',PAIR,'A5b',RAW),('A1',S0,'A5b',PAIR),
+                    ('A1',S1,'A5a',PUSH),('A5b',RAW,'A5a','SequenceRaw')]:
+        yield Selection('A5',a,x,b,y,MAIN)
+    yield Selection('A6','A6',FIRST,'A6',S1,MAIN)
+    yield Selection('A7','A7','LocalMixRule','A6',S1,MAIN)
+    for i in (0,1):
+        for name in CONTEXTS:
+            k=targeted(name,i)
+            yield Selection('B1','B1',k,'B1',STATE[i],MAIN,True)
+            yield Selection('B3','B1',k,'B3','Proxy'+k,MAIN,True)
+        yield Selection('B1','B1',FULL[i],'B1',STATE[i],MAIN)
+        yield Selection('B3','B1',FULL[i],'B3','Proxy'+FULL[i],MAIN)
+    for m in EVAL_MAPS:
+        for k,r in [('GuardF',F0),('GuardS',S0),('GuardF','GuardS'),('Spatial','Multi')]:
+            yield Selection('C3','C3real' if k=='GuardF' else 'C3local',k,'C3real' if r==F0 else 'C3local',r,m)
+
+def index(stages):
+    stack=defaultdict(dict)
+    for stage in sorted(stages):
+        for x in records(P/stage/'derived','games'):
+            v=stack[stage,x['label'],x['profile']]
+            ep=x['episode']
+            need(ep not in v,'unique episode')
+            v[ep]=[int(x['result']),x['digest'],x['block'],x['job'],int(x['invocations']),int(x['tokens'])]
+    return stack
+
+def select(spec,stack):
+    a=stack[spec.left,spec.actor,spec.map];b=stack[spec.right,spec.control,spec.map]
+    need(a and a.keys()==b.keys(),'complete display pair')
+    groups=defaultdict(list)
+    for ep,x in a.items():
+        y=b[ep]
+        if spec.exposure and not x[4]:continue
+        d=int(x[0]==1)-int(y[0]==1)
+        category='gain' if d>0 else 'loss' if d<0 else 'equal' if x[1]==y[1] else 'changed'
+        groups[category].append(ep)
+    result=[]
+    for direction in ('gain','loss','changed','equal'):
+        if not groups[direction] or len(result)>=2:continue
+        chosen=min(groups[direction],key=lambda ep:keyhash('illustrate-v1',*spec,ep))
+        if spec.stage=='A2' and direction in ['gain','loss']:
+            chosen=f"s17_{1030202 if direction=='gain' else 1030205}_1_p16d90_Model_Shield_15"
+            need(chosen in groups[direction],'reported example')
+        result.append(dict(stage=spec.stage,label=spec.actor,ref=spec.control,profile=spec.map,episode=chosen,
+            reason=direction,pool=len(groups[direction]),total=len(a),exposed=sum(map(len,groups.values())),
+            sides=[(name,chosen,*v[chosen]) for name,v in [(spec.left,a),(spec.right,b)]]))
+    return result
+
+def call(row,x):
+    q=x['query'];r=x['reply']
+    rowint(row,'id snap receive activation closed withdrawn opportunity')
+    require_equal((row['episode'],row['id'],row['snap'],row['tag']),(q['episode'],q['request_id'],q['snapshot_tick'],r['tag']),'trace call')
+    f=wireinput(q)
+    item={k:row[k] for k in ('id','tag','snap','receive','activation','withdrawn','opportunity','admission','resolution','closed')}
+    return dict(**item,source=r.get('source',r['backend']),obs=f[0].tolist(),mode=context(f[0]),rule=TAGS[int(prior(f,None,'State').argmax())],
+        probes=[round(v['value'],6) for v in r.get('probes',[])],values=[round(v,7) for v in r.get('ranks',[])],
+        tokens=r['prompt_tokens']+r['completion_tokens'])
+
+def retrieve(folder,epkeys):
+    src=P/folder;unit=src/'original'
+    steps={ep:v for ep,v in seq(unit,'steps') if ep in epkeys}
+    replies=defaultdict(list)
+    with raw(src/'rpc.jsonl') as f:
+        for line in f:
+            r=json.loads(line)
+            ep=r['query']['episode']
+            if ep in epkeys:replies[ep].append(r)
+    actions={ep:[call(x,r) for x,r in zip(cs,replies[ep],strict=True)] for ep,cs in seq(unit,'calls') if ep in epkeys}
+    wanted={x[m] for group in steps.values() for x in group for m in ['pre','post']}
+    raw_s={r['sid']:r for r in records(unit,'states') if r['sid'] in wanted}
+    require_equal(wanted,set(raw_s),'physical snapshots')
+    def state(sid):
+        t=raw_s[sid];h=list(map(float,t['pawns'].split()))
+        need(len(h)==30,'ten pawns')
+        return dict(t=int(t['tick']),p=[round(u,5) for u in h],c=float(t['control']),q=list(map(int,t['pads'].split())),d=t['trace'])
+    packed={}
+    for ep,(result,digest,block,job,inv,tokens) in epkeys.items():
+        v=steps[ep];z=[state(x['pre']) for x in v]+[state(v[-1]['post'])]
+        for q,x in zip(z,v):
+            q.update(a=x['actions'],tag=x['tag'],source=x['source'],owner=int(x['owner']),micro=int(x['micro']),
+                     urgent=x['emergency'],mode=x['mode'])
+        require_equal((z[-1]['d'],sum(c['tokens'] for c in actions[ep]),sum(len(c['probes']) for c in actions[ep])),
+                     (digest,tokens,inv),'selected totals')
+        require_equal([u['t'] for u in z],list(range(0,len(z)*5,5)),'frame cadence')
+        packed[ep]=dict(outcome=result,tokens=tokens,invocations=inv,origin=folder.as_posix(),states=z,calls=actions[ep])
+    return packed
+
+def cases(groups):
+    specs=[z for z in scopes() if z.stage in groups]
+    stack=index({k for z in specs for k in [z.left,z.right]})
+    chosen=[t for z in specs for t in select(z,stack)]
+    del stack
+    by=defaultdict(dict)
+    for x in chosen:
+        for name,ep,result,digest,block,job,n,tok in x['sides']:
+            by[Path(name)/block/job][ep]=(result,digest,block,job,n,tok)
+    loaded={k:retrieve(k,v) for k,v in sorted(by.items())}
+    for x in chosen:
+        ep=x['episode'];seed,scene,enemy,m,_,_,lag=ep.split('_')
+        sides=[loaded[Path(name)/block/job][ep] for name,_,_,_,block,job,_,_ in x['sides']]
+        p,q=[a['states'] for a in sides]
+        require_equal((p[0]['p'],p[0]['q']),(q[0]['p'],q[0]['q']),'same start')
+        first=next((a['t'] for a,b in zip(p,q) if a.get('a')!=b.get('a')),-1)
+        split=next((a['t'] for a,b in zip(p,q) if a['d']!=b['d']),-1)
+        need(split<0 or 0<=first<split,'physical order')
+        x.update(sides=sides,first=first,split=split,scene=int(scene),seed=int(seed[1:]),lag=int(lag),
+             opponent=OPP[int(enemy)],key=keyhash(x['stage'],x['label'],x['ref'],ep))
+    require_equal(len(set(x['key'] for x in chosen)),len(chosen),'distinct illustrations')
+    return dict(groups=groups,postures=TAGS,profiles={m:dict(sites=sites(m).tolist(),damage=resources(m)[1]) for m in EVAL_MAPS},
+                examples=chosen)
+
+if __name__=='__main__':
+    p=ArgumentParser();p.add_argument('out',type=Path)
+    p.add_argument('--groups',nargs='+',default=list(dict.fromkeys(x.stage for x in scopes())))
+    a=p.parse_args();out=fresh(a.out);data=cases(a.groups);write(out/'cases.json',data)
+    print('LINKED',len(data['examples']),now())

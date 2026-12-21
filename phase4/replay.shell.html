@@ -1,0 +1,46 @@
+<section class="lead">
+<p class="eyebrow"><b>05 / 05</b> 配对证据</p>
+<h1><span>同一个开局，</span><span>哪一步开始分化？</span></h1>
+<p>并排查看两局真实记录。每格是 0.5 秒的决策边界。先找最早不同的微动作，再回看指令何时发出、收到和执行。</p>
+</section>
+<div class="stack">
+ <section class="paper filters" aria-label="选取配对样例">
+  <label class="fld"><span>实验</span><select id="cohort"></select></label>
+  <label class="fld"><span>配对方法</span><select id="contrast"></select></label>
+  <label class="fld"><span>地图条件</span><select id="layout"></select></label>
+  <label class="fld"><span>结局样例</span><select id="example"></select></label>
+ </section>
+ <section class="paper theater" aria-label="按决策步查看两侧轨迹">
+  <div class="row infoline"><div id="meta"></div><span class="mark" id="diffFlag"></span></div>
+  <div class="fields twins" id="fields"></div>
+  <div class="legends"><span class="blue-dot">蓝方 NPC</span><span class="red-dot">红方对手</span><span class="pad-dot">防护点与剩余格</span><span class="ring-dot">中央控制区</span><span>短弧表示生命比例</span></div>
+  <div class="transport">
+   <button type="button" class="button prime" id="play">播放</button>
+   <button type="button" class="button" id="prev" aria-label="上一个决策点">上一步</button>
+   <button type="button" class="button" id="next" aria-label="下一个决策点">下一步</button>
+   <output id="stamp"></output>
+   <div class="scrub"><input type="range" id="time" aria-label="回放进度" min="0" step="1" value="0" max="90"><div id="marks"></div></div>
+   <button type="button" class="button" id="jump">到首个不同动作</button>
+   <button type="button" class="button" id="end">到终局</button>
+  </div>
+  <div class="flow twins" id="flow"></div>
+  <details class="unitdetail"><summary>查看此刻每名成员的位置、生命和蓝方动作</summary><div id="unitRows" class="twins"></div><p class="note">重叠成员仍保留各自的坐标。蓝方方向标记来自该步的动作记录，原地时不显示箭头。红方只展示位置和生命。</p></details>
+ </section>
+ <section class="paper pad">
+  <div class="row"><h2>蓝方终局优势是怎样积累的</h2><span class="note">蓝方生命 − 红方生命 + 控制分</span></div>
+  <p class="note">实线代表左侧 A，虚线代表右侧 B。竖线跟随回放时间。</p>
+  <div id="advChart"></div>
+  <p class="note" id="endNote"></p>
+ </section>
+ <section class="paper">
+  <div class="row pad"><h2>指令的实际去向</h2><span class="note">选择一个请求，定位到发出时刻。数字单位为秒。</span></div>
+  <div class="twins registers" id="registers"></div>
+  <details><summary>样例选择与证据路径</summary><div id="evidence" class="explain"></div></details>
+  <details><summary>如何解读</summary>
+  <div class="explain note">
+   <p>左侧为比较方法，右侧为参照方法。两侧共享开局、对手、微策略和延迟。每一格取当步动作执行前的位置、生命和格数，显示当步接下来要执行的动作。门控的接收与微策略实际使用可以发生在不同时间。紧急动作优先。先结束的一侧固定在终局。</p>
+   <p>一个位置每 0.5 秒只显示一次，角色之间没有补帧。界面坐标和生命为显示而取舍，终局结果使用原始判定。一方全灭优先按存活判定，双方都有存活成员才按优势判胜。平局计入非胜。模型细项是五个候选姿态各自的判断分数，不能解读为胜率。0 次生成可表示本地策略或该次改走本地决策。</p>
+   <p>微动作的五位数字依次对应五名蓝方成员。0 表示停留，1 到 8 依次为向右、右上、上、左上、左、左下、下、右下。状态表未保存两个决策点之间的逐帧位置。轨迹用于举例，整组统计见相应章节。</p>
+  </div></details>
+ </section>
+</div>

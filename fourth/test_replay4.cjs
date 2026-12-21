@@ -1,0 +1,48 @@
+"use strict";
+const {run}=require("./test_reader4.cjs");
+run("replay",async({page,url,w,assert,inspect,snapshot})=>{
+ const details=()=>page.evaluate(()=>({key:pair.key,frame,first:pair.first,split:pair.split,ceiling,total:DATA.examples.length,
+    current:$$(".registers tr.current").length,colors:$$(".field svg").length,
+    timer:timer!==null,conclusions:$$(".fieldtop .mark").map(x=>x.textContent),
+    expected:pair.sides.map(x=>"终局 · "+result(x.outcome)),actions:$$(".actions code").map(x=>x.textContent)}));
+ const tap=async id=>{await page.click("#"+id);return details()};
+ await page.waitForSelector(".field svg");await inspect();const base=await details();
+ assert.equal(base.current,2);assert.equal(base.colors,2);assert.equal(base.frame,0);
+ assert.equal((await tap("next")).frame,1);assert.equal((await tap("prev")).frame,0);
+ await tap("play");await page.waitForFunction(()=>frame>0);assert.equal((await tap("play")).timer,false);
+ const jump=await tap("jump");assert.equal(jump.frame*5,jump.first);assert.notEqual(jump.actions[0],jump.actions[1]);
+ await inspect();await snapshot("jump");
+ await page.locator(".unitdetail summary").click();
+ await page.waitForSelector("#unitRows tbody tr");assert.equal(await page.locator("#unitRows tbody tr").count(),20);
+ assert(await page.evaluate(()=>$$(".mini").every(x=>x.scrollWidth<=x.clientWidth+1)),"score cells overflow");
+ await page.locator(".unitdetail summary").click();
+ const ending=await tap("end");assert.equal(ending.frame,ending.ceiling);assert.deepEqual(ending.conclusions,ending.expected);
+ await page.locator(".registers button").first().click();assert.equal((await details()).frame,0);
+ await page.locator("#time").focus();await page.keyboard.press("ArrowRight");assert.equal((await details()).frame,1);
+ await page.selectOption("#example",{index:1});assert.notEqual((await details()).key,base.key);
+ const all=await page.evaluate(thorough=>{
+   const list=DATA.examples,signals=[];
+   for(const x of list){
+    const controls=[x.stage,compare(x),x.profile,x.key];
+    if(!thorough&&signals.length&&signals.at(-1).stage===x.stage)continue;
+    els.forEach((e,i)=>{if(e.value!==controls[i]){e.value=controls[i];e.dispatchEvent(new Event("change"))}});
+    if(pair.key!==x.key)throw new Error("misrouted "+x.key);
+    const times=[0,Math.max(0,x.first/5),ceiling,...(thorough?x.sides.flatMap(s=>s.calls.map(c=>c.snap/5)):[])];
+    for(const t of new Set(times)){
+     go(t);
+     if(frame!==t||$$(".registers tr.current").length!==2)throw new Error("cursor "+x.key);
+     for(const i of [0,1]){
+      const q=x.sides[i].states[Math.min(t,x.sides[i].states.length-1)];
+      if($$(".fieldtop .points")[i].textContent!==signed(score(q),1))throw new Error("score "+x.key);
+     }
+     if(/undefined|NaN|Infinity/.test($(".theater").textContent))throw new Error("invalid number "+x.key);
+    }
+    signals.push({stage:x.stage,id:x.key,visited:new Set(times).size,queries:x.sides.reduce((a,s)=>a+s.invocations,0)});
+   }return signals
+ },w>1200);
+ await inspect();await snapshot("last",".theater");
+ const dest=all.at(-1).id;await page.goto(url+"?id="+dest+"&tick=5");
+ assert.equal((await details()).key,dest);assert.equal((await details()).frame,1);
+ if(w>1200)assert.equal(all.length,base.total);
+ return {examples:base.total,checked:all.length,stops:all.reduce((a,v)=>a+v.visited,0),first:base.first,split:base.split};
+}).catch(e=>{console.error(e);process.exitCode=1});
