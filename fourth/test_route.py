@@ -46,4 +46,44 @@ class RouteTests(unittest.TestCase):
         self.assertRaises(ValueError,receipt,'C5')
         self.assertRaises(ValueError,receipt,'C3local')
 
+    def test_two_conditions_one_place(self):
+        import route_report as m
+        x=np.zeros((7,96,36))
+        x[:3]=99
+        x[3]=1
+        self.assertTrue(np.allclose(m.balanced(x),1/6))
+        x[4]=1
+        self.assertTrue(np.allclose(m.balanced(x),1/3))
+        x[5]=1
+        x[6]=-1
+        self.assertTrue(np.allclose(m.balanced(x),1/3))
+
+    def test_ranges_and_interaction(self):
+        import route_report as m
+        from route_verify import at_range,TESTS,profiles
+        self.assertEqual(tuple(m.PAIRS),TESTS)
+        for k in ROUTES_ALL:self.assertEqual(tuple(settings(k)[-1]),profiles(k))
+        q=np.random.default_rng(777).normal(size=(25,24,2,2))
+        terms=list(m.decompose(q))
+        self.assertEqual(len(terms),36)
+        for key,part,mat in terms:
+            for i,j in ((0,0),(2,19),(23,23)):
+                base=at_range(q[0,j].flatten())[key]
+                new=at_range(q[i+1,j].flatten())[key]
+                self.assertAlmostEqual(mat[i,j],{'held':new,'anchor':base,'shift':new-base}[part])
+
+    def test_crossed_weights(self):
+        import route_report as m
+        v=np.random.default_rng(313).integers(-36,37,(24,24))/36.
+        # Direct indexing without the matrix-weight calculation used in publication.
+        rng=np.random.default_rng(96907)
+        x,y=[rng.integers(0,24,(20000,24)) for _ in range(2)]
+        a,b=m.draws()
+        self.assertTrue(np.array_equal(x,a) and np.array_equal(y,b))
+        rows=m.cross_interval([{}],[v])
+        direct=np.concatenate([v[x[i:i+500,:,None],y[i:i+500,None,:]].mean((1,2)) for i in range(0,20000,500)])
+        for name,w in [('cross',direct),('scene',v.mean(0)[y].mean(1)),('layout',v.mean(1)[x].mean(1))]:
+            for s,z in zip(['lo','hi'],np.quantile(w,[.025,.975])):
+                self.assertAlmostEqual(rows[0][name+'_'+s],z,places=9)
+
 if __name__=='__main__':unittest.main(verbosity=2)

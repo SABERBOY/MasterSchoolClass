@@ -14,6 +14,8 @@ REQUIRED=['fourth/README.md','fourth/reconstruct4.py','fourth/playback4.py','fou
     'proof4/C6x/derived/summary.json','proof4/C6xplay/jobs.csv','proof4/charge_player/build.json','proof4/independent/C6x/scores.csv',
     'proof4/route_player/build.json','proof4/route_index/plan.json','proof4/route_heads/receipt.json',
     'proof4/C10/derived/summary.json','proof4/C116/derived/summary.json','proof4/playbacks/C116/jobs.csv',
+    'proof4/C10joint/tests.csv','proof4/C11joint/tests.csv','proof4/route_assessment/decision.json',
+    'proof4/independent/C10joint/decision.csv','proof4/independent/C11joint/decision.csv',
     'results/manifest.sha256','proof4/A1/derived/tests.csv','proof4/A5/tests.csv','proof4/A6/derived/tests.csv',
     'proof4/A7joint/tests.csv','proof4/A8/components.csv','proof4/B1/derived/targeted.csv',
     'proof4/B3joint/tests.csv','proof4/B8joint/tests.csv','proof4/B8reuse/jobs.csv.gz','proof4/C2/derived/selection.json','proof4/C3/tests.csv','proof4/C3/decision.json',
