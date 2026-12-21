@@ -106,6 +106,20 @@ class Maps(unittest.TestCase):
         self.assertTrue(all(r['delta']==-.5 for r in detail if r['scope']=='position'))
         self.assertRaises(ValueError,rollup,rows[1:])
 
+    def test_source_selection_safety(self):
+        from raw_check4 import map_tests
+        rows=[dict(label=k,profile=m,scene=s,seed=a,opponent=o,lag=t,E2=0,continued_bad=0,
+                   wins=int(k=='StrongS'),result=int(k=='StrongS'))
+              for k,m in panels('C2') for s in range(1042000,1042032)
+              for a,o,t in itertools.product(SEEDS,OPP,LAGS)]
+        next(x for x in rows if x['label']=='StrongS')['continued_bad']=1
+        ref=qualify(rows,[])
+        self.assertEqual((ref['passed'],ref['chosen']),(True,'Margin'))
+        with patch('raw_check4.jsonfile',side_effect=lambda p:ref if p.name=='selection.json' else []):
+            self.assertEqual(map_tests('C2',rows,Path('source_test')),[])
+            ref['criteria'][0]['invalid']=0
+            self.assertRaises(ValueError,map_tests,'C2',rows,Path('source_test'))
+
     def test_raw_joint_formulas(self):
         # All draws and deliberately extreme gains. Both independent checks must agree.
         from raw_check4 import map_tests

@@ -216,9 +216,19 @@ def map_tests(stage,rs,base):
             for j,x in enumerate(jsonlines(base/t['block']/t['job'])):
                 if j>=2 and x['reply']['source']=='Protect':count[t['kind']]+=1
         candidates=[]
+        same([v['method'] for v in selected['criteria']],programs,'all candidates reported')
         for order,arm in enumerate(programs):
-            d=[wins(arm+'S',m)-wins(s0,m) for m in sorted(sources)]
-            if min(d)>=-23:candidates.append((-sum(d),-min(d),count[arm+'S'],order,arm))
+            by_source={m:wins(arm+'S',m)-wins(s0,m) for m in sorted(sources)}
+            d=list(by_source.values())
+            invalid=sum(z['E2']+z['continued_bad'] for m in sources for z in matrix[arm+'S',m].values())
+            eligible=not invalid and min(d)>=-23
+            item=selected['criteria'][order]
+            same((item['net'],item['triggers'],item['invalid'],item['sample'],item['eligible']),
+                 (by_source,count[arm+'S'],invalid,1152,eligible),'independent eligibility '+arm)
+            same((item['sum_wins'],item['worst_wins']),(sum(d),min(d)),'extremes '+arm)
+            close(item['mean'],sum(d)/5760,'balanced wins '+arm)
+            close(item['worst'],min(d)/1152,'worst source '+arm)
+            if eligible:candidates.append((-sum(d),-min(d),count[arm+'S'],order,arm))
         pick=min(candidates)[-1] if candidates else 'Strong'
         same((selected['chosen'],selected['passed']),(pick,bool(candidates)),'source-only selection')
     if stage!='C3':return []
