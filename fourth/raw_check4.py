@@ -178,6 +178,9 @@ def factor(name):
     return {k:coeff(i) for i,k in enumerate(arms)}
 
 def theory(r):
+    if (r['label'],r['ref'])==('LocalTiming','OriginalTiming'):
+        return dict(LocalMixRule=1,LocalMix=1,LocalFirst=-1,LocalLater=-1,
+                    State=-1,StateLikeFusion=-1,FirstBonus=1,LaterBonus=1)
     if r['ref']=='factorial':return factor(r['label'])
     left=r['label'].split('-');right=r['ref'].split('-')
     if len(left)==1:return {left[0]:1,right[0]:-1}
@@ -193,10 +196,10 @@ def reverify_tests(stage,rs,base):
     for k in pools:same(sorted(pools[k]),reference,k+' pairs')
     products=[]
     sources={'A1':{'tests':13},'A2':{'tests':20},'A3b':{'tests':11},'A5':{'tests':12},
-             'A6':{'tests':4},'B1':{'main':18,'targeted':24,'heterogeneity':30}}
+             'A6':{'tests':4},'A7joint':{'tests':10},'B1':{'main':18,'targeted':24,'heterogeneity':30}}
     for table_name,n in sources.get(stage,{}).items():
         work=[]
-        for r in readcsv(base if stage=='A5' else base/'derived',table_name):
+        for r in readcsv(base if stage in ('A5','A7joint') else base/'derived',table_name):
             r.setdefault('metric','win')
             c=theory(r);m='wins' if r['metric']=='win' else 'advantage'
             differences=[fsum(w*pools[label][key][m] for label,w in c.items()) for key in reference]
@@ -228,17 +231,18 @@ def summarize(stage,rs,products):
 def run(stage,out):
     check(out.is_relative_to(ROOT/'runs') or out.is_relative_to(ROOT/'tmp'),'write to new runs or tmp')
     out.mkdir(parents=True)
-    if stage=='A5':
+    if stage in ('A5','A7joint'):
         rs=[]
-        for name in ('A1','A5a','A5b'):
+        labels,arms,n=(('A1','A5a','A5b'),16,2304) if stage=='A5' else (('A6','A7'),12,20736)
+        for name in labels:
             for r in readcsv(P/'independent'/name,'ledger'):
                 same(r['stage'],name,'linked audit stage')
                 for k in (*COUNTS,'wins','scene','seed','lag'):r[k]=int(r[k])
                 r['advantage']=float(r['advantage']);rs.append(r)
-        same(len(rs),16*2304,'full cross')
+        same(len(rs),arms*n,'full cross')
         for _,v in groupby(sorted(rs,key=lambda x:x['episode']),key=lambda x:x['episode']):
             x=list(v)
-            same((len(x),len(set(r['layout'] for r in x))),(16,1),'identical paired layouts')
+            same((len(x),len(set(r['layout'] for r in x))),(arms,1),'identical paired layouts')
     else:rs=recheck(stage,out)
     t=reverify_tests(stage,rs,P/stage)
     if t:table(out/'verified.csv',t)
@@ -246,7 +250,7 @@ def run(stage,out):
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','B1'])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','B1'])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage
