@@ -254,7 +254,27 @@ def map_tests(stage,rs,base):
             same(decision['passed'],ok,'source and held criteria')
     return output
 
+FIELD_CHECKS=tuple(f'C5{i}' for i in range(7))
+
+def independent_field(stage,rs):
+    idx=FIELD_CHECKS.index(stage)
+    lab={'StateLikeFusion','State','HardS','StrongS','GuardS','Multi','Resource','Spatial'}
+    groups=[0] if idx==0 else list(range(4*idx-3,4*idx+1))
+    profiles={f'p{size}d{factor}Field{chr(65+i)}' for i in groups for size in (4,16) for factor in (90,55)}
+    pool=defaultdict(set)
+    for r in rs:
+        check(r['invocations']==r['tokens']==0,'local only')
+        key=r['profile'],r['label']
+        pool[key].add((r['scene'],r['seed'],r['opponent'],r['lag']))
+    same(len(rs),864*len(profiles)*8,'C5 total')
+    same(set(pool),{(m,k) for k in lab for m in profiles},'C5 panel')
+    cond={(a,b,c,d) for a in range(1043100,1043124) for b in [17,43,97]
+              for c in ['Aggressive','Evasive','Balanced','Counter'] for d in [5,15,30]}
+    for v in pool.values():same(v,cond,'C5 pairing')
+    return []
+
 def reverify_tests(stage,rs,base):
+    if stage in FIELD_CHECKS:return independent_field(stage,rs)
     if stage in ('C0','C1','C2','C3local','C3real','C3'):
         return map_tests(stage,rs,base)
     pools=defaultdict(dict)
@@ -333,7 +353,7 @@ def run(stage,out):
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','C0','C1','C2','C3local','C3real','C3'])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','C0','C1','C2','C3local','C3real','C3',*FIELD_CHECKS])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage

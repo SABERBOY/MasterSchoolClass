@@ -30,6 +30,8 @@ GROUPS={
  'C2':['c_run audit C2 @','geo_policy selected @ --offline'],
  'C3':['c_run audit C3local @','c_run audit C3real @','meter C3local @','meter C3real @','c_joint @'],
  'C4':['physical C3local @','physical C3real @','physical C4 @'],
+ 'field':['test_field','field_design @','field_build verify @'],
+ **{'C5'+str(i):[f'field_run audit C5{i} @',f'raw_check4 C5{i} @',f'timepoints C5{i} @',f'medians C5{i} @'] for i in range(7)},
  'independent':['raw_check4 '+x+' @' for x in ['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','A10','B1',
           'B3','B3joint','C0','C1','C2','C3local','C3real','C3']],
  'timepoints':['training_time @']+[verb+' '+x+' @' for x in ('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10',

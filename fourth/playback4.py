@@ -6,7 +6,7 @@ from stress_build import SIDE
 from online import settings,FILES
 from time import perf_counter
 
-MATCHES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','C0','C1','C2','C3local','C3real')
+MATCHES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','C0','C1','C2','C3local','C3real',*(f'C5{i}' for i in range(7)))
 FORKS=('A0','A3a','A4','A9','B2','C1')
 STAGES=list(dict.fromkeys((*MATCHES,*FORKS)))
 SEAL=P/'playbacks'
@@ -39,7 +39,7 @@ def one(job):
         z=load(src/'plan.json')
         require_equal({k:z[k] for k in t},t,'schedule')
         require_equal((z['clock'],z['wire'],z['arms'],z['selectors']),('controlled','shared',['Shield'],['Model']),'protocol')
-        binary=ATLAS if stage.startswith('C') else DECISION
+        binary=ROOT/'build/field/Field.exe' if stage.startswith('C5') else ATLAS if stage.startswith('C') else DECISION
         ref=src/'original';manifest=load(src/'replay/identical.json');names=FILES
         if not review:
             f=out.parent/(out.name+'-replies.csv')
