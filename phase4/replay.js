@@ -4,6 +4,8 @@ stageNames.B8="B8　历史题面";
 stageNames.A10="A10　左上角反例";
 stageNames.C5="C5　坐标与资源";
 stageNames.C7="C7　模型可见的地图信息";
+stageNames.C10="C10　分流与新开局";
+stageNames.C11="C11　新位置与新强度";
 const reasons={gain:"仅左侧胜",loss:"仅右侧胜",changed:"胜负指标同 · 状态摘要异",equal:"采样摘要相同",edge:"动作不同 · 同到边界"};
 const ways={accepted:"接收",cooldown:"切换冷却",drift:"变化过大",cover:"缺少防护",target:"没有目标",timeout:"超时",path:"路径越界",ended:"局终未到",order:"失序"};
 const ends={executed:"已用",replaced:"被覆盖",ended:"未到",no_member:"无人可用",rejected:"拒绝"};
@@ -87,6 +89,13 @@ function draw(s,i){
  <circle cx="260" cy="212" r="64" fill="#35555b" fill-opacity=".4" stroke="#94b8ba" stroke-width="1.4" stroke-dasharray="5 4"/>${zones}${units}</svg>
  <div class="fieldbottom">${[["蓝方生命",fmt(blue,1)],["红方生命",fmt(red,1)],["控制分",signed(q.c,2)],["蓝 / 红存活",bLive+" / "+rLive]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></section>`;
 }
+function snapshotNote(c,method){
+ if(!c.cover)return "";
+ const z=c.cover, live=z.live_count;
+ const how={Protect:"直接固守",Base:"纯状态 S0",Plus:"状态加分 S+",Multi:"多图基础",Resource:"资源特征",Spatial:"空间特征",Fusion:"实时五问融合",OnlyPush:"持续推进",SnapRule:"可见规则",LocalMix:"规则历史拟合"};
+ const why=method==="Route"?(z.guard_percent<20?"弱保护":live?"强保护且有余量":"强保护已耗尽"):"";
+ return `<div class="note atcall"><b>提议来自${esc(how[c.source]||c.source)}</b>${why?" · "+why:""}<br>场上减伤 ${z.guard_percent}%，可用 ${live} 点${live?"，最近点余 "+z.nearest_charge+" 格":""}，蓝 / 红受护 ${z.blue_shelter} / ${z.red_shelter} 人。${live?"最近点前向投影 "+signed(z.toward/10,1)+"，离中心 "+fmt(z.radial/10,1)+"。":""}</div>`;
+}
 function flow(s,i){
  const q=s.states[Math.min(frame,s.states.length-1)],c=s.calls.findLast(x=>x.snap<=q.t);
  const at=$$("#registers section")[i];
@@ -102,7 +111,7 @@ function flow(s,i){
   <div class="actions">${q.a?`<code>${q.a}</code> <span>微策略 ${q.micro} 人 · 紧急 ${live} 人</span>`:"已停止决策"}</div>
   <div class="trend"><b>#${c.id}　${when(c.snap)} 秒发出${choice(c.tag)}</b><br><span class="note">${contextCN[c.mode]} · ${waiting} · ${c.probes.length} 次生成</span></div>
   <div class="note">发出时双方生命 ${n(c.obs[0])} / ${n(c.obs[1])}，相距 ${fmt(c.obs[4],1)}。同期规则会选择${choice(c.rule)}。</div>
-  ${mini}${values}
+  ${snapshotNote(c,i===0?pair.label:pair.ref)}${mini}${values}
   ${c.question?`<details class="question"><summary>查看实际题面与五项回答</summary><p lang="en">${esc(c.question)}</p>
    ${DATA.systems.map((system,j)=>`<details><summary>${choice(DATA.postures[j])} · ${esc(c.answers[j])}</summary><p lang="en">${esc(system)}</p></details>`).join("")}</details>`:""}</section>`;
 }

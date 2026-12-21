@@ -18,7 +18,9 @@ run("replay",async({page,url,w,assert,inspect,snapshot})=>{
  }
  assert.equal((await tap("next")).frame,1);assert.equal((await tap("prev")).frame,0);
  await tap("play");await page.waitForFunction(()=>frame>0);assert.equal((await tap("play")).timer,false);
- const jump=await tap("jump");assert.equal(jump.frame*5,jump.first);assert.notEqual(jump.actions[0],jump.actions[1]);
+ if(base.first>=0){
+  const jump=await tap("jump");assert.equal(jump.frame*5,jump.first);assert.notEqual(jump.actions[0],jump.actions[1]);
+ }else assert(await page.isDisabled("#jump"));
  await inspect();await snapshot("jump");
  await page.locator(".unitdetail summary").click();
  await page.waitForSelector("#unitRows tbody tr");assert.equal(await page.locator("#unitRows tbody tr").count(),20);
@@ -43,6 +45,15 @@ run("replay",async({page,url,w,assert,inspect,snapshot})=>{
      for(const i of [0,1]){
       const q=x.sides[i].states[Math.min(t,x.sides[i].states.length-1)];
       if($$(".fieldtop .points")[i].textContent!==signed(score(q),1))throw new Error("score "+x.key);
+      const c=x.sides[i].calls.findLast(y=>y.snap<=q.t),z=c.cover;
+      const note=$$("#flow section")[i].querySelector(".atcall");
+      if(!!z!==!!note)throw new Error("cover note "+x.key);
+      if(z){
+       const published=note.textContent;
+       const active=x.sides[i].states[c.snap/5].q.filter(b=>b>0).length;
+       if(!published.includes("可用 "+active+" 点")||!published.includes("减伤 "+(100-DATA.profiles[x.profile].damage)+"%"))throw new Error("values "+x.key);
+       if((i?x.ref:x.label)==="Route"&&!published.includes(active&&z.guard_percent>=20?"资源特征":"状态加分 S+"))throw new Error("selector "+x.key);
+      }
      }
      const answers=x.sides.map(s=>s.calls.findLast(c=>c.snap<=t*5)).filter(c=>c.question);
      const observed=$$(".question");

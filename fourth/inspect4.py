@@ -3,6 +3,7 @@ from episodes4 import index,select,Selection,pack,MAPS4,MAIN,OPP,SEEDS,need,Path
 from html4 import packed
 from playback4 import MATCHES
 from field_design import fieldkeys
+from route_layout import keys11
 from argparse import ArgumentParser
 
 def parse(p):
@@ -27,7 +28,7 @@ if __name__=='__main__':
     for k in ['left','right']:p.add_argument('--'+k,required=True)
     p.add_argument('--scene',required=True,type=int);p.add_argument('--seed',type=int,choices=SEEDS,default=17)
     p.add_argument('--opponent',choices=OPP,default='Aggressive');p.add_argument('--lag',type=int,choices=[5,15,30],default=15)
-    p.add_argument('--profile',choices=(*MAPS4,*(x for g in range(25) for x in fieldkeys(g))),default=MAIN)
+    p.add_argument('--profile',choices=(*MAPS4,*(x for keys in (fieldkeys,keys11) for g in range(25) for x in keys(g))),default=MAIN)
     a=p.parse_args();data=fetch(a.scene,a.seed,a.opponent,a.lag,a.profile,a.left,a.right)
     out=fresh(a.out)/'replay.html';sample=data['examples'][0]
     out.write_text(packed('replay',data,True,solo=True),encoding='utf8',newline='\n')

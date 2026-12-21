@@ -7,6 +7,7 @@ from temporal import FIRST
 from argparse import ArgumentParser
 from typing import NamedTuple
 from field_design import register5,fieldkeys
+from route_layout import register11,keys11
 from batch3 import probe_system
 
 class Selection(NamedTuple):
@@ -36,12 +37,20 @@ def scopes():
             yield Selection('C3','C3real' if k=='GuardF' else 'C3local',k,'C3real' if r==F0 else 'C3local',r,m)
         for k,r in [('MapF',F0),('GuardMapF','GuardF')]:
             yield Selection('C7','C7',k,'C3real',r,m)
-    # Fixed display slice. The reader can open all 100 configurations with inspect4.
+    # Fixed display slice. Both sets of 100 configurations remain available via inspect4.
     for g in [0,1,8,16,24]:
         shard='C5'+str((g+3)//4)
         for m in fieldkeys(g):
             for k,r in [('GuardS',S0),('Spatial','Multi')]:
                 yield Selection('C5',shard,k,shard,r,m)
+    for m in EVAL_MAPS:
+        for r in (S1,'Resource'):
+            yield Selection('C10','C10','Route','C10',r,m)
+    for g in [0,1,8,16,24]:
+        shard='C11'+str((g+3)//4)
+        for m in keys11(g):
+            for r in (S1,'Resource'):
+                yield Selection('C11',shard,'Route',shard,r,m)
 
 def index(stages,episode=None,keys=None):
     stack=defaultdict(dict)
@@ -88,6 +97,8 @@ def call(row,x):
     require_equal((row['episode'],row['id'],row['snap'],row['tag']),(q['episode'],q['request_id'],q['snapshot_tick'],r['tag']),'trace call')
     f=wireinput(q)
     item={k:row[k] for k in ('id','tag','snap','receive','activation','withdrawn','opportunity','admission','resolution','closed')}
+    if 'guard_percent' in q:
+        item['cover']={name:int(q[name]) for name in ('guard_percent','live_count','nearest_charge','blue_shelter','red_shelter','toward','radial')}
     if r.get('probes'):
         msg=[w['messages'] for w in x['wire']]
         require_equal([w[0]['content'] for w in msg],[probe_system(j) for j in range(5)],'five system questions')
@@ -136,7 +147,8 @@ def cases(groups):
 
 def pack(groups,chosen):
     used=sorted(set(x['profile'] for x in chosen))
-    if set(used)-set(MAPS4):register5()
+    if any('Field' in k for k in used):register5()
+    if any('Range' in k for k in used):register11()
     by=defaultdict(dict)
     for x in chosen:
         for name,ep,result,digest,block,job,n,tok in x['sides']:
@@ -145,6 +157,13 @@ def pack(groups,chosen):
     for x in chosen:
         ep=x['episode'];seed,scene,enemy,m,_,_,lag=ep.split('_')
         sides=[loaded[Path(name)/block/job][ep] for name,_,_,_,block,job,_,_ in x['sides']]
+        for label,side in zip((x['label'],x['ref']),sides):
+            for c in side['calls']:
+                if 'cover' not in c:continue
+                z=c['cover'];active=sum(1 for k in side['states'][c['snap']//5]['q'] if k>0)
+                require_equal((z['live_count'],z['guard_percent']),(active,100-resources(m)[1]),'source state and cover')
+                if label=='Route':
+                    require_equal(c['source'],'Resource' if active and z['guard_percent']>=20 else 'Plus','case route')
         p,q=[a['states'] for a in sides]
         require_equal((p[0]['p'],p[0]['q']),(q[0]['p'],q[0]['q']),'same start')
         first=next((a['t'] for a,b in zip(p,q) if a.get('a')!=b.get('a')),-1)
