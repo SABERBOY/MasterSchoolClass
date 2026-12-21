@@ -39,13 +39,13 @@ def verify(stage,out,keep):
     src=P/stage;tasks=load(src/'schedule.json')
     dest=KIN/stage;metered=stage in METERED
     meter=records(P/(stage+'_meter')/'derived','matter') if metered else None
-    rows=[];proof=[]
+    rows=[];proof=[];edges=[]
     for i,t in enumerate(tasks):
         path=src/location(t)
         files=load(path/'replay/identical.json')
         for name in ('states','steps','games'):
             require_equal(normhash(path/'original'/(name+'.csv')),files[name],'source hash '+name)
-        try:data=list(rebuild(path,t))
+        try:data=list(rebuild(path,t,edges))
         except ValueError as exc:raise ValueError(f'{stage}/{location(t)} failed to reconstruct') from exc
         check=grouped(data,['phase'])
         whole,early,late=[check[name,] for name in ('full','early','late')]
@@ -64,6 +64,7 @@ def verify(stage,out,keep):
         if i%60==59:print('LOADED',stage,i+1,len(tasks),len(rows)//3,now(),flush=True)
     if meter:need(next(meter,None) is None,'trailing')
     require_equal(len(rows),COUNTS[stage]*3,'stage size')
+    if edges:table(out/'thresholds.csv',edges)
     table(out/'audit.csv',proof)
     table(out/'periods.csv',rows)
     aggregate(out,'means',rows,details,{'':'profile label phase','_lag':'profile label phase lag','_opponent':'profile label phase opponent'})

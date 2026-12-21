@@ -61,12 +61,20 @@ def move(prev,live,initial,scenes,times,modes,actions):
         control+=np.sign(inside).astype(F)*F(.25)
     return x,control
 
-def fire(x,live,old,points,charges,factor,scenes,t):
+def fire(x,live,old,points,charges,factor,scenes,t,diagnostics=None):
     row=np.arange(len(x))[:,None]
     other=np.concatenate([5+nearest(x[:,:5],x[:,5:],live[:,5:]),nearest(x[:,5:],x[:,:5],live[:,:5])],axis=1)
     target=x[row,other]
     d=distances(target.reshape(-1,2),x.reshape(-1,2)).reshape(live.shape)
-    hit=live&(d<=F(10))&(random_field(scenes,t,2)<=F(.90)-F(.033)*d)
+    # Compare before rounding the product and difference to float32. The two
+    # literals and the distance are float32, but the comparison uses intermediate precision.
+    threshold=float(F(.90))-float(F(.033))*d.astype(np.float64)
+    hit=live&(d<=F(10))&(random_field(scenes,t,2)<=threshold)
+    if diagnostics is not None:
+        diagnostics['targets']=np.where(hit,other,-1)
+        naive=live&(d<=F(10))&(random_field(scenes,t,2)<=F(.90)-F(.033)*d)
+        diagnostics['rounding']=np.argwhere(hit!=naive)
+        diagnostics['gap']=random_field(scenes,t,2)-threshold
     raw=(5+np.floor(4*random_field(scenes,t,3))).astype(np.int16)*hit
     applies=length2(target[:,:,None]-points[:,None])<=F(F(1.85)*F(1.85))
     applies&=(charges[:,None]>0)&hit[:,:,None]
@@ -105,7 +113,22 @@ def components(p):
     v=actual+absorption+over+p['control']
     return dict(gross=actual,absorption=absorption,overkill=over,residual=p['advantage']-v)
 
-def rebuild(path,t):
+def step_hashes(initial,loc,hp,targets,control,modes,left):
+    # Unity records the selected victim (-1 on miss) with each pawn, then
+    # control, numeric red mode and all six post-step charge counts.
+    value=np.asarray(initial,dtype=np.uint64)
+    def mix(field):
+        nonlocal value
+        mask=field.astype(np.float32).view(np.uint32)
+        value=(value^mask)*np.uint64(1099511628211)
+    for j in range(10):
+        for key in (loc[:,j,0],loc[:,j,1],hp[:,j],targets[:,j]):mix(key)
+    mix(control)
+    mix(np.select([modes=='Chase',modes=='Kite',modes=='Pressure'],[0,1,2],-1))
+    for v in left.T:mix(v)
+    return value
+
+def rebuild(path,t,edge_report=None):
     unit=path/'original';games=list(records(unit,'games'))
     a=Trace(unit)
     group=list(seq(unit,'steps'))
@@ -129,9 +152,17 @@ def rebuild(path,t):
     profiles=np.stack([XY[n] for n in names])[keys]
     perc=np.array([resources(n)[1] for n in names])
     mult=np.array(perc/100,F)[keys]
-    hp,left,fields=fire(loc,live,a.hp[prev],profiles,a.pads[prev],mult,scenes,tick+5)
+    evidence={}
+    hp,left,fields=fire(loc,live,a.hp[prev],profiles,a.pads[prev],mult,scenes,tick+5,evidence)
     exact(hp,a.hp[post],'hit point status')
     exact(left,a.pads[post],'charges')
+    series=np.array([int(q,16) for q in a.trace],dtype=np.uint64)
+    exact(series[prev[start]],np.full(len(start),14695981039346656037,np.uint64),'initial digest')
+    exact(step_hashes(series[prev],loc,hp,evidence['targets'],control,modes,left),series[post],'victims and step hash')
+    if edge_report is not None:
+        for i,j in evidence['rounding']:
+            edge_report.append(dict(episode=steps[i]['episode'],label=t['kind'],tick=int(tick[i]+5),slot=int(j),
+                difference=float(evidence['gap'][i,j]),target=int(evidence['targets'][i,j]),verified=a.trace[post[i]]))
     fields['control']=control-a.ctrl[prev]
     fields['ticks']=np.full(len(prev),5,dtype=int)
     fields['prevented_blue']=fields['raw_blue']*(100-perc[keys])/100.
