@@ -1,0 +1,11 @@
+{
+  "original_draw": 0,
+  "training_samples": 24,
+  "tests": 0,
+  "scenes": 32,
+  "conditions": 36,
+  "policies": 100,
+  "matched": 168192,
+  "model_set": "09d53e208787db97d75b132ebd73c65536dd81c25dae032935b5d09def088fa7",
+  "schedule": "500ba7fb1abfc21315a8c980c6ef76cd0492526b8c041dd968af84312b49ca5c"
+}

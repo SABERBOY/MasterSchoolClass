@@ -1,0 +1,6902 @@
+[
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v09L1",
+    "kind": "v09L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v09Q1",
+    "kind": "v09Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v07L1",
+    "kind": "v07L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v18L1",
+    "kind": "v18L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v07Q0",
+    "kind": "v07Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v08L1",
+    "kind": "v08L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v21L0",
+    "kind": "v21L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v17L0",
+    "kind": "v17L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v16L1",
+    "kind": "v16L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v23Q0",
+    "kind": "v23Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v22L1",
+    "kind": "v22L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v06Q0",
+    "kind": "v06Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v24L1",
+    "kind": "v24L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v19L1",
+    "kind": "v19L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v06Q1",
+    "kind": "v06Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v11Q1",
+    "kind": "v11Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v04Q0",
+    "kind": "v04Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v22Q1",
+    "kind": "v22Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v03L0",
+    "kind": "v03L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v03L1",
+    "kind": "v03L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v00L1",
+    "kind": "v00L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v20L1",
+    "kind": "v20L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v15Q1",
+    "kind": "v15Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v15Q0",
+    "kind": "v15Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v10L0",
+    "kind": "v10L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v00Q0",
+    "kind": "v00Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v04L1",
+    "kind": "v04L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v05Q1",
+    "kind": "v05Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v14L1",
+    "kind": "v14L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v17Q0",
+    "kind": "v17Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v22L0",
+    "kind": "v22L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v12Q1",
+    "kind": "v12Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v16Q1",
+    "kind": "v16Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v10Q0",
+    "kind": "v10Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v23L1",
+    "kind": "v23L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v04Q1",
+    "kind": "v04Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v02L0",
+    "kind": "v02L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v06L1",
+    "kind": "v06L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v20Q0",
+    "kind": "v20Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v13Q1",
+    "kind": "v13Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v15L1",
+    "kind": "v15L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v13L0",
+    "kind": "v13L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v17Q1",
+    "kind": "v17Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v21Q1",
+    "kind": "v21Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v01L0",
+    "kind": "v01L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v14Q1",
+    "kind": "v14Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v21L1",
+    "kind": "v21L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v13L1",
+    "kind": "v13L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v02Q1",
+    "kind": "v02Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v02L1",
+    "kind": "v02L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v05L1",
+    "kind": "v05L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v16Q0",
+    "kind": "v16Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v10Q1",
+    "kind": "v10Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v21Q0",
+    "kind": "v21Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v13Q0",
+    "kind": "v13Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v09Q0",
+    "kind": "v09Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v24L0",
+    "kind": "v24L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v01Q0",
+    "kind": "v01Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v05L0",
+    "kind": "v05L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v24Q0",
+    "kind": "v24Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v06L0",
+    "kind": "v06L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v12Q0",
+    "kind": "v12Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v18L0",
+    "kind": "v18L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v15L0",
+    "kind": "v15L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v19L0",
+    "kind": "v19L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v12L0",
+    "kind": "v12L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v08Q1",
+    "kind": "v08Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v04L0",
+    "kind": "v04L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v19Q1",
+    "kind": "v19Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v19Q0",
+    "kind": "v19Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v24Q1",
+    "kind": "v24Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v20Q1",
+    "kind": "v20Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v05Q0",
+    "kind": "v05Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v18Q0",
+    "kind": "v18Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v18Q1",
+    "kind": "v18Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v14Q0",
+    "kind": "v14Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v01L1",
+    "kind": "v01L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v23L0",
+    "kind": "v23L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v07Q1",
+    "kind": "v07Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v22Q0",
+    "kind": "v22Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v11L0",
+    "kind": "v11L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v00L0",
+    "kind": "v00L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v23Q1",
+    "kind": "v23Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v07L0",
+    "kind": "v07L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v17L1",
+    "kind": "v17L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v20L0",
+    "kind": "v20L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v01Q1",
+    "kind": "v01Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v02Q0",
+    "kind": "v02Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v16L0",
+    "kind": "v16L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v00Q1",
+    "kind": "v00Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v12L1",
+    "kind": "v12L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v14L0",
+    "kind": "v14L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v03Q0",
+    "kind": "v03Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v10L1",
+    "kind": "v10L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v11Q0",
+    "kind": "v11Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v09L0",
+    "kind": "v09L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v08Q0",
+    "kind": "v08Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v11L1",
+    "kind": "v11L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v03Q1",
+    "kind": "v03Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 17,
+    "stage": "A10",
+    "job": "v08L0",
+    "kind": "v08L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v06L1",
+    "kind": "v06L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v11L0",
+    "kind": "v11L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v06Q0",
+    "kind": "v06Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v10L1",
+    "kind": "v10L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v07Q1",
+    "kind": "v07Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v09L0",
+    "kind": "v09L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v01Q0",
+    "kind": "v01Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v07Q0",
+    "kind": "v07Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v06L0",
+    "kind": "v06L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v08L0",
+    "kind": "v08L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v22L1",
+    "kind": "v22L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v00L0",
+    "kind": "v00L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v20Q0",
+    "kind": "v20Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v10Q1",
+    "kind": "v10Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v03L0",
+    "kind": "v03L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v02L1",
+    "kind": "v02L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v21L1",
+    "kind": "v21L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v16L0",
+    "kind": "v16L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v02L0",
+    "kind": "v02L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v00Q0",
+    "kind": "v00Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v15L1",
+    "kind": "v15L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v03L1",
+    "kind": "v03L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v06Q1",
+    "kind": "v06Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v09L1",
+    "kind": "v09L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v17Q1",
+    "kind": "v17Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v17L1",
+    "kind": "v17L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v07L1",
+    "kind": "v07L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v10L0",
+    "kind": "v10L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v02Q0",
+    "kind": "v02Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v21L0",
+    "kind": "v21L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v13Q1",
+    "kind": "v13Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v11L1",
+    "kind": "v11L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v10Q0",
+    "kind": "v10Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v05L1",
+    "kind": "v05L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v11Q0",
+    "kind": "v11Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v09Q1",
+    "kind": "v09Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v15L0",
+    "kind": "v15L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v22L0",
+    "kind": "v22L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v23L0",
+    "kind": "v23L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v03Q1",
+    "kind": "v03Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v13L0",
+    "kind": "v13L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v18Q0",
+    "kind": "v18Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v05Q1",
+    "kind": "v05Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v12L1",
+    "kind": "v12L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v11Q1",
+    "kind": "v11Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v16Q1",
+    "kind": "v16Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v22Q0",
+    "kind": "v22Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v14L0",
+    "kind": "v14L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v02Q1",
+    "kind": "v02Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v14L1",
+    "kind": "v14L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v12Q1",
+    "kind": "v12Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v15Q0",
+    "kind": "v15Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v01Q1",
+    "kind": "v01Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v23Q1",
+    "kind": "v23Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v18L1",
+    "kind": "v18L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v00Q1",
+    "kind": "v00Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v04L0",
+    "kind": "v04L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v13L1",
+    "kind": "v13L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v16Q0",
+    "kind": "v16Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v14Q1",
+    "kind": "v14Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v19L1",
+    "kind": "v19L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v12Q0",
+    "kind": "v12Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v01L0",
+    "kind": "v01L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v20Q1",
+    "kind": "v20Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v17Q0",
+    "kind": "v17Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v04Q0",
+    "kind": "v04Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v12L0",
+    "kind": "v12L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v13Q0",
+    "kind": "v13Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v23L1",
+    "kind": "v23L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v15Q1",
+    "kind": "v15Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v22Q1",
+    "kind": "v22Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v18L0",
+    "kind": "v18L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v19L0",
+    "kind": "v19L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v07L0",
+    "kind": "v07L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v24Q0",
+    "kind": "v24Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v17L0",
+    "kind": "v17L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v08Q0",
+    "kind": "v08Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v23Q0",
+    "kind": "v23Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v16L1",
+    "kind": "v16L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v19Q1",
+    "kind": "v19Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v04Q1",
+    "kind": "v04Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v20L1",
+    "kind": "v20L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v03Q0",
+    "kind": "v03Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v09Q0",
+    "kind": "v09Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v01L1",
+    "kind": "v01L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v04L1",
+    "kind": "v04L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v20L0",
+    "kind": "v20L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v21Q0",
+    "kind": "v21Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v05Q0",
+    "kind": "v05Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v21Q1",
+    "kind": "v21Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v00L1",
+    "kind": "v00L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v24Q1",
+    "kind": "v24Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v08L1",
+    "kind": "v08L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v24L0",
+    "kind": "v24L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v08Q1",
+    "kind": "v08Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v19Q0",
+    "kind": "v19Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v18Q1",
+    "kind": "v18Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v24L1",
+    "kind": "v24L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v05L0",
+    "kind": "v05L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 43,
+    "stage": "A10",
+    "job": "v14Q0",
+    "kind": "v14Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v21Q1",
+    "kind": "v21Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v03Q0",
+    "kind": "v03Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v09L0",
+    "kind": "v09L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v03L0",
+    "kind": "v03L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v03Q1",
+    "kind": "v03Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v15L1",
+    "kind": "v15L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v02L0",
+    "kind": "v02L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v23Q1",
+    "kind": "v23Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v05Q0",
+    "kind": "v05Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v18L1",
+    "kind": "v18L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v13Q1",
+    "kind": "v13Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v01L0",
+    "kind": "v01L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v13L0",
+    "kind": "v13L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v04Q0",
+    "kind": "v04Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v05L0",
+    "kind": "v05L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v12L0",
+    "kind": "v12L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v04Q1",
+    "kind": "v04Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v24L1",
+    "kind": "v24L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v04L1",
+    "kind": "v04L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v13Q0",
+    "kind": "v13Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v00L0",
+    "kind": "v00L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v24Q1",
+    "kind": "v24Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v22Q0",
+    "kind": "v22Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v08L1",
+    "kind": "v08L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v06Q0",
+    "kind": "v06Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v20L1",
+    "kind": "v20L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v16Q0",
+    "kind": "v16Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v19Q0",
+    "kind": "v19Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v15Q1",
+    "kind": "v15Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v07L1",
+    "kind": "v07L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v22Q1",
+    "kind": "v22Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v16L1",
+    "kind": "v16L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v24L0",
+    "kind": "v24L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v10Q1",
+    "kind": "v10Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v23L0",
+    "kind": "v23L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v16Q1",
+    "kind": "v16Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v15L0",
+    "kind": "v15L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v01Q0",
+    "kind": "v01Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v12Q1",
+    "kind": "v12Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v09Q1",
+    "kind": "v09Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v07Q1",
+    "kind": "v07Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v02Q0",
+    "kind": "v02Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v17Q0",
+    "kind": "v17Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v06Q1",
+    "kind": "v06Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v20Q0",
+    "kind": "v20Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v22L0",
+    "kind": "v22L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v10Q0",
+    "kind": "v10Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v16L0",
+    "kind": "v16L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v11L0",
+    "kind": "v11L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v21Q0",
+    "kind": "v21Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v13L1",
+    "kind": "v13L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v06L0",
+    "kind": "v06L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v11L1",
+    "kind": "v11L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v11Q0",
+    "kind": "v11Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v08Q1",
+    "kind": "v08Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v09L1",
+    "kind": "v09L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v03L1",
+    "kind": "v03L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v17L1",
+    "kind": "v17L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v14Q0",
+    "kind": "v14Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v04L0",
+    "kind": "v04L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v19L0",
+    "kind": "v19L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v01L1",
+    "kind": "v01L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v05L1",
+    "kind": "v05L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v20L0",
+    "kind": "v20L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v14Q1",
+    "kind": "v14Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v21L0",
+    "kind": "v21L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v23L1",
+    "kind": "v23L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v14L1",
+    "kind": "v14L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v11Q1",
+    "kind": "v11Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v01Q1",
+    "kind": "v01Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v17Q1",
+    "kind": "v17Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v22L1",
+    "kind": "v22L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v15Q0",
+    "kind": "v15Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v07L0",
+    "kind": "v07L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v19L1",
+    "kind": "v19L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v08Q0",
+    "kind": "v08Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v09Q0",
+    "kind": "v09Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v24Q0",
+    "kind": "v24Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v00Q0",
+    "kind": "v00Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v23Q0",
+    "kind": "v23Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v20Q1",
+    "kind": "v20Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v02Q1",
+    "kind": "v02Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v05Q1",
+    "kind": "v05Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v10L1",
+    "kind": "v10L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v21L1",
+    "kind": "v21L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v18Q1",
+    "kind": "v18Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v19Q1",
+    "kind": "v19Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v07Q0",
+    "kind": "v07Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v00Q1",
+    "kind": "v00Q1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v18L0",
+    "kind": "v18L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v00L1",
+    "kind": "v00L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v10L0",
+    "kind": "v10L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v02L1",
+    "kind": "v02L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v12L1",
+    "kind": "v12L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v12Q0",
+    "kind": "v12Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v06L1",
+    "kind": "v06L1",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v08L0",
+    "kind": "v08L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v18Q0",
+    "kind": "v18Q0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v14L0",
+    "kind": "v14L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1033000",
+    "start": 1033000,
+    "n": 32,
+    "seed": 97,
+    "stage": "A10",
+    "job": "v17L0",
+    "kind": "v17L0",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+episode,left,right,left_folder,right_folder,tick,member,posture,reference,first,other,start_x,start_y,start_hp,end_x,end_y,end_hp,intermediate_differences,sampled,computed,alternative
+s17_1033030_0_p16d90_Model_Shield_5,v16Q0,v05L0,b01-s17-1033000,b01-s17-1033000,120,5,Retreat,Flank,4,3,-15.0,10.775255,4.0,-15.0,12.0,0.0,4,7c27752223a21ba1,"-15,11.0298138 -15,11.2843723 -15,11.5389309 -15,11.7934895 -15,12","-15,11.1352549 -15,11.4952545 -15,11.8552542 -15,12 -15,12"
