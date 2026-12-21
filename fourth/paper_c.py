@@ -128,7 +128,7 @@ def training():
         *[n(get(supp,profile=key,collector=k)['usable']) for k in ('SnapRule','LocalMix')],'20%'] for key in TRAIN_MAPS])
     body+=box('只用有效机会。同一格里逐局等权，局内逐机会等权。五姿态终局效用减去该时刻五项平均值，得到相对目标。动态规则留作核对，不作为第六种可选标签。')
     page(C,'training','C1   |   源图采集','每个训练目标都来自真实终局',lead,body,
-        '第 112、161 节　·　C1 / derived / coverage、support、eligibility　·　atlas_fit / mix','slim')
+        '第 112、162 节　·　C1 / derived / coverage、support、eligibility　·　atlas_fit / mix','slim')
 
 def folds():
     z=load(P/'C1x/design.json')

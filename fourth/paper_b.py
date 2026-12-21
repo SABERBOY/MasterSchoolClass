@@ -276,6 +276,7 @@ def phrasing():
     z=load(P/base/'summary.json')
     sums=data(base+'responses');tests=data(base+'tests')
     variants={'Original':'原文重问','Anonymous':'隐去名称','NameOnly':'只留名称','Rotate':'错配说明','Numbers':'去掉判断词'}
+    sums=[get(sums,variant=k) for k in variants]
     require_equal((len(sums),len(tests),z['questions'],z['empty']+z['cases']),(5,8,27550,1152),'B4 intervention')
     lead='同一个起点，换掉动作名称、说明或对战局的文字提示。模型最看好的姿态会变多少？经过原来的融合器筛选，这种敏感性还剩多少？'
     body=p(f'每个开局、情境与先验的非空组合随机取一个 B2 起点。留下 {n(z["cases"])} 个，{z["empty"]} 个组合没有合格机会。逐点随机打乱五版题面，实问 {n(z["questions"])} 次。原文复问与 B1 相比，五项分值共差异 {z["source_score_mismatch"]} 项。')
