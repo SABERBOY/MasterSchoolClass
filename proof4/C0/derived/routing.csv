@@ -1,0 +1,11 @@
+profile,label,requests,protected,used,no_pad,fallback,generated,calls,tokens,unapplied,hold,hold_used,rule_hold
+base,LocalMix,868,0,0,0,0,0,0,0,0,56,45,294
+base,SnapRule,853,0,0,0,0,0,0,0,0,235,234,235
+p16d90,LocalMix,837,0,0,0,0,0,0,0,0,56,42,307
+p16d90,SnapRule,839,0,0,0,0,0,0,0,0,303,292,303
+p4d70Bend,LocalMix,864,0,0,0,0,0,0,0,0,39,25,168
+p4d70Bend,SnapRule,869,0,0,1,0,0,0,0,0,135,133,135
+p8d75Inner,LocalMix,884,0,0,0,0,0,0,0,0,38,32,271
+p8d75Inner,SnapRule,849,0,0,47,0,0,0,0,0,230,224,230
+thin,LocalMix,857,0,0,253,0,0,0,0,0,49,37,88
+thin,SnapRule,855,0,0,265,0,0,0,0,0,41,38,41

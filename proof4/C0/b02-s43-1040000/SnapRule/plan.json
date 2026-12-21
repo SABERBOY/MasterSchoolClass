@@ -1,0 +1,40 @@
+{
+  "kind": "SnapRule",
+  "start": 1040000,
+  "n": 4,
+  "seed": 43,
+  "profiles": [
+    "base",
+    "thin",
+    "p8d75Inner",
+    "p4d70Bend",
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    15,
+    30,
+    5
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "local",
+  "utc_start": "2026-12-21T14:57:16.605912Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8018 MiB, 0 %",
+  "offload": 0,
+  "bridge": "80117187ee070be2c6d23cbc2cda2f574669e0ebb6444ceb8013a955019cadde",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b02-s43-1040000",
+  "stage": "C0",
+  "job": "SnapRule",
+  "estimator": "b3f897fa0ce54310c8de0f7e1ebc90b7a57da1c14afabdd48da466e1899e5d72",
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624"
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "C0",
+  "games": 1440,
+  "steps": 42762,
+  "hits": 215333,
+  "alternate_errors": 254,
+  "max_residual": 4.882812500284217e-05,
+  "meter": "6e4e5c845097ea6d1ae898c4b03f839340110162f125cc694bd81c598654ad2b"
+}
