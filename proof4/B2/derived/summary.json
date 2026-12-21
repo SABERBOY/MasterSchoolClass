@@ -1,0 +1,13 @@
+{
+  "exposures": 24968,
+  "coverage": {
+    "matched": 23300,
+    "preemption": 141,
+    "ended": 1527
+  },
+  "points": 23300,
+  "branches": 139800,
+  "repeated": 139800,
+  "usable": 23300,
+  "data": "d476b0b3ce53f4d02ae2f55434beb546bbe4df8fdaebb5cd63bff582e8bc4df2"
+}

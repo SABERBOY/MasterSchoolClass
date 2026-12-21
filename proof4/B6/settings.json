@@ -1,0 +1,20 @@
+{
+  "full": 96,
+  "eligible": 3456,
+  "usable": 3456,
+  "scenes": 96,
+  "questions": 45,
+  "observations": 45,
+  "repeated_scenes": 96,
+  "reversals": 259,
+  "constant_vectors": 96,
+  "constant_label": 96,
+  "source": "9fea71190d831e032ed3310a467160f33815fd6e0d87e49a00c96850d75dec96",
+  "frozen": "a8d9a109349895fa936128db7c5d99bf461c2c8c3da5cd9683b30bb243ae66eb",
+  "missing": {},
+  "filtering": {
+    "matched": 3456
+  },
+  "new_generations": 0,
+  "new_branches": 0
+}

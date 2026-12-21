@@ -1,0 +1,13 @@
+bonus,context,entries,matched,ended,preemption,precondition
+0,Approach,3456,3456,0,0,0
+0,Close,1427,1358,52,17,0
+0,Cover,3434,3433,1,0,0
+0,Distress,1050,879,122,49,0
+0,Lead,1194,749,445,0,0
+0,Mid,1795,1584,182,29,0
+1,Approach,3456,3456,0,0,0
+1,Close,1341,1306,28,7,0
+1,Cover,3435,3432,3,0,0
+1,Distress,926,744,151,31,0
+1,Lead,1309,891,418,0,0
+1,Mid,2145,2012,125,8,0
