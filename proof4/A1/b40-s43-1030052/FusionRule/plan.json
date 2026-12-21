@@ -1,0 +1,36 @@
+{
+  "kind": "FusionRule",
+  "start": 1030052,
+  "n": 4,
+  "seed": 43,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "calibrated",
+  "utc_start": "2026-12-21T03:55:57.556092Z",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8256 MiB, 6 %",
+  "offload": 0,
+  "bridge": "08572fbafbd79ca01d97d78713d817a0f3ec5cc0d251de9c06575adffded8ecc",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b40-s43-1030052",
+  "stage": "A1",
+  "job": "FusionRule",
+  "estimator": "9f88762dfe06fd506c043e7456f13602d29e5dbfc386af446ccaa5576e03bc5c",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}

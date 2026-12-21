@@ -1,0 +1,17 @@
+stage,profile,label,lag,games,switched,response_first,recovery_first,same,only_response,only_recovery,neither
+A1,p16d90,Fusion,all,2304,1121,626,335,51,37,53,19
+A1,p16d90,Fusion,5,768,369,185,136,17,10,13,8
+A1,p16d90,Fusion,15,768,373,156,150,22,14,27,4
+A1,p16d90,Fusion,30,768,379,285,49,12,13,13,7
+A1,p16d90,FusionRule,all,2304,1129,712,292,60,29,20,16
+A1,p16d90,FusionRule,5,768,378,220,114,19,11,7,7
+A1,p16d90,FusionRule,15,768,372,196,129,29,9,7,2
+A1,p16d90,FusionRule,30,768,379,296,49,12,9,6,7
+A1,p16d90,State,all,2304,1134,708,295,62,35,16,18
+A1,p16d90,State,5,768,378,225,118,16,8,4,7
+A1,p16d90,State,15,768,376,193,132,31,11,5,4
+A1,p16d90,State,30,768,380,290,45,15,16,7,7
+A1,p16d90,StateLikeFusion,all,2304,1119,357,461,25,22,221,33
+A1,p16d90,StateLikeFusion,5,768,368,47,229,8,9,65,10
+A1,p16d90,StateLikeFusion,15,768,373,38,191,7,3,121,13
+A1,p16d90,StateLikeFusion,30,768,378,272,41,10,10,35,10

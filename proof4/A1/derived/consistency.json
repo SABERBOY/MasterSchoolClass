@@ -1,0 +1,17 @@
+{
+  "proposals": {
+    "FusionRule": 13672,
+    "StateLikeFusion": 13769,
+    "State": 13624,
+    "Fusion": 13907
+  },
+  "identical_inputs": {
+    "FusionRule": 4046,
+    "StateLikeFusion": 5805,
+    "State": 3988,
+    "Fusion": 4970
+  },
+  "five_vote_requests": 27579,
+  "unique_prompts": 14835,
+  "mismatch": 0
+}

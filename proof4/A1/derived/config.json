@@ -1,0 +1,27 @@
+{
+  "methods": {
+    "StateLikeFusion": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "6b8c6b943e0ae9237f8a3fc6f61e3a5c3ac57dffe849e5391e4c9a8611a1dec1"
+    },
+    "State": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "78cee6198ff0d4ab5480d9dc70ffa0a4b0ad78542adea9f39c3c657ee360de0a"
+    },
+    "Fusion": {
+      "backend": "calibrated",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "c381a1d6805ae9def17331df0302d22bfbf32fc11e169b0fd73b747294fe0cb1"
+    },
+    "FusionRule": {
+      "backend": "calibrated",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "9f88762dfe06fd506c043e7456f13602d29e5dbfc386af446ccaa5576e03bc5c"
+    }
+  },
+  "schedule": "e822325e7e600e73a61f7e755609c72e35de30498ba3f66b6eef64acf1b65799",
+  "parity": "3d1ba5941cc12285e115a3e41e1b6eb00c961f212f2a2166e2ac304fd9b601f7",
+  "preflight": "68c8ce376c658391c2e30699db60a4c58e7123f9587c9d6cde3ebaad286af601"
+}

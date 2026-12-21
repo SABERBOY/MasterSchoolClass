@@ -1,0 +1,4418 @@
+[
+  {
+    "block": "b01-s17-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030000",
+    "start": 1030000,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030004",
+    "start": 1030004,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030008",
+    "start": 1030008,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030012",
+    "start": 1030012,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030016",
+    "start": 1030016,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030020",
+    "start": 1030020,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030024",
+    "start": 1030024,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030028",
+    "start": 1030028,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030032",
+    "start": 1030032,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030036",
+    "start": 1030036,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030040",
+    "start": 1030040,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030044",
+    "start": 1030044,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030048",
+    "start": 1030048,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030052",
+    "start": 1030052,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030056",
+    "start": 1030056,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 97,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 43,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "FusionRule",
+    "kind": "FusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030060",
+    "start": 1030060,
+    "n": 4,
+    "seed": 17,
+    "stage": "A1",
+    "job": "Fusion",
+    "kind": "Fusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]
