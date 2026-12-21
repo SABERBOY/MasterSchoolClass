@@ -1,0 +1,104 @@
+{
+  "name": "A8",
+  "sources": {
+    "A1": "58e44e74718238dc50ba6dbab8e4fc7f8ebbac0af7531b646c91fb3be923f37c",
+    "A5a": "6f0e537b06c121a351818bf1e36faf381f49c111369effc939f60d8693111acc",
+    "A5b": "295c672b631a6615b31cf4432b3fe54483f72989cd6f1308e446593f223b2d1b"
+  },
+  "comparisons": [
+    [
+      "State",
+      "Fusion"
+    ],
+    [
+      "State",
+      "StateLikeFusion"
+    ],
+    [
+      "Fusion",
+      "StateLikeFusion"
+    ],
+    [
+      "FusionRule",
+      "State"
+    ],
+    [
+      "FusionRule",
+      "Fusion"
+    ],
+    [
+      "Fusion",
+      "v9e"
+    ],
+    [
+      "StateLikeFusion",
+      "v9e"
+    ],
+    [
+      "Fusion",
+      "ScorePair"
+    ],
+    [
+      "State",
+      "ScorePair"
+    ],
+    [
+      "FusionRule",
+      "v9e"
+    ],
+    [
+      "State",
+      "OnlyPush"
+    ],
+    [
+      "StateLikeFusion",
+      "OnlyPush"
+    ],
+    [
+      "Fusion",
+      "OnlyPush"
+    ],
+    [
+      "v9e",
+      "SequenceRaw"
+    ],
+    [
+      "v9e",
+      "OnlyPush"
+    ],
+    [
+      "ScorePair",
+      "SequencePair"
+    ],
+    [
+      "ScorePair",
+      "OnlyPush"
+    ],
+    [
+      "StateLikeFusion",
+      "SequenceS0"
+    ],
+    [
+      "State",
+      "SequencePlus"
+    ],
+    [
+      "ScorePair",
+      "v9e"
+    ],
+    [
+      "StateLikeFusion",
+      "ScorePair"
+    ],
+    [
+      "State",
+      "v9e"
+    ],
+    [
+      "State",
+      "SnapRule"
+    ]
+  ],
+  "pairs": 52992,
+  "values": 759
+}

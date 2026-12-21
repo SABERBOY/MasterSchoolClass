@@ -1,0 +1,17 @@
+{
+  "stage": "A5b",
+  "config": "771c3165dbc413dd0cbd8553eeeca9152f6ab525134303fa7b2d649168da525b",
+  "methods": {
+    "ScorePair": {
+      "backend": "calibrated",
+      "estimator": "97d4704d4af46bb5526349b58db4cedef5d78f108f29cf27744b95e246cec37f",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641"
+    },
+    "v9e": {
+      "backend": "vllm",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": null
+    }
+  },
+  "plan": "dc9893986daaacf6cfe6cb82eea771503ea4b7326788f3224d2a873058fca47d"
+}

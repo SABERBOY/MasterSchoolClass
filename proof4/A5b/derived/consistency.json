@@ -1,0 +1,13 @@
+{
+  "proposals": {
+    "ScorePair": 13736,
+    "v9e": 14042
+  },
+  "identical_inputs": {
+    "ScorePair": 5662,
+    "v9e": 4014
+  },
+  "five_vote_requests": 27778,
+  "unique_prompts": 16487,
+  "mismatch": 0
+}

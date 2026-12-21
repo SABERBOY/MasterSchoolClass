@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "stage": "A1",
+      "groups": "49ccc6b2f0c6fac87e5059fdfcf41ee855f9124fb1217a2a4082807ee30eacfe",
+      "events": "3c4cde783f0742f62cdda9302de30a143be77b7ebd64c6a854771db649f4f0d9",
+      "terminals": "09f305ebfd991e56cdcf23b1b81d0a726d46a28ac83789bbea77afe2e1f60c1a"
+    },
+    {
+      "stage": "A5a",
+      "groups": "a0f3f3017dbd32fa1353b6804f364a68db6742c1b22e04de28467d873ff359a9",
+      "events": "978b760e42764f252f7ab477ffe5b60fb240e039778beee2628078b4f1ea613c",
+      "terminals": "d909041bcde0da0a69f5dbcfad5420aef38ec8499557a29312fb3864cf3c7601"
+    },
+    {
+      "stage": "A5b",
+      "groups": "0e1335c5e674589565857d5f411ea44ec1754d1f99e0c525ee68e78de6f8dbcd",
+      "events": "82b851d9993fd8a7b6cb135b603b386cf84898429345de4da220ac7c4baf4fb4",
+      "terminals": "07ffeb848ebc7f996c1da11a5f3504884a698b6928aa238a554c68f31cd2ee9e"
+    }
+  ],
+  "all_games": 36864,
+  "new_games": 27648,
+  "distinct_prompts": 24062
+}

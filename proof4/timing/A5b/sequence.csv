@@ -1,0 +1,9 @@
+stage,profile,label,lag,games,switched,response_first,recovery_first,same,only_response,only_recovery,neither
+A5b,p16d90,ScorePair,all,2304,1115,438,368,24,32,227,26
+A5b,p16d90,ScorePair,5,768,366,81,172,8,12,85,8
+A5b,p16d90,ScorePair,15,768,372,80,154,6,8,114,10
+A5b,p16d90,ScorePair,30,768,377,277,42,10,12,28,8
+A5b,p16d90,v9e,all,2304,1116,563,400,77,24,42,10
+A5b,p16d90,v9e,5,768,374,166,152,35,8,9,4
+A5b,p16d90,v9e,15,768,364,128,187,26,6,15,2
+A5b,p16d90,v9e,30,768,378,269,61,16,10,18,4
