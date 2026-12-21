@@ -7,7 +7,7 @@ import os,subprocess,sys,time,json
 
 ROOT=Path(__file__).resolve().parents[1]
 GROUPS={
- 'setup':['test_a','test_b','test_c','third/confirm @ --source proof4/check1','bridge4 @ --offline','temporal dry @',
+ 'setup':['test_a','test_b','test_c','test_information','third/confirm @ --source proof4/check1','bridge4 @ --offline','temporal dry @',
           'local_history prepare @','donors offline @','independence config @','atlas_check @','meter_build audit @',
           'geo_policy source @ --offline'],
  'A0':['prior_split @'],
@@ -18,6 +18,8 @@ GROUPS={
  'A5':['donor_analysis A5a @','donor_analysis A5b @','donor_analysis all @','distance_proof @'],
  'A6':['replication_review @'],
  'A7':['teacher_audit audit @','teacher_audit joint @'],
+ 'A9':['ambiguity A9 @'],
+ 'B6':['ambiguity B6 @'],
  'A8':['physical '+x+' @' for x in ('A3a','A1','A5a','A5b','A8','A6','A6detail')],
  'B0':['situations @','b_build build @ --offline','substitution build @ --offline'],
  'B1':['b_report @'],'B2':['b_branches @'],'B3':['substitution audit @','substitution_report @'],
