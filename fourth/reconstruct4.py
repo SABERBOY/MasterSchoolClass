@@ -20,6 +20,8 @@ GROUPS={
  'A7':['teacher_audit audit @','teacher_audit joint @'],
  'A9':['ambiguity A9 @'],
  'A10':['resample fit @','resample_review @'],
+ 'A11':['represent A11 @','countercheck A11 @'],
+ 'B7':['represent B7 @','countercheck B7 @'],
  'B6':['ambiguity B6 @'],
  'A8':['physical '+x+' @' for x in ('A3a','A1','A5a','A5b','A8','A6','A6detail')],
  'B0':['situations @','b_build build @ --offline','substitution build @ --offline'],
