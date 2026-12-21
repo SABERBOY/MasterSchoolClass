@@ -1,0 +1,42 @@
+{
+  "only_source": [
+    "p16d90",
+    "base",
+    "thin",
+    "p8d75Inner",
+    "p4d70Bend"
+  ],
+  "n": 54101,
+  "lambda_l2": 0.01,
+  "potential": "217eda250de224fa9db673ad0990b30dfb813d60f74640d80cb372e6771ec6db",
+  "fields": [
+    "blue_hp",
+    "red_hp",
+    "blue_alive",
+    "red_alive",
+    "distance",
+    "pad_distance",
+    "hp_swing",
+    "closing",
+    "guard_percent",
+    "nearest_charge",
+    "live_count",
+    "blue_shelter",
+    "red_shelter",
+    "toward",
+    "radial"
+  ],
+  "features": [
+    10,
+    15,
+    17
+  ],
+  "weights": "equal map, collector, represented game and decision within game",
+  "utility": "center(.65*win+.35*(.5+clip(advantage,-500,500)/1000))",
+  "fallback": "StateLikeFusion",
+  "heads": {
+    "Multi": "b5889354bacd3a5f781ac0f0e3b674edfa6f1864c5d49accd58c8c71b71a0329",
+    "Resource": "85984e1f79d4a69e28612e03ff10822e665b400ef06b0e55b2383f24880f8812",
+    "Spatial": "66846375622929530c5193e137c7bd6488d2c1333a7f3d754653fe79d81be206"
+  }
+}
