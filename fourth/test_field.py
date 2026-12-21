@@ -3,6 +3,15 @@ from field_stats import *
 import unittest
 
 class Crossed(unittest.TestCase):
+    def test_two_distinct_player_receipts(self):
+        from base4 import load
+        from field_run import field_assembly,field_read,FIELD_BUILD
+        from atlas_batch import assembly4,read4,RECEIPT4
+        for audit,receipt,fn in [(field_read,FIELD_BUILD,field_assembly),(read4,RECEIPT4,assembly4)]:
+            self.assertIs(audit.__globals__['assembly4'],fn)
+            self.assertEqual(fn(),load(receipt/'build.json')['assembly'])
+        self.assertNotEqual(field_assembly(),assembly4())
+
     def test_grid_arithmetic(self):
         from field_report import EXPECTED,per_condition,FACTOR,METHODS,FIELD_CONTRASTS as pairs
         from field_check import KEYS,COMBOS,GEO,ALL,AXES,gains,TESTS,metrics

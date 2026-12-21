@@ -1,10 +1,11 @@
 """C5 reuses the same selected policies and all of the C3 checks on additional layouts."""
 from field_design import *
 from c_run import DESIGN,inspect_end,panels,review,Geo,collect
-from atlas_batch import assembly4,dispatch,replay
+from atlas_batch import assembly4,dispatch,replay,read4
 from relay import Policy
 
 field_assembly=bind(assembly4,RECEIPT4=FIELD_BUILD)
+field_read=bind(read4,assembly4=field_assembly)
 
 def field_player(z):
     need(z['stage'] in SHARDS and (z['start'],z['n'])==(FIELD_START,FIELD_N),'field development scenes')
@@ -33,7 +34,7 @@ def run5(stage,out,source,keep,trial):
     config={k:x for k,x in DESIGN.items() if k in ['C0','C1','C2']}
     config[stage]=(FIELD_START,FIELD_N,FIELD_N,FIELD_METHODS,profiles5(stage))
     endcheck=bind(inspect_end,DESIGN=config,panels=bind(panels,DESIGN=config))
-    check=bind(review,tasks=list5,DESIGN=config,Geo=FieldPolicy,inspect_end=endcheck,assembly4=field_assembly)
+    check=bind(review,tasks=list5,DESIGN=config,Geo=FieldPolicy,inspect_end=endcheck,assembly4=field_assembly,read4=field_read)
     check(stage,out,source,keep,trial)
 
 def execute(stage,out):
