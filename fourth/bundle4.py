@@ -13,6 +13,7 @@ REQUIRED=['fourth/README.md','fourth/reconstruct4.py','fourth/playback4.py','fou
     'proof4/C6/derived/support.csv','proof4/C6play/jobs.csv','proof4/C6joint/gaps.csv',
     'proof4/C6x/derived/summary.json','proof4/C6xplay/jobs.csv','proof4/charge_player/build.json','proof4/independent/C6x/scores.csv',
     'proof4/route_player/build.json','proof4/route_index/plan.json','proof4/route_heads/receipt.json',
+    'proof4/focus/diagnostics.csv','proof4/focus/totals.csv','fourth/FocusProbe.cs','fourth/focus_check.py',
     'proof4/C10/derived/summary.json','proof4/C116/derived/summary.json','proof4/playbacks/C116/jobs.csv',
     'proof4/C10joint/tests.csv','proof4/C11joint/tests.csv','proof4/route_assessment/decision.json',
     'proof4/independent/C10joint/decision.csv','proof4/independent/C11joint/decision.csv',

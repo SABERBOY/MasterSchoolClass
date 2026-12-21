@@ -69,9 +69,18 @@ def scaled_projection(site,blue,red):
     dot=((site-blue).astype(np.float64)*(red-blue)).sum(1).astype(np.float32)
     return dot/np.maximum(distances(blue,red),np.float32(1e-5))*np.float32(10)
 
+def view_focus(xy,live,blue):
+    # Mirror Lab.View, including its live-enemy iteration order. Vector2
+    # subtraction stores float components. sqrMagnitude rounds after addition.
+    from kinetics import length2
+    sqr=length2(xy[:,5:]-blue[:,None])
+    sqr[~live[:,5:]]=np.inf
+    return np.where(live[:,5:].any(1),sqr.argmin(1)+5,-1)
+
 class AtlasTrace(Trace):
     def __init__(self,folder):
         super().__init__(folder)
+        self.focus=view_focus(self.xy,self.live,self.b)
         # State numbering is per batch. Unity clears hash reuse for each scene/style/profile.
         lookup={};idx=np.full(len(self.t),-1,int)
         for ep,rows in seq(folder,'steps'):

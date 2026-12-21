@@ -39,6 +39,7 @@ GROUPS={
  'C5':['field_report @','field_check @'],
  'C6':['native4 old','native4 audit @','native4 replay @','native_join @'],
  'C6x':['charge_build verify @','charge4 audit @','charge4 replay @','charge_check @'],
+ 'focus':['focus_check @'],
  'route':['test_route','route_layout @','route_build verify @','route_head @ --offline'],
  'transfer':['route_report C10 @','route_verify C10 @','route_report C11 @','route_verify C11 @','route_report joint @'],
  **{x:[f'route_run audit {x} @',f'raw_check4 {x} @',f'timepoints {x} @',f'medians {x} @',f'motion4 {x} @']
