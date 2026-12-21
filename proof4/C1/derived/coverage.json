@@ -1,0 +1,23 @@
+{
+  "cases": 56327,
+  "usable": 54101,
+  "episodes": 5520,
+  "live": 54101,
+  "invalid": 2226,
+  "invalid_steps": 5031,
+  "branches": 337962,
+  "replayed_branches": 337962,
+  "eligibility": {
+    "requests": 69476,
+    "games": 5760,
+    "matched": 56327,
+    "ended": 7318,
+    "preemption": 516,
+    "precondition": 5315
+  },
+  "policy_routes": [
+    "SnapRule",
+    "LocalMix"
+  ],
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624"
+}

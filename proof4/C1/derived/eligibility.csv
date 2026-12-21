@@ -1,0 +1,11 @@
+profile,label,requests,games,matched,ended,preemption,precondition
+base,LocalMix,7008,1152,6255,720,33,0
+base,SnapRule,6876,1152,6121,754,1,0
+p16d90,LocalMix,6912,1152,6110,738,64,0
+p16d90,SnapRule,6836,1152,6064,742,30,0
+p4d70Bend,LocalMix,6916,1152,6087,744,85,0
+p4d70Bend,SnapRule,7063,1152,6268,713,52,30
+p8d75Inner,LocalMix,6971,1152,6194,715,61,1
+p8d75Inner,SnapRule,6955,1152,5736,725,32,462
+thin,LocalMix,6966,1152,3835,727,77,2327
+thin,SnapRule,6973,1152,3657,740,81,2495

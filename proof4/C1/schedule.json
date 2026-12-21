@@ -1,0 +1,650 @@
+[
+  {
+    "block": "b01-s17-1041000",
+    "start": 1041000,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1041000",
+    "start": 1041000,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1041000",
+    "start": 1041000,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1041000",
+    "start": 1041000,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1041000",
+    "start": 1041000,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1041000",
+    "start": 1041000,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1041008",
+    "start": 1041008,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1041008",
+    "start": 1041008,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1041008",
+    "start": 1041008,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1041008",
+    "start": 1041008,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1041008",
+    "start": 1041008,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1041008",
+    "start": 1041008,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1041016",
+    "start": 1041016,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1041016",
+    "start": 1041016,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1041016",
+    "start": 1041016,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1041016",
+    "start": 1041016,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1041016",
+    "start": 1041016,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1041016",
+    "start": 1041016,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1041024",
+    "start": 1041024,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1041024",
+    "start": 1041024,
+    "n": 8,
+    "seed": 43,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p4d70Bend",
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1041024",
+    "start": 1041024,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1041024",
+    "start": 1041024,
+    "n": 8,
+    "seed": 97,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90",
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1041024",
+    "start": 1041024,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1041024",
+    "start": 1041024,
+    "n": 8,
+    "seed": 17,
+    "stage": "C1",
+    "job": "LocalMix",
+    "kind": "LocalMix",
+    "profiles": [
+      "base",
+      "thin",
+      "p8d75Inner",
+      "p4d70Bend",
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

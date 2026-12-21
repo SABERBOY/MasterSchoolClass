@@ -1,0 +1,11 @@
+profile,collector,cases,usable,episodes,live,invalid,invalid_steps
+base,LocalMix,6255,6255,1152,6255,0,0
+base,SnapRule,6121,6121,1152,6121,0,0
+p16d90,LocalMix,6110,6110,1152,6110,0,0
+p16d90,SnapRule,6064,6064,1152,6064,0,0
+p4d70Bend,LocalMix,6087,6086,1152,6086,1,4
+p4d70Bend,SnapRule,6268,6233,1152,6233,35,70
+p8d75Inner,LocalMix,6194,6189,1152,6189,5,9
+p8d75Inner,SnapRule,5736,5486,1152,5486,250,556
+thin,LocalMix,3835,2730,892,2730,1105,2477
+thin,SnapRule,3657,2827,869,2827,830,1915
