@@ -1,0 +1,42 @@
+{
+  "kind": "Spatial",
+  "start": 1043024,
+  "n": 8,
+  "seed": 43,
+  "profiles": [
+    "thin",
+    "p16d90Delta",
+    "p16d55Delta",
+    "p16d90Deep",
+    "p6d70Stagger",
+    "p16d90",
+    "base"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "local",
+  "utc_start": "2026-12-21T15:51:39.610630Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8285 MiB, 90 %",
+  "offload": 0,
+  "bridge": "80117187ee070be2c6d23cbc2cda2f574669e0ebb6444ceb8013a955019cadde",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b10-s43-1043024",
+  "stage": "C3local",
+  "job": "Spatial",
+  "estimator": "7c78d4e6ce359ca76fc5d59b1ac07e87781b1b92ad4fa0e03adff8229681cd4f",
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624"
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "C3local",
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+  "receipt": "50b4f2f80201ca63ba1d3d1e0e323d8c2c5106c5752859d2be92f9cca2eeed70",
+  "schedule": "7e549f27131340c62085e37386b33466164baf8b08bb5f44cfbaaf36728b9103",
+  "scenes": 32,
+  "preliminary": false,
+  "invocations": 0,
+  "tokens": 0,
+  "E2": 0,
+  "continued_bad": 0
+}

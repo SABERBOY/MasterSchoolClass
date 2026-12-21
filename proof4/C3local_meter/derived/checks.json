@@ -1,0 +1,10 @@
+{
+  "stage": "C3local",
+  "primary": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+  "validation": "6d0a508437b5044f29b922b3bee05d0f9d00c8421b8cecb589d66058c3ce8ecd",
+  "games": 80640,
+  "replay_tables": 480,
+  "hits": 12330852,
+  "excess": 119360,
+  "spent": 1817495
+}

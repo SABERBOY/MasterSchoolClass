@@ -1,0 +1,9 @@
+{
+  "stage": "C3local",
+  "games": 80640,
+  "steps": 2497256,
+  "hits": 12330852,
+  "alternate_errors": 25076,
+  "max_residual": 7.019042968181566e-05,
+  "meter": "fc4b9a0740351a9695fbe7213cd644ca65ec181c7bf40c33aea92db9c50e8da6"
+}
