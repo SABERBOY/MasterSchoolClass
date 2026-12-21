@@ -1,0 +1,36 @@
+{
+  "binary": "c8330630db40c0defce7a7be746770c03ca7d8ed74a950c34febb20b3f314da5",
+  "go_files": {
+    "annotated.go": "5888913d0cfbcca898ceab2f93b6e099b72176fafd3882271462eab48a1f6c5e",
+    "annotated_test.go": "4fbec7a566590de6a274c971fca0d6d6d8f1637ac007dbb545dac038b58f69bc",
+    "archive_test.go": "69b8e2a4cbe01feb490e8a4ec595ab73cd7d7ccf4c398dcd6b5ad717c052a6fa",
+    "borrow.go": "36178f0a1e29c60485740846491276a0f2d1e6f57178ab6829b3478ba088b7c8",
+    "borrow_test.go": "4e0b26f93ed3d84ca7665ae54981c527e66769e3bcb286906febc8b4025dad08",
+    "cards.go": "97e5b92f5508623c97da79882164943bf33ff7c226d0f2e4ff2017cd59196785",
+    "examples.go": "5dc929970a9679be36b737ad554414f7862f3faa36c2a6758b82b2c6919135ae",
+    "main.go": "cd5d8ecb5566c2a92507f07f7eeda1213be529181c04ece72b1b6e79c05e1406",
+    "main_test.go": "8be2f91c154c6ed80ef926504d22b31589c761dbc72b924ed640b30336559a74",
+    "probe.go": "49fd6ae2b3d43b2b786abbbc310a5091886d4f49b7500394b58581873b1ae9d2",
+    "probe_test.go": "64a3faede05f922bc04ac1c7dd699d8446efc7e2614af9aec0a37e25a1bf6e29",
+    "ranker.go": "5d41149059814c0bea9baf57beb839a2cd72c246cb599b0adfc132079aa19c8e",
+    "ranker_test.go": "5f3f3a3112ba524a226905dbe8955a03c6af7176affbd12af9ccad050378e3df",
+    "screen.go": "0c86f66f1fb5d4f01cda9ba68542559335d68b2d3c8947307f179d02eecca019",
+    "study.go": "30c4e397ffc4d9001050018c17e798e7ca3d8b5c88a98d6ef3b0fac50cc7e6f0",
+    "study_test.go": "8adf052cd38feedfb228c28ea0e6fe54fe54eee9170084df52a76551ec6694e9"
+  },
+  "config": {
+    "OnlySurround": "5377c939a36626154192fe9e1a2c1688ac3df2a43ce5121a42db3ddce62feab5",
+    "OnlyPush": "ff17f8f672fda887fdb344f1a53fe4afd104e1fc17b7cc3c2223225904cafc23",
+    "OnlyFlank": "7a6ae0cd169347332a005df89271a6e03ead7a6f60c5ed8fe29f65e9c8a2fa1c",
+    "OnlyHold": "fd13fdbaa4bbff1f382f7afb706cf9ca3a6b6414d75cd93507bd6be34f3a3c7c",
+    "OnlyRetreat": "4702a7b3aa8997597b478ff113454b03b487da37cfea1e8a553f3f063935619e",
+    "SnapRule": "bcffc3005caaee0e1a1e75a6eeec88ae061c5739c6cf719ea05c5d0521c1e17a",
+    "ScorePair": "97d4704d4af46bb5526349b58db4cedef5d78f108f29cf27744b95e246cec37f",
+    "SequenceRaw": "e5992fb035dfa0d7a03966c4da61ec8a94e72c6af9998c7ac06b92123dcde77e",
+    "SequencePair": "82318afafad9046ce52bd6055f1f87a6ae25d6a2120bc7b1089f2a3774645ed3",
+    "SequenceS0": "3c42f7dfa7dd294dd1d22df72efb2a91b9ae8b10aa4c9bc00f2766da542026f7",
+    "SequencePlus": "8d393a0c92d00569d38d19a1dac672d2632e84f1432abf04a531f769cee7e0aa"
+  },
+  "assignments": "767a137778cdcefbc29e0b34b547e89adf1f81fa0c20a406bd26e8ace1974536",
+  "seed": 410531
+}
