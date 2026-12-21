@@ -91,3 +91,25 @@ def openings():
     body+=box('同一个开局在不同处理间反复出现，可以减少初始差异。估计不确定性时将该开局下的所有条件共同重抽，C5 还同时重抽布局。')
     page(D4,'opens','复核   |   03','如何区分配对与重复计算？',lead,body,
         '第 146 节　·　openings / panels、seeds　·　independent 下各组 ledger','slim')
+
+def repeated():
+    z=load(P/'consistency/proof.json')
+    s=load(P/'census/summary.json')
+    require_equal((z['generations'],z['tokens']),(s['all_recorded_generations'],s['all_recorded_tokens']),'same totals')
+    data0=data('consistency/comparisons')
+    lead='把每道是非题实际发出的完整消息、参数和解码限制一起比较。只有请求体相同才检查答复是否一致。所有原始调用仍然计入总成本。'
+    body=heading('逐题对照真实记录','包含服务校对、预热、局内和题面实验')
+    buf=[]
+    for r in data0:
+        name='服务核对' if r['stage'].startswith('check') else r['stage']
+        buf.append([name,n(r['bodies']),n(r['unique_here']),n(r['new_global']),n(r['seen_global']),n(r['tokens'])])
+    body+=tab('批次|生成数|批内不同题|此前未见¹|重复出现¹|总词元',buf)
+    body+=small('¹ 依上表顺序建立索引，相同请求体第一次出现算一条新题，此后每次算重复。第五列包含批内重复及以前批次见过的题目。一个决策通常提五道题，题目数不能当作独立对局数。')
+    body+=box(f'逐题共核对 {n(z["generations"])} 次生成，找到 {n(z["unique_inputs"])} 种不同的请求体，重复出现 {n(z["repeated"])} 次。重复中有 {n(z["different_records"])} 条在答案、两项对数概率或计量上与第一次出现不同。')
+    body+=heading('分别检查四类差异','同一题可以在不止一列出现')
+    body+=tab('范围|Y / N 答案|分值差 Y−N|概率对|词元数',[
+        ['合计',*[n(sum(r[k] for r in data0)) for k in ('changed_answer','changed_score','changed_pair','changed_tokens')]]])
+    body+=p('每道题分别核对结构化限制、消息顺序与措辞。完整请求体相同只说明给到模型的输入相同，背后的角色位置、动作和后续战况可以不同。')
+    body+=small('这一检查使用已经存下的原始回答，不增加生成。统计与检查共用同一批资料，只能说明固定模型、运行栈和本次记录中的重复性，不推断换设备、换模型或随机采样时仍会一致。')
+    page(D4,'consistency','复核   |   完整输入与响应','重复遇到相同的问题，答案会变吗？',lead,body,
+        'consistency / proof、streams、comparisons　·　census / summary　·　按完整请求体精确匹配','slim')

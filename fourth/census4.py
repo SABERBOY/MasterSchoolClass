@@ -97,6 +97,11 @@ def main(out,keep,preview):
         sums.update(service_generations=sum(x['generations'] for x in inputs),service_tokens=sum(x['tokens'] for x in inputs))
         sums['all_recorded_generations']=sum(sums[k] for k in ('invocations','warm_invocations','service_generations','text_generations'))
         sums['all_recorded_tokens']=sum(sums[k] for k in ('tokens','warm_tokens','service_tokens','text_tokens'))
+        q=load(P/'consistency/proof.json')
+        require_equal((sums['all_recorded_generations'],sums['all_recorded_tokens']),
+                      (q['generations'],q['tokens']),'independent census of raw prompts')
+        sums.update(distinct_question_bodies=q['unique_inputs'],repeated_bodies=q['repeated'],
+                    repeated_body_discrepancies=q['different_records'])
         sums['question_replays']=load(P/'B8reuse/total.json')['games']
         write(out/'summary.json',sums)
         release(out,DEST,keep)

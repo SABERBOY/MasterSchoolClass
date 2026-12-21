@@ -82,6 +82,7 @@ python -X utf8 -S fourth/text_check4.py B4 tmp/verifyB401
 python -X utf8 -S fourth/text_check4.py C8 tmp/verifyC801
 python -X utf8 -S fourth/common_check.py tmp/verifyC901
 python -X utf8 -S fourth/fold_check.py tmp/verifyFolds01
+python -X utf8 -S fourth/consistency4.py tmp/checkRepeatedInputs01
 python -X utf8 -S fourth/field_check.py tmp/countField01
 python -X utf8 -S fourth/countercheck.py A11 tmp/countA1101
 ```
