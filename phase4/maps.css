@@ -8,3 +8,35 @@
 #deltaMap{margin:16px 0;padding:12px 16px;border-left:4px solid #0c786a;background:#e4f4ef}
 #mapOutcomes:empty,#comparison:empty,#mapSummary:empty{display:none}
 @media(max-width:600px){.map-key{flex-wrap:wrap;gap:4px}.map-key select{flex-basis:100%}.map-stat div{font-size:12px}.map-stat b{font-size:15px}.map-stat{gap:6px;padding:10px 8px}}
+
+.mapForm{display:flex;align-items:end;gap:10px 14px;flex-wrap:wrap;margin:15px 0}
+.mapPick{display:grid;gap:4px;max-width:100%;font-weight:600;font-size:14px;grid-template-columns:minmax(0,1fr);color:var(--quiet)}
+.mapPick select{width:100%;min-width:0;font-size:15px;max-width:360px;color:var(--ink)}
+.mapForm .mapPick{flex:1 1 190px}
+.stressInteract{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;position:relative;align-items:start}
+#stress .map-stat{margin-bottom:14px}
+#fieldSummary{border-left:4px solid var(--teal);padding:10px 14px;background:var(--wash);margin:16px 0}
+#fieldSummary p{margin:0}
+.fieldLink{font:inherit;border:0;padding:0;background:none;color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#focusField{position:sticky;top:14px;min-width:0;scroll-margin-top:16px}
+#focusField>.eyebrow{letter-spacing:.05em}
+#focusField a{color:var(--teal);font-weight:600}
+.matrixButtons{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:4px;align-items:center;padding:2px;margin-bottom:10px}
+.matrixButtons>b{font-size:13px;font-weight:600;color:var(--quiet);text-align:center}
+.matrixButtons button{border:1px solid transparent;font:600 14px/1.2 var(--mono);height:35px;min-width:0;padding:0 2px;border-radius:5px;color:var(--dark);cursor:pointer}
+.matrixButtons button:hover{border-color:var(--teal)}
+.matrixButtons button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#training li{margin-top:4px}
+@media(max-width:880px){
+ .stressInteract{grid-template-columns:minmax(0,1fr)}
+ #focusField{position:static}
+ #focusField .ground{width:min(100%,470px);margin-inline:auto}
+ .matrixButtons{max-height:465px;overflow-y:auto}
+ .matrixButtons>b:nth-child(-n+5){position:sticky;top:0;background:white;display:grid;place-items:center;height:28px}
+}
+@media(max-width:600px){
+ .mapPick,.mapPick select{width:100%;max-width:none}
+ .matrixButtons{gap:3px;grid-template-columns:32px repeat(4,minmax(0,1fr))}
+ .matrixButtons button{font-size:12px;height:39px;padding:0}
+ .matrixButtons>b{font-size:11px}
+}

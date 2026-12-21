@@ -28,5 +28,45 @@ run("maps",async ctx=>{
  assert.equal(count,654);await inspect();
  await page.click("#geometry summary");
  if(!(await page.evaluate(()=>!!DATA.panels)))return {count};
- return {count,...await inspectPanel(ctx)};
+ await page.waitForSelector("#focusField svg");
+ await snapshot("study","#test");
+ const checks=await page.evaluate(all=>{
+   let n=0;
+   const act=(sel,i)=>{
+    const el=$(sel);el.selectedIndex=i;el.dispatchEvent(new Event("change"));n++;
+    if(el.selectedIndex!==i||/NaN|undefined|Infinity|\[object Object\]/.test($("#mapOutcomes").textContent))throw Error(sel+" option "+i)
+   };
+   for(const id of ["#qualifierMap","#targetMap","#mapContrast","#protectPair","#fieldContrast","#fieldSlice","#fieldMeasure","#fieldPart","#fieldResample","#nativeMap","#nativeAction","#nativeReference"]){
+    const e=$(id);
+    if(!e||!e.options.length)throw Error(id);
+    const steps=all?Array.from(e.options.keys?.()||Array.from(e.options,(_,j)=>j)):[0,e.options.length-1];
+    for(const j of steps){
+     act(id,j);
+     if($$("#nativeRows tbody tr").length!==6||$$("#matrixCells button").length!==100)throw Error("map counts");
+     if(id==="#targetMap"&&$$("#targetRows tbody tr").length!==DATA.target.groups.filter(r=>r.profile===e.value).length)throw Error("map count");
+     if(id==="#fieldSlice"||id==="#fieldContrast"){
+       const [k,b]=$("#fieldContrast").value.split("~");
+       const z=DATA.field.cells.filter(r=>r[0]===k&&r[1]===b&&r[2]+"~"+r[3]===$("#fieldSlice").value);
+       if(z.length!==100)throw Error("slice count");
+       for(const r of z){
+        const button=$('#matrixCells button[data-profile="'+r[4]+'"]');
+        if(!button||button.textContent!==pp(r[10]/r[5],1))throw Error("value "+r[4])
+       }
+     }
+    }
+   }
+   for(const cell of $$("#matrixCells button")){
+     cell.click();const key=cell.dataset.profile;
+     if(!$("#focusField").textContent.includes(prettyMap(key))||cell.getAttribute("aria-pressed")!=="true")throw Error("selection "+key)
+   }
+   $("#showWeak").click();
+   return n
+ },w>1200);
+ await inspect();await snapshot("field","#stress");await snapshot("original","#native");
+ await page.click("#comparePosition");
+ assert(await page.evaluate(()=>{
+   const a=allMaps[$("#leftMap").value],b=allMaps[$("#rightMap").value];
+   return a.geometry===0&&a.damage===b.damage&&capMap(a)===capMap(b);
+ }));
+ return {count,checks,...await inspectPanel(ctx)};
 }).catch(e=>{console.error(e);process.exitCode=1});
