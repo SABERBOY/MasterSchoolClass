@@ -245,3 +245,91 @@ def history_pair():
     page(A,'trainpair','A6 / A7   |   同一批开局重新比较','换成规则采集器，胜率损失有多大？',
          '这批开局中，无加分和只加首次时反而多赢约半个百分点。只加后续和一直加分时，没有确认差异的方向。两边均未实时调用模型。',body,
          '第 107、127 节   /   A6 与 A7 的 groups、A7joint 的 tests、bands 和 divergence','slim')
+
+
+def donors():
+    tests=data('A5/tests');diff=data('A5/breakdown');gg=data('A5/groups')
+    need(len(tests)==len(diff)==12 and sum(t['games'] for t in gg)==36864,'donor comparisons')
+    require_equal([label(r) for r in tests if r['holm']<.05],[label(r) for r in diff if r['label']==S1],'four S+ differences')
+    pairs=[]
+    for t in tests:
+        r=get(diff,label=t['label'],ref=t['ref'])
+        need(r['wins']-r['ref_wins']==r['gain']-r['loss'] and abs(t['estimate']-r['win_delta'])<1e-8,'paired totals')
+        title=label(r).replace('借序列·','借').replace('五问校准','校准').replace('原始五问','五问')
+        pairs.append(effect(title,r,'win_',t['holm']))
+    q=value('A5/divergence',label=S1,ref='SequencePlus')
+    require_equal(q['first_action'],2100,'divergent actions')
+    lead='将旧对局的姿态按原顺序移给新对局，保留相同的底层控制和审核。S+ 依照当下局面挑选姿态，比借用自己旧序列多赢 47 局，比一直提议推进多赢 94 局。'
+    body=heading('整局胜率差','左减右，每组 2,304 局，12 项统一校正')
+    body+=dotrows(pairs,step=27)
+    body+=small('五问指原始最大分。校准指 ScorePair。借序列保留同种微策略与延迟下其他对局的发送顺序，超出原长度后重复末项。持续推进仍受收件审核和紧急接管约束。')
+    body+=heading('看 S+ 多赢和少赢的两个方向','平局计未胜')
+    t=[]
+    for r in diff:
+        if r['label']==S1:
+            t.append([cn(r['ref']),n(r['ref_wins']),n(r['gain']),n(r['loss']),sign(r['gain']-r['loss'],0),sign(r['advantage_delta'])])
+    body+=tab('参照方案|参照胜局|转胜|失胜|净胜|平均优势差',t,mark=[0])
+    body+=box('S+ 与借 S+ 有 2,100 对出现底层动作差别。实时匹配的收益超出了这一次借序列对照，但没有严格保持门控后的姿态频率。S0 与借 S0 恰好各有 57 次转胜，净差为零。')
+    page(A,'borrowed','A5   |   破坏提议与当前状态的匹配','固定动作或照着旧对局打，能否同样有效？',lead,body,
+         '第 103、117、118、139 节　·　A5 / breakdown、tests、divergence')
+
+def recalibration():
+    v=data('A5b/derived/labels');gg=data('A5/groups')
+    require_equal(sum(r['proposal'] for r in v),27778,'five questions')
+    t=[];bars=[]
+    tags=('Surround','Push','Flank','Hold','Retreat')
+    palette=['#527491','#087a69','#a67c35','#9e4933','#626082']
+    for i,(tag,name,color) in enumerate(zip(tags,['包围','推进','侧翼','固守','撤退'],palette)):
+        x=104+111*i
+        bars.extend([f'<rect x="{x}" y="3" width="13" height="13" fill="{color}"/>',text_at(x+19,15,name,13)])
+    for i,k in enumerate(['v9e','ScorePair']):
+        r=get(v,label=k)
+        for j,(tag,caption) in enumerate([('proposal','提议'),('used','执行')]):
+            y=30+35*(i*2+j)+8*i
+            ident=('原始' if i==0 else '校准')+' · '+caption
+            a=[r[tag+'_'+a] for a in tags]
+            total=r[tag]
+            require_equal(sum(a),total,'proposal mix')
+            t.append([ident,n(total),*[n(b) for b in a]])
+            x=104;bars.append(text_at(0,y+17,ident))
+            for b,color in zip(a,palette):
+                w=b/total*558
+                bars.append(f'<rect x="{digit(x)}" y="{y}" width="{digit(w)}" height="25" fill="{color}"/>')
+                if w>53:bars.append(text_at(x+w/2,y+17,pct(b/total,1),13,'middle','#fff',True))
+                x+=w
+    lead='校准只读取五个实时分值的变换。它把推进提议的比例从约两成提高到八成。在固定机会的干预中，平均后悔值下降。整局较量却仍有大量相互抵消的胜负变化。'
+    body=heading('每份提议和每次实际派发分别计数','相同位置的两种选择，每组 2,304 局')
+    body+=chart('五种姿态构成比例',179,bars)
+    body+=tab('阶段|合计|包围|推进|侧翼|固守|撤退',t)
+    body+=small('两组每次都重新询问模型。选择改变后进入不同的后续状态，提议总量和执行总量也会随之变化。')
+    body+=heading('从整局结局看校准','推进频繁的三组平均终局优势很接近')
+    k=['v9e','ScorePair','OnlyPush',S0,S1]
+    body+=tab('策略|胜 / 平|胜率|终局优势|每局词元',
+       [[cn(r['label']),n(r['wins'])+' / '+n(r['draws']),pct(r['win_fraction']),f(r['mean_advantage']),n(round(r['tokens_game']))] for r in [get(gg,label=a) for a in k]],mark=[1])
+    d=value('A5/divergence',label='ScorePair',ref='v9e')
+    require_equal([d[k] for k in ['first_action','gain','loss']],[2303,259,249],'reversals')
+    body+=box('2,303 对出现底层动作差异。校准组转胜 259 局，失胜 249 局，净增 10 局。平均终局优势提高 19.92 分，整局胜率只高 0.43 个百分点，95% 区间为 [−1.78, +2.78]。')
+    page(A,'calibration','A5b   |   相同问题，不同选择函数','校准改变了行动，赢的局数却变化很小',lead,body,
+         '第 102、139 节　·　A5b / labels　·　A5 / groups、divergence、breakdown')
+
+def scores():
+    t=data('A8/components');z=data('A8/wins')
+    need(len(z)==23 and not any(r['control_net'] or r['discordant_orders'] for r in z),'terminal accounting')
+    labels=['v9e',F0,S0,'ScorePair','OnlyPush','SequencePlus','SnapRule']
+    lead='S+ 相对原始五问，交火后的伤害差更有利。相对 F0，S+ 的生命差改善约 2.74 分，但控制分减少 9.32 分。判胜先看消灭，所以胜局数与平均总分可以向相反方向走。'
+    full=[];time=[]
+    for k in labels:
+        early,late,r=[get(t,label=S1,ref=k,phase=a,scope='all') for a in ('early','late','full')]
+        need(abs(early['advantage']+late['advantage']-r['advantage'])<1e-4,'time addition')
+        w=get(z,label=S1,ref=k)
+        full.append([cn(k),*[sign(r[c]) for c in ('gross','absorption','overkill','control','advantage')],sign(w['hp_net'],0)])
+        time.append([cn(k),sign(early['advantage']),sign(late['advantage']),sign(r['advantage']-r['control']),n(w['gain']),n(w['loss'])])
+    body=heading('把平均终局优势拆成四项','S+ 减参照组，每项均为每局分数，末列为净胜局数')
+    body+=tab('参照组|原始伤害|减伤|过量|控制|优势差|净胜',full,mark=[0,1])
+    body+=small('原始伤害计敌减我。减伤与过量计我减敌，过量指超过剩余生命的伤害。分项和存在舍入误差。')
+    body+=heading('变化发生在交战早期还是后期？','达到终局之后，后续时段的新增量计零')
+    body+=tab('参照组|前 5 秒|5 秒后|全局生命差变化|转胜|失胜',time,mark=[0,1])
+    # Additional timing discussion follows in the larger A11 comparison.
+    body+=box('这批 36,864 局中，36,632 局以一方被消灭结束，232 局同时消灭。对 23 种配对先换生命再换控制，或先换控制再换生命，控制的直接判胜贡献都为零。站位仍可能影响命中。')
+    page(A,'outcome','A8   |   伤害结算与判胜','为什么多赢 54 局，却少了 6.58 分？',lead,body,
+         '第 115、140 节　·　A8 / wins、components　·　按步复算，非因果中介检验')

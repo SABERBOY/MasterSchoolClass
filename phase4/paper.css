@@ -43,6 +43,7 @@ table{width:100%;border-collapse:collapse;font-size:9.65pt;line-height:1.46;colo
 th,td{text-align:right;padding:1.95mm 1.85mm;border-bottom:.25mm solid #dce6e2;vertical-align:middle}
 th{background:#eaf0f0;color:#38515a;font-size:9.3pt;font-weight:600;border-top:.35mm solid #adc2c0}
 th:first-child,td:first-child{text-align:left}
+.left2 :is(td,th):nth-child(2){text-align:left}
 td:first-child{font-weight:600;color:var(--ink)}
 tr.key td{background:#e3f4ed;color:#005c51;font-weight:600}
 tr.caution td{color:var(--rust);background:#fff6ec}
