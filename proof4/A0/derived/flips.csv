@@ -1,0 +1,6 @@
+rule,n,action,gain,loss,reached,rule_still_same,accepted,alternative_accepted
+Flank,377,309,13,13,362,133,245,236
+Hold,1608,1582,193,149,1597,1054,1587,1567
+Push,27,14,0,0,15,14,14,13
+Retreat,6,1,0,0,1,1,1,1
+Surround,267,253,7,7,264,146,251,251

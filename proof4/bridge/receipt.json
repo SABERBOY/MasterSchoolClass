@@ -1,0 +1,29 @@
+{
+  "config": {
+    "StateLikeFusion": "6b8c6b943e0ae9237f8a3fc6f61e3a5c3ac57dffe849e5391e4c9a8611a1dec1",
+    "State": "78cee6198ff0d4ab5480d9dc70ffa0a4b0ad78542adea9f39c3c657ee360de0a",
+    "Fusion": "c381a1d6805ae9def17331df0302d22bfbf32fc11e169b0fd73b747294fe0cb1",
+    "FusionRule": "9f88762dfe06fd506c043e7456f13602d29e5dbfc386af446ccaa5576e03bc5c",
+    "HoldBonus": "805c3cdef6b794a087f387232ce4c28947e5b25f2a87c5605a23ac2bd659b8c7",
+    "OtherBonus": "fa39745b901e768f03c0a7880816fca32a9ffe1a4331a5187754a79d9d0902c3"
+  },
+  "fixtures": "6eaaecc0ef4ed7db2cb50f8fc1d682ea430dd5ea04fb2b667290c2d2e656dbad",
+  "cases": 3072,
+  "binary": "08572fbafbd79ca01d97d78713d817a0f3ec5cc0d251de9c06575adffded8ecc",
+  "go_files": {
+    "annotated.go": "5888913d0cfbcca898ceab2f93b6e099b72176fafd3882271462eab48a1f6c5e",
+    "annotated_test.go": "4fbec7a566590de6a274c971fca0d6d6d8f1637ac007dbb545dac038b58f69bc",
+    "archive_test.go": "69b8e2a4cbe01feb490e8a4ec595ab73cd7d7ccf4c398dcd6b5ad717c052a6fa",
+    "cards.go": "97e5b92f5508623c97da79882164943bf33ff7c226d0f2e4ff2017cd59196785",
+    "examples.go": "5dc929970a9679be36b737ad554414f7862f3faa36c2a6758b82b2c6919135ae",
+    "main.go": "cd5d8ecb5566c2a92507f07f7eeda1213be529181c04ece72b1b6e79c05e1406",
+    "main_test.go": "8be2f91c154c6ed80ef926504d22b31589c761dbc72b924ed640b30336559a74",
+    "probe.go": "49fd6ae2b3d43b2b786abbbc310a5091886d4f49b7500394b58581873b1ae9d2",
+    "probe_test.go": "64a3faede05f922bc04ac1c7dd699d8446efc7e2614af9aec0a37e25a1bf6e29",
+    "ranker.go": "4561028054ce094451825fc6d876bcedd575f29a025af6a4c374397393ea3662",
+    "ranker_test.go": "5f3f3a3112ba524a226905dbe8955a03c6af7176affbd12af9ccad050378e3df",
+    "screen.go": "0c86f66f1fb5d4f01cda9ba68542559335d68b2d3c8947307f179d02eecca019",
+    "study.go": "30c4e397ffc4d9001050018c17e798e7ca3d8b5c88a98d6ef3b0fac50cc7e6f0",
+    "study_test.go": "8adf052cd38feedfb228c28ea0e6fe54fe54eee9170084df52a76551ec6694e9"
+  }
+}

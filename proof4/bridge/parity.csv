@@ -1,0 +1,7 @@
+label,n,Surround,Push,Flank,Hold,Retreat
+StateLikeFusion,512,21,426,22,17,26
+State,512,38,249,104,120,1
+Fusion,512,53,358,55,21,25
+FusionRule,512,38,249,109,115,1
+HoldBonus,512,20,324,13,131,24
+OtherBonus,512,39,351,113,6,3

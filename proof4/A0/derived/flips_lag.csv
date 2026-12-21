@@ -1,0 +1,4 @@
+lag,n,action,gain,loss,reached,rule_still_same,accepted,alternative_accepted
+15,767,767,92,72,767,431,767,767
+30,751,626,21,24,706,285,565,535
+5,767,766,100,73,766,632,766,766

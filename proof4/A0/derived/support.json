@@ -1,0 +1,13 @@
+{
+  "games": 2304,
+  "differences": 2285,
+  "eligibility": {
+    "matched": 2230,
+    "preemption": 9,
+    "ended": 46
+  },
+  "actual_action_differences": 2159,
+  "initial": 19,
+  "max_margin": 0.019987799619046474,
+  "median_margin": 0.00816885814469552
+}
