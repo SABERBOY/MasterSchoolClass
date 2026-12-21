@@ -44,6 +44,15 @@
   <div id="factorTable"></div><div id="factorPlot"></div>
   <p class="note">每组 64 个新开局 × 36 种条件。开局级胜率、终局优势、逐局 McNemar 及交互共 13 项 Holm 校正。交互为加分前后两种决策器胜率差的变化。</p>
   <p class="inset slot" id="factorNote"></p>
+  <details><summary>提议改变后，微动作和胜负改变了多少？</summary><div id="factorFlow"></div></details>
+ </section>
+ <section class="paper pad chapter" id="margins">
+  <div class="row"><div><p class="eyebrow">A11　同一定义的纯状态复查</p><h2>换一批开局，增幅有多大？</h2></div>
+   <label class="fld"><span>按条件查看</span><select id="poolCut"></select></label></div>
+  <p class="note">只比较 S+ 减 S0。五批实验分开开局，逐一还原每次局内提议的预测分值后合并。A10 只使用原训练集拟合的第 0 版。汇总行与子行共享观测。</p>
+  <div id="poolPlot"></div><p class="inset" id="sampleNote"></p>
+  <div class="row"><h3>分差来自哪些对局？</h3><label class="fld"><span>选择对照</span><select id="marginSelect"></select></label></div>
+  <div id="accountTable"></div><p class="note" id="accountNote"></p>
  </section>
  <section class="paper pad chapter" id="sequence">
   <p class="eyebrow">A5 / A8　整局对照</p>
@@ -90,6 +99,12 @@
  <section class="paper pad chapter" id="missing">
   <div class="row"><div><p class="eyebrow">A9　首份请求</p><h2>同一个题面，有没有共同最优解？</h2></div><div id="infoFilter" class="buttons"></div></div>
   <p id="obsNote" class="note"></p><div id="hiddenTable"></div><div id="obsDetail" class="inset"></div>
+  <div class="row"><h3>只变一项，查看相反的胜负</h3>
+   <label class="fld"><span>实测案例</span><select id="opposite"></select></label>
+  </div>
+  <p id="oppInput" class="note"></p><div id="oppositeTable"></div><p id="oppOutput" class="note"></p>
+  <details><summary>这个开局的全部 36 种条件</summary><div id="outcomeType" class="buttons"></div><div id="allForks"></div></details>
+  <details><summary>各个固定姿态的短窗和终局结果</summary><div id="singleRuns"></div></details>
  </section>
  <section class="paper pad chapter" id="comparison"></section>
  <section class="paper pad chapter">

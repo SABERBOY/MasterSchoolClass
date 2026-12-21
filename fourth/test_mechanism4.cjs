@@ -37,7 +37,18 @@ run("mechanism",async ctx=>{
  if(await page.evaluate(()=>!!DATA.new)){
   await page.click('#factorMetric [data-id="advantage"]');
   await page.click('#infoFilter [data-id="win"]');
+  assert.equal(await page.locator("#opposite option").count(),174);
+  assert.equal(await page.locator("#allForks tbody tr").count(),36);
+  await page.selectOption("#opposite",{index:173});
+  await page.locator("#missing details summary").first().click();
+  for(const v of [4,5,6,3])await page.click('#outcomeType [data-id="'+v+'"]');
   await inspect();await snapshot("factor","#factor");
+ }
+ if(await page.evaluate(()=>!!DATA.pooled)){
+  for(let j=0;j<6;j++)await page.selectOption("#poolCut",{index:j});
+  await page.selectOption("#marginSelect",{index:1});
+  assert.equal(await page.locator("#accountTable tbody tr").count(),4);
+  await inspect();
  }
  return inspectPanel(ctx)
 }).catch(e=>{console.error(e);process.exitCode=1});

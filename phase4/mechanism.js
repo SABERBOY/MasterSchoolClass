@@ -136,3 +136,103 @@ function drawRefits(){
 }
 if(DATA.sensitivity)drawRefits();
 else $("#refits").remove();
+
+function factorView(){
+ const rows=[S0,S1,F0,F1].map(k=>ofLabel(DATA.new,k));
+ $("#factorTable").innerHTML=countTable(rows);
+ const old=pairFor(DATA.a1pairs,S1,F0),clean=pairFor(DATA.a1pairs,F0,S0),same=pairFor(DATA.a1pairs,F1,S1),plus=pairFor(DATA.a1pairs,S1,S0);
+ const d=r=>r.gain-r.loss;
+ if(d(old)!==d(plus)-d(clean)||d(old)!==d(pairFor(DATA.a1pairs,F1,F0))-d(same))throw Error("分解不闭合");
+ toggleSet("#factorMetric",[["win","胜率"],["advantage","终局优势"]],key=>{
+  const source=DATA.factor.filter(r=>r.metric===key);
+  const isWin=key==="win";
+  $("#factorPlot").innerHTML=dots(source.map(r=>r.label.includes("-")?{...r,title:"交互 · 加分后 − 加分前"}:r),
+      {unit:isWin?"百分点":"分",scale:isWin?100:1});
+  $("#factorNote").textContent=isWin?
+   `S+ 比 F0 多赢 ${d(old)} 局。纯状态加分带来的净胜差为 ${signed(d(plus),0)} 局，减去无加分时模型带来的 ${signed(d(clean),0)} 局，恰好得到 ${d(old)}。双方都加分后，F+ 相对 S+ 为 ${signed(d(same),0)} 局。两种同条件的模型差异均未达预设门槛。`:
+   `加分使纯状态平均终局优势变化 ${signed(plus.advantage_delta)} 分，融合变化 ${signed(pairFor(DATA.a1pairs,F1,F0).advantage_delta)} 分。加分可能让更多对局刚好获胜，同时缩小平均分差。`;
+ });
+}
+if(DATA.new)factorView();
+
+function flowTable(rows){
+ return table(["比较 − 参照","配对局","提议不同","姿态不同","微动作不同","轨迹相同","转胜","失胜","净胜差"],rows.map(r=>[
+  contrastName(r),...[r.pairs,r.first_tag,r.first_posture,r.first_action,r.identical,r.gain,r.loss].map(n),signed(r.gain-r.loss,0)]));
+}
+if(DATA.pathways)$("#factorFlow").innerHTML=flowTable(DATA.pathways);
+const tagText=y=>actionsCN[y]||y;
+function partialInfo(){
+ const base=DATA.sim.find(x=>x.label===F0),h=DATA.ambiguity,players=DATA.sim.filter(y=>!y.label.startsWith("Only"));
+ if(!players.every(x=>x.Push===h.usable))throw Error("首问选择");
+ $("#obsNote").textContent=`${h.scenes} 个开局 × 36 种条件，只有 ${h.questions} 种题面。七种决策器在 ${n(h.usable)} 个时刻均选推进。从原始送达前缀分出五姿态和动态规则，真实运行 ${n(h.branches)} 条分支及等量复验。上界只在五个姿态中计算。`;
+ const fac={lag:"延迟",opponent:"对手",seed:"PPO"};
+ function keyTitle(k){
+  if(k==="observable")return "八项可见值";
+  if(k==="text")return "相同题面";
+  if(k==="scene+none")return "同一开局";
+  return "开局 + "+k.split("+").slice(1).map(x=>fac[x]).join("、")
+ }
+ toggleSet("#infoFilter",[["u","混合效用"],["win","胜率"]],key=>{
+  const r=DATA.info.filter(x=>x.metric===key),u=r[0],print=key==="win"?v=>pct(v,2):v=>fmt(v,5);
+  $("#hiddenTable").innerHTML=table(["按哪些信息分格","分格数","共同最优格","无共同解的样本数","格内固定上界","逐条事后最优","差距"],
+    r.map(x=>[keyTitle(x.known),n(x.cells),n(x.common),n(x.conflicts),print(x.best),print(x.oracle),print(x.lost)]));
+  $("#obsDetail").textContent=`实际选推进得到 ${print(base[key])}，每个题面事后各挑一个姿态最多 ${print(u.best)}，每个条件都预知结局则为 ${print(u.oracle)}。共同最优指存在一个姿态能让格内所有样本同时达到各自的最大值。无共同解的样本数不能当作错误数。表中额外信息只用于诊断。`;
+ });
+ const actions=[...DATA.actions,"Rule"],rowName=([s,e,g])=>"PPO "+s+" · "+enemyCN[e]+" · "+fmt(g/10,1)+" 秒";
+ function lines(keys,metric,attention=[]){
+  return table(["送达条件",...actions.map(tagText)],keys.map(k=>{
+   const x=DATA.openingGrid[k];
+   return [rowName(x),...x[metric].map((v,i)=>{
+    const tag=attention.includes(actions[i]);
+    const value=metric===3?(v?"胜":"未胜"):metric===4?fmt(v,4):signed(v,1);
+    return tag?`<b class="${v?'positive':'negative'}">${value}</b>`:value
+   })]
+  }));
+ }
+ let type=3,selected=0;
+ const rs=DATA.openingPairs;
+ function all(){
+  const r=rs[selected],all=Object.keys(DATA.openingGrid).filter(k=>k.split("_")[1]===String(r.scene));
+  if(all.length!==36)throw Error("36 种初始条件");
+  all.sort((a,b)=>{const x=DATA.openingGrid[a],y=DATA.openingGrid[b];return x[0]-y[0]||x[1].localeCompare(y[1])||x[2]-y[2]});
+  $("#allForks").innerHTML=lines(all,type);
+ }
+ chooseHook("#opposite",rs.map((r,j)=>[String(j),r.scene+" · 改变"+fac[r.factor]]),v=>{
+  selected=+v;
+  const r=rs[selected],o=DATA.openingStarts[r.scene];
+  $("#oppInput").textContent=`第 ${selected+1} / ${rs.length} 例。蓝红方总生命 ${o.blue_hp} / ${o.red_hp}，存活 ${o.blue_alive} / ${o.red_alive}，间距 ${fmt(o.distance,1)}，最近防护点 ${fmt(o.pad_distance,1)}，生命差变化 ${o.hp_swing}，接近量 ${fmt(o.closing,1)}。两行使用同一题面。`;
+  $("#oppositeTable").innerHTML=lines([r.first,r.second],3,[r.a,r.b]);
+  $("#oppOutput").textContent=`仅改变${fac[r.factor]}，${tagText(r.a)}和${tagText(r.b)}的胜负互换。${r.common?"两种条件都能获胜的姿态还有"+r.common.split("|").map(tagText).join("、")+"。":"五姿态中没有一个能在这两个条件都赢。"}每个开局每项因素最多列一例，未胜包括平局。`;
+  all();
+ });
+ toggleSet("#outcomeType",[["3","胜负"],["4","混合效用"],["5","短窗优势"],["6","终局优势"]],v=>{type=Number(v);all()});
+ $("#singleRuns").innerHTML=table(["姿态","胜率","效用","平均后悔值","短窗优势","终局优势"],DATA.sim.filter(x=>x.label.startsWith("Only")).map(r=>[
+   tagText(r.label.slice(4)),pct(r.win,2),fmt(r.u,5),fmt(r.u_regret,5),signed(r.short),signed(r.final)]));
+}
+if(DATA.openingGrid)partialInfo();
+
+function representView(){
+ const tabs=[["series","五个实验批次"],["without","依次排除一批"],["lag","按延迟"],["seed","按底层权重"],["opponent","按对手"],["seed+lag","按权重和延迟"]];
+ const names={A1:"主对照",A2:"时机",A3b:"训练来源",A6:"时机复验",A10:"原版重拟合",all:"五批合并",without_A1:"不含 A1"};
+ const scopeName=k=>k==="all"||k==="without_A1"?names[k]:k.startsWith("without_")?"不含 "+k.slice(8):k+" · "+names[k];
+ function titleof(x){
+  if(x.axis==="all")return scopeName(x.scope);
+  if(x.axis==="opponent")return enemyCN[x.value];
+  const v=String(x.value).split("+");
+  return [x.axis.includes("seed")?"PPO "+v[0]:"",x.axis.includes("lag")?fmt(+v.at(-1)/10,1)+" 秒":""].filter(Boolean).join(" · ");
+ }
+ chooseHook("#poolCut",tabs,k=>{
+  const rs=DATA.pooled.filter(x=>k==="series"?x.axis==="all"&&!x.scope.startsWith("without"):k==="without"?x.axis==="all"&&(x.scope==="all"||x.scope.startsWith("without")):x.axis===k&&x.scope==="all");
+  $("#poolPlot").innerHTML=dots(rs.map(r=>({...winPoints(r),title:titleof(r)+" · "+n(r.scenes)+" 簇"})),{heading:"S+ − S0",digits:3});
+ });
+ const s=DATA.stability;
+ $("#sampleNote").textContent=`A1 为 ${pp(s.observed)} 个百分点，其余 ${n(s.others)} 个开局为 ${pp(s.reference)} 点。从后者重抽 64 个开局，${n(s.draws)} 次中 ${n(s.at_or_above)} 次达到或超过 A1。该比例用于描述幅度，不能当作新检验的 p 值。`;
+ const choices=DATA.actualPoints.filter(r=>r.cell==="both_win"),cells={both_win:"两方均胜",gain:"转胜",loss:"失胜",neither:"两方均未胜"};
+ chooseHook("#marginSelect",choices.map((r,i)=>[i,scopeName(r.scope)+" · "+curveLabel(r)]),v=>{
+  const a=choices[+v],rows=DATA.actualPoints.filter(r=>r.scope===a.scope&&r.label===a.label&&r.ref===a.ref);
+  $("#accountTable").innerHTML=table(["按胜负分组","局数","占比","比较方得分","参照方得分","组内差","对整体的贡献"],rows.map(r=>[
+   cells[r.cell],n(r.n),pct(r.fraction),signed(r.advantage),signed(r.baseline),signed(r.score),signed(r.contribution,3)]));
+  $("#accountNote").textContent=`对所有局的平均终局优势差为 ${signed(a.all_delta,3)} 分。最后一列等于组内平均差乘该组占比。分组在赛后进行，只用于核对合计。`;
+ });
+}
+if(DATA.pooled)representView();else $("#margins").remove();

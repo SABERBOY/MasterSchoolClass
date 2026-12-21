@@ -162,7 +162,7 @@ footer{font-size:12px}
 .kpi4>div strong{font-size:23px}
 .chapter table{font-size:13px}
 .chapter th,.chapter td{padding:9px 8px}
-.chapter table th:first-child{position:sticky;left:0;background:#f7f8f4;max-width:104px;white-space:normal;overflow-wrap:anywhere}
+.chapter table th:first-child{position:sticky;left:0;background:#f7f8f4;min-width:84px;max-width:118px;white-space:normal;overflow-wrap:break-word;border-right:1px solid var(--line)}
 .barrow{grid-template-columns:30% 1fr 64px;font-size:13px}
 .chapter .row{gap:10px}
 .chapter .buttons .button{font-size:13px;padding:6px 9px}

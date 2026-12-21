@@ -31,3 +31,11 @@
 .fitticks{display:flex;justify-content:space-between;margin:4px 2% 0;color:#566965;font:13px/1.4 ui-monospace,monospace}
 .fitticks>span{flex:0 0 4%;text-align:center}
 @media(max-width:640px){.fitbox{display:block}.fitbox h3{margin:14px 0 6px}}
+
+.mechanism #missing details,.mechanism #factor details{margin-top:18px}
+#outcomeType{margin:12px auto 14px}
+#oppositeTable,#accountTable,#sampleNote,#fitText{margin:15px auto 20px}
+#poolPlot .dotrow>span:first-child{line-height:1.5}
+#factorFlow{margin-top:14px}
+#oppositeTable b{padding:3px 8px;background:#e9f4ed;border-radius:2px}
+#oppositeTable b.negative{background:#ffefe5}
