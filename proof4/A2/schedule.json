@@ -1,0 +1,6626 @@
+[
+  {
+    "block": "b01-s17-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1030200",
+    "start": 1030200,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1030212",
+    "start": 1030212,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1030224",
+    "start": 1030224,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1030236",
+    "start": 1030236,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1030248",
+    "start": 1030248,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1030260",
+    "start": 1030260,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b19-s17-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b20-s97-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b21-s43-1030272",
+    "start": 1030272,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b22-s97-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b23-s43-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b24-s17-1030284",
+    "start": 1030284,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b25-s17-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b26-s43-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b27-s97-1030296",
+    "start": 1030296,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b28-s43-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b29-s17-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b30-s97-1030308",
+    "start": 1030308,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b31-s17-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b32-s97-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b33-s43-1030320",
+    "start": 1030320,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b34-s43-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b35-s97-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b36-s17-1030332",
+    "start": 1030332,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b37-s97-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b38-s17-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b39-s43-1030344",
+    "start": 1030344,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b40-s43-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b41-s97-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b42-s17-1030356",
+    "start": 1030356,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b43-s17-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b44-s97-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b45-s43-1030368",
+    "start": 1030368,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b46-s97-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 97,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b47-s43-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 43,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "StateLikeFusion",
+    "kind": "StateLikeFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "OtherBonus",
+    "kind": "OtherBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "FirstBonus",
+    "kind": "FirstBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "HoldBonus",
+    "kind": "HoldBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "State",
+    "kind": "State",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b48-s17-1030380",
+    "start": 1030380,
+    "n": 12,
+    "seed": 17,
+    "stage": "A2",
+    "job": "LaterBonus",
+    "kind": "LaterBonus",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

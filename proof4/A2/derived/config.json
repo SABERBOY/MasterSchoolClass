@@ -1,0 +1,38 @@
+{
+  "schedule": "fd185c2ad38726451ca7fdf6402d554e678e7ac918af7b6d27e3a754193c0b0a",
+  "methods": {
+    "State": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "78cee6198ff0d4ab5480d9dc70ffa0a4b0ad78542adea9f39c3c657ee360de0a"
+    },
+    "HoldBonus": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "805c3cdef6b794a087f387232ce4c28947e5b25f2a87c5605a23ac2bd659b8c7"
+    },
+    "FirstBonus": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "4e5fe97d2c2c3adf2dd5e7753f50bf6417b8ce9b685009349a015849cb457a0f"
+    },
+    "OtherBonus": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "fa39745b901e768f03c0a7880816fca32a9ffe1a4331a5187754a79d9d0902c3"
+    },
+    "StateLikeFusion": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "6b8c6b943e0ae9237f8a3fc6f61e3a5c3ac57dffe849e5391e4c9a8611a1dec1"
+    },
+    "LaterBonus": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "214c1d76bf54460ef767aad8e0915c8fb8dd489153781cbbfc0011eff4eb8d9e"
+    }
+  },
+  "binary": "4ceaa5797a392c4364c34cf8224ec49c2695db37c1445ee320f155963bea68a5",
+  "opportunities": 6912,
+  "no_change": 34
+}
