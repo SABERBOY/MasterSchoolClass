@@ -1,0 +1,6 @@
+{
+  "choice": "Book",
+  "trigger": "Distress",
+  "bonus": 0.02,
+  "backend": "local"
+}

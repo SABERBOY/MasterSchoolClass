@@ -1,0 +1,20 @@
+{
+  "preflight_games": 192,
+  "additional_games": 0,
+  "original": "d18308ffd6f25ced1313f33e1e26ae6084dc698493e9be031966595826c3afae",
+  "fixed": "d1485ebcb127818636fd902a220f40880db9213ce12b2e2fe85316c77d3f1d95",
+  "unchanged": {
+    "games": "8be5d033c815b7986f55e52dbb12e5900feda071307e33bb0608cceaa8406134",
+    "calls": "178ffc5364136e62ca7d74bb23851b0e545c02cb3a27c7e167a6f91017361855",
+    "steps": "f70918720abe4a1c6bf5775814b7789d9eb5bf53ccdc912f9a4aa0c7c4d23dff",
+    "states": "dcdb3f6ad3349af9d0923ea42138b23cbcb4b803a9f56d66f6d38c385ddfec2d"
+  },
+  "requests": 1131,
+  "routes": {
+    "Unseen": 999,
+    "Stored": 132
+  },
+  "before": "c063842b900277d1b0d3fe2459e7fb1ada7b84d7994e6109bda725901f9d0e01",
+  "after": "3215218c0c5f0e1441bf90e8097d59fc44a0724210ca5834fb2ca22a9aaf842a",
+  "batch": "b01-s17-1031000/BookFusion"
+}

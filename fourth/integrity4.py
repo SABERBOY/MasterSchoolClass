@@ -9,7 +9,7 @@ PDF=ROOT/'output/pdf/NPC第四阶段实验报告.pdf'
 RECEIPT=ROOT/'proof4/manifest.sha256'
 PLAYERS4={'atlas/Atlas':'atlas','meter/Meter':'meter','distance/Distance':'dist_check/derived','field/Field':'field_player'}
 AUX4={'cross/Cross':'bridge','when/When':'when','borrow/Borrow':'donors','context/Context':'context',
-      'proxy/Proxy':'replacement','book/Book':'book','layout/Layout':'atlas_base'}
+      'proxy/Proxy':'replacement','book_logged/Book':'book_logged','layout/Layout':'atlas_base'}
 
 def files():
     yield PDF

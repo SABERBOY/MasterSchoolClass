@@ -1,8 +1,10 @@
 package main
 
-import("os";"encoding/json";"math";"testing")
+import("os";"encoding/json";"math";"testing";"context";"bytes")
 
 func TestBook(t *testing.T) {
+    before:=lookupChoice
+    defer func(){lookupChoice=before}()
     var v struct {
         Config,Index string
         Arms []contextChoice
@@ -30,6 +32,15 @@ func TestBook(t *testing.T) {
             withBook(x.Input,&r,c)
             count[r.Source]++
             if r.Backend!="local" || r.Tag!=tags[x.Picks[i]] || r.Source!=x.Source[i] || len(r.Probes)!=0 || len(r.Ranks)!=5 {t.Fatalf("%s %+v",x.Text,r)}
+            if count[r.Source]==1 {
+                lookupChoice=c
+                var buf bytes.Buffer
+                handler:=bridge{busy:map[string]bool{},log:json.NewEncoder(&buf)}
+                got,err:=handler.Select(context.Background(),&x.Input)
+                if err!=nil || got.Tag!=r.Tag || got.Source!=r.Source || got.Backend!="local" || got.Input!=0 || got.Output!=0 {t.Fatalf("local select %v %v",got,err)}
+                var event map[string]json.RawMessage
+                if err=json.Unmarshal(buf.Bytes(),&event);err!=nil || string(event["wire"])!="null" {t.Fatalf("local request recorded for %s",r.Source)}
+            }
             for j,z:=range r.Ranks{if math.Abs(z-x.Values[i][j])>1e-9{t.Fatal("ranks")}}
         }
     }

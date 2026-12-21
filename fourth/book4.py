@@ -7,9 +7,10 @@ from bridge4 import evaluated,extra
 from a_report import validation
 from choice import publish,export,adaptation,variation,reread
 
-INDEX=P/'book'
+FROZEN_INDEX=P/'book'
+INDEX=P/'book_logged'
 B8=P/'B8'
-BOOKBIN=ROOT/'build/book/Book.exe'
+BOOKBIN=ROOT/'build/book_logged/Book.exe'
 
 def branches():
     return {k:c for k,c in arms().items() if c['choice'] in ('Fusion','Select')}
@@ -83,6 +84,8 @@ def compile8(out,exe=BOOKBIN,keep=False,offline=False):
     info=dict(config={k:normhash(out/(k+'.json')) for k in cfg},
               index=normhash(out/'index.json'),model=REV,source=normhash(P/'A1/derived/summary.json'),
               observations=len(store['Rows']),fixture=normhash(out/'cases.json'),checks=checks,jobs=len(schedule8()))
+    first=load(FROZEN_INDEX/'receipt.json')
+    require_equal(info,{k:first[k] for k in info},'B8 dictionary, test inputs, configurations and schedule unchanged')
     if offline:
         r=load(INDEX/'receipt.json')
         info.update(binary=r['binary'],files=r['files'])
@@ -98,6 +101,7 @@ def compile8(out,exe=BOOKBIN,keep=False,offline=False):
         if err:=readBook(*lookupConfig,*lookupIndex);err!=nil{log.Fatal(err)}
     }'''),
             ('} else if head.Kind!="" {','''} else if lookupChoice.Choice!="" {
+        b=nil // local path, never send or record the default chat payload
         withBook(*q,r,lookupChoice)
     } else if head.Kind!="" {''')])
         subprocess.run([str(GO),'fmt','main.go',*files],cwd=src,env=goenv(),check=True)

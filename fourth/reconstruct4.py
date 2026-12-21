@@ -27,7 +27,7 @@ GROUPS={
  'B0':['situations @','b_build build @ --offline','substitution build @ --offline','book4 freeze @ --offline'],
  'B1':['b_report @'],'B2':['b_branches @'],'B3':['substitution audit @','substitution_report @'],
  'B4':['wording @'],'B5':['physical B1 @','physical B5 @'],
- 'B8':['book4 audit @','book_report @','book_replay @'],
+ 'B8':['book4 audit @','book_check @','book_report @','book_replay @'],
  'B9':['envelope @'],
  'C0':['c_run audit C0 @','meter C0 @','physical C0 @'],
  'C1':['c_run audit C1 @','c_fit @','geo_policy qualified @ --offline'],

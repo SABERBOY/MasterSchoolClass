@@ -1,0 +1,20 @@
+START 1 252 b01-s17-1031000\BookFusion 192 2026-12-21T06:23:45.737536+00:00
+original 3.584 s ['ACTOR_PARITY seed=17 n=256 max_logit_delta=7.62939453E-06']
+Traceback (most recent call last):
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\fourth\book4.py", line 168, in <module>
+    if a.action=='collect':collect(a.out,schedule8(),FromBook(),dispatch)
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\third\trial.py", line 84, in collect
+    runner(path,t,adapter)
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\third\relay.py", line 140, in dispatch
+    replay(path,path/'replay',policy)
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\third\relay.py", line 115, in replay
+    w=TraceWire(src,z,policy)
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\third\batch3.py", line 55, in __init__
+    else:extra(x,plan,j)
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\fourth\book4.py", line 129, in __call__
+    no_generation(x)
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\third\relay.py", line 56, in no_generation
+    need(x['wire'] is None and 'probes' not in r and 'raw' not in r and 'scores' not in r,'unexpected prompt')
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\experiment\evaluate.py", line 19, in need
+    if not cond: raise ValueError(msg)
+ValueError: unexpected prompt

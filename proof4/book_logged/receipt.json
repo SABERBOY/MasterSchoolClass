@@ -1,0 +1,49 @@
+{
+  "config": {
+    "BookFusion": "3c07d12561ef634962405c3a88de8385040cb34dc1e810daa1a3120a359f1fc1",
+    "BookDistressOnly": "aa4ca1a2af413f932b3ec5a8311b07cad36d70e964f40bda1d49219d83aa9865",
+    "BookLeadOnly": "3457a341b959f23f0a7fba5aad9046837e7138a170207eee3ebe3c9d12ccadf3",
+    "BookApproachOnly": "bab6ec38316f682306d3a74f752f167a444a036b4d8912f4d1b6d201c38654b4",
+    "BookCoverOnly": "d006d302f95f8908f657e731017f842392ef119e7c9d120eec363bf61cf35665",
+    "BookCloseOnly": "be1f1965bc7ec81ba850cecfff3c277cf9d403368cbaf75b9109d8c2a0be877f",
+    "BookMidOnly": "f4058d4ba5f25181721198aebe6111f4d51b7fd65f1b3292ad010d1cfcb18374",
+    "BookFusionRule": "f9c78e8c343dc9d3ca925b0717c389fd8e4720f32b5b54062053a3b4964d3ceb",
+    "BookDistressRule": "1223529f10c1e77b3e9533c0db8d7ebe6d92f2adcde457d80533af30b545c9d6",
+    "BookLeadRule": "cc3ee9673285a372964cafab7952b26215a65b0ace12dae7b62d4c8b396a6c6c",
+    "BookApproachRule": "df4aac4b115acce733d334baa18f69400120a1492e2d4ca1c05366af3a352a4b",
+    "BookCoverRule": "605764d0e209938e822f64bd6f19ecf5537bd291d66edd6b0de6efdec9a445f5",
+    "BookCloseRule": "76c3dec7ed1e4735b9e2cc41dbdc933d86b71a81a3c6f175f7ee8e40bd49d737",
+    "BookMidRule": "409b9dea072750ebbf334fa55a0a6235d53472bce591d49208d1eab1a6d0b247"
+  },
+  "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807",
+  "model": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "source": "faa9872874c960dbea32d4b7b715f52748a9f804e22e9567f1cab3721d689640",
+  "observations": 14835,
+  "fixture": "c0cc8cb2fcd6d78cb2f7b60f646a5e515c0d54a4d3f2dead6bb86eb0faa8348f",
+  "checks": {
+    "Stored": 1152,
+    "Outside": 5760,
+    "Unseen": 1152
+  },
+  "jobs": 252,
+  "binary": "d1485ebcb127818636fd902a220f40880db9213ce12b2e2fe85316c77d3f1d95",
+  "files": {
+    "annotated.go": "5888913d0cfbcca898ceab2f93b6e099b72176fafd3882271462eab48a1f6c5e",
+    "annotated_test.go": "4fbec7a566590de6a274c971fca0d6d6d8f1637ac007dbb545dac038b58f69bc",
+    "archive_test.go": "69b8e2a4cbe01feb490e8a4ec595ab73cd7d7ccf4c398dcd6b5ad717c052a6fa",
+    "book.go": "59181a807482859a5ff038c6c827e62eb39cf31506e87ff72ccd5484c476a099",
+    "book_test.go": "04f239f29233539f3471cd91816be205126466df2d751bd0fefc2fceb2be7961",
+    "cards.go": "97e5b92f5508623c97da79882164943bf33ff7c226d0f2e4ff2017cd59196785",
+    "context.go": "f3ea62845137617c705cc292a335a33526f4df31a1feeb684490a095eb750193",
+    "examples.go": "5dc929970a9679be36b737ad554414f7862f3faa36c2a6758b82b2c6919135ae",
+    "main.go": "08410b2b1ee789a2303f198f5fdc2f57064481e61aab22eb76efcea51c9f1d73",
+    "main_test.go": "8be2f91c154c6ed80ef926504d22b31589c761dbc72b924ed640b30336559a74",
+    "probe.go": "49fd6ae2b3d43b2b786abbbc310a5091886d4f49b7500394b58581873b1ae9d2",
+    "probe_test.go": "64a3faede05f922bc04ac1c7dd699d8446efc7e2614af9aec0a37e25a1bf6e29",
+    "ranker.go": "4561028054ce094451825fc6d876bcedd575f29a025af6a4c374397393ea3662",
+    "ranker_test.go": "5f3f3a3112ba524a226905dbe8955a03c6af7176affbd12af9ccad050378e3df",
+    "screen.go": "0c86f66f1fb5d4f01cda9ba68542559335d68b2d3c8947307f179d02eecca019",
+    "study.go": "30c4e397ffc4d9001050018c17e798e7ca3d8b5c88a98d6ef3b0fac50cc7e6f0",
+    "study_test.go": "8adf052cd38feedfb228c28ea0e6fe54fe54eee9170084df52a76551ec6694e9"
+  }
+}

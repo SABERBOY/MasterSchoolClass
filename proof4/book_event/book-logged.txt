@@ -1,0 +1,15 @@
+ranker.go
+book.go
+book_test.go
+context.go
+main.go
+Traceback (most recent call last):
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\fourth\book4.py", line 171, in <module>
+    if a.action=='freeze':compile8(fresh(a.out),a.exe.resolve(),a.keep,a.offline)
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\fourth\book4.py", line 110, in compile8
+    compile_go(src,exe,P/'bridge/tests.json',dict(BOOK_FIXTURE=str(f)))
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\third\go3.py", line 55, in compile_go
+    need(not exe.exists() and exe.is_relative_to(ROOT/'build'),'new output')
+  File "C:\Users\bende\Documents\GitHub\MasterSchoolClass\experiment\evaluate.py", line 19, in need
+    if not cond: raise ValueError(msg)
+ValueError: new output
