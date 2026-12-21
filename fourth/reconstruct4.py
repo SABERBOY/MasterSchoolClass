@@ -31,6 +31,7 @@ GROUPS={
  'B9':['envelope @'],
  'C0':['c_run audit C0 @','source_repeat4 @','meter C0 @','physical C0 @'],
  'C1':['c_run audit C1 @','c_fit @','geo_policy qualified @ --offline'],
+ 'C1x':['test_folds','source_folds @','fold_check @'],
  'C2':['c_run audit C2 @','geo_policy selected @ --offline'],
  'C3':['c_run audit C3local @','c_run audit C3real @','meter C3local @','meter C3real @','c_joint @'],
  'C4':['physical C3local @','physical C3real @','physical C4 @'],

@@ -18,6 +18,7 @@ REQUIRED=['fourth/README.md','fourth/reconstruct4.py','fourth/playback4.py','fou
     'proof4/atlas_visible/receipt.json','proof4/C7joint/tests.csv','proof4/independent/C7joint/tests.csv',
     'proof4/independent/B4/tests.csv','proof4/C8/derived/tests.csv','proof4/independent/C8/tests.csv',
     'proof4/C9/tests.csv','proof4/independent/C9/tests.csv','proof4/C9/held_context.csv','fourth/common_check.py',
+    'proof4/C1x/design.json','proof4/independent/C1x/means.csv','fourth/fold_check.py',
     'proof4/playbacks/C7/jobs.csv','proof4/playbacks/C8/jobs.csv']
 BAD={'.venv','.venv-llm','logs','.git','__pycache__','tmp','runs','.tools','weights','.cache','Library'}
 NO_EXT=('.pyc','.log','.docx','.safetensors','.pem','.key','.env','.bak')

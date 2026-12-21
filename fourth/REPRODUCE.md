@@ -48,7 +48,7 @@ python -m venv .venv-review
 .venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/whole01 --workers 4
 .venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/why01 --groups A1 A5 A6 A7 A8 A10 A11 --workers 2
 .venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/when01 --groups B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 --workers 2
-.venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/where01 --groups C0 C1 C2 C3 C4 C5 C6 C7 C8 C9 field --workers 2
+.venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/where01 --groups C0 C1 C1x C2 C3 C4 C5 C6 C7 C8 C9 field --workers 2
 ```
 
 最后一条中的 `C5` 重建联合分析并独立重算。若要从七个分片的原始记录分别重建，请用全量模式或追加 `C50 C51 C52 C53 C54 C55 C56`。全量模式还覆盖 `motion`、`independent`、`timepoints` 和 `playback`。默认先核对文件，再执行程序。`--in-progress` 只供尚未封包的内部开发使用。每项输出位于任务自有目录，旁边的同名 txt 为日志。查看 `status.json` 中的任务列表、实际时长和 failed。程序返回非零时，应先查失败项的日志。不要把已部分写出的汇总当作通过。
@@ -81,6 +81,7 @@ python -X utf8 -S fourth/visible_check.py tmp/recheckC701
 python -X utf8 -S fourth/text_check4.py B4 tmp/verifyB401
 python -X utf8 -S fourth/text_check4.py C8 tmp/verifyC801
 python -X utf8 -S fourth/common_check.py tmp/verifyC901
+python -X utf8 -S fourth/fold_check.py tmp/verifyFolds01
 python -X utf8 -S fourth/field_check.py tmp/countField01
 python -X utf8 -S fourth/countercheck.py A11 tmp/countA1101
 ```
@@ -173,6 +174,7 @@ python -X utf8 -u fourth/split_text.py runs/new-c8 --source runs/new-c8-physical
 |B0、B1|冻结六类优先级和同规则开关|新开局全程与定向实问，主要比较、定向比较和情境间差异分别校正|
 |B2 至 B9|B2 首份共同机会，B3 固定回归头只换分值，B4 改题面，B8 固定 A1 查表|B5 逐步记分，B6 信息歧义，B7 开局复查，B9 同一组配对上比较替代方法|
 |C0、C1|先查双播放器。五个源配置，各用可见规则和规则历史两种收集器|C1 的分支终局决定训练目标。`c_fit.py` 只拟合源配置|
+|C1x|仅在 C1 分支上反复留出整批开局与源配置，比较五图、见过目标的四图、没见过目标的四图与未见布局|独立验算每个诊断模型的选择与真实终局，完全不参与部署|
 |C2、C3、C4|C2 在新的源图开局选一条保护规则。先写入选择记录，再生成部署参数|C3local 与 C3real 对齐后由 `c_joint.py` 处理，C4 用物理轨迹逐项分解|
 |C5、C6|相同冻结的本地方案，独立坐标和资源全交叉，另查原生和强制换入姿态|七分片 C50 至 C56 的联合统计和标准库复核。C6 的原生与受控差异单列|
 |C7|在 C3 的七个配置上保持同一融合器和固守条件，在模型用户文字末尾增加资源、位置两段|实际询问的两种新策略和对应原文、状态及空间对照做七项比较，使用单独的检验族|
