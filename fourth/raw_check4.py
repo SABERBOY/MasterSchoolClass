@@ -196,7 +196,7 @@ def map_tests(stage,rs,base):
         bucket=matrix[r['label'],r['profile']]
         key=r['scene'],r['seed'],r['opponent'],r['lag']
         check(key not in bucket,'unique per map and policy');bucket[key]=r
-    first=1040000+int(stage[1])*1000
+    first=1043000 if stage=='C7' else 1040000+int(stage[1])*1000
     scenes=4 if stage=='C0' else 32
     expected={(i,s,o,t) for i in range(first,first+scenes) for s in (17,43,97) for t in (5,15,30)
               for o in ('Aggressive','Evasive','Balanced','Counter')}
@@ -204,8 +204,8 @@ def map_tests(stage,rs,base):
     per_arm=defaultdict(set)
     for k,m in matrix:per_arm[k].add(m)
     for k,available in per_arm.items():
-        same(available,(set(held) if k=='HardF' else old|set(held)) if stage.startswith('C3') else sources,'transfer roles')
-    same(len(per_arm),{'C0':2,'C1':2,'C2':12,'C3local':10,'C3real':3,'C3':13}[stage],'arm count')
+        same(available,(set(held) if k=='HardF' else old|set(held)) if stage.startswith('C3') or stage=='C7' else sources,'transfer roles')
+    same(len(per_arm),{'C0':2,'C1':2,'C2':12,'C3local':10,'C3real':3,'C3':13,'C7':2}[stage],'arm count')
     def wins(arm,m):return sum(z['wins'] for z in matrix[arm,m].values())
     if stage=='C2':
         selected=jsonfile(base/'derived/selection.json')
@@ -275,7 +275,7 @@ def independent_field(stage,rs):
 
 def reverify_tests(stage,rs,base):
     if stage in FIELD_CHECKS:return independent_field(stage,rs)
-    if stage in ('C0','C1','C2','C3local','C3real','C3'):
+    if stage in ('C0','C1','C2','C3local','C3real','C3','C7'):
         return map_tests(stage,rs,base)
     pools=defaultdict(dict)
     for x in rs:
@@ -353,7 +353,7 @@ def run(stage,out):
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','B8','B8joint','C0','C1','C2','C3local','C3real','C3',*FIELD_CHECKS])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','B8','B8joint','C0','C1','C2','C3local','C3real','C3','C7',*FIELD_CHECKS])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage

@@ -7,6 +7,7 @@ from temporal import FIRST
 from argparse import ArgumentParser
 from typing import NamedTuple
 from field_design import register5,fieldkeys
+from batch3 import probe_system
 
 class Selection(NamedTuple):
     stage:str;left:str;actor:str;right:str;control:str;map:str;exposure:bool=False
@@ -33,6 +34,8 @@ def scopes():
     for m in EVAL_MAPS:
         for k,r in [('GuardF',F0),('GuardS',S0),('GuardF','GuardS'),('Spatial','Multi')]:
             yield Selection('C3','C3real' if k=='GuardF' else 'C3local',k,'C3real' if r==F0 else 'C3local',r,m)
+        for k,r in [('MapF',F0),('GuardMapF','GuardF')]:
+            yield Selection('C7','C7',k,'C3real',r,m)
     # Fixed display slice. The reader can open all 100 configurations with inspect4.
     for g in [0,1,8,16,24]:
         shard='C5'+str((g+3)//4)
@@ -85,6 +88,11 @@ def call(row,x):
     require_equal((row['episode'],row['id'],row['snap'],row['tag']),(q['episode'],q['request_id'],q['snapshot_tick'],r['tag']),'trace call')
     f=wireinput(q)
     item={k:row[k] for k in ('id','tag','snap','receive','activation','withdrawn','opportunity','admission','resolution','closed')}
+    if r.get('probes'):
+        msg=[w['messages'] for w in x['wire']]
+        require_equal([w[0]['content'] for w in msg],[probe_system(j) for j in range(5)],'five system questions')
+        require_equal(len({w[1]['content'] for w in msg}),1,'shared observation')
+        item.update(question=msg[0][1]['content'],answers=[v['raw'] for v in r['probes']])
     return dict(**item,source=r.get('source',r['backend']),obs=f[0].tolist(),mode=context(f[0]),rule=TAGS[int(prior(f,None,'State').argmax())],
         probes=[round(v['value'],6) for v in r.get('probes',[])],values=[round(v,7) for v in r.get('ranks',[])],
         tokens=r['prompt_tokens']+r['completion_tokens'])
@@ -147,7 +155,7 @@ def pack(groups,chosen):
         x.update(sides=sides,first=first,split=split,scene=int(scene),seed=int(seed[1:]),lag=int(lag),
              opponent=OPP[int(enemy)],key=keyhash(x['stage'],x['label'],x['ref'],ep))
     require_equal(len(set(x['key'] for x in chosen)),len(chosen),'distinct illustrations')
-    return dict(groups=groups,postures=TAGS,profiles={m:dict(sites=sites(m).tolist(),damage=resources(m)[1]) for m in used},
+    return dict(groups=groups,postures=TAGS,systems=[probe_system(i) for i in range(5)],profiles={m:dict(sites=sites(m).tolist(),damage=resources(m)[1]) for m in used},
                 examples=chosen)
 
 if __name__=='__main__':

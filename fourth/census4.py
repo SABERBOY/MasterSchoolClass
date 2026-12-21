@@ -3,7 +3,7 @@ from playback4 import STAGES,MATCHES,FORKS,SEAL
 from base4 import *
 
 DEST=P/'census'
-EVAL=('A1','A2','A3b','A5a','A5b','A6','A7','A10','B1','B3','B8','C3local','C3real',*(f'C5{i}' for i in range(7)))
+EVAL=('A1','A2','A3b','A5a','A5b','A6','A7','A10','B1','B3','B8','C3local','C3real','C7',*(f'C5{i}' for i in range(7)))
 RUN='games batches replay_games issued invocations tokens warm_requests warm_invocations warm_tokens'.split()
 AUDIT='wins delivered accepted executed E1 E2 continued_bad eligible proposal_steps soft rejected_tokens not_used_tokens'.split()
 TRACK='steps ge_05'.split()
@@ -87,7 +87,12 @@ def main(out,keep,preview):
         require_equal(config['cases']*25,config['calls'],'wording counters')
         probes=load(P/'B4/derived/summary.json')
         require_equal((config['calls'],config['tokens']),(probes['questions'],probes['prompts']+probes['outputs']),'all wording probes')
-        sums.update(text_generations=config['calls'],text_tokens=config['tokens'])
+        maps=load(P/'C8/session.json')
+        require_equal(maps['cases']*20,maps['calls'],'map wording counters')
+        extra=load(P/'C8/derived/summary.json')
+        require_equal((maps['calls'],maps['tokens']),(extra['questions'],extra['prompts']+extra['outputs']),'all map probes')
+        sums.update(text_generations=config['calls']+maps['calls'],text_tokens=config['tokens']+maps['tokens'],
+                    b4_generations=config['calls'],b4_tokens=config['tokens'],c8_generations=maps['calls'],c8_tokens=maps['tokens'])
         inputs=[load(r/'derived/summary.json') for r in sorted(P.glob('check*')) if r.is_dir()]
         sums.update(service_generations=sum(x['generations'] for x in inputs),service_tokens=sum(x['tokens'] for x in inputs))
         sums['all_recorded_generations']=sum(sums[k] for k in ('invocations','warm_invocations','service_generations','text_generations'))

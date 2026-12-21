@@ -77,6 +77,9 @@ python -X utf8 -u fourth/playback4.py tmp/allreceipts01 --review --workers 3
 python -X utf8 -S fourth/raw_check4.py A1 tmp/countA101
 python -X utf8 -S fourth/raw_check4.py B1 tmp/countB101
 python -X utf8 -S fourth/raw_check4.py C3 tmp/countC301
+python -X utf8 -S fourth/visible_check.py tmp/recheckC701
+python -X utf8 -S fourth/text_check4.py B4 tmp/verifyB401
+python -X utf8 -S fourth/text_check4.py C8 tmp/verifyC801
 python -X utf8 -S fourth/field_check.py tmp/countField01
 python -X utf8 -S fourth/countercheck.py A11 tmp/countA1101
 ```
@@ -147,6 +150,10 @@ python -X utf8 -u fourth/b_build.py collect runs/new-b1
 python -X utf8 -u fourth/b_report.py tmp/first-b1 --source runs/new-b1 --first
 python -X utf8 -u fourth/c_run.py collect C3real runs/new-c3-real
 python -X utf8 -u fourth/c_run.py audit C3real tmp/first-c3 --source runs/new-c3-real --first
+python -X utf8 -u fourth/c_run.py collect C7 runs/new-c7
+python -X utf8 -u fourth/c_run.py audit C7 tmp/first-c7 --source runs/new-c7 --first
+python -X utf8 -u fourth/split_text.py runs/new-c8-physical --branches
+python -X utf8 -u fourth/split_text.py runs/new-c8 --source runs/new-c8-physical --live
 ```
 
 `first` 或 `--first` 用于该组首个完整区组的接线检查。完整归档与原环境的耗时会不同，重新采集的原件保留在新的 runs 目录。不要用新文件覆盖 `proof4`。正在工作的模型只在所有真实生成完成后停止。以下命令验证本次启动记录和进程身份，目录应与启动时相同。
@@ -167,6 +174,10 @@ python -X utf8 -u fourth/c_run.py audit C3real tmp/first-c3 --source runs/new-c3
 |C0、C1|先查双播放器。五个源配置，各用可见规则和规则历史两种收集器|C1 的分支终局决定训练目标。`c_fit.py` 只拟合源配置|
 |C2、C3、C4|C2 在新的源图开局选一条保护规则。先写入选择记录，再生成部署参数|C3local 与 C3real 对齐后由 `c_joint.py` 处理，C4 用物理轨迹逐项分解|
 |C5、C6|相同冻结的本地方案，独立坐标和资源全交叉，另查原生和强制换入姿态|七分片 C50 至 C56 的联合统计和标准库复核。C6 的原生与受控差异单列|
+|C7|在 C3 的七个配置上保持同一融合器和固守条件，在模型用户文字末尾增加资源、位置两段|实际询问的两种新策略和对应原文、状态及空间对照做七项比较，使用单独的检验族|
+|C8|用 C3local 已封存的 S0 共同前史，在第一次遇到各类情境时按图和开局抽样。先执行分支，再跑四版五问|原始五问和融合两种读出，测资源、位置与组合的十二项机会效用差。最小环境核对答复和终局|
+
+C7 使用 `build/reveal/Reveal.exe` 和 `proof4/atlas_visible`，旧 C3 仍用 `build/layout/Layout.exe`。C8 的 `--branches` 读取已归档的 C3local，对每个抽中起点跑两遍。带 `--source` 的文字步骤重新核对同一份选择和分支后才询问模型。两条命令分别使用新建输出目录。要用归档回复离线复核时运行 `python -X utf8 fourth/split_text.py tmp/check-split-1`。逐局回放的 C7 对照可在每个实问时点展开查看完整提示，是否由本地条件直接选择固守，需查调用路径和实际动作。
 
 ### 如何查错
 

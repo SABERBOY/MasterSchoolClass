@@ -16,7 +16,7 @@ NAMES={**SHORT,**dict(v9e='原始五问',ScorePair='五问校准',SnapRule='可�
     OnlyRetreat='持续撤退',OnlySurround='持续包围',OnlyFlank='持续侧翼',FirstBonus='仅首次',LaterBonus='仅后续',OtherBonus='非固守加分',
     HoldBonus='固守加分',SequenceRaw='借序列·五问',SequenceS0='借序列·S0',SequencePlus='借序列·S+',SequencePair='借序列·校准',
     LocalMix='规则历史 0',LocalMixRule='规则历史 +',Lex='阈值 0',LexRule='阈值 +',Placebo='无关分值 0',PlaceboRule='无关分值 +',
-    GuardF='适配 F',GuardS='适配 S',HardF='保留固守 F',HardS='保留固守 S',StrongS='强保护 S',Multi='多图基础',Resource='资源特征',Spatial='空间特征',
+    MapF='读图 F',GuardMapF='读图适配 F',GuardF='适配 F',GuardS='适配 S',HardF='保留固守 F',HardS='保留固守 S',StrongS='强保护 S',Multi='多图基础',Resource='资源特征',Spatial='空间特征',
     Surround='包围',Push='推进',Flank='侧翼',Hold='固守',Retreat='撤退',Rule='规则')}
 M4=dict(base='原图',thin='稀缺',p16d90='主图',p8d75Inner='内移',p4d70Bend='后撤',p16d90Delta='前突 90',p16d55Delta='前突 55',p16d90Deep='纵深',p6d70Stagger='错位')
 ENEMIES=dict(Aggressive='进攻',Evasive='回避',Balanced='均衡',Counter='反制')

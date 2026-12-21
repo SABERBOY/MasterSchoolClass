@@ -55,7 +55,7 @@ def counters(rows):
 
 def audit(stage,out,source=None,keep=False):
     live=source is not None
-    policy=Geo(stage) if stage!='A3a' else Local()
+    policy=Disclosure() if stage=='C7' else Geo(stage) if stage!='A3a' else Local()
     design=tasks(stage) if stage!='A3a' else old_runs()
     origin=source or P/stage
     ref=P/(stage+'_meter');dest=out/'derived'

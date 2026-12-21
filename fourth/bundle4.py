@@ -14,7 +14,10 @@ REQUIRED=['fourth/README.md','fourth/reconstruct4.py','fourth/playback4.py','fou
     'results/manifest.sha256','proof4/A1/derived/tests.csv','proof4/A5/tests.csv','proof4/A6/derived/tests.csv',
     'proof4/A7joint/tests.csv','proof4/A8/components.csv','proof4/B1/derived/targeted.csv',
     'proof4/B3joint/tests.csv','proof4/B8joint/tests.csv','proof4/B8reuse/jobs.csv','proof4/C2/derived/selection.json','proof4/C3/tests.csv','proof4/C3/decision.json',
-    'proof4/C5/bootstrap.csv','proof4/independent/C5/estimates.csv','proof4/independent/C3/verified.csv','proof4/playbacks/C3real/jobs.csv']
+    'proof4/C5/bootstrap.csv','proof4/independent/C5/estimates.csv','proof4/independent/C3/verified.csv','proof4/playbacks/C3real/jobs.csv',
+    'proof4/atlas_visible/receipt.json','proof4/C7joint/tests.csv','proof4/independent/C7joint/tests.csv',
+    'proof4/independent/B4/tests.csv','proof4/C8/derived/tests.csv','proof4/independent/C8/tests.csv',
+    'proof4/playbacks/C7/jobs.csv','proof4/playbacks/C8/jobs.csv']
 BAD={'.venv','.venv-llm','logs','.git','__pycache__','tmp','runs','.tools','weights','.cache','Library'}
 NO_EXT=('.pyc','.log','.docx','.safetensors','.pem','.key','.env','.bak')
 def allowed(x):

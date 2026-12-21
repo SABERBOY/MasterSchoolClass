@@ -105,3 +105,7 @@
 .registers .scroll{scrollbar-width:thin}
 .registers .scroll:after{content:"表格可左右滑动";display:block;padding:6px 7px;color:var(--quiet);font-size:12px}
 }
+.question{margin-top:.7rem;padding:.7rem .9rem;background:var(--paper,#fff);border:1px solid #d4e0dc;border-radius:8px;line-height:1.55;font-size:.89rem}
+.question p{overflow-wrap:anywhere;white-space:pre-line;font-family:Georgia,serif}
+.question summary{cursor:pointer;font-weight:600}
+.question details{margin:.45rem 0}

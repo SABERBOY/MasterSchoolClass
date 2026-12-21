@@ -8,6 +8,14 @@ run("replay",async({page,url,w,assert,inspect,snapshot})=>{
  const tap=async id=>{await page.click("#"+id);return details()};
  await page.waitForSelector(".field svg");await inspect();const base=await details();
  assert.equal(base.current,2);assert.equal(base.colors,2);assert.equal(base.frame,0);
+ if(await page.locator(".question").count()){
+  const reading=page.locator(".question").first();
+  await reading.locator(":scope > summary").click();
+  assert.match(await reading.locator(":scope > p").innerText(),/^Blue /);
+  await reading.locator("details summary").first().click();
+  assert.match(await reading.locator("details p").first().innerText(),/Blue wants/);
+  await inspect();await reading.locator(":scope > summary").click();
+ }
  assert.equal((await tap("next")).frame,1);assert.equal((await tap("prev")).frame,0);
  await tap("play");await page.waitForFunction(()=>frame>0);assert.equal((await tap("play")).timer,false);
  const jump=await tap("jump");assert.equal(jump.frame*5,jump.first);assert.notEqual(jump.actions[0],jump.actions[1]);
@@ -36,6 +44,10 @@ run("replay",async({page,url,w,assert,inspect,snapshot})=>{
       const q=x.sides[i].states[Math.min(t,x.sides[i].states.length-1)];
       if($$(".fieldtop .points")[i].textContent!==signed(score(q),1))throw new Error("score "+x.key);
      }
+     const answers=x.sides.map(s=>s.calls.findLast(c=>c.snap<=t*5)).filter(c=>c.question);
+     const observed=$$(".question");
+     if(observed.length!==answers.length||observed.some((q,i)=>q.querySelector("p").textContent!==answers[i].question||q.querySelectorAll("details").length!==5))throw new Error("question mismatch "+x.key);
+     if(x.stage==="C7"&&answers.length===2&&(!answers[0].question.includes("Cover reduces")||answers.at(-1).question.includes("Cover reduces")))throw new Error("map field mismatch "+x.key);
      if(/undefined|NaN|Infinity/.test($(".theater").textContent))throw new Error("invalid number "+x.key);
     }
     signals.push({stage:x.stage,id:x.key,visited:new Set(times).size,queries:x.sides.reduce((a,s)=>a+s.invocations,0)});

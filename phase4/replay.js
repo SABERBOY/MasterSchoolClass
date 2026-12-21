@@ -3,6 +3,7 @@ stageNames.Custom="自选对照";
 stageNames.B8="B8　历史题面";
 stageNames.A10="A10　左上角反例";
 stageNames.C5="C5　坐标与资源";
+stageNames.C7="C7　模型可见的地图信息";
 const reasons={gain:"仅左侧胜",loss:"仅右侧胜",changed:"胜负指标同 · 状态摘要异",equal:"采样摘要相同",edge:"动作不同 · 同到边界"};
 const ways={accepted:"接收",cooldown:"切换冷却",drift:"变化过大",cover:"缺少防护",target:"没有目标",timeout:"超时",path:"路径越界",ended:"局终未到",order:"失序"};
 const ends={executed:"已用",replaced:"被覆盖",ended:"未到",no_member:"无人可用",rejected:"拒绝"};
@@ -101,7 +102,9 @@ function flow(s,i){
   <div class="actions">${q.a?`<code>${q.a}</code> <span>微策略 ${q.micro} 人 · 紧急 ${live} 人</span>`:"已停止决策"}</div>
   <div class="trend"><b>#${c.id}　${when(c.snap)} 秒发出${choice(c.tag)}</b><br><span class="note">${contextCN[c.mode]} · ${waiting} · ${c.probes.length} 次生成</span></div>
   <div class="note">发出时双方生命 ${n(c.obs[0])} / ${n(c.obs[1])}，相距 ${fmt(c.obs[4],1)}。同期规则会选择${choice(c.rule)}。</div>
-  ${mini}${values}</section>`;
+  ${mini}${values}
+  ${c.question?`<details class="question"><summary>查看实际题面与五项回答</summary><p lang="en">${esc(c.question)}</p>
+   ${DATA.systems.map((system,j)=>`<details><summary>${choice(DATA.postures[j])} · ${esc(c.answers[j])}</summary><p lang="en">${esc(system)}</p></details>`).join("")}</details>`:""}</section>`;
 }
 function unitRows(s,i){
  const q=s.states[Math.min(frame,s.states.length-1)];

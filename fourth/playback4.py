@@ -6,8 +6,8 @@ from stress_build import SIDE
 from online import settings,FILES
 from time import perf_counter
 
-MATCHES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','B8','C0','C1','C2','C3local','C3real',*(f'C5{i}' for i in range(7)))
-FORKS=('A0','A3a','A4','A9','B2','C1')
+MATCHES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','B8','C0','C1','C2','C3local','C3real','C7',*(f'C5{i}' for i in range(7)))
+FORKS=('A0','A3a','A4','A9','B2','C1','C8')
 STAGES=list(dict.fromkeys((*MATCHES,*FORKS)))
 SEAL=P/'playbacks'
 
@@ -50,7 +50,7 @@ def one(job):
         n=0;packet=normhash(src/'rpc.jsonl')
     else:
         ref=src/'first';z=load(ref/'runtime.json')
-        binary=ATLAS if stage=='C1' else SIDE
+        binary=ATLAS if stage in ('C1','C8') else SIDE
         manifest=load(src/'verified.json');names=['branches','endings']
         n=sum(6 for _ in records(src,'specs'));games=0
         packet=normhash(src/'specs.csv')

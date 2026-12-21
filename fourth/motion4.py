@@ -6,7 +6,7 @@ from functools import lru_cache
 
 PANELS={'A1':('A1','A5a','A5b'),'A2':('A2',),'A3a':('A3a',),'A3b':('A3b',),
         'A6':('A6','A7'),'A10':('A10',),'B1':('B1','B3','B8'),'C0':('C0',),'C1':('C1',),
-        'C2':('C2',),'C3':('C3local','C3real'),**{f'C5{i}':(f'C5{i}',) for i in range(7)}}
+        'C2':('C2',),'C3':('C3local','C3real'),'C7':('C7',),**{f'C5{i}':(f'C5{i}',) for i in range(7)}}
 BASE=P/'motion'
 
 @lru_cache(maxsize=6)

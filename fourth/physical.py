@@ -7,10 +7,10 @@ from temporal import FIRST,LATER
 from itertools import combinations
 
 KIN=P/'physics'
-METERED=('A3a','C0','C3local','C3real')
+METERED=('A3a','C0','C3local','C3real','C7')
 COLUMNS=['gross','absorption','overkill','control','advantage','residual','ticks','blue_hits','red_hits','blue_covered',
          'red_covered','gross_blue','gross_red','prevented_blue','prevented_red','over_blue','over_red','spent','excess']
-COUNTS=dict(A3a=2880,A1=9216,A5a=23040,A5b=4608,A6=124416,B1=69120,C0=1440,C3local=80640,C3real=20736)
+COUNTS=dict(A3a=2880,A1=9216,A5a=23040,A5b=4608,A6=124416,B1=69120,C0=1440,C3local=80640,C3real=20736,C7=16128)
 TYPES=dict(A8=['A1','A5a','A5b'],A6detail=['A6'],B5=['B1'],C4=['C3local','C3real'])
 AKEYS=list(dict.fromkeys([(S1,F0),(S1,S0),(F0,S0),(F1,S1),(F1,F0),(F0,RAW),(S0,RAW),(F0,PAIR),
         (S1,PAIR),(F1,RAW),(S1,PUSH),(S0,PUSH),(F0,PUSH),*PAIRS]))

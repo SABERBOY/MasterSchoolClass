@@ -17,7 +17,7 @@ class Maps(unittest.TestCase):
                 self.assertEqual(lane,[t for t in plan if t['seed']==s])
                 self.assertEqual(sum(map(size_k,lane)),TOTALS[stage]//3)
                 self.assertTrue(all(set(r['profiles'])==set(TRAIN_MAPS) for r in lane))
-        for stage in ('C3real','C3local'):
+        for stage in ('C3real','C3local','C7'):
             self.assertRaises(ValueError,source_lanes,stage)
 
     def test_holdout(self):
@@ -27,10 +27,17 @@ class Maps(unittest.TestCase):
         for name in DESIGN:
             z=tasks(name)
             for t in z:
-                if name not in STAGES:self.assertFalse(set(t['profiles'])&set(HELD))
+                if name in ('C0','C1','C2'):self.assertFalse(set(t['profiles'])&set(HELD))
+                elif name=='C7':
+                    self.assertEqual(set(t['profiles']),set(EVAL_MAPS))
+                    self.assertEqual(t['start']//1000,1043)
+                else:self.assertIn(name,STAGES)
                 if t['kind']=='HardF':self.assertEqual(set(t['profiles']),set(HELD))
             self.assertEqual(sum(map(size_k,z)),TOTALS[name])
         self.assertEqual(sum(len(panels(k)) for k in STAGES),88)
+        self.assertNotIn('C7',STAGES)
+        self.assertEqual(len(panels('C7')),14)
+        self.assertEqual(len(tasks('C7')),48)
 
     def test_weights(self):
         rows=[dict(profile=m,collector=c,episode=str(i)) for m in TRAIN_MAPS for c in TRAINERS for i in range(3) for _ in range(i+1)]

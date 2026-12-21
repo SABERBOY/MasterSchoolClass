@@ -1,5 +1,6 @@
 """Registered map trials, old and held maps, fixed action families. No test-map selection."""
 from geo_policy import *
+from disclose import ADDED,Disclosure
 from atlas_batch import dispatch4,read4,collect4
 from trial import collect
 from local_history import allocations,local_cases
@@ -10,8 +11,9 @@ DESIGN={
     'C1':(1041000,32,8,TRAINERS,TRAIN_MAPS),
     'C2':(1042000,32,8,QUALIFY,TRAIN_MAPS),
     'C3local':(1043000,32,8,ZERO,EVAL_MAPS),
-    'C3real':(1043000,32,4,ASK,EVAL_MAPS)}
-TOTALS=dict(C0=1440,C1=11520,C2=69120,C3local=80640,C3real=20736)
+    'C3real':(1043000,32,4,ASK,EVAL_MAPS),
+    'C7':(1043000,32,4,ADDED,EVAL_MAPS)}
+TOTALS=dict(C0=1440,C1=11520,C2=69120,C3local=80640,C3real=20736,C7=16128)
 
 def panels(stage):
     start,n,_,labels,maps=DESIGN[stage]
@@ -96,7 +98,7 @@ def inspect_end(origin,stage,design,g,ev,dest,trial=False):
             keys={(r['scene'],r['seed'],r['lag'],r['opponent']) for r in v}
             require_equal(keys,set(itertools.product(range(start,start+n),SEEDS,LAGS,OPP)),'crossed factors')
     for e in ev:
-        ask=e['label'] in ASK and e['source']!='Protect'
+        ask=e['label'] in ASK+ADDED and e['source']!='Protect'
         require_equal(e['invocations'],5 if ask else 0,'invocations')
         need((e['tokens']>0)==ask,'tokens')
         if e['source']=='Protect':need(not e['no_pad'] and e['tag']=='Hold','intervention')
@@ -140,7 +142,7 @@ def review(stage,out,source,keep=False,trial=False):
     if trial:
         need(live and not keep,'technical preflight')
         design=design[:len(DESIGN[stage][3])]
-    geo=Geo(stage)
+    geo=Disclosure() if stage=='C7' else Geo(stage)
     dest=out/'derived'
     g=[];ev=[];cpu=[];batch=[];cases=[]
     for i,t in enumerate(design):
@@ -187,5 +189,7 @@ if __name__=='__main__':
     if a.by_seed:
         need(a.job=='collect','collection only')
         collect_source(a.stage,a.out)
-    elif a.job=='collect':collect(a.out,tasks(a.stage),Geo(a.stage,18483 if a.stage=='C3real' else 18482),dispatch4)
+    elif a.job=='collect':
+        policy=Disclosure() if a.stage=='C7' else Geo(a.stage,18483 if a.stage=='C3real' else 18482)
+        collect(a.out,tasks(a.stage),policy,dispatch4)
     else:review(a.stage,fresh(a.out),a.source,a.keep,a.first)
