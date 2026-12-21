@@ -4,6 +4,38 @@ from b_report import *
 from b_branches import range_ratio
 
 class Situations(unittest.TestCase):
+    def test_envelope(self):
+        from envelope import resample,design,DRAWS,B9_SEED
+        from book4 import methods8
+        from substitution import cells
+        defs=list(design())
+        self.assertEqual(len(set(defs)),60)
+        self.assertEqual({k for u,v,z in defs for k in (u,v)},set(arms())|set(cells())|set(methods8()))
+        # Synchronized opposite contrasts, all other columns constant, known exact bootstrap using one margin.
+        basis=np.tile(np.arange(60)%37,(96,1))
+        basis[:,0]=np.where(np.arange(96)<48,14,-36);basis[:,3]=-basis[:,0]
+        totals,width,edge,sup=resample(basis)
+        z=np.random.default_rng(B9_SEED).integers(0,96,(DRAWS,96))
+        direct=50*(z<48).sum(axis=1)-36*96
+        np.testing.assert_array_equal(sup,abs(direct-totals[0]))
+        self.assertEqual(width,sorted(sup)[47499])
+        self.assertEqual(edge[0,0],-edge[1,3])
+        self.assertEqual(edge[1,1],96)
+        with self.assertRaises(Exception):resample(basis[:-1])
+        with self.assertRaises(Exception):resample(basis.astype(float))
+    def test_stored_and_novel(self):
+        from book4 import lookup_rule,INDEX,methods8,branches
+        from book_replay import swap
+        m=load(INDEX/'index.json')
+        q=next(t for t in load(P/'A1/schedule.json') if t['kind']==F0)
+        x=lines(P/'A1'/location(q)/'rpc.jsonl')[2]
+        for rows,route in [(m['Rows'],'Stored'),({},'Unseen')]:
+            a,b=swap(x,F0,dict(m,Rows=rows))
+            self.assertEqual(a['tag'],x['reply']['tag'])
+            self.assertEqual(b['route'],route)
+        trace=dict(x,reply=dict(x['reply'],ranks=[-900.]*5))
+        with self.assertRaises(Exception):swap(trace,F0,m)
+        self.assertEqual(len(methods8()),len(branches()))
     def test_design(self):
         design=plan()
         self.assertEqual(set(arms()),{x['kind'] for x in design})
