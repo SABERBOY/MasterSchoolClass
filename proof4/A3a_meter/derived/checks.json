@@ -1,0 +1,10 @@
+{
+  "stage": "A3a",
+  "primary": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1",
+  "validation": "6d0a508437b5044f29b922b3bee05d0f9d00c8421b8cecb589d66058c3ce8ecd",
+  "games": 2880,
+  "replay_tables": 60,
+  "hits": 435902,
+  "excess": 5356,
+  "spent": 112911
+}

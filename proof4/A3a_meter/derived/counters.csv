@@ -1,0 +1,2 @@
+profile,label,blue_hits,red_hits,blue_covered,red_covered,raw_blue,raw_red,spent,excess,left_charge,checked_hits,win,prevented_blue,prevented_red,n,empty,simultaneous,covered,fraction_blue,protection_blue,fraction_red,protection_red,mean_control,mean_advantage,mean_hp,mean_ticks
+p16d90,SnapRule,202281,233621,107645,10622,699633,69078,112911,5356,163569,435902,2369,69963.30000000012,6907.800000000008,2880,0,2247,2880,0.5321557635170876,24.292812500000043,0.0454668030699295,2.3985416666666697,-18.34157986111111,51.12262208494875,69.46420194754998,155.171875
