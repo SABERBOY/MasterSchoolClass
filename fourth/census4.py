@@ -67,6 +67,12 @@ def main(out,keep,preview):
     split.extend(dict(scope=k,**totals([r for r in rows if r['stage'][0]==k])) for k in 'ABC')
     table(out/'subsets.csv',split)
     if not preview:
+        a=list(records(P/'preflight','A-accounting'))
+        b=[r for r in records(out,'accounting') if r['stage'].startswith('A')]
+        require_equal(b,a,'A totals preserved through B and C')
+        old=next(r for r in records(P/'preflight','A-subsets') if r['scope']=='A')
+        latest=next(r for r in records(out,'subsets') if r['scope']=='A')
+        require_equal(latest,old,'A preflight totals')
         from motion4 import BASE,PANELS
         native=load(P/'C6/derived/summary.json')
         for k in ('games','branches','attempts','checks','passed'):sums['native_'+k]=native[k]

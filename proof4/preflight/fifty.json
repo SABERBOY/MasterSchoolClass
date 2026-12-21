@@ -1,0 +1,325 @@
+{
+  "groups": [
+    "setup",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "B0",
+    "field"
+  ],
+  "workers": 4,
+  "checks": 50,
+  "failed": [],
+  "seconds": 737.95,
+  "tasks": [
+    {
+      "tag": "setup-01-test_a",
+      "command": "test_a",
+      "ok": true,
+      "seconds": 0.293
+    },
+    {
+      "tag": "setup-02-test_b",
+      "command": "test_b",
+      "ok": true,
+      "seconds": 0.484
+    },
+    {
+      "tag": "setup-03-test_c",
+      "command": "test_c",
+      "ok": true,
+      "seconds": 0.733
+    },
+    {
+      "tag": "setup-04-test_information",
+      "command": "test_information",
+      "ok": true,
+      "seconds": 0.257
+    },
+    {
+      "tag": "setup-05-test_timepoints",
+      "command": "test_timepoints",
+      "ok": true,
+      "seconds": 0.066
+    },
+    {
+      "tag": "setup-06-confirm",
+      "command": "third/confirm @ --source proof4/check1",
+      "ok": true,
+      "seconds": 0.371
+    },
+    {
+      "tag": "setup-07-bridge4",
+      "command": "bridge4 @ --offline",
+      "ok": true,
+      "seconds": 0.681
+    },
+    {
+      "tag": "setup-08-temporal",
+      "command": "temporal dry @",
+      "ok": true,
+      "seconds": 0.212
+    },
+    {
+      "tag": "setup-09-local_history",
+      "command": "local_history prepare @",
+      "ok": true,
+      "seconds": 0.208
+    },
+    {
+      "tag": "setup-10-donors",
+      "command": "donors offline @",
+      "ok": true,
+      "seconds": 2.823
+    },
+    {
+      "tag": "setup-11-independence",
+      "command": "independence config @",
+      "ok": true,
+      "seconds": 0.244
+    },
+    {
+      "tag": "setup-12-atlas_check",
+      "command": "atlas_check @",
+      "ok": true,
+      "seconds": 0.823
+    },
+    {
+      "tag": "setup-13-meter_build",
+      "command": "meter_build audit @",
+      "ok": true,
+      "seconds": 0.428
+    },
+    {
+      "tag": "setup-14-geo_policy",
+      "command": "geo_policy source @ --offline",
+      "ok": true,
+      "seconds": 0.249
+    },
+    {
+      "tag": "A0-01-prior_split",
+      "command": "prior_split @",
+      "ok": true,
+      "seconds": 9.046
+    },
+    {
+      "tag": "A1-01-a_report",
+      "command": "a_report @",
+      "ok": true,
+      "seconds": 49.37
+    },
+    {
+      "tag": "A2-01-time_report",
+      "command": "time_report @",
+      "ok": true,
+      "seconds": 205.058
+    },
+    {
+      "tag": "A3-01-local_history",
+      "command": "local_history audit @",
+      "ok": true,
+      "seconds": 11.957
+    },
+    {
+      "tag": "A3-02-refit",
+      "command": "refit fit @",
+      "ok": true,
+      "seconds": 0.992
+    },
+    {
+      "tag": "A3-03-refit",
+      "command": "refit audit @",
+      "ok": true,
+      "seconds": 215.932
+    },
+    {
+      "tag": "A3-04-meter",
+      "command": "meter A3a @",
+      "ok": true,
+      "seconds": 0.871
+    },
+    {
+      "tag": "A4-01-a_score",
+      "command": "a_score @",
+      "ok": true,
+      "seconds": 14.495
+    },
+    {
+      "tag": "A4-02-score_report",
+      "command": "score_report @",
+      "ok": true,
+      "seconds": 31.822
+    },
+    {
+      "tag": "A4-03-order_effect",
+      "command": "order_effect @",
+      "ok": true,
+      "seconds": 7.318
+    },
+    {
+      "tag": "A5-01-donor_analysis",
+      "command": "donor_analysis A5a @",
+      "ok": true,
+      "seconds": 62.111
+    },
+    {
+      "tag": "A5-02-donor_analysis",
+      "command": "donor_analysis A5b @",
+      "ok": true,
+      "seconds": 17.725
+    },
+    {
+      "tag": "A5-03-donor_analysis",
+      "command": "donor_analysis all @",
+      "ok": true,
+      "seconds": 20.274
+    },
+    {
+      "tag": "A5-04-distance_proof",
+      "command": "distance_proof @",
+      "ok": true,
+      "seconds": 3.43
+    },
+    {
+      "tag": "A6-01-replication_review",
+      "command": "replication_review @",
+      "ok": true,
+      "seconds": 525.36
+    },
+    {
+      "tag": "A7-01-teacher_audit",
+      "command": "teacher_audit audit @",
+      "ok": true,
+      "seconds": 457.684
+    },
+    {
+      "tag": "A7-02-teacher_audit",
+      "command": "teacher_audit joint @",
+      "ok": true,
+      "seconds": 120.14
+    },
+    {
+      "tag": "A8-01-physical",
+      "command": "physical A3a @",
+      "ok": true,
+      "seconds": 1.918
+    },
+    {
+      "tag": "A8-02-physical",
+      "command": "physical A1 @",
+      "ok": true,
+      "seconds": 5.936
+    },
+    {
+      "tag": "A8-03-physical",
+      "command": "physical A5a @",
+      "ok": true,
+      "seconds": 15.767
+    },
+    {
+      "tag": "A8-04-physical",
+      "command": "physical A5b @",
+      "ok": true,
+      "seconds": 2.619
+    },
+    {
+      "tag": "A8-05-physical",
+      "command": "physical A8 @",
+      "ok": true,
+      "seconds": 6.093
+    },
+    {
+      "tag": "A8-06-physical",
+      "command": "physical A6 @",
+      "ok": true,
+      "seconds": 95.057
+    },
+    {
+      "tag": "A8-07-physical",
+      "command": "physical A6detail @",
+      "ok": true,
+      "seconds": 17.206
+    },
+    {
+      "tag": "A9-01-ambiguity",
+      "command": "ambiguity A9 @",
+      "ok": true,
+      "seconds": 11.997
+    },
+    {
+      "tag": "A10-01-resample",
+      "command": "resample fit @",
+      "ok": true,
+      "seconds": 4.171
+    },
+    {
+      "tag": "A10-02-resample_review",
+      "command": "resample_review @",
+      "ok": true,
+      "seconds": 381.855
+    },
+    {
+      "tag": "A11-01-represent",
+      "command": "represent A11 @",
+      "ok": true,
+      "seconds": 18.578
+    },
+    {
+      "tag": "A11-02-countercheck",
+      "command": "countercheck A11 @",
+      "ok": true,
+      "seconds": 1.807
+    },
+    {
+      "tag": "B0-01-situations",
+      "command": "situations @",
+      "ok": true,
+      "seconds": 10.778
+    },
+    {
+      "tag": "B0-02-b_build",
+      "command": "b_build build @ --offline",
+      "ok": true,
+      "seconds": 0.731
+    },
+    {
+      "tag": "B0-03-substitution",
+      "command": "substitution build @ --offline",
+      "ok": true,
+      "seconds": 1.382
+    },
+    {
+      "tag": "B0-04-book4",
+      "command": "book4 freeze @ --offline",
+      "ok": true,
+      "seconds": 5.955
+    },
+    {
+      "tag": "field-01-test_field",
+      "command": "test_field",
+      "ok": true,
+      "seconds": 0.694
+    },
+    {
+      "tag": "field-02-field_design",
+      "command": "field_design @",
+      "ok": true,
+      "seconds": 0.266
+    },
+    {
+      "tag": "field-03-field_build",
+      "command": "field_build verify @",
+      "ok": true,
+      "seconds": 1.093
+    }
+  ]
+}
