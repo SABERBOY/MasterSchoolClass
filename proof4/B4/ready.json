@@ -1,0 +1,33 @@
+{
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "lab-qwen",
+        "object": "model",
+        "created": 1797818846,
+        "owned_by": "vllm",
+        "root": "C:\\Users\\bende\\Documents\\GitHub\\MasterSchoolClass\\weights\\qwen-awq",
+        "parent": null,
+        "max_model_len": 1024,
+        "permission": [
+          {
+            "id": "modelperm-a1ad1b2f78e16cf7",
+            "object": "model_permission",
+            "created": 1797818846,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "utc": "2026-12-21T02:07:26.869148+00:00"
+}

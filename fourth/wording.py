@@ -2,7 +2,7 @@
 from b_branches import B1,DEST as B2
 from b_build import *
 from batch3 import ITEMS,observation,probe_system,check_probe
-from relay import healthy
+from relay import healthy,REV
 from http.client import HTTPConnection
 import time,copy
 
@@ -106,12 +106,45 @@ def capture(out,cases):
     write(out/'session.json',dict(start=start,end=now(),cases=len(cases),calls=calls,tokens=tokens,model_revision=REV,
                endpoint=SERVER+':18471'+ENDPOINT,source=normhash(B2/'derived/potential.csv'),launch=normhash(T/'serve.py')))
 
+def complete_capture(out,cases):
+    """B4 only. Rebuild the missing receipt without resending or editing a single request."""
+    from datetime import datetime,timezone
+    import shutil
+    source=ROOT/'runs/t4-b4'
+    response=source/'responses.jsonl';log=ROOT/'logs/t4-b4.log'
+    ready=ROOT/'runs/t4-service1/ready.json'
+    require_equal(normhash(response),'a90ac8c103277784e898cc81b8839ecdbe94be95219387a1eb26ec411378483d','original complete capture')
+    require_equal(normhash(log),'76cf1cbcbc289e46cf3c0bd6cc250ae0dc223039c2fd70e3a6c625425c107e72','original failure log')
+    require_equal(normhash(ready),'ea0ffa4e801e9b3866cb87eba4263bf4ca0e17f1635b7591fde49d6694f8d291','server receipt')
+    equivalent(out/'derived',source/'derived')
+    require_equal(load(ready)['models']['data'][0]['id'],load(P/'check1/plan.json')['server'],'same server')
+    receipt=response.stat()
+    def utc(ts):return datetime.fromtimestamp(ts,timezone.utc).isoformat()
+    for old,name in [(response,'responses.jsonl'),(log,'capture_error.txt'),(ready,'ready.json')]:
+        shutil.copyfile(old,out/name)
+        require_equal(normhash(out/name),normhash(old),'unedited input')
+    total=count=0
+    with raw(response) as buf:
+        for line in buf:
+            r=json.loads(line)['reply'];total+=r['usage']['total_tokens'];count+=1
+            require_equal(r['model'],'lab-qwen','local model name')
+            if count==1:begin=r['created']
+            end=r['created']
+    require_equal((begin,end,count),(int(receipt.st_ctime),int(receipt.st_mtime),len(cases)*25),'response UTC and complete count')
+    write(out/'session.json',dict(start=utc(receipt.st_ctime),end=utc(receipt.st_mtime),cases=len(cases),calls=count,
+          tokens=total,model_revision=REV,endpoint=SERVER+':18471'+ENDPOINT,source=normhash(B2/'derived/potential.csv'),
+          launch=normhash(T/'serve.py'),reconstructed_at=now(),capture=normhash(response),log=normhash(log),
+          timestamp_basis='Original Windows creation and last-write times, verified against first/last reply at one-second resolution. Missing REV import after last response.'))
+
 def recover(src,cases):
     from itertools import zip_longest
     q=load(src/'session.json')
     require_equal((q['cases'],q['calls'],q['model_revision'],q['source'],q['launch']),
             (len(cases),len(cases)*25,REV,normhash(B2/'derived/potential.csv'),normhash(T/'serve.py')),'provenance')
     n=0
+    if 'reconstructed_at' in q:
+        require_equal(normhash(src/'responses.jsonl'),q['capture'],'original full capture')
+        require_equal(normhash(src/'capture_error.txt'),q['log'],'original log')
     with raw(src/'responses.jsonl') as buf:
         for line,want in zip_longest(buf,requests(cases)):
             need(line is not None and want is not None,'capture length')
@@ -179,14 +212,16 @@ def tests(data):
         if r['holm']<.05 and r['hi']*r['lo']>0:r['direction']='positive' if r['delta']>0 else 'negative'
     return rows
 
-def run(out,live,keep):
+def run(out,live,keep,complete=False):
+    need(not complete or (not live and keep),'receipt repair must use a new publication folder and no network')
     cases,support=panel();dest=out/'derived'
     table(dest/'support.csv',support)
     table(dest/'selection.csv',[dict(case_id=c['row']['case_id'],arm=c['row']['arm'],episode=c['row']['episode'],
           id=c['row']['id'],order=' '.join(c['order']),shift=c['shift']) for c in cases])
     print('SAMPLE',len(cases),'of 1152',now(),flush=True)
     if live:capture(out,cases)
-    src=out if live else B4
+    if complete:complete_capture(out,cases)
+    src=out if live or complete else B4
     calls=list(recover(src,cases))
     data=list(rows(cases,calls));table(dest/'calls.csv',calls);table(dest/'scored.csv',data)
     aggregate(dest,'responses',data,describe,{'':'variant','_context':'variant context','_cell':'variant context bonus'})
@@ -198,7 +233,7 @@ def run(out,live,keep):
         cases=len(cases),empty=1152-len(cases),new_games=0,additional_forks=0)
     write(dest/'summary.json',result)
     if keep:
-        need(live,'record real only')
+        need(live or complete,'record real only')
         savearchive(out,B4)
         require_equal(normhash(out/'responses.jsonl'),normhash(B4/'responses.jsonl'),'full records')
     else:equivalent(dest,B4/'derived')
@@ -206,5 +241,6 @@ def run(out,live,keep):
 
 if __name__=='__main__':
     p=ArgumentParser();p.add_argument('out',type=Path)
+    p.add_argument('--complete-capture',action='store_true')
     p.add_argument('--live',action='store_true');p.add_argument('--keep',action='store_true');a=p.parse_args()
-    run(fresh(a.out),a.live,a.keep)
+    run(fresh(a.out),a.live,a.keep,a.complete_capture)

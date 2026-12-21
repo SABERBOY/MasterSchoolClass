@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-21T14:33:13.458166+00:00",
+  "end": "2026-12-21T14:55:56.950403+00:00",
+  "cases": 1102,
+  "calls": 27550,
+  "tokens": 4291733,
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "endpoint": "127.0.0.1:18471/v1/chat/completions",
+  "source": "9fea71190d831e032ed3310a467160f33815fd6e0d87e49a00c96850d75dec96",
+  "launch": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "reconstructed_at": "2026-12-21T14:56:43.035048+00:00",
+  "capture": "a90ac8c103277784e898cc81b8839ecdbe94be95219387a1eb26ec411378483d",
+  "log": "76cf1cbcbc289e46cf3c0bd6cc250ae0dc223039c2fd70e3a6c625425c107e72",
+  "timestamp_basis": "Original Windows creation and last-write times, verified against first/last reply at one-second resolution. Missing REV import after last response."
+}

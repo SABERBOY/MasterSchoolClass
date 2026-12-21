@@ -4,6 +4,11 @@ from b_report import *
 from b_branches import range_ratio
 
 class Situations(unittest.TestCase):
+    def test_model_revision_on_capture(self):
+        import wording,split_text
+        from relay import REV
+        self.assertEqual((wording.REV,split_text.REV),(REV,REV))
+
     def test_envelope(self):
         from envelope import resample,design,DRAWS,B9_SEED
         from book4 import methods8
