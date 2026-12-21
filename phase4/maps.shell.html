@@ -1,0 +1,28 @@
+<section class="lead">
+ <p class="eyebrow"><b>04 / 05</b> 布局、容量与承伤</p>
+ <h1>换一张地图，结论还能保留多少？</h1>
+ <p>先区分防护点移动和资源变化。在五个源条件训练和选型，冻结后测试三种新布局。最后再用 24 种独立生成的布局检查本地策略。</p>
+</section>
+<nav class="jumpbar" aria-label="本章内容">
+ <a href="#geometry">配置对照</a><a href="#training">源图选型</a><a href="#test">留出检验</a><a href="#diagnose">迁移原因</a>
+ <a href="#stress">布局复验</a><a href="#native">原生基线</a><a href="#runtime">响应与成本</a><a href="#comparison">自选配对</a>
+</nav>
+<div class="stack">
+ <section class="kpi4" id="mapSummary" aria-label="地图实验规模"></section>
+ <section class="paper pad chapter" id="geometry">
+  <div class="row">
+   <div><p class="eyebrow">C0 / C5　冻结的防护点坐标</p><h2>并排比对两个地图配置</h2></div>
+   <button class="button" type="button" id="reverseMap">交换左右</button>
+  </div>
+  <div class="buttons" id="examplesMap"></div>
+  <div class="twins" id="boards">
+   <div><label class="map-key">左侧配置<select id="leftMap"></select></label><div id="lPitch"></div></div>
+   <div><label class="map-key">右侧配置<select id="rightMap"></select></label><div id="rPitch"></div></div>
+  </div>
+  <p class="note">中心浅蓝圆为半径 4 的控制区。其余圆为半径 1.85 的防护区，数字为每个点的初始格数。减伤越强，承伤百分比越低。虚线防护点在开局就没有余量。</p>
+  <p id="deltaMap" aria-live="polite"></p>
+  <details><summary>核对实际坐标、格数与区域距离</summary><div id="positions"></div></details>
+ </section>
+ <div id="mapOutcomes" class="stack"></div>
+ <section class="paper pad chapter" id="comparison"></section>
+</div>
