@@ -193,7 +193,7 @@ def reverify_tests(stage,rs,base):
     for k in pools:same(sorted(pools[k]),reference,k+' pairs')
     products=[]
     sources={'A1':{'tests':13},'A2':{'tests':20},'A3b':{'tests':11},'A5':{'tests':12},
-             'B1':{'main':18,'targeted':24,'heterogeneity':30}}
+             'A6':{'tests':4},'B1':{'main':18,'targeted':24,'heterogeneity':30}}
     for table_name,n in sources.get(stage,{}).items():
         work=[]
         for r in readcsv(base if stage=='A5' else base/'derived',table_name):

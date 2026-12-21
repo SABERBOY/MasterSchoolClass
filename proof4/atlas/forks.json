@@ -1,0 +1,32 @@
+[
+  {
+    "seed": 17,
+    "cases": 4167,
+    "forks": 25002,
+    "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+    "tables": {
+      "branches": "34015e8afe61d34f0e09d6a823c4f20cc0b82bbf53973e380abdde736e13b382",
+      "endings": "888f20dba13716f4158616cdf2cb11c9c713bf3836e9234edb8b7999f9a2e2b1"
+    }
+  },
+  {
+    "seed": 43,
+    "cases": 4105,
+    "forks": 24630,
+    "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+    "tables": {
+      "branches": "b7137b43f83703ebbd446fac3bda665bd44a0d41b27b8797a6018820f7d07c3e",
+      "endings": "92c0cb489460e535e2bd026b113ce5eee7fe2939ee8116b47cdeeec627a0dd04"
+    }
+  },
+  {
+    "seed": 97,
+    "cases": 4058,
+    "forks": 24348,
+    "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+    "tables": {
+      "branches": "0733bbac4110ae8212a3ffd9580a6eba1f7e4f9d568f67de9dc892f6987df4f9",
+      "endings": "a1086fa4f9518dc1e85ebf7025eac8e55db9b16f21380c6f86162fb855b747b4"
+    }
+  }
+]

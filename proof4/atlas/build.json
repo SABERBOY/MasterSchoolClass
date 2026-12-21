@@ -1,0 +1,33 @@
+{
+  "warnings": 511,
+  "errors": 0,
+  "shader_lines": 509,
+  "log": "8aaa75a241522da321c14c3c4e432cea0e12da5e306072787ff55934fb209af4",
+  "exe": "91a36fa14dd3ccf390b99720805eda0553da1ca1108381b49c98c938f69dc256",
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+  "sources": {
+    "ActionRegistry.cs": "eeec846b7a2319939cce768714b69beb13e5ee296b633ca4d82d37b0ab4fb325",
+    "Actor.cs": "02a5cdd6afa100bb72111e42d5c19d6fe02f1ebe1dd4c3bbcae4eb283930e49a",
+    "Audit.cs": "8455eea2ed2ad0a075960e51a6a0b4900772331da9e1273ee2460e0c02d39c09",
+    "Consequences.cs": "3b8a4b2e32d3c630d5f6406e2750480ce66c05142180ac9479f3455cad30c341",
+    "Diagnostics.cs": "53fcfa900ce9ce727060162a306823422c1b03f871520b15e633abed8a2e02ca",
+    "Experiment.cs": "85af6a40f7f2ac89b129439902042dcd1a9ed437b010e827ffca0648e782f3ab",
+    "FrozenTree.cs": "b00364fff8737cad3331749b98017b4f7c54956ab1fb6b1265f719c13460330d",
+    "Gate.cs": "8eacc73a45ad7c479953e692ae2b56314dcd151d4edd400f98ae1c9f7863467d",
+    "LabEntry.cs": "7d255f458f30c607b0e02b12a02967a4aad338b98b759ba624ac07b0e77e16ed",
+    "NetworkPilot.cs": "4dfa244ef15ae0e2e1869f771c85f0b2840b4055a7245bd8ae0a3dce4d3405ed",
+    "PilotAgent.cs": "34448fc0fafea2c0ffea46744734429e5e30e9dbabf609e4ceb1b13e68aa6b87",
+    "Safety.cs": "12db5469aef3ecfb724e3c6f00a6c83c37d5ac4020a15b0ec780b23ec79b5ee1",
+    "SelectorControls.cs": "ff34ab5dc1c06b527696c71a9c791dbc922d648025475ab5c144cc5bbe54f787",
+    "Startup.cs": "a41ac332d15e01d0f0dfca15370b2b15db5f3b84e6359d81dda19099ed715edc",
+    "Study.cs": "076d5c92bcdf668414335e5070cbb63d7aeac0f47937d8dcbcc18c90253ceafd",
+    "StudyBench.cs": "0a8c89b0d49772ef4e877d2191d4e8c1cbc2bc9514b62c881cffc6da530279ef",
+    "StudyChecks.cs": "6fbfd74243de3f34039f5a2c49f1b274d662ecf3b9e5f090ad7611147bb744aa",
+    "StudyGate.cs": "7e0062bc362125026d6309ea2e2b7338eb3ae2c7461bb23883802b28bfac7132",
+    "StudySamples.cs": "d6c5067dea9304dfe37a0d3640b58f5260796f5fbbc8def3f15cdf8403002bb6",
+    "ThirdGate.cs": "6415db76abfba713e6760362ec60219a98de57ca21aef82cc34bb308c9791f27",
+    "Viewer.cs": "7bc5e67d8b0e8b47caeb861a352065c6280fceab1de66153147fc407775836fb",
+    "Wall.cs": "aaf78badf96b7b56dce45a5d3b2c08cb476296073ef316c9cc7218f6f89615f9",
+    "World.cs": "f8d86e7fc8edf9506740bc4a33cd3cbb96f866b5eabd7557f379e1ad1de0c340"
+  }
+}

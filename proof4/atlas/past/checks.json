@@ -1,0 +1,105 @@
+{
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+  "games": 13536,
+  "unchanged": [
+    {
+      "source": "M1a/s17",
+      "games": 3840,
+      "kind": "script",
+      "hashes": {
+        "games": "ab25a4f4b62eb61e3750b6e12dc50bc607a2061d964bef63d7a4acf82f9d7a09",
+        "calls": "1bd9bd756cb56da2fd2206281e54b50773d7d9ea7d08dd0909eab264d2446559",
+        "steps": "b0f160ed4fba9edccd82af718b8024a45f466d3368a8a8f9b6b12bc8ad0cb1b7",
+        "states": "1d356e1156f16709252555ec8e5d3c13b15489d19324ad1246e3026b0e28eb26"
+      }
+    },
+    {
+      "source": "M1a/s43",
+      "games": 3840,
+      "kind": "script",
+      "hashes": {
+        "games": "2ad74f204e97036ce0f585241792c8b230315452227777f3ff2da5b5682bbfd6",
+        "calls": "68522892eb4d9ad4062dde1d12f285063e96f6ee712c445d3359fbf58a5c86cf",
+        "steps": "5fff21a9041d76fc283932b5c3ab1b6de14e3f0c7bfbbb594f95084044bd5b45",
+        "states": "cbacb520f680d16b5793a9ee4484372612f2cb87fe437a0839ccb2532069ad81"
+      }
+    },
+    {
+      "source": "M1a/s97",
+      "games": 3840,
+      "kind": "script",
+      "hashes": {
+        "games": "ce5ee2c687a0e905211b465be6622311d24f1177642feb547556814403ee0780",
+        "calls": "abf971cf32407f56c0503b96b7fdd39f894a4e97c447f228feac9c25a6cd32e7",
+        "steps": "746e0aadc63231c7580009e17c58511cdb3ee5b54f19821105b7b7bbc755cafd",
+        "states": "9d748bbb6b50f49d6cb9ce00b8a682048cb5f4181fe98b411c6948bfc57dbf11"
+      }
+    },
+    {
+      "source": "M1b/b01-s17-1010100/p16d90",
+      "games": 336,
+      "kind": "v9e",
+      "hashes": {
+        "games": "a63067024805569fbe396026cfbdebbf7763da4af4d395ac8f761a60d217748d",
+        "calls": "f1830a9fb3615aec49c9f23012d3015fe1274cc717a75639215ef9c1f90a4636",
+        "steps": "da49b3e1cd7fdee1c5d7bf75dbd9045d0d2e8d2780ae8adc48f617b2dad0724c",
+        "states": "92d439215fbe168836440fc86841c025ad107ea7083d216fd3e910c72a4df3d1"
+      }
+    },
+    {
+      "source": "M1b/b01-s17-1010100/thin",
+      "games": 336,
+      "kind": "v9e",
+      "hashes": {
+        "games": "4198c44e2cd606085cf65b67b1ca1ef9a7bc33c43f9065216706df609a6d4210",
+        "calls": "778ba1e0a4a9ef6b70e80d5c2c33602dc218c64a76582745be933c9e66446ef1",
+        "steps": "dfe175bbddf332476425ba3ec196573529ceecc7cc6f395faaba008c63c147a5",
+        "states": "7891323ce8773df206c222a963f20db7e147ceec0bd70d71b72bec9dc0670e19"
+      }
+    },
+    {
+      "source": "M1b/b02-s43-1010100/p16d90",
+      "games": 336,
+      "kind": "v9e",
+      "hashes": {
+        "games": "d56d2bfa7425ae936360b5f080e40a3bb99c26e1d981ee650a5f66bb0a26c156",
+        "calls": "34ce91b3d28c9a9eec7d2b4090d31116648ff8679a99efaad589c95c14ccac99",
+        "steps": "f340f4d2dc8bca6f89858b67c9d05159a7c79349278e8cd88ab9f19fd24c79f4",
+        "states": "b391d499f1ab6bafe88e9e46ea9ce3f84f1901b627e576d2051f5f780a8935f3"
+      }
+    },
+    {
+      "source": "M1b/b02-s43-1010100/thin",
+      "games": 336,
+      "kind": "v9e",
+      "hashes": {
+        "games": "41cea0ab0d583759d689eacfaf77a694c8cec8b92e264e2c1ab4d692b7c5a04b",
+        "calls": "0452471912d4ed503dadba87dd70b9507c5b31e25480d0faca3e1bb6cbe8203e",
+        "steps": "20b1e98cf381dd5f57256079a7c058687640336df45634e2fd9e0660a8990b6c",
+        "states": "b8f707772e62a9b55de4a99dbe7a6763aa2554f6bbddf3ac725eb325510a3a2b"
+      }
+    },
+    {
+      "source": "M1b/b03-s97-1010100/p16d90",
+      "games": 336,
+      "kind": "v9e",
+      "hashes": {
+        "games": "b50c857f8da407b8420dd7dafb9bc95bc3036da90bc310df4d65d9266a3186cc",
+        "calls": "fd8ec3377a5bcd0584aef29531500913d8a8388596a543a60477a3522e667275",
+        "steps": "edd3f4a7abca0aea39bac9cedc9e8cd9b8a6837a331b46ad895b39b44d2f4eb0",
+        "states": "f1463d5f8e030552dc2d80cf080b483d9a20949b3cd426da12b5eb49d7889e14"
+      }
+    },
+    {
+      "source": "M1b/b03-s97-1010100/thin",
+      "games": 336,
+      "kind": "v9e",
+      "hashes": {
+        "games": "8144b8c974b951b345ebc45993408e2d932b69bff616d4141bba18047ae95652",
+        "calls": "17e20033eac07f07c4eebdac98431dcb56451a2f5d3880abd4b8f15b2755e6f2",
+        "steps": "caff29dd3424efd1cfb24d685eb75efeeddf82e356ba0a4856282653f29082a0",
+        "states": "a615a1b02c8f503d78b7600931e163d62b6132b513291975dccf5c55878d118a"
+      }
+    }
+  ]
+}
