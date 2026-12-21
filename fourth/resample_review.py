@@ -37,19 +37,23 @@ def comparison_trace(out,src,tasks,games,events):
             different=int(a['actions']!=r['actions'])
             same=int(a['digest']==r['digest'])
             need(not different or changed,'motion without new proposal')
-            need(same+different==1,'digest and movement')
+            # The engine records one digest per five physics ticks. Clipping at the edge
+            # can bring different micro actions to the same recorded state (see note 136).
+            need(same or different,'state difference without an action difference')
             if changed:
                 pair=next(((x,y) for x,y in zip(a['tags'],r['tags']) if x!=y),None)
                 need(pair is not None and pair[0][0]==pair[1][0] and pair[0][1]!=pair[1][1],'first divergence')
                 lock=pair[0][0]+a['lag']
                 require_equal(a['actions'][:lock],r['actions'][:lock],'no change before receipt')
             data.append(dict(draw=i,role=role,label=k,ref=b,episode=ep,scene=a['scene'],seed=a['seed'],opponent=a['opponent'],
-                lag=a['lag'],proposals=changed,actions=different,identical=same,win=a['win'],other=r['win'],
+                lag=a['lag'],proposals=changed,actions=different,identical=same,converged=int(same and different),
+                win=a['win'],other=r['win'],
                 gain=int(a['win']>r['win']),loss=int(a['win']<r['win']),delta=a['win']-r['win'],score=a['advantage']-r['advantage']))
     require_equal(len(data),146*1152,'all pairs')
     table(out/'changes.csv',data)
     def summarize10(v):
-        d=dict(n=len(v),**{k:sum(r[k] for r in v) for k in ['win','other','gain','loss','proposals','actions','identical']})
+        d=dict(n=len(v),**{k:sum(r[k] for r in v) for k in ['win','other','gain','loss','proposals','actions','identical','converged']})
+        require_equal(d['actions']-d['converged'],d['n']-d['identical'],'physical-state accounting')
         d.update(net=d['gain']-d['loss'],delta=mean(r['delta'] for r in v),score=mean(r['score'] for r in v))
         require_equal(d['net'],d['win']-d['other'],'accounted transitions')
         return d
