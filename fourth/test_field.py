@@ -3,6 +3,32 @@ from field_stats import *
 import unittest
 
 class Crossed(unittest.TestCase):
+    def test_grid_arithmetic(self):
+        from field_report import EXPECTED,per_condition,FACTOR,METHODS,FIELD_CONTRASTS as pairs
+        from field_check import KEYS,COMBOS,GEO,ALL,AXES,gains,TESTS,metrics
+        self.assertEqual(tuple(pairs),TESTS)
+        self.assertEqual(METHODS,KEYS)
+        gen=np.random.default_rng(31)
+        y=gen.integers(0,2,EXPECTED)
+        points=gen.normal(size=EXPECTED)
+        digests=gen.integers(0,5,EXPECTED)
+        for i,row in enumerate(per_condition(y,points,digests)):
+            if i%127:continue
+            name=row['profile'];g,c,d=FACTOR[name]
+            self.assertEqual(name,COMBOS[2*c+d]+'Field'+GEO[g])
+            a,b=row['label'],row['ref']
+            extracted={}
+            for method in [a,b]:
+                ix=KEYS.index(method),g,slice(None),c,d
+                extracted[method]=dict(zip(ALL,zip(*(w[ix].reshape(-1) for w in [y,points,digests]))))
+            ref=gains(extracted,a,b,AXES[row['axis'],str(row['level'])])
+            for k,z in ref.items():self.assertAlmostEqual(z,row[k],places=9)
+        self.assertEqual(i+1,13200)
+        values=points[3].mean(axis=-1)
+        results=cell_slices(values)
+        for g in range(25):
+            for t in [0,9,23]:
+                for k,x in metrics(values[g,t].flatten()).items():self.assertAlmostEqual(results[k][g,t],x)
     def test_known(self):
         v=np.zeros((N+1,N,2,2),float)
         v[:,:,0,0]=1;v[:,:,0,1]=3;v[:,:,1,0]=4;v[:,:,1,1]=10
