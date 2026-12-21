@@ -1,0 +1,37 @@
+{
+  "kind": "BookFusion",
+  "start": 1031016,
+  "n": 16,
+  "seed": 43,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "local",
+  "utc_start": "2026-12-21T06:32:10.690532Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 7418 MiB, 86 %",
+  "offload": 0,
+  "bridge": "d1485ebcb127818636fd902a220f40880db9213ce12b2e2fe85316c77d3f1d95",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b04-s43-1031016",
+  "stage": "B8",
+  "job": "BookFusion",
+  "estimator": "3c07d12561ef634962405c3a88de8385040cb34dc1e810daa1a3120a359f1fc1",
+  "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}

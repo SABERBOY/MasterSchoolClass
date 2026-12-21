@@ -1,0 +1,91 @@
+{
+  "assignments": "75ad80cb27928eddb1c67498f29aa15cfeb23880f4732f5a322af9ae4f879e55",
+  "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807",
+  "methods": {
+    "BookFusion": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "3c07d12561ef634962405c3a88de8385040cb34dc1e810daa1a3120a359f1fc1",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookDistressOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "aa4ca1a2af413f932b3ec5a8311b07cad36d70e964f40bda1d49219d83aa9865",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookLeadOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "3457a341b959f23f0a7fba5aad9046837e7138a170207eee3ebe3c9d12ccadf3",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookApproachOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "bab6ec38316f682306d3a74f752f167a444a036b4d8912f4d1b6d201c38654b4",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookCoverOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "d006d302f95f8908f657e731017f842392ef119e7c9d120eec363bf61cf35665",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookCloseOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "be1f1965bc7ec81ba850cecfff3c277cf9d403368cbaf75b9109d8c2a0be877f",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookMidOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "f4058d4ba5f25181721198aebe6111f4d51b7fd65f1b3292ad010d1cfcb18374",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookFusionRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "f9c78e8c343dc9d3ca925b0717c389fd8e4720f32b5b54062053a3b4964d3ceb",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookDistressRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "1223529f10c1e77b3e9533c0db8d7ebe6d92f2adcde457d80533af30b545c9d6",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookLeadRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "cc3ee9673285a372964cafab7952b26215a65b0ace12dae7b62d4c8b396a6c6c",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookApproachRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "df4aac4b115acce733d334baa18f69400120a1492e2d4ca1c05366af3a352a4b",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookCoverRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "605764d0e209938e822f64bd6f19ecf5537bd291d66edd6b0de6efdec9a445f5",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookCloseRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "76c3dec7ed1e4735b9e2cc41dbdc933d86b71a81a3c6f175f7ee8e40bd49d737",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    },
+    "BookMidRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "409b9dea072750ebbf334fa55a0a6235d53472bce591d49208d1eab1a6d0b247",
+      "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807"
+    }
+  },
+  "binary": "d1485ebcb127818636fd902a220f40880db9213ce12b2e2fe85316c77d3f1d95"
+}

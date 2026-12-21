@@ -1,0 +1,37 @@
+{
+  "proposals": {
+    "BookFusion": 20509,
+    "BookDistressOnly": 20509,
+    "BookLeadOnly": 20509,
+    "BookApproachOnly": 20509,
+    "BookCoverOnly": 20509,
+    "BookCloseOnly": 20509,
+    "BookMidOnly": 20509,
+    "BookFusionRule": 20380,
+    "BookDistressRule": 20380,
+    "BookLeadRule": 20380,
+    "BookApproachRule": 20380,
+    "BookCoverRule": 20380,
+    "BookCloseRule": 20380,
+    "BookMidRule": 20380
+  },
+  "identical_inputs": {
+    "BookFusion": 8763,
+    "BookDistressOnly": 8763,
+    "BookLeadOnly": 8763,
+    "BookApproachOnly": 8763,
+    "BookCoverOnly": 8763,
+    "BookCloseOnly": 8763,
+    "BookMidOnly": 8763,
+    "BookFusionRule": 6100,
+    "BookDistressRule": 6100,
+    "BookLeadRule": 6100,
+    "BookApproachRule": 6100,
+    "BookCoverRule": 6100,
+    "BookCloseRule": 6100,
+    "BookMidRule": 6100
+  },
+  "five_vote_requests": 0,
+  "unique_prompts": 0,
+  "mismatch": 0
+}

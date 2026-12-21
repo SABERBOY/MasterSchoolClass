@@ -56,6 +56,9 @@ def words(v):
     return v
 
 def alternatives(v):
+    v.update(localApps=rows('local_routes/B3/application')+rows('local_routes/B8/application'),
+             localDetails=rows('local_routes/B3/routes')+rows('local_routes/B8/routes'))
+    require_equal(len(v['localApps']),42,'all local B3 and B8 decisions')
     v.update(reuse=rows('B8reuse/volume'),vsProxy=rows('B3joint/tests'),vsBook=rows('B8joint/tests'),
         comparisons=rows('B9/comparisons'),best=rows('B9/best'),uncertainty=load(P/'B9/settings.json'))
     need(len(v['comparisons'])==60 and len(v['best'])==42 and v['uncertainty']['games']==214272,'full B9 coverage')

@@ -1,0 +1,5798 @@
+[
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadOnly",
+    "kind": "BookLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressOnly",
+    "kind": "BookDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusion",
+    "kind": "BookFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidRule",
+    "kind": "BookMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseRule",
+    "kind": "BookCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverRule",
+    "kind": "BookCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachRule",
+    "kind": "BookApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookLeadRule",
+    "kind": "BookLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookDistressRule",
+    "kind": "BookDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookFusionRule",
+    "kind": "BookFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookMidOnly",
+    "kind": "BookMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCloseOnly",
+    "kind": "BookCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookCoverOnly",
+    "kind": "BookCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B8",
+    "job": "BookApproachOnly",
+    "kind": "BookApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

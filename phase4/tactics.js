@@ -75,6 +75,10 @@ function replace4(){
  const value=$("#focus").value,k=bArm(value),which=DATA.comparisons.filter(t=>t.label===k);
  const ts=[...DATA.main,...DATA.targeted,...DATA.vsProxy,...DATA.vsBook].filter(win4);
  const budget=value4(k),book=inCell(DATA.reuse,{label:k});
+ const paths={Mean:"情境均值",Proxy:"状态预测",State:"情境外用状态",Stored:"命中问答表",Unseen:"未命中用状态",Outside:"情境外用状态"};
+ const apps=DATA.localDetails.filter(r=>["Mean"+k,"Proxy"+k,"Book"+k].includes(r.label));
+ $("#localUsage").innerHTML=table(["替代方案","实际路径","涉及局数","提议","已送达","用到次数","用到局数"],apps.map(r=>[
+  label(r.label),paths[r.source],n(r.games),n(r.issued),n(r.received),n(r.executed),n(r.games_used)]));
  const lines=which.map(r=>{
    const t=inCell(ts,{label:k,ref:r.ref});
    const title=r.ref.startsWith("Book")?"查表后回退 S":r.ref.startsWith("Proxy")?"代理分值":r.ref.startsWith("Mean")?"情境均值":label(r.ref);

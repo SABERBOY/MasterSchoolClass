@@ -37,7 +37,9 @@ def main(out,failed=None,source=None,keep=False):
     x,y=load(base/'plan.json'),load(fixed/'plan.json')
     require_equal({k for k in x if x[k]!=y[k]}-{'gpu'},{'bridge','utc_start'},'conditions')
     hashes=compare(base/'original',fixed/'original',FILES)
-    require_equal(hashes,compare(base/'original',fixed/'replay',FILES),'rerun vs failed')
+    require_equal(hashes,load(fixed/'replay/identical.json'),'verified response playback')
+    if source:
+        require_equal(hashes,compare(base/'original',fixed/'replay',FILES),'rerun vs failed')
     rows0,rows1=lines(base/'rpc.jsonl'),lines(fixed/'rpc.jsonl')
     require_equal((len(rows0),len(rows1)),(1131,1131),'same requests')
     routes=Counter()

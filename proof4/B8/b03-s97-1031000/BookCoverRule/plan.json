@@ -1,0 +1,37 @@
+{
+  "kind": "BookCoverRule",
+  "start": 1031000,
+  "n": 16,
+  "seed": 97,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    30,
+    5,
+    15
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba",
+  "backend": "local",
+  "utc_start": "2026-12-21T06:30:10.096798Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 7315 MiB, 0 %",
+  "offload": 0,
+  "bridge": "d1485ebcb127818636fd902a220f40880db9213ce12b2e2fe85316c77d3f1d95",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b03-s97-1031000",
+  "stage": "B8",
+  "job": "BookCoverRule",
+  "estimator": "605764d0e209938e822f64bd6f19ecf5537bd291d66edd6b0de6efdec9a445f5",
+  "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}
