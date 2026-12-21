@@ -186,7 +186,77 @@ def theory(r):
     if len(left)==1:return {left[0]:1,right[0]:-1}
     return {left[0]:1,left[1]:-1,right[0]:-1,right[1]:1}
 
+def map_tests(stage,rs,base):
+    old={'p16d90','base','thin'}
+    sources=old|{'p8d75Inner','p4d70Bend'}
+    held={'p16d90Delta':1,'p16d55Delta':1,'p16d90Deep':2,'p6d70Stagger':2}
+    s0='StateLikeFusion';f0='Fusion'
+    matrix=defaultdict(dict)
+    for r in rs:
+        bucket=matrix[r['label'],r['profile']]
+        key=r['scene'],r['seed'],r['opponent'],r['lag']
+        check(key not in bucket,'unique per map and policy');bucket[key]=r
+    first=1040000+int(stage[1])*1000
+    scenes=4 if stage=='C0' else 32
+    expected={(i,s,o,t) for i in range(first,first+scenes) for s in (17,43,97) for t in (5,15,30)
+              for o in ('Aggressive','Evasive','Balanced','Counter')}
+    for arm,profile in matrix:same(matrix[arm,profile].keys(),expected,'matched crossing')
+    per_arm=defaultdict(set)
+    for k,m in matrix:per_arm[k].add(m)
+    for k,available in per_arm.items():
+        same(available,(set(held) if k=='HardF' else old|set(held)) if stage.startswith('C3') else sources,'transfer roles')
+    same(len(per_arm),{'C0':2,'C1':2,'C2':12,'C3local':10,'C3real':3,'C3':13}[stage],'arm count')
+    def wins(arm,m):return sum(z['wins'] for z in matrix[arm,m].values())
+    if stage=='C2':
+        selected=jsonfile(base/'derived/selection.json')
+        programs=['Strong','Margin','Extend','Forecast']
+        count=Counter()
+        for t in jsonfile(base/'schedule.json'):
+            if t['kind'] not in [x+'S' for x in programs]:continue
+            for j,x in enumerate(jsonlines(base/t['block']/t['job'])):
+                if j>=2 and x['reply']['source']=='Protect':count[t['kind']]+=1
+        candidates=[]
+        for order,arm in enumerate(programs):
+            d=[wins(arm+'S',m)-wins(s0,m) for m in sorted(sources)]
+            if min(d)>=-23:candidates.append((-sum(d),-min(d),count[arm+'S'],order,arm))
+        pick=min(candidates)[-1] if candidates else 'Strong'
+        same((selected['chosen'],selected['passed']),(pick,bool(candidates)),'source-only selection')
+    if stage!='C3':return []
+    pairs=[('GuardF',f0),('GuardS',s0),('GuardF','HardF'),('GuardS','HardS'),('GuardF','GuardS'),
+           (f0,s0),('Spatial','Multi'),('Spatial','Resource'),('Spatial','State'),('GuardF','State')]
+    t=list(readcsv(base,'tests'))
+    same([(z['label'],z['ref']) for z in t],pairs,'registered family')
+    output=[]
+    for row,(k,b) in zip(t,pairs):
+        net=Counter()
+        for m,q in held.items():
+            for i in sorted(expected):
+                net[i[0]]+=q*(matrix[k,m][i]['wins']-matrix[b,m][i]['wins'])
+        vals=[z/216 for _,z in sorted(net.items())]
+        d=fsum(vals)/32
+        p,n=signed_probability(vals)
+        same(int(row['nonzero']),n,'effective sample')
+        close(d,row['delta'],'geometry-weighted effect')
+        close(p,row['p'],'independent exact signed rank')
+        output.append(dict(family='layouts',label=k,ref=b,nonzero=n,delta=d,p=p))
+    conclusion=jsonfile(base/'decision.json')
+    for v,r in zip(output,t):
+        v['holm']=min(1.,max(z['p']*sum(u['p']>=z['p'] for u in output) for z in output if z['p']<=v['p']))
+        close(r['holm'],v['holm'],'independent map Holm')
+        k,b=v['label'],v['ref']
+        if (k,b) in pairs[:2]:
+            decision=conclusion['model' if k=='GuardF' else 'local']
+            least=min(wins(k,m)-wins(b,m) for m in old|set(held))
+            close(decision['weakest'],least/1152,'worst condition')
+            positive=v['holm']<.05 and v['delta']>0 and float(r['lo'])>0
+            safe=not any(z['continued_bad'] or z['E2'] for z in rs if z['label']==k)
+            ok=jsonfile(P/'C2/derived/selection.json')['passed'] and positive and safe and least>=-23
+            same(decision['passed'],ok,'source and held criteria')
+    return output
+
 def reverify_tests(stage,rs,base):
+    if stage in ('C0','C1','C2','C3local','C3real','C3'):
+        return map_tests(stage,rs,base)
     pools=defaultdict(dict)
     for x in rs:
         key=x['scene'],x['seed'],x['opponent'],x['lag']
@@ -232,7 +302,18 @@ def summarize(stage,rs,products):
 def run(stage,out):
     check(out.is_relative_to(ROOT/'runs') or out.is_relative_to(ROOT/'tmp'),'write to new runs or tmp')
     out.mkdir(parents=True)
-    if stage in ('A5','A7joint','B3joint'):
+    if stage=='C3':
+        rs=[]
+        for name in ('C3local','C3real'):
+            for r in readcsv(P/'independent'/name,'ledger'):
+                same(r['stage'],name,'linked map stage')
+                for k in (*COUNTS,'wins','scene','seed','lag'):r[k]=int(r[k])
+                r['advantage']=float(r['advantage']);rs.append(r)
+        same(len(rs),101376,'final map panel')
+        for _,v in groupby(sorted(rs,key=lambda x:x['episode']),key=lambda x:x['episode']):
+            x=list(v);arms=12 if x[0]['profile'] in ('p16d90','base','thin') else 13
+            same((len(x),len(set(r['layout'] for r in x))),(arms,1),'same starting layout')
+    elif stage in ('A5','A7joint','B3joint'):
         rs=[]
         labels,arms,n={'A5':(('A1','A5a','A5b'),16,2304),'A7joint':(('A6','A7'),12,20736),
                        'B3joint':(('B1','B3'),48,3456)}[stage]
@@ -252,7 +333,7 @@ def run(stage,out):
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','B1','B3','B3joint'])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','B1','B3','B3joint','C0','C1','C2','C3local','C3real','C3'])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage

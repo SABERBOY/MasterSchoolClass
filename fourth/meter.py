@@ -94,7 +94,7 @@ def audit(stage,out,source=None,keep=False):
         for t in design:
             name=Path('records')/location(t)
             small(out/name,ref/name,True)
-            shutil.copyfile(out/name/'meter.csv',ref/name/'meter.csv')
+            (ref/name/'meter.csv').write_text((out/name/'meter.csv').read_text(encoding='utf-8-sig'),encoding='utf8',newline='\n')
         archive(dest,ref/'derived')
     else:need(not live,'offline verification')
     equivalent(dest,ref/'derived')
