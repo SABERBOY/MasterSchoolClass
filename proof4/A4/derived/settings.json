@@ -1,0 +1,12 @@
+{
+  "issues": 15418,
+  "games": 2880,
+  "columns": 66,
+  "cuts": [
+    2.441406458026904,
+    5.9843747400154825,
+    9.953125004576577
+  ],
+  "estimator": "97d4704d4af46bb5526349b58db4cedef5d78f108f29cf27744b95e246cec37f",
+  "training": "693bd4185ac6f4aa8299febceec8f1085c32b956d9c441e2c6f9fca020462fb3"
+}

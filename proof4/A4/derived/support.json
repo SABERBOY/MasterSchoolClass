@@ -1,0 +1,16 @@
+{
+  "requests": 13907,
+  "received": 12447,
+  "eligibility": {
+    "matched": 12330,
+    "ended": 1460,
+    "preemption": 117
+  },
+  "points": 12330,
+  "usable": 12330,
+  "games": 2304,
+  "branches": 73980,
+  "repeated": 73980,
+  "earlier_generations": 69535,
+  "new_generations": 0
+}
