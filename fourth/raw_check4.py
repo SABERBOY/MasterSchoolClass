@@ -333,7 +333,7 @@ def run(stage,out):
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','B1','B3','B3joint','C0','C1','C2','C3local','C3real','C3'])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','C0','C1','C2','C3local','C3real','C3'])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage

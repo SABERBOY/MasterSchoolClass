@@ -8,7 +8,7 @@ from math import floor,ceil,fsum
 from datetime import datetime,timezone
 import shutil,hashlib,itertools
 
-STAGES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','B1','B3','C0','C1','C2','C3local','C3real')
+STAGES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','C0','C1','C2','C3local','C3real')
 MET=('response','recovery')
 OUT=P/'timing'
 

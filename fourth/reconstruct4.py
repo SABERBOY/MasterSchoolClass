@@ -19,6 +19,7 @@ GROUPS={
  'A6':['replication_review @'],
  'A7':['teacher_audit audit @','teacher_audit joint @'],
  'A9':['ambiguity A9 @'],
+ 'A10':['resample fit @','resample_review @'],
  'B6':['ambiguity B6 @'],
  'A8':['physical '+x+' @' for x in ('A3a','A1','A5a','A5b','A8','A6','A6detail')],
  'B0':['situations @','b_build build @ --offline','substitution build @ --offline'],
@@ -29,9 +30,9 @@ GROUPS={
  'C2':['c_run audit C2 @','geo_policy selected @ --offline'],
  'C3':['c_run audit C3local @','c_run audit C3real @','meter C3local @','meter C3real @','c_joint @'],
  'C4':['physical C3local @','physical C3real @','physical C4 @'],
- 'independent':['raw_check4 '+x+' @' for x in ['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','B1',
+ 'independent':['raw_check4 '+x+' @' for x in ['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','A10','B1',
           'B3','B3joint','C0','C1','C2','C3local','C3real','C3']],
- 'timepoints':['training_time @']+[verb+' '+x+' @' for x in ('A1','A2','A3a','A3b','A5a','A5b','A6','A7',
+ 'timepoints':['training_time @']+[verb+' '+x+' @' for x in ('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10',
           'B1','B3','C0','C1','C2','C3local','C3real') for verb in ('timepoints','medians')],
  'playback':['playback4 @ --review']
 }
