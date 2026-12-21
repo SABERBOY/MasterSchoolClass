@@ -39,6 +39,7 @@ GROUPS={
  'C6':['native4 old','native4 audit @','native4 replay @','native_join @'],
  'C7':['test_disclose','disclose @ --offline','c_run audit C7 @','meter C7 @','physical C7 @','c_visible @','visible_check @'],
  'C8':['test_split','verify_text @','split_text @','text_check4 C8 @'],
+ 'C9':['test_common_maps','common_maps @','common_check @'],
  'motion':['motion4 '+k+' @' for k in ('A1','A2','A3a','A3b','A6','A10','B1','C0','C1','C2','C3','C7',
           *(f'C5{i}' for i in range(7)))],
  **{'C5'+str(i):[f'field_run audit C5{i} @',f'raw_check4 C5{i} @',f'timepoints C5{i} @',f'medians C5{i} @'] for i in range(7)},

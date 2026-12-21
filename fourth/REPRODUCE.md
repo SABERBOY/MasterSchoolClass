@@ -48,7 +48,7 @@ python -m venv .venv-review
 .venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/whole01 --workers 4
 .venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/why01 --groups A1 A5 A6 A7 A8 A10 A11 --workers 2
 .venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/when01 --groups B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 --workers 2
-.venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/where01 --groups C0 C1 C2 C3 C4 C5 C6 field --workers 2
+.venv-review/Scripts/python.exe -X utf8 -u fourth/reconstruct4.py tmp/where01 --groups C0 C1 C2 C3 C4 C5 C6 C7 C8 C9 field --workers 2
 ```
 
 最后一条中的 `C5` 重建联合分析并独立重算。若要从七个分片的原始记录分别重建，请用全量模式或追加 `C50 C51 C52 C53 C54 C55 C56`。全量模式还覆盖 `motion`、`independent`、`timepoints` 和 `playback`。默认先核对文件，再执行程序。`--in-progress` 只供尚未封包的内部开发使用。每项输出位于任务自有目录，旁边的同名 txt 为日志。查看 `status.json` 中的任务列表、实际时长和 failed。程序返回非零时，应先查失败项的日志。不要把已部分写出的汇总当作通过。
@@ -80,6 +80,7 @@ python -X utf8 -S fourth/raw_check4.py C3 tmp/countC301
 python -X utf8 -S fourth/visible_check.py tmp/recheckC701
 python -X utf8 -S fourth/text_check4.py B4 tmp/verifyB401
 python -X utf8 -S fourth/text_check4.py C8 tmp/verifyC801
+python -X utf8 -S fourth/common_check.py tmp/verifyC901
 python -X utf8 -S fourth/field_check.py tmp/countField01
 python -X utf8 -S fourth/countercheck.py A11 tmp/countA1101
 ```
@@ -176,6 +177,7 @@ python -X utf8 -u fourth/split_text.py runs/new-c8 --source runs/new-c8-physical
 |C5、C6|相同冻结的本地方案，独立坐标和资源全交叉，另查原生和强制换入姿态|七分片 C50 至 C56 的联合统计和标准库复核。C6 的原生与受控差异单列|
 |C7|在 C3 的七个配置上保持同一融合器和固守条件，在模型用户文字末尾增加资源、位置两段|实际询问的两种新策略和对应原文、状态及空间对照做七项比较，使用单独的检验族|
 |C8|用 C3local 已封存的 S0 共同前史，在第一次遇到各类情境时按图和开局抽样。先执行分支，再跑四版五问|原始五问和融合两种读出，测资源、位置与组合的十二项机会效用差。最小环境核对答复和终局|
+|C9|对 C8 已实跑的同一批起点和同一组分支，比较模型、本地状态代理、资源及空间读出。使用 C2 已锁定条件|八项机会效用比较。逐项用标准库从原始概率、分支行动与终局核对。与 C8 共享全部样本|
 
 C7 使用 `build/reveal/Reveal.exe` 和 `proof4/atlas_visible`，旧 C3 仍用 `build/layout/Layout.exe`。C8 的 `--branches` 读取已归档的 C3local，对每个抽中起点跑两遍。带 `--source` 的文字步骤重新核对同一份选择和分支后才询问模型。两条命令分别使用新建输出目录。要用归档回复离线复核时运行 `python -X utf8 fourth/split_text.py tmp/check-split-1`。逐局回放的 C7 对照可在每个实问时点展开查看完整提示，是否由本地条件直接选择固守，需查调用路径和实际动作。
 
