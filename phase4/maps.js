@@ -3,7 +3,7 @@ const allMaps=DATA.maps;
 Object.assign(shortLabels,{ResourceF:"资源融合",ProxyFusion:"状态代理",MapF:"读图 F",GuardMapF:"读图适配 F"});
 const fourTexts={Original:"原文",Resource:"仅加资源",Position:"仅加位置",Both:"同时加入"};
 const prettyMap=k=>mapCN[k]||k;
-const mapKind=z=>z.kind==="held"?"留出图":z.kind==="training"?"源图":z.geometry===0?"坐标基准":"布局复验";
+const mapKind=z=>z.kind==="range"?(z.geometry===0?"复验基准":"新参数复验"):z.kind==="held"?"留出图":z.kind==="training"?"源图":z.geometry===0?"坐标基准":"布局复验";
 const capMap=z=>z.capacity.reduce((a,b)=>a+b,0);
 const tileName=(x,y)=>"("+x+", "+y+")";
 const spatialDistance=(m,n)=>Math.hypot(m[0]-n[0],m[1]-n[1]);
@@ -38,13 +38,13 @@ function mapView4(){
 }
 function mapControls4(){
  const majors=DATA.training.concat(DATA.held);
- const all=majors.concat(DATA.stress.flat()).map(k=>[k,mapKind(allMaps[k])+" · "+prettyMap(k)]);
+ const all=majors.concat(DATA.stress.flat(),DATA.ranges.flat()).map(k=>[k,mapKind(allMaps[k])+" · "+prettyMap(k)]);
  const selected=(key,fallback)=>Object.hasOwn(allMaps,query4.get(key))?query4.get(key):fallback;
  options($("#leftMap"),all,selected("from",DATA.old[0]));
  options($("#rightMap"),all,selected("to",DATA.held[0]));
  const presets=[["只移动 · 前突",DATA.old[0],DATA.held[0]],["只移动 · 纵深",DATA.old[0],DATA.held[2]],
    ["只改承伤",DATA.held[0],DATA.held[1]],["只改容量",DATA.stress[1][0],DATA.stress[1][2]],
-   ["位置和资源都变",DATA.old[0],DATA.held[3]]];
+   ["位置和资源都变",DATA.old[0],DATA.held[3]],["新数值与新坐标",DATA.ranges[0][0],DATA.ranges[1][3]]];
  $("#examplesMap").innerHTML=presets.map(([v,k,j])=>`<button type="button" class="button" data-pair="${k}~${j}">${v}</button>`).join("");
  function move([k,j]){$("#leftMap").value=k;$("#rightMap").value=j;mapView4()}
  $("#examplesMap").onclick=e=>{const el=e.target.closest("button");if(el)move(el.dataset.pair.split("~"))};
@@ -256,7 +256,7 @@ function nativeBody4(){
 function native4(){
  const q=DATA.native,cases=q.cells.map(r=>Object.fromEntries(q.fields.map((k,i)=>[k,r[i]])));
  const metric={Push:"接近距离",Hold:"占护率",Flank:"横移距离",Surround:"角分散度",Retreat:"脱离距离"};
- options($("#nativeMap"),mapCols4(Object.keys(allMaps)),DATA.held[0]);
+ options($("#nativeMap"),mapCols4(q.support.map(s=>s.profile)),DATA.held[0]);
  options($("#nativeAction"),Object.entries(actionsCN).filter(([k])=>k in metric),"Hold");
  options($("#nativeReference"),Object.entries(legendKeys4),"Rule");
  function update(){
@@ -354,3 +354,42 @@ function visibleInteractions4(){
  for(const id of ["#opportunityMap","#opportunityContext"])$(id).onchange=one;
  path();one()
 }
+
+function charge4(){
+ const q=DATA.charge,V=q.counts,v=q.cells.map(r=>Object.fromEntries(q.fields.map((k,i)=>[k,r[i]])));
+ const names={normal:"原样",refill:"只补满",fixed:"只暂停",both:"补满并暂停"};
+ const kinds={none:"已完全用尽",fewer:"部分位置用尽",partial:"均可用，有消耗",intact:"尚未消耗"};
+ const list=Array.from(new Set(v.map(r=>r.profile)));
+ $("#mapOutcomes").insertAdjacentHTML("beforeend",`<section class="paper pad chapter" id="charge">
+ <p class="eyebrow">C6x　同一中局的资源干预　/　事后诊断</p>
+ <h2>固守受限发生在消耗之前还是之后？</h2>
+ <p>回到同一批 ${n(V.states)} 个中局，让双方在相同位置和生命值下重新开始。一次补满恢复原有点位的开局余量。暂停则在每步结算后恢复该步前的余量，保留战斗伤亡。两项都可以单独开启，原样以外均改变游戏规则。</p>
+ ${table(["处理","受护率差，点","达标 / 654","恢复 / 73","新增未达 / 581","提前结束分支"],q.scores.map(r=>[names[r.mode],pp(r.average),n(r.passed),n(r.restored),n(r.lost),n(r.early)]))}
+ <p class="note">平均受护率差按 654 个条件等权。每个条件要求固守减推进至少增加 20 个百分点。每个中局三份权重、两种姿态、四种处理，共 ${n(V.branches)} 条分支。${n(V.controls)} 条原样对照与 C6 逐项相同。阈值比较使用未四舍五入的结果。</p>
+ <h3>逐个条件看两种姿态是否同时受益</h3>
+ <div class="buttons" id="chargePresets"><button type="button" class="button" data-case="thin~17~80">稀缺资源 · 8 秒</button><button type="button" class="button" data-case="p16d90Delta~97~40">反例 · 受护差缩小</button></div>
+ <div class="mapForm">${mapPick4("chargeMap","地图与资源")}${mapPick4("chargeSeed","微策略权重")}${mapPick4("chargeTime","干预时点")}</div>
+ <div id="chargeRows" aria-live="polite"></div>
+ <details><summary>按干预之前的可用资源分层</summary>
+ ${table(["防护点状态","中局数",...Object.values(names)],Object.keys(kinds).map(k=>{const r=q.stock.find(t=>t.group===k);return [kinds[k],n(r.roots),...q.modes.map(a=>pp(r[a]))]}))}
+ <p>本表按中局平均固守与推进的受护率差，单位为百分点。未发生消耗的中局补满前后逐项相同。只有 58 个中局已完全耗尽，暂停无法重开这些位置。</p></details></section>`);
+ options($("#chargeMap"),mapCols4(list),"thin");
+ options($("#chargeSeed"),[17,43,97],17);
+ options($("#chargeTime"),[[40,"4 秒"],[80,"8 秒"]],80);
+ const inputs=["#chargeMap","#chargeSeed","#chargeTime"].map($);
+ function show(){
+  const [m,s,t]=inputs.map(x=>x.value);
+  const r=v.find(x=>x.profile===m&&x.seed===+s&&x.origin===+t);
+  for(const b of $$("#chargePresets button"))b.setAttribute("aria-pressed",String(b.dataset.case===[m,s,t].join("~")));
+  $("#chargeRows").innerHTML=table(["处理","固守受护率","推进受护率","差值，点","提前结束","达标"],q.modes.map(k=>[
+   names[k],pct(r[k+"_hold"],2),pct(r[k+"_push"],2),pp(r[k]),n(r[k+"_ends"]),r[k+"_ok"]?"是":"否"
+  ]))+`<p class="note">${n(r.pairs)} 个配对中局。补满与暂停的交互为 ${pp(r.interaction)} 个百分点。联合处理后固守受护率变化 ${pp(r.both_hold-r.normal_hold)}、推进变化 ${pp(r.both_push-r.normal_push)} 个百分点。这里只检查短期姿态区分度，不能直接推断胜率。</p>`
+ }
+ inputs.forEach(x=>x.onchange=show);
+ $("#chargePresets").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  b.dataset.case.split("~").forEach((val,i)=>inputs[i].value=val);show()
+ };
+ show()
+}
+if(DATA.charge)charge4();

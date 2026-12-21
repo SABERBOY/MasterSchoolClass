@@ -93,6 +93,21 @@ def expanded():
             need(abs(delta[0]-delta[1]-delta[2])<1e-8,'reference position')
     return q
 
+def intervention():
+    src='C6x/derived/'
+    modes=['normal','refill','fixed','both']
+    c=['profile','seed','origin','pairs','interaction']+[a+b for a in modes for b in ('','_hold','_push','_ok','_ends')]
+    v=dict(modes=modes,counts=load(P/src/'summary.json'),scores=rows('independent/C6x/scores'),stock=rows(src+'stock'),
+           fields=c)
+    cells=rows(src+'cells',' '.join(c))
+    v['cells']=[[r[k] for k in c] for r in cells]
+    require_equal((len(cells),sum(r['pairs'] for r in cells)*8,len(v['stock'])),(654,516096,4),'charge intervention')
+    for a in modes:
+        for r in cells:
+            need(abs(r[a+'_hold']-r[a+'_push']-r[a])<1e-9 and (r[a]>=.20)==bool(r[a+'_ok']),'posture differential')
+        require_equal(sum(r[a+'_ok'] for r in cells),v['counts'][a+'_passed'],'passing cells')
+    return v
+
 def baselines():
     v=dict(summary=load(P/'C6/derived/summary.json'),arms=rows('C6/derived/groups'),support=rows('C6/derived/support'),
         gaps=rows('C6joint/gaps'),held=rows('C6joint/held'))
@@ -142,7 +157,7 @@ def visible():
 
 def data():
     out=maps()
-    out.update(source=source(),target=held(),field=expanded(),native=baselines(),visible=visible())
+    out.update(source=source(),target=held(),field=expanded(),native=baselines(),visible=visible(),charge=intervention())
     require_equal(out['field']['settings']['chosen'],out['source']['selection']['chosen'],'frozen rule')
     a=['C3local','C3real']
     out.update(panels=dict(

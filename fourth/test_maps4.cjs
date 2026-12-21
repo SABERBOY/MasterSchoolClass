@@ -5,9 +5,9 @@ run("maps",async ctx=>{
  const {page,w,assert,snapshot,inspect}=ctx;
  const options=page.locator("#leftMap option");
  await page.waitForSelector("#lPitch svg",{timeout:5000});await inspect();
- assert.equal(await options.count(),109);
+ assert.equal(await options.count(),209);
  await snapshot("layout","#geometry");
- for(let j=0;j<5;j++)await page.locator("#examplesMap button").nth(j).click();
+ for(let j=0;j<6;j++)await page.locator("#examplesMap button").nth(j).click();
  await page.click("#reverseMap");await page.click("#geometry summary");
  await inspect();await snapshot("sites","#geometry");
  const count=await page.evaluate(()=>{
@@ -25,8 +25,31 @@ run("maps",async ctx=>{
   }
   return checked
  });
- assert.equal(count,654);await inspect();
+ assert.equal(count,1254);await inspect();
  await page.click("#geometry summary");
+ if(await page.evaluate(()=>!!DATA.charge)){
+   const tally=await page.evaluate(all=>{
+     let n=0;
+     const ids=["#chargeMap","#chargeSeed","#chargeTime"].map($);
+     const cols=DATA.charge.fields;
+     const src=DATA.charge.cells;
+     for(const row of (all?src:[src[0],src.at(-1)])){
+       ids.forEach((el,j)=>el.value=row[j]);
+       ids[2].dispatchEvent(new Event("change"));
+       const rows=$$("#chargeRows tbody tr");
+       for(const [i,key] of DATA.charge.modes.entries()){
+         if(rows[i].cells[3].textContent!==pp(row[cols.indexOf(key)])||rows[i].cells[5].textContent!==(row[cols.indexOf(key+"_ok")]?"是":"否"))throw Error("charge rows");
+         n++
+       }
+     }
+     return n;
+   },w>1200);
+   assert.equal(tally,w>1200?2616:8);
+   await page.click("#chargePresets button:last-child");
+   assert.equal(await page.inputValue("#chargeMap"),"p16d90Delta");
+   assert.equal(await page.locator("#chargeRows tbody tr").last().locator("td").last().textContent(),"否");
+   await page.click("#charge summary");await inspect();await snapshot("charge","#charge");
+ }
  if(!(await page.evaluate(()=>!!DATA.panels)))return {count};
  await page.waitForSelector("#focusField svg");
  await snapshot("study","#test");
