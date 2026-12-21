@@ -1,0 +1,20 @@
+{
+  "full": 64,
+  "eligible": 2304,
+  "usable": 2304,
+  "scenes": 64,
+  "questions": 37,
+  "observations": 37,
+  "repeated_scenes": 64,
+  "reversals": 174,
+  "constant_vectors": 64,
+  "constant_label": 64,
+  "branches": 13824,
+  "repeated": 13824,
+  "new_generations": 0,
+  "used_generations": 11520,
+  "filtering": {
+    "matched": 2304
+  },
+  "estimator": "a8d9a109349895fa936128db7c5d99bf461c2c8c3da5cd9683b30bb243ae66eb"
+}
