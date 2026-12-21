@@ -45,7 +45,8 @@ def verify(stage,out,keep):
         files=load(path/'replay/identical.json')
         for name in ('states','steps','games'):
             require_equal(normhash(path/'original'/(name+'.csv')),files[name],'source hash '+name)
-        data=list(rebuild(path,t))
+        try:data=list(rebuild(path,t))
+        except ValueError as exc:raise ValueError(f'{stage}/{location(t)} failed to reconstruct') from exc
         check=grouped(data,['phase'])
         whole,early,late=[check[name,] for name in ('full','early','late')]
         for a,b,c in zip(whole,early,late,strict=True):

@@ -23,7 +23,10 @@ def exact(found,expected,name):
     loc=tuple(np.argwhere(found!=expected)[0])
     raise ValueError((name,loc,found[loc],expected[loc],np.count_nonzero(found!=expected)))
 
-def length2(delta):return delta[...,0]**2+delta[...,1]**2
+def length2(delta):
+    # World.Nearest compares Vector2.sqrMagnitude. Round after the sum and, at a tie,
+    # retain the first live enemy. Rounding each square separately changes rare hits.
+    return (delta[...,0].astype(float)**2+delta[...,1].astype(float)**2).astype(F)
 def nearest(src,dest,mask):
     d=length2(src[:,:,None]-dest[:,None])
     return np.where(mask[:,None],d,F(np.inf)).argmin(axis=2)
