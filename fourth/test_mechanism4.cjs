@@ -13,6 +13,27 @@ run("mechanism",async ctx=>{
  await page.click('#fireFilter [data-id="borrow"]');
  assert.equal(await page.locator("#fireTable tbody tr").count(),5);
  await inspect();
+ if(await page.evaluate(()=>!!DATA.replication)){
+  assert.equal(await page.locator("#timingPlot .dotrow:not(.key)").count(),8);
+  assert.match(await page.locator("#timeTrace").innerText(),/18,804/);
+  const effect=["+142","−19","+117","+44","+161"].sort(),observed=[];
+  for(let j=0;j<5;j++){
+   await page.selectOption("#timeContrast",{index:j});
+   observed.push((await page.locator("#timeTrace").innerText()).match(/净胜差 (.+?) 局/)[1]);
+  }
+  assert.deepEqual(observed.sort(),effect);
+  await page.click('#trainFilter [data-id="A3"]');
+  assert.equal(await page.locator("#trainingDetail tbody tr").count(),9);
+  await page.click('#trainFilter [data-id="A7"]');
+  await inspect();await snapshot("training","#training");
+ }
+ if(await page.evaluate(()=>!!DATA.sensitivity)){
+  for(let j=0;j<11;j++){
+   await page.selectOption("#resampleScope",{index:j});
+   assert.equal(await page.locator(".fitstrip i").count(),48);
+  }
+  await inspect();await snapshot("refits","#refits");
+ }
  if(await page.evaluate(()=>!!DATA.new)){
   await page.click('#factorMetric [data-id="advantage"]');
   await page.click('#infoFilter [data-id="win"]');

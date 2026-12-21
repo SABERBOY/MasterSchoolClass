@@ -17,3 +17,17 @@
 .mechanism .keys{grid-template-columns:minmax(0,1fr)}
 .mechanism .keys>div{padding:14px}
 }
+
+#timing>.row:not(:first-child),#training details,#timing details{margin-top:24px}
+#timeTrace,#fitRanges,#fitSpread{margin:16px 0}
+.fitbox{display:grid;grid-template-columns:minmax(102px,16%) auto;align-items:center;margin:15px 0;gap:10px}
+.fitbox h3{font-size:16px}
+.fitstrip{position:relative;background:#f4f6f2;border-radius:8px;border-bottom:1px solid #b9c4c1}
+.fitstrip i{position:absolute;display:block;width:10px;height:10px;background:#76807d;border-radius:50%;margin-left:-5px;box-shadow:0 0 0 1px #fff}
+.fitstrip i.negative{background:#ad5736}
+.fitstrip i.positive{background:#156c61}
+.fitstrip:before,.fitstrip b{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #738683}
+.fitstrip b{border-left:3px solid #bb7e15}
+.fitticks{display:flex;justify-content:space-between;margin:4px 2% 0;color:#566965;font:13px/1.4 ui-monospace,monospace}
+.fitticks>span{flex:0 0 4%;text-align:center}
+@media(max-width:640px){.fitbox{display:block}.fitbox h3{margin:14px 0 6px}}

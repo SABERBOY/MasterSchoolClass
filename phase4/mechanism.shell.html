@@ -6,7 +6,7 @@
 <nav class="jumpbar" aria-label="本章内容">
  <a href="#prior">原始差距</a><a href="#selection">姿态与时机</a><a href="#factor">交叉对照</a>
  <a href="#sequence">固定与借序列</a><a href="#timing">时机复验</a><a href="#training">训练来源</a>
- <a href="#missing">同题不同解</a><a href="#comparison">自选配对</a>
+ <a href="#refits">训练波动</a><a href="#missing">同题不同解</a><a href="#comparison">自选配对</a>
 </nav>
 <div class="stack">
  <section id="summary" class="kpi4" aria-label="关键证据"></section>
@@ -61,13 +61,31 @@
   <div id="timingSummary"></div>
   <div id="timingPlot"></div>
   <p class="note">首次指第一个能被加分翻转的建议。时间交互等于“一直 − 仅后续”减去“仅首次 − 从不”。姿态交互按固守和其余姿态拆分。A2 与 A6 在不同开局上分别判断。</p>
+  <div class="row"><h3>前 5 秒和整局能否得出相同结论？</h3><label class="fld"><span>选一个 A6 对比</span><select id="timeContrast"></select></label></div>
+  <div id="scoreTime"></div><div class="inset" id="timeTrace"></div>
+  <details><summary>时机实验的全部组别</summary><h3>首次实验 A2</h3><div id="firstTime"></div><h3>新开局复验 A6</h3><div id="nextTime"></div></details>
  </section>
  <section class="paper pad chapter" id="training">
-  <p class="eyebrow">A3 / A7　历史采集</p>
-  <h2>把训练时的大模型也换掉</h2>
+  <div class="row"><div><p class="eyebrow">A3 / A7　历史采集</p>
+   <h2>把训练时的大模型也换掉</h2></div>
+   <div id="trainFilter" class="buttons"></div>
+  </div>
   <p class="note">在同一批训练开局中用规则采集，保持混合效用、拟合方式和执行路径。两次验证使用不同开局。A7 的对照方直接来自 A6，不能把两批当成独立证据。</p>
   <div id="trainChart"></div><div id="trainingDetail"></div>
   <p class="note" id="trainNote"></p>
+  <details><summary>四项同时区间与参考带</summary><p>用同一开局索引重抽 100,000 次，取 0.625% 和 99.375% 分位点。四项的名义联合覆盖率至少 95%，有限样本下为近似值。参考带是在 A3 之后提出的，不作正式等效性判断。</p><div id="trainBands"></div></details>
+ </section>
+ <section class="paper pad chapter" id="refits">
+  <div class="row"><div><p class="eyebrow">A10　换一批训练开局</p><h2>同一套方法对训练样本有多敏感？</h2></div>
+   <label class="fld"><span>筛选新对局</span><select id="resampleScope"></select></label>
+  </div>
+  <p class="note">从 80 个训练开局中有放回抽 80 个，两类历史共用同一套抽样索引。每次重新拟合，再到同一批 32 个新开局上实战。每个点代表一个版本，重叠的点在纵向错开。</p>
+  <div id="fitSpread"></div><div id="fitRanges"></div>
+  <p class="note" id="fitText"></p>
+  <details><summary>固定在 Z 的 12,330 个时刻再看决策波动</summary>
+   <p>七个决策器各有 24 个重拟合版本和原版。保持原始融合轨迹和五问结果不变，读取相同的实测分支终局。这里衡量同一历史下的选择和后悔值，没有再次推理。</p>
+   <div id="hostFits"></div>
+  </details>
  </section>
  <section class="paper pad chapter" id="missing">
   <div class="row"><div><p class="eyebrow">A9　首份请求</p><h2>同一个题面，有没有共同最优解？</h2></div><div id="infoFilter" class="buttons"></div></div>
