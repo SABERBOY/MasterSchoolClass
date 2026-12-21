@@ -155,7 +155,10 @@ def folds():
         tabular.append([M4[m],*gaps,pct(a[1]['outside'],1),pct(a[1]['fallback'],1)])
     body+=tab('评估图|多图基础差|资源特征差|空间特征差|空间越界¹|回退比例',tabular)
     body+=small('¹ 空间读出的七项附加输入中，至少一项超出该折拟合时的最小至最大范围。这里使用与后悔值相同的权重。未越界不保证这种组合出现过。')
-    body+=box(f'共拟合 {n(z["heads"])} 个诊断模型，保留 {n(z["predictions"])} 个模型选择。复用同一份 C1 终局，不另计为新对局或独立确认，也没有挑出其中任何一个模型用于实战。')
+    q=value('source_support/joint',profile='base',label='Spatial',support='pair_absent')
+    require_equal(q['cases'],12149,'observed combination gap')
+    body+=box('原图最值得注意。七项新增字段分别看没有越界，但隐藏原图后，其他四图只有稀缺图有同样的减伤，且每点仅一格。原图 12,376 个机会中，12,149 个减伤与余量组合从未见过。这个事后排查能说明覆盖不足，不能单独确定损失的原因。')
+    body+=small(f'共拟合 {n(z["heads"])} 个诊断模型，核对 {n(z["predictions"])} 个选择。复用同一份 C1 终局，均不部署。')
     page(C,'source-folds','C1x   |   只用五个源配置','没有见过开局，还是没有见过地图？',lead,body,
         '第 161、162 节　·　C1x / by_map、macro、fits　·　independent / C1x / means','slim')
 

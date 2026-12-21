@@ -1,0 +1,22 @@
+{
+  "usable": 54101,
+  "folds": 4,
+  "groups": 7,
+  "train": 24,
+  "validation": 8,
+  "heads": 84,
+  "predictions": 1136121,
+  "labels": [
+    "Surround",
+    "Push",
+    "Flank",
+    "Hold",
+    "Retreat"
+  ],
+  "diagnostic": true,
+  "additional_games": 0,
+  "additional_branches": 0,
+  "additional_calls": 0,
+  "source": "217eda250de224fa9db673ad0990b30dfb813d60f74640d80cb372e6771ec6db",
+  "coefficients": "66d0d5a88dc69155991e541ba19249d9566dad91684a0826ca2435d69a60c746"
+}

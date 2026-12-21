@@ -90,7 +90,11 @@ function source4(){
   const a=v.foldMaps.find(s=>s.view==="seen_four"&&s.profile===r.profile&&r.label===s.label);
   return [prettyMap(r.profile),label(r.label),fmt(a.regret,5),fmt(r.regret,5),signed(r.regret-a.regret,5),pct(r.outside,1),pct(r.fallback,1)]
  }))}
- <p class="note">越界以未见该图时新增的资源或位置字段超出训练期范围为准，按时刻在各局的训练权重计。多图基础没有新增字段。回退表示没有有效防护点，直接沿用 S0。</p></details>
+ <p class="note">越界以未见该图时新增的资源或位置字段超出训练期范围为准，按时刻在各局的训练权重计。多图基础没有新增字段。回退表示没有有效防护点，直接沿用 S0。</p>
+ <h3>单项没有越界，两项组合可能从未出现</h3>
+ <p>事后核查原图的减伤比例与最近点剩余格数。拿掉原图，其余地图中只有稀缺图的减伤相同，且它只剩一格。下表逐方法显示保留原图和拿掉原图时的后悔值。加权影响相加等于该方法在原图的四配置差额。</p>
+ ${table(["模型","配对字段","时刻数","加权占比","保留原图","拿掉原图","加权影响"],v.supportGap.filter(r=>r.profile==="base"&&r.cases).map(r=>[label(r.label),r.support==="pair_seen"?"见过组合":"只见过单项",n(r.cases),pct(r.mass,2),fmt(r.seen,5),fmt(r.absent,5),signed(r.contribution,5)]))}
+ <p class="note">数据覆盖与损失一同变化，不能直接认定组合缺失是唯一原因。稀缺图虽然这对数值全都见过，隐藏该图后仍有损失。</p></details>
  <h3>五个源条件上的净胜局数</h3>
  <p class="note">每格与 S0 配对 1,152 局。只要有一个条件低于 −2 点或存在无效执行，就失去资格。通过后依次比较等权平均、最差一图、触发次数及预先锁定的顺序。最差一图和平均值为胜率差，单位是百分点。</p>
  ${table(["候选",...DATA.training.map(prettyMap),"平均","最差一图","触发","资格"],g.criteria.map(r=>[ruleTitle4(r.method),...DATA.training.map(m=>signed(r.net[m],0)),signedPoints(r.mean),signedPoints(r.worst),n(r.triggers),r.eligible?(r===hit?"选中":"通过"):"未通过"]))}

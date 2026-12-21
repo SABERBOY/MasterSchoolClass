@@ -30,7 +30,8 @@ def source():
         require_equal(gaps,v['net'],'net wins')
         require_equal(min(gaps.values())*100>=-2*1152 and not v['invalid'],v['eligible'],'source eligibility')
     g.update(foldPlan=load(P/'C1x/design.json'),foldMeans=rows('C1x/macro'),foldMaps=rows('C1x/by_map'),
-             pilot=rows('C0_meter/derived/counters'))
+             pilot=rows('C0_meter/derived/counters'),supportGap=rows('source_support/joint'))
+    require_equal(len(g['supportGap']),45,'support categories')
     require_equal([len(g[k]) for k in ('foldMeans','foldMaps','pilot')],[12,60,10],'diagnostic grid')
     require_equal(g['foldPlan']['usable'],g['counts']['usable'],'same training cases')
     return g
