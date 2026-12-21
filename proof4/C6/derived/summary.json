@@ -1,0 +1,15 @@
+{
+  "games": 75264,
+  "matches": 21504,
+  "available": 21504,
+  "checks": 3270,
+  "passed": 3196,
+  "branches": 322560,
+  "attempts": 322560,
+  "maps": 109,
+  "queries": 0,
+  "batches": 24,
+  "steps": 2288265,
+  "clusters_above": 0,
+  "clusters": 763
+}

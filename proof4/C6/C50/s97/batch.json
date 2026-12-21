@@ -1,0 +1,30 @@
+{
+  "stage": "C50",
+  "seed": 97,
+  "start": 1043100,
+  "n": 24,
+  "profiles": [
+    "p4d90FieldA",
+    "p4d55FieldA",
+    "p16d90FieldA",
+    "p16d55FieldA"
+  ],
+  "locked": "9d4717528c1182c46adc88cb2d03e69230a3a1dca1e5912b198ca01a7357dba3",
+  "begin": "2026-12-21T15:32:38.366271+00:00",
+  "end": "2026-12-21T15:32:53.719106+00:00",
+  "queries": 0,
+  "second": {
+    "job": "study-bench",
+    "start": 1043100,
+    "n": 24,
+    "seed": 97,
+    "player_seconds": 5.0880956,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 7.54565129999537,
+    "parity": [
+      "ACTOR_PARITY seed=97 n=256 max_logit_delta=1.52587891E-05"
+    ],
+    "assembly": "cfa0175407fbcbed006f36b85b8ca91eeaf27164c94a1fa6ee0c9a34bfe5ad20",
+    "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba"
+  }
+}

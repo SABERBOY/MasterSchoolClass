@@ -1,0 +1,42 @@
+{
+  "stage": "C51",
+  "seed": 17,
+  "start": 1043100,
+  "n": 24,
+  "profiles": [
+    "p4d90FieldB",
+    "p4d55FieldB",
+    "p16d90FieldB",
+    "p16d55FieldB",
+    "p4d90FieldC",
+    "p4d55FieldC",
+    "p16d90FieldC",
+    "p16d55FieldC",
+    "p4d90FieldD",
+    "p4d55FieldD",
+    "p16d90FieldD",
+    "p16d55FieldD",
+    "p4d90FieldE",
+    "p4d55FieldE",
+    "p16d90FieldE",
+    "p16d55FieldE"
+  ],
+  "locked": "9d4717528c1182c46adc88cb2d03e69230a3a1dca1e5912b198ca01a7357dba3",
+  "begin": "2026-12-21T15:32:41.792782+00:00",
+  "end": "2026-12-21T15:33:29.188594+00:00",
+  "queries": 0,
+  "second": {
+    "job": "study-bench",
+    "start": 1043100,
+    "n": 24,
+    "seed": 17,
+    "player_seconds": 20.573701699999997,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 23.027308299992,
+    "parity": [
+      "ACTOR_PARITY seed=17 n=256 max_logit_delta=7.62939453E-06"
+    ],
+    "assembly": "cfa0175407fbcbed006f36b85b8ca91eeaf27164c94a1fa6ee0c9a34bfe5ad20",
+    "actor": "22798e2da50f5aacd7f4dc5d50ce07eb5a4e9df05dddd014fa4fd4e426794759"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "stage": "Atlas",
+  "seed": 43,
+  "start": 1043000,
+  "n": 32,
+  "profiles": [
+    "p16d90",
+    "base",
+    "thin",
+    "p8d75Inner",
+    "p4d70Bend",
+    "p16d90Delta",
+    "p16d55Delta",
+    "p16d90Deep",
+    "p6d70Stagger"
+  ],
+  "locked": "9d4717528c1182c46adc88cb2d03e69230a3a1dca1e5912b198ca01a7357dba3",
+  "begin": "2026-12-21T15:31:31.273886+00:00",
+  "end": "2026-12-21T15:32:06.513579+00:00",
+  "queries": 0,
+  "second": {
+    "job": "study-bench",
+    "start": 1043000,
+    "n": 32,
+    "seed": 43,
+    "player_seconds": 14.933132299999999,
+    "unity": "6000.6.4f1",
+    "wall_seconds": 17.4121152000007,
+    "parity": [
+      "ACTOR_PARITY seed=43 n=256 max_logit_delta=7.62939453E-06"
+    ],
+    "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+    "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3"
+  }
+}
