@@ -9,6 +9,7 @@ GUIDES=['NPC-Phase4'+suffix+'.html' for suffix in ('','-Mechanism','-Tactics','-
 REQUIRED=['fourth/README.md','fourth/reconstruct4.py','fourth/playback4.py','fourth/integrity4.py','fourth/physical.py',
     'proof4/manifest.sha256','phase4/index.html','phase4/book.html','proof3/manifest.sha256','evidence/manifest.sha256',
     'proof4/B9/best.csv','proof4/census/summary.json','proof4/census/accounting.csv','fourth/REPRODUCE.md',
+    'proof4/C6/derived/support.csv','proof4/C6play/jobs.csv','proof4/C6joint/gaps.csv',
     'results/manifest.sha256','proof4/A1/derived/tests.csv','proof4/A5/tests.csv','proof4/A6/derived/tests.csv',
     'proof4/A7joint/tests.csv','proof4/A8/components.csv','proof4/B1/derived/targeted.csv',
     'proof4/B3joint/tests.csv','proof4/B8joint/tests.csv','proof4/B8reuse/jobs.csv','proof4/C2/derived/selection.json','proof4/C3/tests.csv','proof4/C3/decision.json',

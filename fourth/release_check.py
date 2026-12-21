@@ -80,6 +80,7 @@ def execute(source,target,kind,manifest,mode,workers):
     if kind=='Windows':
         check('integrity4')
         check('playback4','tmp/verify-player','--workers',str(min(workers,3)))
+        check('native4','replay','tmp/verify-native','--live','--first')
     f=target/(kind+'.json')
     with f.open('x',encoding='utf8') as stream:json.dump(report,stream,ensure_ascii=False,indent=2)
     print('PASS',report,flush=True)

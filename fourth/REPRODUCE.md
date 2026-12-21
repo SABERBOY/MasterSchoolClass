@@ -34,7 +34,7 @@ python -X utf8 -u fourth/reconstruct4.py tmp/verify-study --workers 3
 ```text
 python -X utf8 -u fourth/reconstruct4.py tmp/verify-factor --groups A1 A11 B7 --workers 2
 python -X utf8 -u fourth/reconstruct4.py tmp/verify-context --groups B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 --workers 3
-python -X utf8 -u fourth/reconstruct4.py tmp/verify-transfer --groups C0 C1 C2 C3 C4 field C50 C51 C52 C53 C54 C55 C56 C5 --workers 3
+python -X utf8 -u fourth/reconstruct4.py tmp/verify-transfer --groups C0 C1 C2 C3 C4 field C50 C51 C52 C53 C54 C55 C56 C5 C6 --workers 3
 ```
 
 `independent` 组另从 Unity 的原始状态、分步动作、收件记录和真实请求算终局与检验。`timepoints` 组核算按步耗时、切换响应、恢复和中位数精度。`playback` 组在离线环境核对曾经执行完整重演的凭证，不会启动播放器。C50–C56 各自也包含该片的独立与计时核对。完整命令清单在 [reconstruct4.py](reconstruct4.py)。其中 `--in-progress` 只供未封版时调试，不用于完整性结论。
@@ -73,9 +73,10 @@ python -X utf8 -u fourth/playback4.py tmp/players-a1 --stages A1 --full --worker
 
 ```text
 python -X utf8 -u fourth/book_replay.py tmp/players-b8 --live --workers 3
+python -X utf8 -u fourth/native4.py replay tmp/players-native --live --workers 2
 ```
 
-`proof4/playbacks`、`proof4/B8reuse` 中的原有凭证会保留。重新运行不是新的独立样本，也没有重测当时的 GPU 延迟。
+最后一条单独复演 C6 无模拟等待基线和五姿态检查。原有凭证保留在 `proof4/playbacks`、`proof4/B8reuse` 及 `proof4/C6play`。复演没有增加独立样本或重测当时的 GPU 延迟。
 
 ## 区分模型记录与重新采集
 

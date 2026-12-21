@@ -36,6 +36,7 @@ GROUPS={
  'C4':['physical C3local @','physical C3real @','physical C4 @'],
  'field':['test_field','field_design @','field_build verify @'],
  'C5':['field_report @','field_check @'],
+ 'C6':['native4 old','native4 audit @','native4 replay @','native_join @'],
  **{'C5'+str(i):[f'field_run audit C5{i} @',f'raw_check4 C5{i} @',f'timepoints C5{i} @',f'medians C5{i} @'] for i in range(7)},
  'independent':['raw_check4 '+x+' @' for x in ['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','A10','B1',
           'B3','B3joint','B8','B8joint','C0','C1','C2','C3local','C3real','C3']],
