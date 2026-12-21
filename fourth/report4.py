@@ -16,6 +16,11 @@ def common():
     why.draws();why.pooled();why.accounting()
     when.information();when.treatment()
 
+def tactics():
+    when.overall();when.targeted_results();when.activation();when.single_action()
+    when.replacing();when.replacement_results();when.phrasing()
+    when.opening_replication();when.rule_replication();when.stored();when.reuse();when.strongest()
+
 def cover(assembled):
     ranges={}
     for j,item in enumerate(assembled,2):
