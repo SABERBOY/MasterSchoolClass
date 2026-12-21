@@ -36,11 +36,12 @@ def factorial(obs,scores):
     a=predict(m[S0],obs,None);b=predict(m[F0],obs,scores)
     return {S0:a,S1:a+bonus,F0:b,F1:b+bonus}
 
-def estimate(values,seed=CLUSTER_SEED):
+def estimate(values,seed=CLUSTER_SEED,*,interval_only=False):
     v=np.array(values,dtype=float)
     need(len(v)>0 and np.isfinite(v).all(),'effect support')
     draw=np.random.default_rng(seed).integers(0,len(v),(10000,len(v)))
     a,b=np.quantile(v[draw].mean(axis=1),[.025,.975])
+    if interval_only:return dict(delta=float(np.mean(v)),lo=float(a),hi=float(b))
     n,p=exact_rank(v)
     return dict(scenes=len(v),nonzero=n,delta=float(np.mean(v)),lo=float(a),hi=float(b),p=p)
 
@@ -91,6 +92,7 @@ def contrasts(data,pairs):
             clusters=defaultdict(list)
             for x,y in rows:clusters[x['scene']].append(x[metric]-y[metric])
             need(len(set(map(len,clusters.values())))==1,'balanced contrasts')
-            q=estimate([mean(v) for _,v in sorted(clusters.items())])
+            # These descriptive rows expose only means and intervals. Tests use full estimates separately.
+            q=estimate([mean(v) for _,v in sorted(clusters.items())],interval_only=True)
             for f in ('delta','lo','hi'):out[metric+'_'+f]=q[f]
         yield out

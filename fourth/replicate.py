@@ -15,7 +15,17 @@ def design():
     require_equal((len(v),sum(map(size_k,v))),(432,124416),'registered sample')
     require_equal(Counter((t['kind'],j%6) for j,t in enumerate(v)),Counter({(k,i):12 for k in CONDITIONS for i in range(6)}),'balance')
     for f in [*D.glob('*/schedule.json'),*P.glob('*/schedule.json')]:
-        if f.parent.name=='A6':continue
+        if f==DEST/'schedule.json':
+            require_equal(load(f),v,'archived A6 schedule');continue
+        if f==P/'A7'/'schedule.json':
+            # Section 107 adds six new arms to the *same* A6 episodes.
+            partner=load(f)
+            require_equal(len(partner),len(v),'all A7 blocks')
+            for x,y in zip(partner,v):
+                require_equal(x.get('stage'),'A7','timing partner')
+                keys=set(x)|set(y)
+                for key in keys-{'stage','kind','job'}:require_equal(x[key],y[key],'matched A6/A7 '+key)
+            continue
         for r in load(f):
             if isinstance(r,dict) and isinstance(r.get('start'),int):
                 need(r['start']+r['n']<=START or r['start']>=START+N,'number overlap '+f.parent.name)
