@@ -1,0 +1,79 @@
+<section class="lead">
+ <p class="eyebrow"><b>03 / 05</b> 分离实时问答的增量</p>
+ <h1>哪种战术场景值得询问模型？</h1>
+ <p>按发出提议时能看到的状态分组。先看从开局到终局的净增胜，再固定同一次机会，把问答替换为本地估计，检查收益还能留下多少。</p>
+</section>
+<nav class="jumpbar" aria-label="本章内容">
+ <a href="#treat">定向启用</a><a href="#contrast">情境差异</a><a href="#joint">本地替代</a>
+ <a href="#complete">全程五问</a><a href="#onetime">首次分支</a><a href="#text">提示改写</a>
+ <a href="#runtime">响应与开销</a><a href="#comparison">自选配对</a>
+</nav>
+<div class="stack">
+ <section id="summary" class="kpi4" aria-label="战术实验规模"></section>
+ <section class="paper pad chapter" id="treat">
+  <div class="row"><div><p class="eyebrow">B1　实战 · 同条件配对</p><h2>只在选中的情境使用模型</h2></div>
+   <div class="buttons" id="policy" aria-label="本章加分设置"></div></div>
+  <p class="note">只在指定情境走融合版 F，其余时刻按纯状态 S。两边使用相同的规则加分。本设置同步改变下方场景比较、替代实验与首次分支。选择任意情境可查看具体提议和胜负。</p>
+  <div class="situation-grid" id="sceneSet" aria-label="选择战术情境"></div>
+  <p class="note">六种情境按顺序判定，满足第一项后即停止。同一对局可以先后经历多种情境。判定时不能看到对手编号、送达状态或这次模型的答案。</p>
+  <div class="picked">
+   <div class="row"><h3 id="sceneTitle"></h3><a id="seePair">查看对应回放 ↗</a></div>
+   <div class="passage" id="steps" aria-live="polite"></div>
+   <div id="impact"></div>
+  </div>
+  <div class="row"><h3>分层检查</h3><div class="buttons" id="breakSet" aria-label="按条件查看"></div></div>
+  <div id="layers"></div>
+  <p class="note">提问次数按完整五问计，每次生成 5 个回答。分层表与实际触发的配对的差值用于描述。主要比较保留从未触发的对局，不以验收通过为筛选条件。</p>
+ </section>
+ <section class="paper pad chapter" id="contrast">
+  <p class="eyebrow">B1　情境比较</p>
+  <h2>换一个触发条件，效果有差别吗？</h2>
+  <div id="specific"></div>
+  <p class="note">各行按 96 个开局重抽。两种加分共 12 项开局检验与 12 项逐局检验一并校正，这里只列决定方向的开局级结果。六项是独立运行的策略差，不能相加。</p>
+  <h3>直接比较两种启用范围</h3>
+  <p class="note">行减列，单位为百分点。选择非对角格可查看不确定性和校正结果。两种设置下的 30 项比较单独成一族。</p>
+  <div id="matrix"></div><p class="matrix-read" id="matrixRead" aria-live="polite"></p>
+  <div id="selection"></div>
+ </section>
+ <section class="paper pad chapter" id="joint">
+  <div class="row"><div><p class="eyebrow">B3 / B8 / B9　控制器和训练权重固定</p><h2>当次问答能超过本地替代吗？</h2></div>
+   <label>启用范围<select id="focus"></select></label></div>
+  <p class="note">均值和代理保留相同的融合权重与触发条件，只替换五个分值。查表只在题面命中时用历史分值，否则用 S。它们使用过早期模型资料，实战没有新的生成。S 另用较小的回归器。全程组还列同列数的两种对照。</p>
+  <div id="matches"></div>
+  <details><summary>替代方法用到了哪些历史资料？</summary>
+   <p><b>均值</b> 使用原拟合集中相同情境的固定分值。<b>代理</b> 用原拟合期的可见状态预测五个分值。<b>查表</b> 按五道题的完整指令和观测文字核对固定的 A1 历史记录。<b>阈值</b> 用十个数值条件替换文字分值。<b>无关分值</b> 用固定映射取得一份训练分值向量。</p>
+  </details>
+  <div id="bookStats"></div>
+  <div class="row"><h3>与每行最强的固定替代比较</h3><div class="buttons" id="pool"></div></div>
+  <div id="envelope"></div>
+  <p class="note" id="uncertainty"></p>
+ </section>
+ <section class="paper pad chapter" id="complete">
+  <p class="eyebrow">B0 / B1 / B7　容量与规则</p>
+  <h2>每次都问时，胜率与优势怎么变？</h2>
+  <div id="core"></div>
+  <details><summary>训练规模、设计矩阵与全程对照计数</summary><div id="capacity"></div><div id="fullTable"></div></details>
+  <h3>在新开局复查加分的作用</h3><div id="replicate"></div>
+  <p class="note">差中差直接检验交互。延迟比较为 0.5 秒减 3 秒，权重比较为 17 减 43。单独校正 7 项。不能从两行各自的显著性判断交互。</p>
+ </section>
+ <section class="paper pad chapter" id="onetime">
+  <div class="row"><div><p class="eyebrow">B2 / B5　同一起点与实际终局</p><h2>只改第一次遇到的机会</h2></div>
+   <label>单次选择的参照<select id="judge"></select></label></div>
+  <p class="note">第一次进入时两边的状态和此前提议一致。用实际送达前的世界重跑五种固定姿态与一条动态规则。固定最多 2.5 秒，再交回统一规则。仅比较五种姿态都可行的机会。</p>
+  <div id="single"></div><div id="excluded"></div>
+  <div id="effects"></div>
+  <details><summary>完整实战的平均分差，按前 5 秒与后续拆开</summary><div id="parts"></div>
+    <p>命中伤害按红方所受减蓝方所受。防护减伤和超过剩余生命的伤害按蓝方减红方。加上控制分得优势，差值在两种实战策略之间计算。</p>
+  </details>
+  <details><summary>B6　把主图 A1 的开局查表原样带到新开局</summary><div id="transfer"></div></details>
+ </section>
+ <section class="paper pad chapter" id="text">
+  <div class="row"><div><p class="eyebrow">B4　改写题面并真实提问</p><h2>名称、解释与数值分别影响了什么？</h2></div>
+   <label>使用分值的方式<select id="readout"></select></label></div>
+  <p class="note" id="language"></p>
+  <div id="wordAll"></div><div id="wordEffects"></div>
+  <h3 id="wordTitle"></h3><div id="wordCell"></div>
+  <p class="note">每个时刻使用相同的分支结果。改写只产生新的模型回答。按开局平均的效用差做 8 项校正，分情境数字仅描述抽到的机会。行动偏好随语句变化，并不足以证明模型理解了战术。</p>
+ </section>
+ <section class="paper pad chapter" id="comparison"></section>
+</div>

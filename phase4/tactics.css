@@ -1,0 +1,39 @@
+.situation-grid,.passage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:20px 0 12px}
+.situation-grid button{background:white;border:1px solid #cad7d3;border-radius:9px;color:var(--ink);padding:15px 10px;display:flex;flex-direction:column;align-items:start;text-align:left;cursor:pointer}
+.situation-grid button span{font-size:14px}
+.situation-grid button b{font-size:17px;margin:5px 0}
+.situation-grid button small{min-height:65px;line-height:1.55;color:var(--quiet)}
+.situation-grid button strong{font-size:22px;font-weight:620;letter-spacing:-.8px;margin-top:auto}
+.situation-grid button[aria-pressed="true"]{background:#103f43;color:white;border-color:#103f43}
+.situation-grid [aria-pressed="true"] small,.situation-grid [aria-pressed="true"] span{color:#d6ebe8}
+.situation-grid button:hover{box-shadow:0 0 0 2px #71a99e}
+.picked{margin:25px 0;padding:20px;background:#f1f6f4;border:1px solid #dce6e4;border-radius:12px}
+.picked h3{font-size:21px;margin:0}
+.passage{gap:14px;margin:20px 0 22px}
+.passage>div{display:flex;flex-direction:column;font-size:14px;min-width:0}
+.passage>div strong{font-size:24px;font-weight:620}
+.passage>div span{color:var(--quiet)}
+.passage>div i{display:block;width:100%;margin-top:7px;background:#d2e3df;border-radius:2px;height:5px}
+.passage>div b{display:block;background:#087467;height:100%;border-radius:2px}
+.picked .scroll{background:white}
+.tactics #matrix table{min-width:720px;table-layout:fixed}
+.tactics #matrix table td{padding:3px 4px}
+.tactics #matrix table td button{display:block;width:100%;min-height:48px;text-align:right;font-size:15px;color:#163645;background:var(--wash);border:0;border-radius:3px;padding:10px 12px;font-variant-numeric:tabular-nums;cursor:pointer}
+.tactics #matrix table td button:hover,.tactics #matrix table td button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #126066}
+.matrix-read{padding:12px 16px;background:#eaf2f6;border-left:4px solid #315b79;margin:10px 0 24px}
+.tactics #sceneTitle{line-height:1.45}
+.tactics .layer-title{font-size:15px;margin:24px 0 7px;color:var(--quiet)}
+@media(max-width:970px){
+ .situation-grid,.passage{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .situation-grid button small{min-height:48px}
+}
+@media(max-width:590px){
+ .situation-grid,.passage{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .situation-grid button b{font-size:16px}
+ .situation-grid button small{min-height:60px}
+ .situation-grid button strong{font-size:18px}
+ .picked .passage>div span{font-size:13px}
+ .picked{padding:14px;margin:15px -3px}
+ .picked .passage>div strong{font-size:20px}
+ .passage{row-gap:16px}
+}
