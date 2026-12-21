@@ -7,6 +7,19 @@ from ranker import terms
 from unittest.mock import patch
 
 class Maps(unittest.TestCase):
+    def test_source_lanes(self):
+        from c_run import source_lanes
+        for stage in ('C0','C1','C2'):
+            plan,lanes=source_lanes(stage)
+            self.assertEqual(plan,tasks(stage))
+            self.assertEqual(len(lanes),3)
+            for s,lane in zip(SEEDS,lanes):
+                self.assertEqual(lane,[t for t in plan if t['seed']==s])
+                self.assertEqual(sum(map(size_k,lane)),TOTALS[stage]//3)
+                self.assertTrue(all(set(r['profiles'])==set(TRAIN_MAPS) for r in lane))
+        for stage in ('C3real','C3local'):
+            self.assertRaises(ValueError,source_lanes,stage)
+
     def test_holdout(self):
         self.assertEqual(len(list(catalog())),54)
         self.assertEqual(len(set(sites(m).tobytes() for m in HELD)),3)

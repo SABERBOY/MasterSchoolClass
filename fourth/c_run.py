@@ -30,6 +30,45 @@ def tasks(stage):
     require_equal(len(jobs),len(set(map(location,jobs))),'schedule keys')
     return jobs
 
+def source_lanes(stage):
+    need(stage in ('C0','C1','C2'),'local source batches only')
+    plan=tasks(stage)
+    groups=[[t for t in plan if t['seed']==s] for s in SEEDS]
+    width=len(DESIGN[stage][3])
+    for lane in groups:
+        require_equal(len(lane),(1 if stage=='C0' else 4)*width,'development blocks per seed')
+        for j in range(0,len(lane),width):
+            block=lane[j:j+width]
+            name=block[0]['block']
+            require_equal(block,[t for t in plan if t['block']==name],'preserve all rotations')
+    require_equal({location(t) for lane in groups for t in lane},{location(t) for t in plan},'one copy per batch')
+    return plan,groups
+
+def collect_source(stage,folder):
+    """Run complete, ordered CPU blocks concurrently across seeds. No shared policy instance."""
+    from concurrent.futures import ThreadPoolExecutor
+    from trial import check_bridge,sha,BRIDGE
+    plan,groups=source_lanes(stage)
+    check_bridge(sha(BRIDGE))
+    root=folder.resolve()
+    if not root.exists():fresh(root);write(root/'schedule.json',plan)
+    require_equal(load(root/'schedule.json'),plan,'unchanged source protocol')
+    positions={location(t):j for j,t in enumerate(plan,1)}
+    def execute(index):
+        policy=Geo(stage,18540+index)
+        for job in groups[index]:
+            need(policy.properties(job['kind'])['backend']=='local','no online inference in CPU workers')
+            pos=location(job);dest=root/pos
+            if (dest/'done.json').exists():continue
+            print('LOCAL START',positions[pos],len(plan),pos,policy.port,now(),flush=True)
+            dispatch4(dest,job,policy)
+            print('LOCAL CHECKED',positions[pos],len(plan),pos,policy.port,now(),flush=True)
+    with ThreadPoolExecutor(max_workers=len(groups)) as pool:
+        list(pool.map(execute,range(len(groups))))
+    # Run the serial collector's normal resume validation over all conditions.
+    def missing(*args):raise ValueError('incomplete source block')
+    collect(root,plan,None,missing)
+
 def inspect_end(origin,stage,design,g,ev,dest,trial=False):
     start,n,w,methods,maps=DESIGN[stage]
     term=[r for t in design for r in endrows(origin,t)]
@@ -143,6 +182,10 @@ if __name__=='__main__':
     p=ArgumentParser();p.add_argument('job',choices=['collect','audit'])
     p.add_argument('stage',choices=list(DESIGN));p.add_argument('out',type=Path);p.add_argument('--source',type=Path)
     p.add_argument('--keep',action='store_true');p.add_argument('--first',action='store_true')
+    p.add_argument('--by-seed',action='store_true',help='C0/C1/C2 only. One CPU-only worker per frozen micro-policy')
     a=p.parse_args()
-    if a.job=='collect':collect(a.out,tasks(a.stage),Geo(a.stage,18483 if a.stage=='C3real' else 18482),dispatch4)
+    if a.by_seed:
+        need(a.job=='collect','collection only')
+        collect_source(a.stage,a.out)
+    elif a.job=='collect':collect(a.out,tasks(a.stage),Geo(a.stage,18483 if a.stage=='C3real' else 18482),dispatch4)
     else:review(a.stage,fresh(a.out),a.source,a.keep,a.first)

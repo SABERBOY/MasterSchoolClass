@@ -29,7 +29,7 @@ GROUPS={
  'B4':['wording @'],'B5':['physical B1 @','physical B5 @'],
  'B8':['book4 audit @','book_check @','book_report @','book_replay @','local_routes4 B8 @'],
  'B9':['envelope @'],
- 'C0':['c_run audit C0 @','meter C0 @','physical C0 @'],
+ 'C0':['c_run audit C0 @','source_repeat4 @','meter C0 @','physical C0 @'],
  'C1':['c_run audit C1 @','c_fit @','geo_policy qualified @ --offline'],
  'C2':['c_run audit C2 @','geo_policy selected @ --offline'],
  'C3':['c_run audit C3local @','c_run audit C3real @','meter C3local @','meter C3real @','c_joint @'],
