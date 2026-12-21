@@ -1,0 +1,9 @@
+{
+  "stage": "A3a",
+  "games": 2880,
+  "steps": 89379,
+  "hits": 435902,
+  "alternate_errors": 2844,
+  "max_residual": 5.4931640626421085e-05,
+  "meter": "2a848fcab9ec3ecb9df1f6fe7c51a1133b6e6ddef0d5188638f251392fa13c62"
+}
