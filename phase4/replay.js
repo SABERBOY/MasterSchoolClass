@@ -28,7 +28,7 @@ function selectPair(change=-1){
   const sel=els[i],key=selectors[i];
   if(i>change){
    const choices=new Map(available.map(z=>[key(z),descriptions[i](z)]));
-   options(sel,Array.from(choices),change<0?defaults[i]:sel.value);
+   options(sel,Array.from(choices),change<0?defaults[i]:sel.value);sel.disabled=choices.size<2;
   }
   available=available.filter(z=>key(z)===sel.value);
  }

@@ -19,7 +19,7 @@ run("replay",async({page,url,w,assert,inspect,snapshot})=>{
  const ending=await tap("end");assert.equal(ending.frame,ending.ceiling);assert.deepEqual(ending.conclusions,ending.expected);
  await page.locator(".registers button").first().click();assert.equal((await details()).frame,0);
  await page.locator("#time").focus();await page.keyboard.press("ArrowRight");assert.equal((await details()).frame,1);
- if(base.total>1){await page.selectOption("#example",{index:1});assert.notEqual((await details()).key,base.key)}
+ if(await page.locator("#example option").count()>1){await page.selectOption("#example",{index:1});assert.notEqual((await details()).key,base.key)}
  else assert(await page.isDisabled("#example"));
  const all=await page.evaluate(thorough=>{
    const list=DATA.examples,signals=[];

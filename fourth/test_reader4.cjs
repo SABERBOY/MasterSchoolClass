@@ -12,7 +12,7 @@ async function check(page,w){
     missing:/undefined|NaN|Infinity|\[object Object\]/.test(document.body.innerText),
     badPaths:[...document.querySelectorAll("svg [d],svg [points],svg [transform]")].filter(a=>/undefined|NaN|Infinity/.test(a.outerHTML)).length,
     names:[...document.querySelectorAll("nav [aria-current]")].map(x=>x.textContent),
-    solo:!!document.querySelector("#cohort:disabled"),
+    solo:typeof pair!=="undefined"&&pair?.stage==="Custom",
     forms:[...document.querySelectorAll("select")].filter(x=>!x.options.length||x.value==="").map(x=>x.id),
     anchors:[...document.querySelectorAll("a")].filter(a=>!a.href||!a.href.startsWith("file:")).map(x=>x.outerHTML)
  }));
