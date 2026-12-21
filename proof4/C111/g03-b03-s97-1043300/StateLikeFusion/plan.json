@@ -1,0 +1,39 @@
+{
+  "kind": "StateLikeFusion",
+  "start": 1043300,
+  "n": 24,
+  "seed": 97,
+  "profiles": [
+    "p10d85RangeD",
+    "p10d65RangeD",
+    "p2d85RangeD",
+    "p2d65RangeD"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    30,
+    5,
+    15
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba",
+  "backend": "local",
+  "utc_start": "2026-12-21T16:00:45.894780Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8301 MiB, 80 %",
+  "offload": 0,
+  "bridge": "e464ef14d4d3a3e47f6d625e1acae634ccd1b238c669d55e4cda723b82f0882e",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "g03-b03-s97-1043300",
+  "stage": "C111",
+  "job": "StateLikeFusion",
+  "estimator": "e1bae6d7c7504931ebea90e4b922b051a922e1773bf43e423e4357b8ff91d6bc",
+  "assembly": "aab05267f296242af5d0e3feb67cbb05cf6fe2e5a0708e612ccf11824a614cfc"
+}

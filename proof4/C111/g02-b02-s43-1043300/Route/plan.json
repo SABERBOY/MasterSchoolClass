@@ -1,0 +1,39 @@
+{
+  "kind": "Route",
+  "start": 1043300,
+  "n": 24,
+  "seed": 43,
+  "profiles": [
+    "p2d65RangeC",
+    "p10d85RangeC",
+    "p10d65RangeC",
+    "p2d85RangeC"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    15,
+    30,
+    5
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "local",
+  "utc_start": "2026-12-21T15:55:59.940570Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8297 MiB, 80 %",
+  "offload": 0,
+  "bridge": "e464ef14d4d3a3e47f6d625e1acae634ccd1b238c669d55e4cda723b82f0882e",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "g02-b02-s43-1043300",
+  "stage": "C111",
+  "job": "Route",
+  "estimator": "f4bff12acdcdbade62047ddf0f8f9b4aac109dc795ceac3137db5fe793272e01",
+  "assembly": "aab05267f296242af5d0e3feb67cbb05cf6fe2e5a0708e612ccf11824a614cfc"
+}

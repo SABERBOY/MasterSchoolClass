@@ -1,0 +1,39 @@
+{
+  "kind": "StrongS",
+  "start": 1043300,
+  "n": 24,
+  "seed": 97,
+  "profiles": [
+    "p10d85RangeB",
+    "p10d65RangeB",
+    "p2d85RangeB",
+    "p2d65RangeB"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    30,
+    5,
+    15
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba",
+  "backend": "local",
+  "utc_start": "2026-12-21T15:54:12.447027Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8162 MiB, 75 %",
+  "offload": 0,
+  "bridge": "e464ef14d4d3a3e47f6d625e1acae634ccd1b238c669d55e4cda723b82f0882e",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "g01-b03-s97-1043300",
+  "stage": "C111",
+  "job": "StrongS",
+  "estimator": "b07be7f720d1c781aaece423ac88d5d2933bef6cf1dc8b308c2aced955b5e55c",
+  "assembly": "aab05267f296242af5d0e3feb67cbb05cf6fe2e5a0708e612ccf11824a614cfc"
+}
