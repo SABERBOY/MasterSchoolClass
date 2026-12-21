@@ -61,6 +61,14 @@ def bind(fn,**changes):
     v.__kwdefaults__=fn.__kwdefaults__
     return v
 
+def scaled_projection(site,blue,red):
+    from wire4 import distances
+    # Vector2 subtraction yields two single-precision components. Dot rounds
+    # once after both products. Match ObserveCover's separate 'float advance'
+    # local before scaling. Fusing the division with the scale changes ties.
+    dot=((site-blue).astype(np.float64)*(red-blue)).sum(1).astype(np.float32)
+    return dot/np.maximum(distances(blue,red),np.float32(1e-5))*np.float32(10)
+
 class AtlasTrace(Trace):
     def __init__(self,folder):
         super().__init__(folder)
@@ -92,12 +100,11 @@ class AtlasTrace(Trace):
             protected|=(((self.xy-self.points[:,k,None,:])**2).sum(2)<=np.float32(RADIUS)**2)&(self.pads[:,k,None]>0)
         self.cover=protected&self.live
         v=self.points[np.arange(len(idx)),nearest]
-        from wire4 import distances
-        align=((v-self.b)*(self.r-self.b)).sum(1)/np.maximum(distances(self.b,self.r),np.float32(1e-5))
+        align=scaled_projection(v,self.b,self.r)
         radial=mag(v)
         self.public=np.column_stack((self.guard,np.where(nearest<0,0,self.pads[np.arange(len(idx)),nearest]),
             (self.pads>0).sum(1),self.cover[:,:5].sum(1),self.cover[:,5:].sum(1),
-            np.where(nearest<0,0,np.rint(align*10)),np.where(nearest<0,-1,np.rint(radial*10)))).astype(int)
+            np.where(nearest<0,0,np.rint(align)),np.where(nearest<0,-1,np.rint(radial*10)))).astype(int)
 
     def touch(self,i,em):
         if (i,em) in self.cache:return self.cache[i,em]

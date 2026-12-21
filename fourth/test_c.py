@@ -7,6 +7,15 @@ from ranker import terms
 from unittest.mock import patch
 
 class Maps(unittest.TestCase):
+    def test_projected_half_tie(self):
+        from atlas import scaled_projection
+        site,blue,red=np.asarray([[[-5,-7]],[[-5.698974609375,-3.716287851333618]],
+                    [[-2.54563307762146,4.999035358428955]]],np.float32)
+        result=scaled_projection(site,blue,red)
+        self.assertEqual(result.dtype,np.float32)
+        self.assertEqual(result[0],-28.5)
+        self.assertEqual(np.rint(result)[0],-28)
+
     def test_source_lanes(self):
         from c_run import source_lanes
         for stage in ('C0','C1','C2'):
