@@ -1,0 +1,15 @@
+family,label,ref,test,metric,delta,nonzero,p,holm
+tests,Fusion,BookFusion,Wilcoxon,win,-0.006076388888888889,72,0.28338595480833273,1.0
+tests,DistressOnly,BookDistressOnly,Wilcoxon,win,0.001736111111111111,23,0.7041487693786621,1.0
+tests,LeadOnly,BookLeadOnly,Wilcoxon,win,-0.00028935185185185184,1,1.0,1.0
+tests,ApproachOnly,BookApproachOnly,Wilcoxon,win,-0.0005787037037037037,2,0.5,1.0
+tests,CoverOnly,BookCoverOnly,Wilcoxon,win,-0.01070601851851852,52,0.011437344698518093,0.1601228257792533
+tests,CloseOnly,BookCloseOnly,Wilcoxon,win,-0.0014467592592592592,25,0.5647464990615845,1.0
+tests,MidOnly,BookMidOnly,Wilcoxon,win,0.002025462962962963,37,0.503939331494621,1.0
+tests,FusionRule,BookFusionRule,Wilcoxon,win,0.0011574074074074073,62,0.7036655870579681,1.0
+tests,DistressRule,BookDistressRule,Wilcoxon,win,0.0,10,1.0,1.0
+tests,LeadRule,BookLeadRule,Wilcoxon,win,0.0,0,1.0,1.0
+tests,ApproachRule,BookApproachRule,Wilcoxon,win,-0.0008680555555555555,5,0.375,1.0
+tests,CoverRule,BookCoverRule,Wilcoxon,win,0.0,52,0.7425237939304825,1.0
+tests,CloseRule,BookCloseRule,Wilcoxon,win,0.0026041666666666665,22,0.18992853164672852,1.0
+tests,MidRule,BookMidRule,Wilcoxon,win,-0.0005787037037037037,16,0.803619384765625,1.0

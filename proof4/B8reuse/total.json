@@ -1,0 +1,20 @@
+{
+  "requests": 286917,
+  "calls": 409655,
+  "tokens": 67467121,
+  "changed": 17777,
+  "old_requests": 9648,
+  "old_calls": 48240,
+  "old_tokens": 8065728,
+  "old_changed": 0,
+  "new_requests": 72283,
+  "new_calls": 361415,
+  "new_tokens": 59401393,
+  "new_changed": 17777,
+  "games": 48384,
+  "jobs": 1008,
+  "index": "801c78ce893f6090122f92c0b4a82d8efe225042fe488b34b0e3a570914d7807",
+  "index_bytes": 5384486,
+  "revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "ledger": "b10837545bc354d49e11461414892ccd03a52f41f9f8ce7607e120dd8005a43f"
+}
