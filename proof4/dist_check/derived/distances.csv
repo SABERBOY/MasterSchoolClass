@@ -1,0 +1,12 @@
+method,points,gap_errors,pad_errors
+extended_x,104590,0,0
+extended_y,104590,20178,8596
+f32,104590,25802,18260
+final_multiply,104590,20538,7527
+fma_x,104590,23728,16704
+fma_y,104590,24805,15649
+full,104590,4976,6039
+initial_multiply,104590,18593,9675
+rounded_products,104590,22170,13394
+rounded_sum,104590,22979,14163
+single_delta,104590,16355,2604

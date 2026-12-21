@@ -1,0 +1,2 @@
+episode,request,tick,prior,now,wire,old_prior,old_now,old_value,actual_prior,actual_now,actual_value,recovered
+s17_1030062_1_p16d90_Model_Shield_30,5,170,1178,1182,6.5,19.884624481201172,13.334624290466309,6.550000190734863,19.884624481201172,13.334625244140625,6.549999237060547,6.5

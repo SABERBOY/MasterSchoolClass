@@ -1,0 +1,57 @@
+{
+  "stage": "A5a",
+  "config": "771c3165dbc413dd0cbd8553eeeca9152f6ab525134303fa7b2d649168da525b",
+  "methods": {
+    "OnlySurround": {
+      "backend": "local",
+      "estimator": "5377c939a36626154192fe9e1a2c1688ac3df2a43ce5121a42db3ddce62feab5",
+      "model_revision": null
+    },
+    "OnlyPush": {
+      "backend": "local",
+      "estimator": "ff17f8f672fda887fdb344f1a53fe4afd104e1fc17b7cc3c2223225904cafc23",
+      "model_revision": null
+    },
+    "OnlyFlank": {
+      "backend": "local",
+      "estimator": "7a6ae0cd169347332a005df89271a6e03ead7a6f60c5ed8fe29f65e9c8a2fa1c",
+      "model_revision": null
+    },
+    "OnlyHold": {
+      "backend": "local",
+      "estimator": "fd13fdbaa4bbff1f382f7afb706cf9ca3a6b6414d75cd93507bd6be34f3a3c7c",
+      "model_revision": null
+    },
+    "OnlyRetreat": {
+      "backend": "local",
+      "estimator": "4702a7b3aa8997597b478ff113454b03b487da37cfea1e8a553f3f063935619e",
+      "model_revision": null
+    },
+    "SnapRule": {
+      "backend": "local",
+      "estimator": "bcffc3005caaee0e1a1e75a6eeec88ae061c5739c6cf719ea05c5d0521c1e17a",
+      "model_revision": null
+    },
+    "SequenceRaw": {
+      "backend": "local",
+      "estimator": "e5992fb035dfa0d7a03966c4da61ec8a94e72c6af9998c7ac06b92123dcde77e",
+      "model_revision": null
+    },
+    "SequencePair": {
+      "backend": "local",
+      "estimator": "82318afafad9046ce52bd6055f1f87a6ae25d6a2120bc7b1089f2a3774645ed3",
+      "model_revision": null
+    },
+    "SequenceS0": {
+      "backend": "local",
+      "estimator": "3c42f7dfa7dd294dd1d22df72efb2a91b9ae8b10aa4c9bc00f2766da542026f7",
+      "model_revision": null
+    },
+    "SequencePlus": {
+      "backend": "local",
+      "estimator": "8d393a0c92d00569d38d19a1dac672d2632e84f1432abf04a531f769cee7e0aa",
+      "model_revision": null
+    }
+  },
+  "plan": "b7eaef74a378d30b058b961664c09efb452ff883381233bb812356ca26e66b56"
+}
