@@ -105,6 +105,13 @@ def restored(path,stage):
             else:z['continued_bad']+=bad
         for j,c in enumerate(cc,1):
             wire=next(q);r=wire['reply'];query=wire['query']
+            if stage in ROUTE_CHECKS and meta['kind']=='Route':
+                # Independent from the main ranking implementation. Verify the dispatch path
+                # on every in-game request, including late, rejected and terminal packets.
+                active=query['live_count']>0
+                same((query['pad_distance']>=0,query['nearest_charge']>0),(active,active),'active cover')
+                arm='Resource' if active and query['guard_percent']>=20 else 'Plus'
+                same((r['source'],r['backend']),(arm,'local'),'registered local route')
             same((query['request_id'],query['episode'],query['snapshot_tick'],r['tag'],wire['error']),
                  (j,ep,int(c['snap']),c['tag'],''),'request order')
             same(observed.get(j,-1),int(c['activation']),'first dispatched tick')
@@ -265,6 +272,33 @@ def map_tests(stage,rs,base):
     return output
 
 FIELD_CHECKS=tuple(f'C5{i}' for i in range(7))
+ROUTE_CHECKS=('C10',*(f'C11{i}' for i in range(7)))
+
+def independent_route(stage,rs):
+    arms={'StateLikeFusion','State','StrongS','Resource','Spatial','Route'}
+    if stage=='C10':
+        profiles={'base','thin','p16d90','p16d90Delta','p16d55Delta','p16d90Deep','p6d70Stagger'}
+        weak={'p16d90','p16d90Delta','p16d90Deep'}
+        scenes=range(1043200,1043296)
+    else:
+        j=int(stage[-1])
+        ids=[0] if j==0 else range(4*j-3,4*j+1)
+        profiles={f'p{size}d{d}Range{chr(65+i)}' for i in ids for size in (2,10) for d in (85,65)}
+        weak={k for k in profiles if 'd85' in k}
+        scenes=range(1043300,1043324)
+    crossed={(s,p,o,d) for s in scenes for p in [17,43,97] for o in ['Aggressive','Evasive','Balanced','Counter'] for d in [5,15,30]}
+    data=defaultdict(dict)
+    for r in rs:
+        check(r['invocations']==r['tokens']==0,'route used paid call')
+        cell=r['scene'],r['seed'],r['opponent'],r['lag']
+        block=data[r['profile'],r['label']]
+        check(cell not in block,'repeated route trial')
+        block[cell]=(r['digest'],r['wins'],r['advantage'],r['issued'],r['executed'])
+    same(set(data),{(p,m) for p in profiles for m in arms},'transfer panels')
+    for v in data.values():same(set(v),crossed,'complete independent grid')
+    for p in weak:
+        check(data[p,'Route']==data[p,'State'],'weak regularization must exactly replicate S+')
+    return []
 
 def independent_field(stage,rs):
     idx=FIELD_CHECKS.index(stage)
@@ -284,6 +318,7 @@ def independent_field(stage,rs):
     return []
 
 def reverify_tests(stage,rs,base):
+    if stage in ROUTE_CHECKS:return independent_route(stage,rs)
     if stage in FIELD_CHECKS:return independent_field(stage,rs)
     if stage in ('C0','C1','C2','C3local','C3real','C3','C7'):
         return map_tests(stage,rs,base)
@@ -363,7 +398,7 @@ def run(stage,out):
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','B8','B8joint','C0','C1','C2','C3local','C3real','C3','C7',*FIELD_CHECKS])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','B8','B8joint','C0','C1','C2','C3local','C3real','C3','C7',*FIELD_CHECKS,*ROUTE_CHECKS])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage

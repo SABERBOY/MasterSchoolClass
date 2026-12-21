@@ -17,6 +17,7 @@ def inventory():
        ['共同前史的机会',n(s['opportunities']),'每个机会实跑五种姿态加动态规则'],
        ['原生组',n(s['native_games']),'无模拟延迟，每种所需条件只跑一次'],
        ['姿态分支',n(s['native_branches']),'C6 强制换入姿态，排除不可测起点'],
+       ['补给干预',n(s['refill_other']),'C6x 新条件，剔除重复基准分支'],
        ['复用问答重演',n(s['question_replays']),'B8 重现 B1 的同组路径，不新增问答']],style='prose')
     body+=heading('实际模型工作量','输入和输出词元合计，含单独核对与预热')
     k=[('比赛中','invocations','tokens'),('预热','warm_invocations','warm_tokens'),
@@ -71,15 +72,17 @@ def openings():
     total=sum(r['games'] for r in z)
     need(len(set(r['scene'] for r in checked))==len(set(r['digest'] for r in checked))==len(checked),'worlds')
     require_equal(total,load(P/'census/summary.json')['games'],'games and initial states')
-    blocks=['A1','A2','A3a','A3b','A6','A10','B','C0','C1','C2','C3','C5']
+    blocks=['A1','A2','A3a','A3b','A6','A10','B','C0','C1','C2','C3','C5','C10','C11']
     titles=['四组与增补','初次及以后','训练轨迹','训练目标','固定时机复验','训练重抽','战术与替代','源图接线','多图拟合','源域选型','留出验证','布局复验']
+    titles+=['分流复验','容量与布局']
     contents=[]
     for code,title in zip(blocks,titles):
         batch=[r for r in z if r['panel']==code]
         v=batch[0]
         member='、'.join(r['stage'] for r in batch)
         if code=='C5':member='C50 – C56'
-        if code=='C3':member='C3 本地与实问'
+        if code=='C11':member='C110 – C116'
+        if code=='C3':member='C3、C7'
         contents.append([member,title,str(v['first'])+' – '+str(v['last']),n(v['openings']),n(sum(r['games'] for r in batch))])
     lead=f'{n(total)} 局受控比赛用了 {n(len(checked))} 个不同开局。对每场比赛按编号重算十名角色的位置和生命值，逐一匹配实际记录。相同编号内配对，独立复验另取编号。'
     body=heading('编号复用与样本数量','不含原生组、重放、支线干预和历史诊断')
@@ -88,7 +91,7 @@ def openings():
     changes=sum(r['early_rounding_changed'] for r in checked)
     body+=heading('数值检查','按角色顺序把 x、y、生命值编码成 30 个单精度数')
     body+=p(f'初始偏移的乘积如果先舍入到单精度，{n(changes)} 个开局会出现末位差异。依照实际运行行为保留中间精度到坐标写入时再舍入，全部吻合。两种计算都保留以便复查。')
-    body+=box('同一个开局在不同处理间反复出现，可以减少初始差异。估计不确定性时将该开局下的所有条件共同重抽，C5 还同时重抽布局。')
+    body+=box('同一开局内的条件共同重抽。C5、C11 还同时重抽布局。')
     page(D4,'opens','复核   |   03','如何区分配对与重复计算？',lead,body,
         '第 146 节　·　openings / panels、seeds　·　independent 下各组 ledger','slim')
 

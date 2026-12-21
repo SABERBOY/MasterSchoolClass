@@ -38,6 +38,10 @@ GROUPS={
  'field':['test_field','field_design @','field_build verify @'],
  'C5':['field_report @','field_check @'],
  'C6':['native4 old','native4 audit @','native4 replay @','native_join @'],
+ 'C6x':['charge_build verify @','charge4 audit @','charge4 replay @'],
+ 'route':['test_route','route_layout @','route_build verify @','route_head @ --offline'],
+ **{x:[f'route_run audit {x} @',f'raw_check4 {x} @',f'timepoints {x} @',f'medians {x} @',f'motion4 {x} @']
+    for x in ('C10',*(f'C11{i}' for i in range(7)))},
  'C7':['test_disclose','disclose @ --offline','c_run audit C7 @','meter C7 @','physical C7 @','c_visible @','visible_check @'],
  'C8':['test_split','verify_text @','split_text @','text_check4 C8 @'],
  'C9':['test_common_maps','common_maps @','common_check @'],

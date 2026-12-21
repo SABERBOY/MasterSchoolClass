@@ -1,9 +1,11 @@
 """Single-entry accounting for games, branches, recorded work and post-deposit playbacks."""
 from playback4 import STAGES,MATCHES,FORKS,SEAL
+from raw_check4 import ROUTE_CHECKS
 from base4 import *
 
 DEST=P/'census'
 EVAL=('A1','A2','A3b','A5a','A5b','A6','A7','A10','B1','B3','B8','C3local','C3real','C7',*(f'C5{i}' for i in range(7)))
+EVAL+=ROUTE_CHECKS
 RUN='games batches replay_games issued invocations tokens warm_requests warm_invocations warm_tokens'.split()
 AUDIT='wins delivered accepted executed E1 E2 continued_bad eligible proposal_steps soft rejected_tokens not_used_tokens'.split()
 TRACK='steps ge_05'.split()
@@ -78,6 +80,11 @@ def main(out,keep,preview):
         for k in ('games','branches','attempts','checks','passed'):sums['native_'+k]=native[k]
         for k in ('games','branches'):
             require_equal(sum(int(r[k]) for r in records(P/'C6play','jobs')),native[k],'native replays')
+        charge=load(P/'C6x/derived/summary.json')
+        require_equal(charge['controls']*5,native['branches']*2,'C6x reuses two of five labels')
+        require_equal(sum(int(r['branches']) for r in records(P/'C6xplay','jobs')),charge['branches'],'replayed interventions')
+        require_equal(charge['other']+charge['controls'],charge['branches'],'new and repeated')
+        for k in ('controls','other','branches','states'):sums['refill_'+k]=charge[k]
         signatures=[dict(study=k,**load(BASE/k/'summary.json')) for k in PANELS]
         require_equal(sum(r['games'] for r in signatures),sums['games'],'all controlled games')
         table(out/'movement.csv',signatures)

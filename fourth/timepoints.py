@@ -10,6 +10,8 @@ import shutil,hashlib,itertools
 
 STAGES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','B8','C0','C1','C2','C3local','C3real','C7',*(f'C5{i}' for i in range(7)))
 MET=('response','recovery')
+from raw_check4 import ROUTE_CHECKS
+STAGES+=ROUTE_CHECKS
 OUT=P/'timing'
 
 def clock():return datetime.now(timezone.utc).isoformat()
