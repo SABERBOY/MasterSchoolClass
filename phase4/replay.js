@@ -1,4 +1,5 @@
 const stageNames={A1:"A1　状态与融合",A2:"A2　首次与后续",A5:"A5　提议与校准",A6:"A6　时机复验",A7:"A7　训练来源",B1:"B1　按场景调用",B3:"B3　分数替换",C3:"C3　地图迁移"};
+stageNames.Custom="自选对照";
 const reasons={gain:"仅左侧胜",loss:"仅右侧胜",changed:"胜负指标同 · 轨迹异",equal:"轨迹相同"};
 const ways={accepted:"接收",cooldown:"切换冷却",drift:"变化过大",cover:"缺少防护",target:"没有目标",timeout:"超时",path:"路径越界",ended:"局终未到",order:"失序"};
 const ends={executed:"已用",replaced:"被覆盖",ended:"未到",no_member:"无人可用",rejected:"拒绝"};
@@ -40,6 +41,10 @@ function selectPair(change=-1){
  }).join("");
  $("#evidence").innerHTML=`<p>${pair.stage==="A2"?"这两个例子来自实验记录第 106 节。":"在每个对比、地图与结局类型内，取预定哈希最小的配对。优先展示双方各自独胜的例子，缺少时补入同胜负指标的例子。"}共 ${n(pair.total)} 对，${n(pair.exposed)} 对满足筛选条件，其中 ${n(pair.pool)} 对属于“${reasons[pair.reason]}”。${pair.exposed<pair.total?"按场景调用时，只展示左侧实际询问过模型的例子。":""}这是按结局筛过的展示样本，不能直接估计效果。</p>
  <p>局号 <code>${esc(pair.episode)}</code>　·　${pair.first<0?"两侧微动作相同":"首个不同动作在 "+when(pair.first)+" 秒"}　·　${pair.split<0?"轨迹摘要一致":"首个不同轨迹摘要在 "+when(pair.split)+" 秒"}</p>${pair.sides.map((s,i)=>`<p>${letter[i]} <code>proof4/${esc(s.origin)}/</code>　参见 original 内的 steps、states、calls 和同批 rpc 记录。最后一步的轨迹摘要为 <code>${s.states.at(-1).d}</code>。</p>`).join("")}`;
+ if(pair.stage==="Custom"){
+  $("#evidence p").textContent="这一对由命令行指定，两边的开局、对手、微策略、地图、延迟与首个世界状态一致。仅用于单局诊断。";
+  els.forEach(e=>e.disabled=true);
+ }
  go(change<0&&query4.has("tick")?Math.floor(Number(query4.get("tick"))/5):0);
 }
 function register(s,i){

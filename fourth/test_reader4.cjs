@@ -12,11 +12,12 @@ async function check(page,w){
     missing:/undefined|NaN|Infinity|\[object Object\]/.test(document.body.innerText),
     badPaths:[...document.querySelectorAll("svg [d],svg [points],svg [transform]")].filter(a=>/undefined|NaN|Infinity/.test(a.outerHTML)).length,
     names:[...document.querySelectorAll("nav [aria-current]")].map(x=>x.textContent),
+    solo:!!document.querySelector("#cohort:disabled"),
     forms:[...document.querySelectorAll("select")].filter(x=>!x.options.length||x.value==="").map(x=>x.id),
     anchors:[...document.querySelectorAll("a")].filter(a=>!a.href||!a.href.startsWith("file:")).map(x=>x.outerHTML)
  }));
  assert(data.width<=w+1,"width "+w+" overflow to "+data.width);
- assert.equal(data.missing,false);assert.equal(data.badPaths,0);assert.equal(data.names.length,1);
+ assert.equal(data.missing,false);assert.equal(data.badPaths,0);assert.equal(data.names.length,data.solo?0:1);
  assert.deepEqual(data.forms,[]);assert.deepEqual(data.anchors,[]);
 }
 async function run(slug,action,settings={}){

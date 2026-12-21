@@ -15,11 +15,14 @@ def json_text(data):
 def compact(path,key):
     return list(records(P/path,key))
 def read(k):return (SITE/k).read_text(encoding='utf8')
-def packed(slug,payload,standalone):
+def packed(slug,payload,standalone,solo=False):
     names={s:title(s,standalone) for s in PAGES}
     nav=''.join('<a href="'+names[s]+'"'+(' aria-current="page"' if s==slug else '')+'>'+label+'</a>' for s,(_,label) in PAGES.items())
     heading=PAGES[slug][1]
     pdf=('' if standalone else '../output/')+'pdf/NPC第四阶段实验报告.pdf'
+    extra=f'<nav aria-label="实验章节">{nav}</nav><a class="download" href="{pdf}">实验报告 <span>PDF ↗</span></a>'
+    if solo:
+        extra='<span class="note">用户指定对局 · 离线回放</span>';names['index']='#main'
     style=read('reader.css')+'\n'+read(slug+'.css')
     body=read(slug+'.shell.html')
     js=read('ui4.js')+'\n'+read(slug+'.js')
@@ -32,7 +35,7 @@ def packed(slug,payload,standalone):
 <style>{style}</style></head>
 <body class="{slug}"><a class="skip" href="#main">跳到正文</a>
 <header><div class="mast limit"><a class="symbol" aria-label="实验概览" href="{names['index']}"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#12574f"/><path d="M9 16V9h7M20 9h7v7M27 20v7h-7M16 27H9v-7" stroke="#fbfaf6" stroke-width="2" fill="none"/><path fill="#e6b469" d="M18 12l6 10h-12z"/></svg><span>战术 NPC <b>04</b></span></a>
-<nav aria-label="实验章节">{nav}</nav><a class="download" href="{pdf}">实验报告 <span>PDF ↗</span></a></div></header>
+{extra}</div></header>
 <main id="main" class="limit">{body}</main>
 <footer class="limit"><span>硕士论文实验记录　/　第四阶段　·　2026</span><span>开发实验　·　固定对手、微策略与延迟　·　离线阅读</span></footer>
 <script type="application/json" id="payload">{json_text(dict(**payload,links=names))}</script>

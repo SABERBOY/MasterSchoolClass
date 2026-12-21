@@ -30,10 +30,11 @@ def scopes():
         for k,r in [('GuardF',F0),('GuardS',S0),('GuardF','GuardS'),('Spatial','Multi')]:
             yield Selection('C3','C3real' if k=='GuardF' else 'C3local',k,'C3real' if r==F0 else 'C3local',r,m)
 
-def index(stages):
+def index(stages,episode=None):
     stack=defaultdict(dict)
     for stage in sorted(stages):
         for x in records(P/stage/'derived','games'):
+            if episode is not None and x['episode']!=episode:continue
             v=stack[stage,x['label'],x['profile']]
             ep=x['episode']
             need(ep not in v,'unique episode')
@@ -106,6 +107,9 @@ def cases(groups):
     stack=index({k for z in specs for k in [z.left,z.right]})
     chosen=[t for z in specs for t in select(z,stack)]
     del stack
+    return pack(groups,chosen)
+
+def pack(groups,chosen):
     by=defaultdict(dict)
     for x in chosen:
         for name,ep,result,digest,block,job,n,tok in x['sides']:
@@ -122,7 +126,7 @@ def cases(groups):
         x.update(sides=sides,first=first,split=split,scene=int(scene),seed=int(seed[1:]),lag=int(lag),
              opponent=OPP[int(enemy)],key=keyhash(x['stage'],x['label'],x['ref'],ep))
     require_equal(len(set(x['key'] for x in chosen)),len(chosen),'distinct illustrations')
-    return dict(groups=groups,postures=TAGS,profiles={m:dict(sites=sites(m).tolist(),damage=resources(m)[1]) for m in EVAL_MAPS},
+    return dict(groups=groups,postures=TAGS,profiles={m:dict(sites=sites(m).tolist(),damage=resources(m)[1]) for m in MAPS4},
                 examples=chosen)
 
 if __name__=='__main__':
