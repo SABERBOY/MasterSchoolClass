@@ -77,9 +77,16 @@ def view_focus(xy,live,blue):
     sqr[~live[:,5:]]=np.inf
     return np.where(live[:,5:].any(1),sqr.argmin(1)+5,-1)
 
+def changed_enough(hp_change,range_change):
+    # Lab.Gate.Trigger takes two Math.Abs(float) arguments. Use the binary32
+    # boundary at the end of each expression, before testing >= 50 and >= 4.
+    return (np.abs(np.float32(hp_change))>=50)|(np.abs(np.float32(range_change))>=4)
+
 class AtlasTrace(Trace):
     def __init__(self,folder):
         super().__init__(folder)
+        from wire4 import distances
+        self.trigger_range=distances(self.b,self.r).astype(float)
         self.focus=view_focus(self.xy,self.live,self.b)
         # State numbering is per batch. Unity clears hash reuse for each scene/style/profile.
         lookup={};idx=np.full(len(self.t),-1,int)
@@ -114,6 +121,14 @@ class AtlasTrace(Trace):
         self.public=np.column_stack((self.guard,np.where(nearest<0,0,self.pads[np.arange(len(idx)),nearest]),
             (self.pads>0).sum(1),self.cover[:,:5].sum(1),self.cover[:,5:].sum(1),
             np.where(nearest<0,0,np.rint(align)),np.where(nearest<0,-1,np.rint(radial*10)))).astype(int)
+
+    def trigger(self,t,i,previous,periodic):
+        if previous is None:return True
+        if periodic:return t%50==0
+        dt=t-self.t[previous]
+        if dt<20:return False
+        if dt>=80 or self.nr[i]!=self.nr[previous] or self.nb[i]!=self.nb[previous]:return True
+        return bool(changed_enough(self.hpnet[i]-self.hpnet[previous],self.trigger_range[i]-self.trigger_range[previous]))
 
     def touch(self,i,em):
         if (i,em) in self.cache:return self.cache[i,em]
