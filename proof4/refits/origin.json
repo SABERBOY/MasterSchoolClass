@@ -1,0 +1,52 @@
+{
+  "vote": "693bd4185ac6f4aa8299febceec8f1085c32b956d9c441e2c6f9fca020462fb3",
+  "local": "829516b20e6ca1e9140ce2bfc0b7f7972817605a57497c267596ac9e94a0ae46",
+  "profile": "p16d90",
+  "gate": "Shield",
+  "first": 1020000,
+  "last": 1020079,
+  "penalty": 0.01,
+  "rule_bonus": 0.02,
+  "selectors": {
+    "StateLikeFusion": {
+      "source": 0,
+      "objective": 0,
+      "bonus": 0
+    },
+    "State": {
+      "source": 0,
+      "objective": 0,
+      "bonus": 1
+    },
+    "VoteWin": {
+      "source": 0,
+      "objective": 1,
+      "bonus": 0
+    },
+    "VoteWinRule": {
+      "source": 0,
+      "objective": 1,
+      "bonus": 1
+    },
+    "LocalMix": {
+      "source": 1,
+      "objective": 0,
+      "bonus": 0
+    },
+    "LocalMixRule": {
+      "source": 1,
+      "objective": 0,
+      "bonus": 1
+    },
+    "LocalWin": {
+      "source": 1,
+      "objective": 1,
+      "bonus": 0
+    },
+    "LocalWinRule": {
+      "source": 1,
+      "objective": 1,
+      "bonus": 1
+    }
+  }
+}

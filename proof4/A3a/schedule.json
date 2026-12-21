@@ -1,0 +1,347 @@
+[
+  {
+    "block": "b01-s17-1020000",
+    "start": 1020000,
+    "n": 16,
+    "seed": 17,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1020000",
+    "start": 1020000,
+    "n": 16,
+    "seed": 43,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1020000",
+    "start": 1020000,
+    "n": 16,
+    "seed": 97,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1020016",
+    "start": 1020016,
+    "n": 16,
+    "seed": 43,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1020016",
+    "start": 1020016,
+    "n": 16,
+    "seed": 17,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1020016",
+    "start": 1020016,
+    "n": 16,
+    "seed": 97,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1020032",
+    "start": 1020032,
+    "n": 16,
+    "seed": 17,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1020032",
+    "start": 1020032,
+    "n": 16,
+    "seed": 97,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1020032",
+    "start": 1020032,
+    "n": 16,
+    "seed": 43,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1020048",
+    "start": 1020048,
+    "n": 16,
+    "seed": 43,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1020048",
+    "start": 1020048,
+    "n": 16,
+    "seed": 97,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1020048",
+    "start": 1020048,
+    "n": 16,
+    "seed": 17,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1020064",
+    "start": 1020064,
+    "n": 16,
+    "seed": 97,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1020064",
+    "start": 1020064,
+    "n": 16,
+    "seed": 17,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1020064",
+    "start": 1020064,
+    "n": 16,
+    "seed": 43,
+    "stage": "A3a",
+    "job": "SnapRule",
+    "kind": "SnapRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

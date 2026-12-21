@@ -1,0 +1,13 @@
+{
+  "requests": 17116,
+  "outcomes": 15205,
+  "replayed_branches": 91230,
+  "branches": 91230,
+  "eligibility": {
+    "matched": 15205,
+    "ended": 1821,
+    "preemption": 90
+  },
+  "usable": 15205,
+  "represented": 2880
+}
