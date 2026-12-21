@@ -1,0 +1,16 @@
+{
+  "seed": 94901,
+  "order": 94903,
+  "cohorts": 80,
+  "n": 24,
+  "penalty": 0.01,
+  "material": "a70cd29f31c597639c340160507c95f7e7e13f7ee0e674669633955c5ebe4178",
+  "labels": {
+    "Q0": "StateLikeFusion",
+    "Q1": "State",
+    "L0": "LocalMix",
+    "L1": "LocalMixRule"
+  },
+  "paired": "2d4192ee697e95b29ddb2b5de49fe7f72a4599c49b616aa21ce609eeda67b6c8",
+  "config": "09d53e208787db97d75b132ebd73c65536dd81c25dae032935b5d09def088fa7"
+}
