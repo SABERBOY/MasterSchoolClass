@@ -45,6 +45,7 @@ GROUPS={
  'timepoints':['training_time @']+[verb+' '+x+' @' for x in ('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10',
           'B1','B3','B8','C0','C1','C2','C3local','C3real') for verb in ('timepoints','medians')],
  'playback':['playback4 @ --review','census4 @','openings4 @'],
+ 'rpc':['rpc_cost4 '+name+' @' for name in ('A1','A5b','B1','C3real','C7')],
  'publication':['html4 index mechanism tactics maps replay --check','report4 --check','references4']
 }
 QUICK=['setup','A0','A4']

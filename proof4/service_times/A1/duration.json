@@ -1,0 +1,9 @@
+{
+  "stage": "A1",
+  "start": "2026-12-21T02:08:01.451287Z",
+  "stop": "2026-12-21T04:20:53.596868+00:00",
+  "runtime_seconds": 7972.145581,
+  "jobs": 192,
+  "ledger": "e822325e7e600e73a61f7e755609c72e35de30498ba3f66b6eef64acf1b65799",
+  "measured": "Go inference_ms from request log; requests and times exclude warm-up in routes"
+}
