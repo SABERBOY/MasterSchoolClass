@@ -1,0 +1,29 @@
+.introIndex{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:4%;align-items:center;padding:48px 0 35px}
+.introIndex h1{font-size:clamp(29px,3.1vw,51px);letter-spacing:-.035em;line-height:1.32}
+.indexDeck{font-size:17px;color:var(--quiet);margin:19px 0 24px;line-height:1.85;max-width:36em}
+.index .button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.index a.button.prime{color:white}
+.index .buttons{margin-top:10px}
+#indexGraphic{position:relative;color:#bad0d1;background:#0d393d;border-radius:14px;overflow:hidden}
+#indexGraphic svg{width:100%;height:auto;display:block}
+#indexGraphic figcaption{padding:10px 20px 11px;font-size:13px;color:#deefed;border-top:1px solid #30585d}
+#threeAnswers{margin-top:16px}
+.indexRow{display:grid;grid-template-columns:170px 1fr 62px;gap:25px;align-items:center;text-decoration:none;padding:24px 8px 24px 0;border-top:1px solid var(--line);color:var(--ink)}
+.indexRow h3{font-size:19px;line-height:1.55}
+.indexRow p{margin-top:5px;color:var(--quiet);font-size:15px}
+.indexRow span{font-size:14px;font-weight:620;color:var(--teal)}
+.indexRow span b{font-family:var(--mono);font-size:18px;margin-right:10px}
+.indexRow>strong{display:grid;place-items:center;justify-self:end;font-size:21px;border-radius:50%;background:#edf3ee;width:40px;height:40px;color:var(--teal)}
+.indexRow:hover>strong{background:var(--teal);color:white}
+.indexRow:last-child{padding-bottom:0}
+#scopeIndex{min-width:176px;width:100%}
+#plotIndex{margin-block:17px}
+.useGrid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+.useGrid>div{padding:16px 18px 18px;background:#eff5f2;border-top:3px solid var(--teal)}
+.useGrid b{color:var(--teal)}
+.useGrid p{font-size:15px;margin-top:6px}
+#usage p+p{margin-top:12px}
+.index .chapter .note{max-width:none}
+@media(max-width:980px){.introIndex{grid-template-columns:1.3fr minmax(280px,1fr)}.indexRow{grid-template-columns:122px 1fr 42px;gap:14px}.useGrid{grid-template-columns:1fr;gap:10px}}
+@media(max-width:750px){.introIndex{grid-template-columns:minmax(0,1fr);padding:26px 0 24px;gap:22px}.indexDeck{margin:12px 0 15px;font-size:16px}.indexRow{grid-template-columns:1fr 34px;gap:5px 9px;padding:18px 0}.indexRow span{grid-column:1/-1}.indexRow h3{font-size:17px}.indexRow>strong{width:32px;height:32px}.index .fld{width:100%}.introIndex h1{font-size:clamp(26px,6.8vw,33px)}}
+@media(max-width:400px){.indexRow{display:block;position:relative}.indexRow>strong{position:absolute;top:11px;right:0}.indexRow h3{margin-top:8px}.introIndex .buttons a{font-size:13px;padding:7px 10px}}

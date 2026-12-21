@@ -1,0 +1,42 @@
+<section class="introIndex">
+ <div>
+  <p class="eyebrow">硕士论文实验记录　/　第四阶段</p>
+  <h1>实时战术 NPC<br>何时值得问大语言模型？</h1>
+  <p class="indexDeck">固定行为树、PPO 微策略和审核规则，分离状态、问答评分与规则加分的作用，再把策略移到未参与训练的新地图。</p>
+  <div class="buttons"><a class="button prime" data-reader="mechanism">先看纯状态对照　→</a><a class="button" data-reader="replay">逐局回放</a></div>
+ </div>
+ <figure id="indexGraphic"><figcaption>场地示意 · 前突布局，中心为控制区</figcaption></figure>
+</section>
+<div class="stack">
+ <section class="kpi4" id="scaleIndex" aria-label="研究规模"></section>
+ <section id="conclusions" class="paper pad chapter">
+  <h2>按三个问题阅读</h2>
+  <p class="note" id="overallNote">带规则加分记作 +，不加分记作 0。S 只看状态，F 额外读取五问分值。胜率差一律以百分点表示，平局计非胜。</p>
+  <div id="threeAnswers"></div>
+ </section>
+ <section class="paper pad chapter" id="effectsIndex">
+  <div class="row"><div><p class="eyebrow">按开局配对　/　95% 边际区间</p><h2>改变对照，结论如何变化？</h2></div>
+  <label class="fld"><span>比较范围</span><select id="scopeIndex"></select></label></div>
+  <p id="indexReading"></p><div id="plotIndex"></div>
+  <p class="note" id="indexUnit"></p>
+ </section>
+ <section class="paper pad chapter" id="ledger">
+  <div class="row"><div><p class="eyebrow">按任务核对　/　原跑只计一次</p><h2>实验总账</h2></div>
+   <button class="button" id="exportLedger">导出批次汇总 CSV</button>
+  </div>
+  <div class="buttons" id="indexCategories" aria-label="总账筛选"></div>
+  <div id="countIndex"></div>
+  <p class="note">分支从固定前史出发，比较不同姿态。原回答复跑和存档后重演只作核对。代号相同的多张派生表通常指向同一批对局，不能按表相加。</p>
+  <details><summary>核对问答和实际执行的分母</summary><div id="overheadIndex"></div></details>
+ </section>
+ <section class="paper pad chapter" id="usage">
+  <h2>从胜率差回到具体动作</h2>
+  <div class="useGrid">
+   <div><b>01　找到同一条件</b><p>在章节末尾选择策略、微策略权重、对手与延迟。转胜减失胜得到净增胜。交互筛选是描述性分析。</p></div>
+   <div><b>02　查看实际派发</b><p>从回放跳到第一次不同动作。沿提议时间线检查发送、送达、审核、紧急接管和首次实际使用。</p></div>
+   <div><b>03　核对估计的不确定性</b><p>按开局重抽，保留每个开局内的完整条件。推断看预先确定的检验族，不用逐条请求代替样本。</p></div>
+  </div>
+  <p>完整代码包从 <code>fourth/README.md</code> 开始。复核命令见 <code>fourth/REPRODUCE.md</code>。每批配置、原始记录及各项比较位于 <code>proof4</code>。</p>
+  <p class="note">研究边界为固定游戏、三份冻结微策略、四类对手、指定的地图生成规则和一个本地问答模型。所有比较仍属开发实验，正式测试区保留。</p>
+ </section>
+</div>
