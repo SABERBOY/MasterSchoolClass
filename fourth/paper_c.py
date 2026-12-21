@@ -78,3 +78,110 @@ def method():
     body+=small('从未触发时要核对投递及胜负。完全相同的策略即使各跑一次也不能充当两份独立的改进证据。')
     page(C,'methods-transfer','C1 / C2   |   两条适配路径','公开的地图信息怎样进入决策？',lead,body,
         '第 104、112 节　·　c_fit.py、geo_policy.py　·　选择前不读取目标图成绩','slim')
+
+def pilot():
+    z=load(P/'C0_meter/derived/checks.json')
+    r=load(P/'physics/C0/checks.json')
+    ref=data('source_repeat/derived/identity')
+    require_equal((z['games'],z['replay_tables'],z['hits'],r['hits'],r['steps'],sum(e['requests'] for e in ref)),
+                  (1440,24,215333,215333,42762,8575),'C0 independent counters')
+    lead='先运行五个允许用于训练的源配置。验证点位改变后，角色确实会在新位置获得保护，也检查并行采集会不会改变原有决策。'
+    body=heading('同一批预试开局，多套程序交叉验证','4 个开局 × 5 个配置 × 2 种方法 × 36 个条件')
+    body+=cols(('串行与三路并行','两种方式各实跑 1,440 局，逐批原回复复演。8,575 份局内提议的输入与结果、动作和状态表都一致。随后从归档文件再次重演通过。'),
+               ('带计数器的播放器','单独构建播放器，核对每一次是否在保护内、扣格数及剩余量。对齐 24 张原始表。再独立重建 42,762 个底层控制步和所有命中。'))
+    body+=heading('格数是怎样消耗的？','每行 288 局，按受击方计受保护命中次数')
+    rows0=data('C0_meter/derived/counters')
+    v=[]
+    for key in [*TRAIN_MAPS,None]:
+        q=[x for x in rows0 if key is None or x['profile']==key]
+        t=[sum(x[y] for x in q) for y in ('checked_hits','blue_covered','red_covered','spent','excess','covered','empty')]
+        require_equal(t[1]+t[2],t[3]+t[4],'simultaneous protection')
+        v.append([M4.get(key,'合计'),*map(n,t)])
+    body+=tab('源配置|总命中|蓝受护|红受护|实耗格|并发差额|有保护局|耗尽局',v,mark=[5])
+    body+=box('例如最后一格尚可用，同一步发生三次命中。三次都先按受护计算，随后只扣一格，并发差额为二。本批 30,367 次受保护命中，等于 28,069 格实际消耗加 2,298 次并发差额。')
+    body+=p('稀缺图 288 局里有 161 局耗尽全部防护。原图和主图没有一局耗尽。中部后撤图有 14 局从未获得保护。余量、防护强度和相对位置都值得在决策时区分。')
+    body+=small('总命中包含受保护和未受保护两部分。被保护一次并不意味着避免等量的实际生命损失，还要看承伤比例与溢出。反复运行用于查错，只有原来的 4 个预试开局。')
+    page(C,'pilot','C0   |   源图预试','移动防护点，核对每一次保护',lead,body,
+        '第 111、114、147、159 节　·　C0_meter、physics / C0、source_repeat　·　两种收集器合并','slim')
+
+def training():
+    z=load(P/'C1/derived/coverage.json')
+    supp=data('C1/derived/support');eq=data('C1/derived/eligibility')
+    fit=load(P/'atlas_fit/configuration.json')
+    w=data('atlas_fit/mix')
+    require_equal((z['branches'],z['replayed_branches'],z['usable']),(6*z['cases'],6*z['cases'],fit['n']),'source coverage')
+    need(len(w)==10 and all(abs(d['weight']-.1)<1e-9 for d in w),'equal training mix')
+    lead='两种本地收集器按不同方式访问战局。一个直接使用可见规则，另一个使用纯规则轨迹拟合的状态策略。训练集不询问语言模型。'
+    body=heading('从比赛到候选动作的终局效用','32 个独立开局，11,520 局及等量复跑')
+    body+=p(f'每份收到的提议先检查机会是否还存在。对通过检查的 {n(z["cases"])} 个时刻，还原该时刻以前的真实行动，再跑五种固定姿态和一个动态规则。共 {n(z["branches"])} 条分支，原样复跑全部分支。')
+    v=[]
+    for key in [*TRAIN_MAPS,None]:
+        def statistic(rs,t):return n(sum(x[t] for x in rs if not key or x['profile']==key))
+        v.append([M4.get(key,'合计'),*[statistic(eq,y) for y in ('requests','ended','preemption','precondition','matched')],
+                statistic(supp,'invalid'),statistic(supp,'usable')])
+    body+=heading('逐步列出未能提供学习目标的原因','计数单位为提议时刻')
+    body+=tab('源配置|发出|已终局|全抢占|条件不全|入分支|中途失效|可拟合',v,mark=[5])
+    body+=small('全抢占指收件时所有可控角色均被微操占用。条件不全包括没有可用防护点。中途失效指固定干预期间任一姿态失去可行性。提前正常终局仍计入。')
+    body+=heading('怎样避免机会多的地图支配训练？','10 个地图与收集器组合各占 10%')
+    body+=tab('源配置|可见规则局数|规则历史局数|可见规则时刻|规则历史时刻|拟合权重',[
+       [M4[key],*[n(get(w,profile=key,collector=k)['games']) for k in ('SnapRule','LocalMix')],
+        *[n(get(supp,profile=key,collector=k)['usable']) for k in ('SnapRule','LocalMix')],'20%'] for key in TRAIN_MAPS])
+    body+=box('只用有效机会。同一格里逐局等权，局内逐机会等权。五姿态终局效用减去该时刻五项平均值，得到相对目标。动态规则留作核对，不作为第六种可选标签。')
+    page(C,'training','C1   |   源图采集','每个训练目标都来自真实终局',lead,body,
+        '第 112、161 节　·　C1 / derived / coverage、support、eligibility　·　atlas_fit / mix','slim')
+
+def folds():
+    z=load(P/'C1x/design.json')
+    r=data('C1x/macro');by=data('C1x/by_map')
+    direct=['Multi','Resource','Spatial']
+    require_equal((z['heads'],z['usable']*21,len(r),len(by)),(84,z['predictions'],12,60),'folded source coverage')
+    lead='在同一批已实跑的单次决策上，比较只换开局和同时隐藏地图。每轮排除整批 8 个开局，其他 24 个开局按原方法拟合。所有模型仅用于解释。'
+    names={'all_five':'五图 · 见过','seen_four':'四图 · 见过','unseen_four':'四图 · 未见','unseen_geometry':'布局未见'}
+    body=heading('未见开局上的加权后悔值','越小越好，平均每个源配置占 20%')
+    tabular=[]
+    for k in direct:
+        v=[get(r,label=k,view=x) for x in names]
+        tabular.append([cn(k),*[f(x['regret'],5) for x in v],sign(v[2]['regret']-v[1]['regret'],5)])
+    body+=tab('选择器|五图 · 见过|四图 · 见过|四图 · 未见|布局未见|四图差',tabular)
+    body+=p('中间两列都用四种配置训练。四图见过指保留被评估图，分别去掉其他一种图，再平均四次真实终局结果。四图未见指只拿掉被评估图。末列为未见减见过，正值表示后悔值升高。')
+    body+=small('最严格的一列排除相同布局的全部配置。评估原坐标时只剩两图训练。评估内移和后撤时仍用四图。前者的变化也含有样本量缩小的影响。')
+    body+=heading('固定四配置训练，逐图对照','三列差值均为未见减见过的后悔值')
+    tabular=[]
+    for m in TRAIN_MAPS:
+        gaps=[]
+        for k in direct:
+            a=[get(by,label=k,view=t,profile=m) for t in ['seen_four','unseen_four']]
+            gaps.append(sign(a[1]['regret']-a[0]['regret'],5))
+        tabular.append([M4[m],*gaps,pct(a[1]['outside'],1),pct(a[1]['fallback'],1)])
+    body+=tab('评估图|多图基础差|资源特征差|空间特征差|空间越界¹|回退比例',tabular)
+    body+=small('¹ 空间读出的七项附加输入中，至少一项超出该折拟合时的最小至最大范围。这里使用与后悔值相同的权重。未越界不保证这种组合出现过。')
+    body+=box(f'共拟合 {n(z["heads"])} 个诊断模型，保留 {n(z["predictions"])} 个模型选择。复用同一份 C1 终局，不另计为新对局或独立确认，也没有挑出其中任何一个模型用于实战。')
+    page(C,'source-folds','C1x   |   只用五个源配置','没有见过开局，还是没有见过地图？',lead,body,
+        '第 161、162 节　·　C1x / by_map、macro、fits　·　independent / C1x / means','slim')
+
+def selection():
+    from geo_policy import OPTIONS,QUALIFY
+    names=dict(Strong='仅强保护',Margin='价值接近',Extend='强保护与扩展',Forecast='预测扩展')
+    s=load(P/'C2/derived/selection.json')
+    a=groups('C2');r=data('C2/derived/routing')
+    require_equal([x['method'] for x in s['criteria']],list(OPTIONS),'all candidates')
+    title=('源图选出“'+names[s['chosen']]+'”' if s['passed'] else '没有候选满足源图资格')
+    lead='使用另一组 32 个开局，五种源配置、12 个本地方法，共 69,120 局。每种配置和方法 1,152 局。没有查询语言模型，未读取留出图成绩。'
+    body=heading('以 S0 为参照的实际净转胜局数','平均与最差为胜率差，单位是百分点')
+    body+=tab('候选|主图|原图|稀缺|内移|后撤|平均|最差|触发|资格',[
+        [names[x['method']],*[sign(x['net'][m],0) for m in TRAIN_MAPS],pp(x['mean']),pp(x['worst']),n(x['triggers']),
+         '未过' if not x['eligible'] else '选中' if x['method']==s['chosen'] else '通过'] for x in s['criteria']],
+         mark=[OPTIONS.index(s['chosen'])] if s['passed'] else [],style='tight')
+    body+=small('各图的最低容忍点估计为 −2 个百分点，且不得有实际执行无效。按平均增胜、最差图、触发更少、固定顺序依次打破平局。若全部未过，则仅保留强保护诊断。')
+    body+=heading('同一批开局的全体对照','每格为获胜局数，末两列为五图累计')
+    v=[]
+    for k in QUALIFY:
+        entries=[get(a,profile=m,label=k) for m in TRAIN_MAPS]
+        routes=[get(r,profile=m,label=k) for m in TRAIN_MAPS]
+        require_equal(sum(y['games'] for y in entries),5760,'method total')
+        v.append([names.get(k[:-1],cn(k)),*[n(y['wins']) for y in entries],
+                  n(sum(y['protected'] for y in routes)),n(sum(y['used'] for y in routes))])
+    body+=tab('方法|主图|原图|稀缺|内移|后撤|预选固守|实际派发¹',v,mark=[0,QUALIFY.index(s['chosen']+'S')],style='tight')
+    body+=small('¹ 指预先触发固守后实际送到角色的次数，不含选择器自行选中的固守。无触发没有省掉问答。表内规则、固定推进和三种直接输出头只作对照。')
+    page(C,'selected','C2   |   源图资格与锁定',title,lead,body,
+        '第 112、163 节　·　C2 / derived / selection、groups、routing　·　atlas_selected / receipt','slim')

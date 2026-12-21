@@ -1,5 +1,7 @@
 "use strict";
 const allMaps=DATA.maps;
+Object.assign(shortLabels,{ResourceF:"资源融合",ProxyFusion:"状态代理",MapF:"读图 F",GuardMapF:"读图适配 F"});
+const fourTexts={Original:"原文",Resource:"仅加资源",Position:"仅加位置",Both:"同时加入"};
 const prettyMap=k=>mapCN[k]||k;
 const mapKind=z=>z.kind==="held"?"留出图":z.kind==="training"?"源图":z.geometry===0?"坐标基准":"布局复验";
 const capMap=z=>z.capacity.reduce((a,b)=>a+b,0);
@@ -67,12 +69,28 @@ function source4(){
   return [prettyMap(r.profile),label(r.label),n(r.requests),n(r.ended),n(r.preemption),n(r.precondition),n(r.matched),n(s.usable),n(mix.games),pct(mix.weight)]
  });
  return `<section class="paper pad chapter" id="training">
- <p class="eyebrow">C1 ／ C2　源图上的训练与选择</p>
+ <p class="eyebrow">C0 至 C2　源图上的训练与选择</p>
  <h2>${g.passed?"源图选中"+ruleTitle4(g.chosen):"四个候选未过关，按约定保留强保护诊断"}</h2>
  <p>五个源条件、两种收集器各占 10% 训练权重。从 ${n(v.counts.cases)} 个候选时刻分别实跑五种姿态与动态规则，共 ${n(v.counts.branches)} 条分支，保留 ${n(v.counts.usable)} 个完整时刻。每条分支另做重复核对。</p>
+ <details><summary>预试中的保护与格数怎样核对？</summary>
+ <p>逐批核对串行、三路并行及各自的回复复演。第二个播放器另外计数，逐发还原 215,333 次命中。每种方法在每个源配置有 144 局。一次受保护的命中可能和同一时间步的其他命中共用最后一格。</p>
+ ${table(["源图","收集器","总命中","蓝受保护","红受保护","实扣","并发差额","耗尽局"],v.pilot.map(r=>[prettyMap(r.profile),label(r.label),...["checked_hits","blue_covered","red_covered","spent","excess","empty"].map(k=>n(r[k]))]))}
+ <p class="note">受保护次数按受击方统计，双方合计等于实扣格数加并发差额。预试只有四个开局，供程序核对。</p></details>
  <details><summary>查看训练时刻筛选和三个直接输出头</summary>
  ${table(["源图","收集器","提议","已终局","抢占","不满足条件","可分支","可拟合","对应局","权重"],fits)}
  <p>多图基础沿用 66 列状态项。资源特征加减伤、余格、有效点数、双方在防护内的人数，共 136 列。空间特征再加防护点投影与距中心的距离，共 171 列。无有效点时都回到 S0。新增输入与容量变化在此同时发生。</p></details>
+ <details><summary>单次决策在未见过的源图上会退化多少？</summary>
+ <p>仅用 C1 实跑的分支诊断。32 个开局分为 4 折，每轮排除整批 8 个开局，再改变另外 24 个开局的训练地图。表中为相对于同一机会最佳固定姿态的效用损失，越低越好。</p>
+ ${table(["方法","五种配置","四种 · 见过","四种 · 未见","布局未见","四种配置差"],["Multi","Resource","Spatial"].map(k=>{
+  const r=["all_five","seen_four","unseen_four","unseen_geometry"].map(x=>v.foldMeans.find(y=>y.label===k&&y.view===x));
+  return [label(k),...r.map(y=>fmt(y.regret,5)),signed(r[2].regret-r[1].regret,5)]
+ }))}
+ <p>“四种 · 见过”保留目标配置，每次去掉其余一种，再平均四份结果。“四种 · 未见”只去掉目标，末列正值代表未见时损失增大。隐藏整个原坐标布局会同时排除三种配置，训练量也会变小。这 84 个模型只用于诊断。</p>
+ ${table(["被测配置","方法","四种 · 见过","四种 · 未见","差值","越界比例","回退比例"],v.foldMaps.filter(r=>r.view==="unseen_four").map(r=>{
+  const a=v.foldMaps.find(s=>s.view==="seen_four"&&s.profile===r.profile&&r.label===s.label);
+  return [prettyMap(r.profile),label(r.label),fmt(a.regret,5),fmt(r.regret,5),signed(r.regret-a.regret,5),pct(r.outside,1),pct(r.fallback,1)]
+ }))}
+ <p class="note">越界以未见该图时新增的资源或位置字段超出训练期范围为准，按时刻在各局的训练权重计。多图基础没有新增字段。回退表示没有有效防护点，直接沿用 S0。</p></details>
  <h3>五个源条件上的净胜局数</h3>
  <p class="note">每格与 S0 配对 1,152 局。只要有一个条件低于 −2 点或存在无效执行，就失去资格。通过后依次比较等权平均、最差一图、触发次数及预先锁定的顺序。最差一图和平均值为胜率差，单位是百分点。</p>
  ${table(["候选",...DATA.training.map(prettyMap),"平均","最差一图","触发","资格"],g.criteria.map(r=>[ruleTitle4(r.method),...DATA.training.map(m=>signed(r.net[m],0)),signedPoints(r.mean),signedPoints(r.worst),n(r.triggers),r.eligible?(r===hit?"选中":"通过"):"未通过"]))}
@@ -257,6 +275,78 @@ if(DATA.target){
   ["布局压力复验",n(DATA.field.settings.games),"含单列的原坐标"],
   ["原生独立对照",n(s.games),"未重复计算模拟延迟"],
   ["姿态验证通过",pct(s.passed/s.checks,2),n(s.passed)+" / "+n(s.checks)+" 项"]]);
- $("#mapOutcomes").innerHTML=source4()+finalMaps4()+fieldBody4()+nativeBody4();
- heldInteractions4();field4();native4()
+ $("#mapOutcomes").innerHTML=source4()+finalMaps4()+visibleBody4()+fieldBody4()+nativeBody4();
+ heldInteractions4();visibleInteractions4();field4();native4()
+}
+
+function visibleBody4(){
+ const q=DATA.visible,a=q.summary;
+ const decisions=Object.entries(q.decisions).map(([k,v])=>[label(k),label(v.reference),v.positive?"通过":"未达",pp(v.worst),n(v.invalid),v.passed?"达到":"未达到"]);
+ const names=(v)=>v==="Both+Original"?"资源 × 位置交互":fourTexts[v];
+ const textResults=q.tests8.map(r=>({...r,title:(r.method==="Raw"?"最高分　":"融合　")+names(r.label)+(r.label==="Both+Original"?"":" − "+names(r.ref))}));
+ return `<section class="paper pad chapter" id="visible">
+  <p class="eyebrow">C7　给模型看相同的地图信息</p>
+  <h2>把地图信息加到问题里，整局表现怎样变？</h2>
+  <p>给原问题附加五个资源和两个位置字段，包括防护强度、剩余格数、有效点数、双方受护人数，以及最近点相对朝敌方向的投影和到中心的距离。保持原有融合系数和决策程序，只在原来需要询问时加文字。</p>
+  <p>新实跑 ${n(q.counts.new_games)} 局，按同一开局与 C3 比较。七项检验统一校正，前突两档一起占三分之一。第四行检验直接在问题里加文字的效果会不会因保护规则而改变。</p>
+  ${dots(q.tests)}
+  ${table(["读图策略","原文参照","留出增益","最差配置，点","无效执行","综合判断"],decisions)}
+  <p class="note">达到判据需校正后方向为正，七个配置最大降幅不超过 2 个百分点，且首次和持续执行均无无效。只检验这些固定配置。</p>
+  <div class="row"><h3>从共同前史追踪到首次轨迹分离</h3>${mapPick4("visibleMap","实战配置")}</div>
+  <div id="promptPath" aria-live="polite"></div>
+  <p class="note">共享前史中的问题对比截至首次世界状态分离。先按每个问题检查去掉附加段后能否还原原文，再按局核对首次改选、底层动作与状态变化。成本统计使用整局全部请求。</p>
+  <details><summary>哪些结果来自改变文字，哪些还更换了决策器？</summary>
+  <p>读图 F 对 F0、读图适配 F 对适配 F，分别在相同程序内比较原文和添加字段的文字。读图适配 F 对读图 F 还改变了预先固守的条件。与空间特征或适配 S 比较时，输入表示、历史训练和回归系数也不同。</p></details>
+ </section>
+ <section class="paper pad chapter" id="common">
+  <p class="eyebrow">C8 ／ C9　只在共同前史中改一次</p>
+  <h2>资源信息和位置信息各有什么用？</h2>
+  <p>用 S0 的实际记录，在七个配置、32 个开局和六种情境中各抽一个有资格的首遇。1,344 格中 ${n(q.support.empty)} 格为空。选中 ${n(a.cases)} 个机会，跑了 ${n(q.support.branches)} 条分支并复演。逐个机会打乱四版题面的次序，重新实问 ${n(a.questions)} 次，共用 ${n(a.prompts+a.outputs)} 词元。</p>
+  <p>主比较纳入 ${n(a.included)} 个开局中 ${n(a.held_cases)} 个留出机会。每个纳入开局在四种留出条件中都有记录。先在各配置内对有效情境等权，再按布局与开局等权。效用单位是胜负与截断终局分合成的原始量，正值对左侧有利。</p>
+  <details><summary>展开 C8 的 12 项题面比较</summary>
+  ${dots(textResults,{unit:"效用",scale:1,digits:4})}
+  <p>交互为两段都加，减去仅加资源和仅加位置，再加原文。12 项共同校正。直接取最高分和固定融合器在相同五问上计算。对题面有反应不代表有更高效用。</p></details>
+  <h3>给出相近信息，与本地选择器相比</h3>
+  ${dots(q.tests9.map((r,i)=>i===7?{...r,title:"加入位置的增量差　融合 − 本地"}:r),{unit:"效用",scale:1,digits:4})}
+  <p class="note">C9 复用 C8 的全部实问和分支，八项重新成组校正。代理只根据旧状态预测五个分值。资源融合只补资源信息，读图 F 同时补资源与位置。最后一行比较两种系统各自从资源版加入位置的差额。</p>
+  <div class="row"><h3>按配置与情境核对同一组机会</h3>
+  ${mapPick4("opportunityMap","地图") }${mapPick4("opportunityContext","战术情境")}</div>
+  <div id="opportunityRows" aria-live="polite"></div>
+  <p class="note">这里直接按所选机会汇总。改选、首动作变化、胜负翻转的数量分别计算。即使第一次动作相同，后续轨迹也可能不同。只在收件后固定一个姿态至多 25 tick，后续使用动态规则。不能把单次结果加回整局胜率。</p>
+ </section>`
+}
+function visibleInteractions4(){
+ const q=DATA.visible;
+ const maps=mapCols4([...DATA.held,...DATA.old]);
+ options($("#visibleMap"),maps,DATA.held[0]);
+ options($("#opportunityMap"),maps,DATA.held[0]);
+ options($("#opportunityContext"),[["all","全部情境"],...Object.entries(contextCN)],"all");
+ function path(){
+  const m=$("#visibleMap").value,rs=q.paths.filter(r=>r.profile===m);
+  const t=q.pairs.filter(r=>r.profile===m);
+  $("#promptPath").innerHTML=table(["相对原文","局数","共享提议","其中实问","分值变动","原最高项变动","融合改选"],rs.map(r=>[label(r.label),...["games","shared","paid","changed_scores","changed_vote","changed_tag"].map(k=>n(r[k]))]))+
+   table(["相对原文","实问局","分值变动局","提议改变局","动作差异局","轨迹分离局","转胜 / 失胜"],rs.map(r=>[label(r.label),...["first_question","first_scores","first_tag","first_action","split"].map(k=>n(r[k])),r.gain+" / "+r.loss]))+
+   table(["配对方法","胜 / 参照胜","转胜 / 失胜","净胜率差，点","终局分差","每局生成差","每局词元差"],t.map(r=>[contrastName(r),n(r.hits)+" / "+n(r.base),n(r.gain)+" / "+n(r.loss),signedPoints(r.win),signed(r.advantage),signed(r.invocations),signed(r.tokens,1)]))
+ }
+ function one(){
+  const m=$("#opportunityMap").value,c=$("#opportunityContext").value;
+  const use=x=>x.profile===m&&(c==="all"||x.context===c);
+  const ts=(c==="all"?q.features:q.textContext).filter(use);
+  const pairs=(c==="all"?q.common:q.local).filter(use);
+  const where=prettyMap(m)+" · "+(contextCN[c]||"全部情境");
+  const out=$("#opportunityRows");
+  if(!ts.length){out.innerHTML=`<p class="note">${where}没有符合筛选的起点，不能估计效果。</p>`;return}
+  const r=ts[0];
+  out.innerHTML=`<p><strong>${where}</strong>　抽中 ${r.n} 个，可用 ${r.usable} 个。</p>`+
+   table(["题面","分值变化¹","直接改选¹","融合改选¹","融合胜率","融合后悔值","总词元"],Object.keys(fourTexts).map(k=>{
+     const x=ts.find(y=>y.variant===k);
+     return [fourTexts[k],n(x.changed_scores),n(x.Raw_changed),n(x.Fusion_changed),pct(x.Fusion_win,2),fmt(x.Fusion_regret,4),n(x.inputs+x.outputs)]
+   }))+"<p class='note'>¹ 相对原文，在全部抽中起点计数。胜率和后悔值只用完整可行起点。</p>"+
+   (pairs.length?table(["对照","可用数","改选","首动作改变","转胜 / 失胜","净百分点","效用差"],pairs.map(r=>[
+     contrastName(r),r.cases,r.diff,r.moved,r.gain+" / "+r.loss,signedPoints(r.rate),signed(r.delta,4)
+   ])):"<p>没有完整可用的干预对。</p>")
+ }
+ $("#visibleMap").onchange=path;
+ for(const id of ["#opportunityMap","#opportunityContext"])$(id).onchange=one;
+ path();one()
 }
