@@ -6,6 +6,7 @@ from donors import PAIR,RAW,PUSH
 from temporal import FIRST
 from argparse import ArgumentParser
 from typing import NamedTuple
+from field_design import register5,fieldkeys
 
 class Selection(NamedTuple):
     stage:str;left:str;actor:str;right:str;control:str;map:str;exposure:bool=False
@@ -24,17 +25,26 @@ def scopes():
             k=targeted(name,i)
             yield Selection('B1','B1',k,'B1',STATE[i],MAIN,True)
             yield Selection('B3','B1',k,'B3','Proxy'+k,MAIN,True)
+            yield Selection('B8','B1',k,'B8','Book'+k,MAIN,True)
         yield Selection('B1','B1',FULL[i],'B1',STATE[i],MAIN)
         yield Selection('B3','B1',FULL[i],'B3','Proxy'+FULL[i],MAIN)
+        yield Selection('B8','B1',FULL[i],'B8','Book'+FULL[i],MAIN)
     for m in EVAL_MAPS:
         for k,r in [('GuardF',F0),('GuardS',S0),('GuardF','GuardS'),('Spatial','Multi')]:
             yield Selection('C3','C3real' if k=='GuardF' else 'C3local',k,'C3real' if r==F0 else 'C3local',r,m)
+    # Fixed display slice. The reader can open all 100 configurations with inspect4.
+    for g in [0,1,8,16,24]:
+        shard='C5'+str((g+3)//4)
+        for m in fieldkeys(g):
+            for k,r in [('GuardS',S0),('Spatial','Multi')]:
+                yield Selection('C5',shard,k,shard,r,m)
 
-def index(stages,episode=None):
+def index(stages,episode=None,keys=None):
     stack=defaultdict(dict)
     for stage in sorted(stages):
         for x in records(P/stage/'derived','games'):
             if episode is not None and x['episode']!=episode:continue
+            if keys is not None and (stage,x['label'],x['profile']) not in keys:continue
             v=stack[stage,x['label'],x['profile']]
             ep=x['episode']
             need(ep not in v,'unique episode')
@@ -104,12 +114,15 @@ def retrieve(folder,epkeys):
 
 def cases(groups):
     specs=[z for z in scopes() if z.stage in groups]
-    stack=index({k for z in specs for k in [z.left,z.right]})
+    keep={(stage,key,z.map) for z in specs for stage,key in [(z.left,z.actor),(z.right,z.control)]}
+    stack=index({v[0] for v in keep},keys=keep)
     chosen=[t for z in specs for t in select(z,stack)]
     del stack
     return pack(groups,chosen)
 
 def pack(groups,chosen):
+    used=sorted(set(x['profile'] for x in chosen))
+    if set(used)-set(MAPS4):register5()
     by=defaultdict(dict)
     for x in chosen:
         for name,ep,result,digest,block,job,n,tok in x['sides']:
@@ -126,7 +139,7 @@ def pack(groups,chosen):
         x.update(sides=sides,first=first,split=split,scene=int(scene),seed=int(seed[1:]),lag=int(lag),
              opponent=OPP[int(enemy)],key=keyhash(x['stage'],x['label'],x['ref'],ep))
     require_equal(len(set(x['key'] for x in chosen)),len(chosen),'distinct illustrations')
-    return dict(groups=groups,postures=TAGS,profiles={m:dict(sites=sites(m).tolist(),damage=resources(m)[1]) for m in MAPS4},
+    return dict(groups=groups,postures=TAGS,profiles={m:dict(sites=sites(m).tolist(),damage=resources(m)[1]) for m in used},
                 examples=chosen)
 
 if __name__=='__main__':

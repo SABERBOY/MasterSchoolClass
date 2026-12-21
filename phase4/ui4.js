@@ -14,6 +14,10 @@ const actionsCN={Surround:"包围",Push:"推进",Flank:"侧翼",Hold:"固守",Re
 const contextCN={Distress:"承压",Lead:"大幅领先",Approach:"远距接敌",Cover:"近处防护",Close:"近战",Mid:"中距争夺"};
 const enemyCN={Aggressive:"进攻",Evasive:"回避",Balanced:"均衡",Counter:"反制"};
 const mapCN={base:"原图",thin:"稀缺资源",p16d90:"主图",p8d75Inner:"内移",p4d70Bend:"后撤",p16d90Delta:"前突 · 弱保护",p16d55Delta:"前突 · 强保护",p16d90Deep:"纵深",p6d70Stagger:"错位"};
+for(let g=0;g<=24;g++)for(const c of [4,16])for(const d of [90,55]){
+ const code="p"+c+"d"+d+"Field"+String.fromCharCode(65+g);
+ mapCN[code]=(g?"布局 "+String(g).padStart(2,"0"):"基准坐标")+" · "+c+" 格 · 承伤 "+d+"%";
+}
 function label(k){
  if(k in shortLabels)return shortLabels[k];
  for(const [a,b] of [["Proxy","代理 · "],["Mean","均值 · "],["Book","查表 · "]])if(k.startsWith(a))return b+label(k.slice(a.length));

@@ -1,5 +1,7 @@
 const stageNames={A1:"A1　状态与融合",A2:"A2　首次与后续",A5:"A5　提议与校准",A6:"A6　时机复验",A7:"A7　训练来源",B1:"B1　按场景调用",B3:"B3　分数替换",C3:"C3　地图迁移"};
 stageNames.Custom="自选对照";
+stageNames.B8="B8　历史题面";
+stageNames.C5="C5　坐标与资源";
 const reasons={gain:"仅左侧胜",loss:"仅右侧胜",changed:"胜负指标同 · 轨迹异",equal:"轨迹相同"};
 const ways={accepted:"接收",cooldown:"切换冷却",drift:"变化过大",cover:"缺少防护",target:"没有目标",timeout:"超时",path:"路径越界",ended:"局终未到",order:"失序"};
 const ends={executed:"已用",replaced:"被覆盖",ended:"未到",no_member:"无人可用",rejected:"拒绝"};
