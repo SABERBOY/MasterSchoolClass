@@ -6,7 +6,7 @@ from stress_build import SIDE
 from online import settings,FILES
 from time import perf_counter
 
-MATCHES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','C0','C1','C2','C3local','C3real',*(f'C5{i}' for i in range(7)))
+MATCHES=('A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10','B1','B3','B8','C0','C1','C2','C3local','C3real',*(f'C5{i}' for i in range(7)))
 FORKS=('A0','A3a','A4','A9','B2','C1')
 STAGES=list(dict.fromkeys((*MATCHES,*FORKS)))
 SEAL=P/'playbacks'

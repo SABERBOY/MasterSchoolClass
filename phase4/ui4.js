@@ -16,7 +16,7 @@ const enemyCN={Aggressive:"进攻",Evasive:"回避",Balanced:"均衡",Counter:"�
 const mapCN={base:"原图",thin:"稀缺资源",p16d90:"主图",p8d75Inner:"内移",p4d70Bend:"后撤",p16d90Delta:"前突 · 弱保护",p16d55Delta:"前突 · 强保护",p16d90Deep:"纵深",p6d70Stagger:"错位"};
 function label(k){
  if(k in shortLabels)return shortLabels[k];
- for(const [a,b] of [["Proxy","代理 · "],["Mean","均值 · "]])if(k.startsWith(a))return b+label(k.slice(a.length));
+ for(const [a,b] of [["Proxy","代理 · "],["Mean","均值 · "],["Book","查表 · "]])if(k.startsWith(a))return b+label(k.slice(a.length));
  for(const c of Object.keys(contextCN)){
   if(k===c+"Only")return contextCN[c]+"五问 0";
   if(k===c+"Rule")return contextCN[c]+"五问 +";

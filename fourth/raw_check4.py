@@ -287,10 +287,10 @@ def reverify_tests(stage,rs,base):
     products=[]
     sources={'A1':{'tests':13},'A2':{'tests':20},'A3b':{'tests':11},'A5':{'tests':12},
              'A6':{'tests':4},'A7joint':{'tests':10},'B1':{'main':18,'targeted':24,'heterogeneity':30},
-             'B3joint':{'tests':28}}
+             'B3joint':{'tests':28},'B8joint':{'tests':14}}
     for table_name,n in sources.get(stage,{}).items():
         work=[]
-        for r in readcsv(base if stage in ('A5','A7joint','B3joint') else base/'derived',table_name):
+        for r in readcsv(base if stage in ('A5','A7joint','B3joint','B8joint') else base/'derived',table_name):
             r.setdefault('metric','win')
             c=theory(r);m='wins' if r['metric']=='win' else 'advantage'
             differences=[fsum(w*pools[label][key][m] for label,w in c.items()) for key in reference]
@@ -333,10 +333,10 @@ def run(stage,out):
         for _,v in groupby(sorted(rs,key=lambda x:x['episode']),key=lambda x:x['episode']):
             x=list(v);arms=12 if x[0]['profile'] in ('p16d90','base','thin') else 13
             same((len(x),len(set(r['layout'] for r in x))),(arms,1),'same starting layout')
-    elif stage in ('A5','A7joint','B3joint'):
+    elif stage in ('A5','A7joint','B3joint','B8joint'):
         rs=[]
         labels,arms,n={'A5':(('A1','A5a','A5b'),16,2304),'A7joint':(('A6','A7'),12,20736),
-                       'B3joint':(('B1','B3'),48,3456)}[stage]
+                       'B3joint':(('B1','B3'),48,3456),'B8joint':(('B1','B8'),34,3456)}[stage]
         for name in labels:
             for r in readcsv(P/'independent'/name,'ledger'):
                 same(r['stage'],name,'linked audit stage')
@@ -353,7 +353,7 @@ def run(stage,out):
     table(out/'totals.csv',[data])
     print('INDEPENDENT',data,flush=True)
 if __name__=='__main__':
-    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','C0','C1','C2','C3local','C3real','C3',*FIELD_CHECKS])
+    p=ArgumentParser();p.add_argument('stage',choices=['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A10','A7joint','B1','B3','B3joint','B8','B8joint','C0','C1','C2','C3local','C3real','C3',*FIELD_CHECKS])
     p.add_argument('out',type=Path);p.add_argument('--keep',action='store_true');a=p.parse_args()
     run(a.stage,a.out.resolve())
     target=P/'independent'/a.stage
