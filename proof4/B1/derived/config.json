@@ -1,0 +1,147 @@
+{
+  "schedule": "e2f4a4a3706e3b6ba2c0ec3ce37bdbb9556c66ccedbbcd3871ac362412095c19",
+  "service": "9c70057a0800d842ba8b4ddf3c6bf145ccef23261cfc05c380bbff7e02ad19e6",
+  "source": "3f9609f1bab9f889d530889fa5675c8dda524b40564b4d79b69a729e965758bb",
+  "methods": {
+    "StateLikeFusion": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "698cb34122cd9115537e651130f52a4262932e6de0962dab76046e83b7ae3062",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "Fusion": {
+      "backend": "calibrated",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "d4235604d667ca373f66a5c7b7d333d5a4ddc3ca063e703df563e9c695527386",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "Lex": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "d7004b09406ecb4e5cf8ce0d33055ecacfbd7bdede4eecd7b89031a16ab7ac8c",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "Placebo": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "03afa3e48f6c4596d5bc588930898a51f47f9c28528101508e1566323fa1e345",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": "8c8afbe3154e19a3c37159e140dab950ce70c782fc9a4fee5c18dc4aa6c9d15d"
+    },
+    "DistressOnly": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "a27f9d759ad7d2eacdc7c782c36e31089b9124d89e7a2c325132c9d655f0d608",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "LeadOnly": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "988fb09676a488e2406867c22344033d79bcfdd54614bc21be48a01ad0cd679d",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "ApproachOnly": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "baa2b6b588112f30a089caa3c59b1d1a7e984be698f1ca7007c7282045794bd2",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "CoverOnly": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "a4b01052ec9da5f44121c7c4bed4bf9d03def952f1ecd634c2eab5141d1727e5",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "CloseOnly": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "c471abcc58998a4dca903bd7734031878f5ba6aa6b2bae2e28d668d8ccbc115d",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "MidOnly": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "016de9bf9a818473665896943b847796cadd86bceb66b9a264c59c128d6c68ff",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "State": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "85b902dd870e730dfd494061ccff1da81f5475d9dcb0d4af806ba8ffaa7c00b8",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "FusionRule": {
+      "backend": "calibrated",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "b008315ff9f8811e4df921478f4eb001790a348a54d89e5b5eb081954584f227",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "LexRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "401c07a6089ef8dfeb7be459f4fd36e263e2d8c50e8e0735249aa85e85c86e64",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "PlaceboRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "10195bcbef705f9fd72f25b56990ee1f07d10ea95876d25628ec5fa724cb5b93",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": "8c8afbe3154e19a3c37159e140dab950ce70c782fc9a4fee5c18dc4aa6c9d15d"
+    },
+    "DistressRule": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "ecd14ac1587f8f23e59d57c8f144ed494fdf2c1631917700df27345f851c85ab",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "LeadRule": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "32b03fe95b47403f0a2bca5f0b56471ed2d743ff8537448e22b10ec90fe23428",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "ApproachRule": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "431e54423d92de5450d5c7c8db96bfade52e6ffde932ce8fc5d515b9feb4e049",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "CoverRule": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "85e31e7da8a1d7f453eae906ba9c918ca2f6d0b54b40fcfbcb90e008d388933d",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "CloseRule": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "39cc509fd11189ccd081d739960fcc4ef8938bd6753dae04ef76587e97493a35",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    },
+    "MidRule": {
+      "backend": "hybrid",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "estimator": "b4e28e4e63e809a73d4589689986d2aed20a1c12a564c1fa0d0d65c80225e95a",
+      "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+      "empirical_pool": null
+    }
+  }
+}

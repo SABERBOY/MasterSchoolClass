@@ -1,0 +1,13 @@
+label,ref,evidence,net,worst_lag,tokens,eligible
+DistressOnly,StateLikeFusion,insufficient,6,-0.0008680555555555555,1603959,0
+LeadOnly,StateLikeFusion,insufficient,-1,-0.0008680555555555555,1632834,0
+ApproachOnly,StateLikeFusion,insufficient,-2,-0.0008680555555555555,3110000,0
+CoverOnly,StateLikeFusion,insufficient,-37,-0.017361111111111112,6339818,0
+CloseOnly,StateLikeFusion,insufficient,-5,-0.004340277777777778,1839254,0
+MidOnly,StateLikeFusion,insufficient,7,0.001736111111111111,2164115,0
+DistressRule,State,insufficient,0,-0.005208333333333333,1348551,0
+LeadRule,State,insufficient,0,0,1804126,0
+ApproachRule,State,insufficient,-3,-0.001736111111111111,3325810,0
+CoverRule,State,insufficient,0,-0.0078125,5501595,0
+CloseRule,State,insufficient,9,0.0008680555555555555,1883072,0
+MidRule,State,insufficient,-2,-0.004340277777777778,2976159,0

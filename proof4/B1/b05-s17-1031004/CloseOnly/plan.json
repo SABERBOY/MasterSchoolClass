@@ -1,0 +1,38 @@
+{
+  "kind": "CloseOnly",
+  "start": 1031004,
+  "n": 4,
+  "seed": 17,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    15,
+    30,
+    5
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "22798e2da50f5aacd7f4dc5d50ce07eb5a4e9df05dddd014fa4fd4e426794759",
+  "backend": "hybrid",
+  "utc_start": "2026-12-21T06:54:31.573263Z",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 7460 MiB, 11 %",
+  "offload": 0,
+  "bridge": "9c70057a0800d842ba8b4ddf3c6bf145ccef23261cfc05c380bbff7e02ad19e6",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b05-s17-1031004",
+  "stage": "B1",
+  "job": "CloseOnly",
+  "estimator": "c471abcc58998a4dca903bd7734031878f5ba6aa6b2bae2e28d668d8ccbc115d",
+  "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+  "empirical_pool": null,
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "Lex",
+  "start": 1031048,
+  "n": 4,
+  "seed": 97,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba",
+  "backend": "local",
+  "utc_start": "2026-12-21T10:29:05.491841Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8048 MiB, 0 %",
+  "offload": 0,
+  "bridge": "9c70057a0800d842ba8b4ddf3c6bf145ccef23261cfc05c380bbff7e02ad19e6",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b37-s97-1031048",
+  "stage": "B1",
+  "job": "Lex",
+  "estimator": "d7004b09406ecb4e5cf8ce0d33055ecacfbd7bdede4eecd7b89031a16ab7ac8c",
+  "regressors": "c4ce976652aeb36941bf7e23d9525ab3c76ad60d272c191945cebe46fa269fdc",
+  "empirical_pool": null,
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}
