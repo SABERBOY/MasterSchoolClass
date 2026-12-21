@@ -1,0 +1,34 @@
+{
+  "phase": "disclosed",
+  "programs": {
+    "MapF": "69bf6d04dcefc426a4d3c49079587b04ba2bee3500c78042895d1668ad0f7448",
+    "GuardMapF": "1c628693704e9099e532afbecd64980316262c8b6e9e833056f1c60e4bd5a55b"
+  },
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+  "n": 1024,
+  "fixture": "6ca0d3b22712c003861ad7b9f76b1d7eb34615e5d691d6dcdad90eeb7af5e694",
+  "strings": "32da00b544e54e7bfa104dd7ad0bc4dc271a4c50313144ae7a418cb0fc6bcada",
+  "base": "50b4f2f80201ca63ba1d3d1e0e323d8c2c5106c5752859d2be92f9cca2eeed70",
+  "qualifier": "9d4717528c1182c46adc88cb2d03e69230a3a1dca1e5912b198ca01a7357dba3",
+  "binary": "96fa11d38339cb29ad7a404053ecb81d8d96428e0ad4d9d6a86563e7a6ab0efc",
+  "files": {
+    "annotated.go": "5888913d0cfbcca898ceab2f93b6e099b72176fafd3882271462eab48a1f6c5e",
+    "annotated_test.go": "4fbec7a566590de6a274c971fca0d6d6d8f1637ac007dbb545dac038b58f69bc",
+    "archive_test.go": "69b8e2a4cbe01feb490e8a4ec595ab73cd7d7ccf4c398dcd6b5ad717c052a6fa",
+    "atlas.go": "2b69caf4a94136f2f5110481b83f86ac448b095e9b5e0db3d94a43e9b919376b",
+    "atlas_test.go": "b798e95c37c26de245c3280da102fe127e10c49e7b778abad9356bea63d8253f",
+    "cards.go": "97e5b92f5508623c97da79882164943bf33ff7c226d0f2e4ff2017cd59196785",
+    "disclose.go": "3c9c3b64d457bc8df8db1f37410611b1ff2184147468e4c0d74d817d84ede1be",
+    "disclose_test.go": "2596b45126f358ad996cce0d7a5b91a7d6422953575239d47bbce4a0cdc1d312",
+    "examples.go": "5dc929970a9679be36b737ad554414f7862f3faa36c2a6758b82b2c6919135ae",
+    "main.go": "755ca3828d380770e4e1296fdb2e72b9bd7efbe84def87f965e2b9533c923181",
+    "main_test.go": "8be2f91c154c6ed80ef926504d22b31589c761dbc72b924ed640b30336559a74",
+    "probe.go": "d1acc62323ac85049a42026a3abe5299be70e8eef852615d0030d0fb87faf133",
+    "probe_test.go": "64a3faede05f922bc04ac1c7dd699d8446efc7e2614af9aec0a37e25a1bf6e29",
+    "ranker.go": "4561028054ce094451825fc6d876bcedd575f29a025af6a4c374397393ea3662",
+    "ranker_test.go": "5f3f3a3112ba524a226905dbe8955a03c6af7176affbd12af9ccad050378e3df",
+    "screen.go": "0c86f66f1fb5d4f01cda9ba68542559335d68b2d3c8947307f179d02eecca019",
+    "study.go": "30c4e397ffc4d9001050018c17e798e7ca3d8b5c88a98d6ef3b0fac50cc7e6f0",
+    "study_test.go": "8adf052cd38feedfb228c28ea0e6fe54fe54eee9170084df52a76551ec6694e9"
+  }
+}

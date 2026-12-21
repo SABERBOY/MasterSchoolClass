@@ -185,6 +185,11 @@ def selection():
         v.append([names.get(k[:-1],cn(k)),*[n(y['wins']) for y in entries],
                   n(sum(y['protected'] for y in routes)),n(sum(y['used'] for y in routes))])
     body+=tab('方法|主图|原图|稀缺|内移|后撤|预选固守|实际派发¹',v,mark=[0,QUALIFY.index(s['chosen']+'S')],style='tight')
-    body+=small('¹ 指预先触发固守后实际送到角色的次数，不含选择器自行选中的固守。无触发没有省掉问答。表内规则、固定推进和三种直接输出头只作对照。')
+    body+=small('¹ 只计预先触发后送到角色的固守。该批均为本地组。表内规则、固定推进和三种直接输出头只作对照。')
+    if s['chosen']=='Strong' and s['passed']:
+        b=compare4('source_pairs/pairs','StrongS',S0,profile='all')
+        e=compare4('source_pairs/pairs','ExtendS','StrongS',profile='all')
+        require_equal((b['net'],e['net']),(276,0),'paired selection')
+        body+=p(f'仅强保护相对 S0 转胜 {n(b["wins_gained"])} 局、失胜 {n(b["wins_lost"])} 局。扩展版多触发 107 次，虽有 {n(e["different"])} 局轨迹摘要不同，但各图净胜差均为零。依预定次序选触发较少者。')
     page(C,'selected','C2   |   源图资格与锁定',title,lead,body,
-        '第 112、163 节　·　C2 / derived / selection、groups、routing　·　atlas_selected / receipt','slim')
+        '第 112、163、164 节　·　C2 / derived / selection、groups、routing　·　source_pairs / pairs','slim')

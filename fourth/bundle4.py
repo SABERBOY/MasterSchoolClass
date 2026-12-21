@@ -20,6 +20,7 @@ REQUIRED=['fourth/README.md','fourth/reconstruct4.py','fourth/playback4.py','fou
     'proof4/C9/tests.csv','proof4/independent/C9/tests.csv','proof4/C9/held_context.csv','fourth/common_check.py',
     'proof4/C1x/design.json','proof4/independent/C1x/means.csv','proof4/source_support/joint.csv','fourth/fold_check.py',
     'proof4/consistency/proof.json','proof4/consistency/comparisons.csv','fourth/consistency4.py',
+    'proof4/source_pairs/pairs.csv','fourth/source_pairs4.py','fourth/vector_check.py','fourth/VectorProbe.cs',
     'proof4/playbacks/C7/jobs.csv','proof4/playbacks/C8/jobs.csv']
 BAD={'.venv','.venv-llm','logs','.git','__pycache__','tmp','runs','.tools','weights','.cache','Library'}
 NO_EXT=('.pyc','.log','.docx','.safetensors','.pem','.key','.env','.bak')
