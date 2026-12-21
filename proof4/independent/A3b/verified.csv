@@ -1,0 +1,12 @@
+family,label,ref,test,metric,delta,nonzero,p,holm
+tests,source,factorial,Wilcoxon,win,0.004340277777777778,94,0.009777352670004458,0.10755087937004904
+tests,objective,factorial,Wilcoxon,win,0.002170138888888889,92,0.422289150132778,1.0
+tests,bonus,factorial,Wilcoxon,win,0.0048828125,113,0.5986524998444319,1.0
+tests,source*objective,factorial,Wilcoxon,win,0.0008680555555555555,87,0.5972781745808071,1.0
+tests,source*bonus,factorial,Wilcoxon,win,-0.008897569444444444,90,0.02037244436187701,0.20372444361877012
+tests,objective*bonus,factorial,Wilcoxon,win,-0.0010850694444444445,89,0.8880641731876942,1.0
+tests,source*objective*bonus,factorial,Wilcoxon,win,-0.00390625,86,0.2213908842364515,1.0
+tests,LocalMixRule,State,Wilcoxon,win,0.00043402777777777775,44,0.7386340364937496,1.0
+tests,LocalMixRule,State,McNemar,win,0.00043402777777777775,84,0.9132023622245966,1.0
+tests,VoteWinRule,State,Wilcoxon,win,0.002170138888888889,53,0.4071836245304026,1.0
+tests,VoteWinRule,State,McNemar,win,0.002170138888888889,102,0.37294366808362966,1.0

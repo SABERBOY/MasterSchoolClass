@@ -1,0 +1,52 @@
+{
+  "plans": "6392577476c97b0b69b3d98c7a783b7be664689d1f31390dc4686016a6bc83de",
+  "fits": "b86a45afcc7fba25da0b1dc7a5e86bbfdb324a47e19543f26b09abea77779beb",
+  "training": "2d4192ee697e95b29ddb2b5de49fe7f72a4599c49b616aa21ce609eeda67b6c8",
+  "methods": {
+    "StateLikeFusion": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "6b8c6b943e0ae9237f8a3fc6f61e3a5c3ac57dffe849e5391e4c9a8611a1dec1"
+    },
+    "State": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "78cee6198ff0d4ab5480d9dc70ffa0a4b0ad78542adea9f39c3c657ee360de0a"
+    },
+    "VoteWin": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "390631f42d75189bd90deb0861f1ab399de45e4962d996902fa0bad89f473d15"
+    },
+    "VoteWinRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "d7ce3db9048f58d95050664a911ee29a66c8096af00373047a14275b8a10a4b2"
+    },
+    "LocalMix": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "75d2adcb789733602109983d602d6fd623e9570aad1fb55362c99167ba13ff06"
+    },
+    "LocalMixRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "84794211ef1855ed756cf10a227471b0a2477eb9f73d1088f6ba8cfe6f8789cd"
+    },
+    "LocalWin": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "48a323aa275055ecb8994112cbeda3ff31cd29f3375d9f8d7e62c9e2994f6bce"
+    },
+    "LocalWinRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "b8f96f77dd6bdf2536269e40aa37f565b2a35b199014c2c0e84f640ece637987"
+    },
+    "SnapRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "bcffc3005caaee0e1a1e75a6eeec88ae061c5739c6cf719ea05c5d0521c1e17a"
+    }
+  }
+}

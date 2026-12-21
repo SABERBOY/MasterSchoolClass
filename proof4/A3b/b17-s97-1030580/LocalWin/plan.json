@@ -1,0 +1,36 @@
+{
+  "kind": "LocalWin",
+  "start": 1030580,
+  "n": 16,
+  "seed": 97,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    15,
+    30,
+    5
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba",
+  "backend": "local",
+  "utc_start": "2026-12-21T02:38:42.706405Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 8053 MiB, 93 %",
+  "offload": 0,
+  "bridge": "002699f0e270ba6581442a0af37684a616a82b25e3a304ebd945765b73d47daa",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b17-s97-1030580",
+  "stage": "A3b",
+  "job": "LocalWin",
+  "estimator": "48a323aa275055ecb8994112cbeda3ff31cd29f3375d9f8d7e62c9e2994f6bce",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}

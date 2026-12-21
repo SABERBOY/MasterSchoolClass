@@ -1,0 +1,27 @@
+{
+  "proposals": {
+    "StateLikeFusion": 27321,
+    "State": 27100,
+    "VoteWin": 27348,
+    "VoteWinRule": 27146,
+    "LocalMix": 27476,
+    "LocalMixRule": 27169,
+    "LocalWin": 27529,
+    "LocalWinRule": 27178,
+    "SnapRule": 27391
+  },
+  "identical_inputs": {
+    "StateLikeFusion": 11346,
+    "State": 7746,
+    "VoteWin": 10283,
+    "VoteWinRule": 7749,
+    "LocalMix": 10964,
+    "LocalMixRule": 7749,
+    "LocalWin": 10280,
+    "LocalWinRule": 7751,
+    "SnapRule": 7825
+  },
+  "five_vote_requests": 0,
+  "unique_prompts": 0,
+  "mismatch": 0
+}
