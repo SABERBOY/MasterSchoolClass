@@ -115,6 +115,14 @@ python -X utf8 -u fourth/native4.py replay tmp/nativeplayer02 --live --workers 3
 
 B8 复用重演用 A1 旧分值和 B1 未见题的真实分值重新做出 14 组提议。它核查能否重现原路，不测量相同状态在本机能加速多少。标准回执、查表重演和原生回执分别在 `proof4/playbacks`、`proof4/B8reuse` 和 `proof4/C6play`。
 
+### 核对网页与报告内容
+
+全量复核中的 publication 组从归档重新构造五页阅读数据和报告的 HTML，再与存档逐项比对。用以下命令可单独核对。印刷稿在 `phase4/book.html`，页面生成逻辑在 `fourth/paper_*.py`。PDF 在文件核验与整包提取时比对原始字节。重新排版本身会受字体、浏览器版本、生成时间影响。
+
+```text
+python -X utf8 -u fourth/reconstruct4.py tmp/publication01 --groups publication --workers 2
+```
+
 ## 6　另备相同模型后重新采集
 
 本节只在要取得**全新的推理或轨迹**时使用。离线重算和原答复重演不需要模型。归档不包含模型权重、虚拟环境、Unity 编辑器、个人开题报告原件。服务和微策略核对见[原设备环境](../proof3/apparatus.json)、[服务脚本](../third/serve.py)、[启动前核验](../proof4/check1/derived/summary.json)和[构建与原图比对](notes/111-原播放器一致性检查.md)。新播放器均为隔离工作目录构建，Unity 6000.6.4f1 无图形 Windows x64，用已有 Go 侧车与独立播放器复跑无需再编译。
