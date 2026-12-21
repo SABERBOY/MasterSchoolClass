@@ -1,6 +1,34 @@
 "use strict";
 const fs=require("node:fs");
 async function inspectPanel({page,snapshot,w,assert,inspect}){
+ if(await page.evaluate(()=>!!DATA.clock)){
+   const z=await page.evaluate(all=>{
+    const fire=(el,v)=>{el.value=v;el.dispatchEvent(new Event("change"))};
+    let items=0,count=0;
+    for(const key of all?DATA.clock.stages:DATA.clock.stages.slice(0,1)){
+     fire($("#clk0"),key);
+     const maps=$$("#clk1 option").map(x=>x.value);
+     for(const p of [maps.at(-1)]) {
+      fire($("#clk1"),p);
+      for(const lag of (all?["all","5","15","30"]:["all"])){
+       fire($("#clk2"),lag);
+       for(const v of $$("#clk3 option")){
+        fire($("#clk3"),v.value);
+        const n=DATA.clock.values.filter(x=>x[0]===key&&x[1]===p&&String(x[3])===lag).length;
+        const rows=$$("#clockBody tbody tr");
+        if(!n||n!==rows.length||/NaN|undefined|Infinity/.test($("#runtime").textContent))throw Error("timings "+key);
+        items+=n;count++;
+       }
+      }
+     }
+    }
+    return {items,count}
+   },w>1200);assert(z.items>=z.count&&z.count>=7);
+   const download=page.waitForEvent("download");await page.click("#clockSave");
+   const content=fs.readFileSync(await (await download).path(),"utf8");
+   assert(content.includes("response_exact_by3")&&content.includes("p99_ms"));
+   await inspect();await snapshot("clock","#runtime")
+ }
  await page.waitForSelector("#pairTable table");
  const state=()=>page.evaluate(()=>({
     T:$$('#pairHead strong').map(x=>+x.textContent.replaceAll(",","").replace("−","-")),

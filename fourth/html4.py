@@ -29,6 +29,12 @@ def packed(slug,payload,standalone,solo=False):
     if 'panels' in payload:
         style+='\n'+read('panel.css')
         js+='\n'+read('panel.js')+'\npairedBrowser("#comparison",DATA.panels);'
+    if 'clock' in payload:
+        need('panels' in payload and 'id="comparison"' in body,'clock browser anchor')
+        mark='<section class="paper pad chapter" id="comparison">'
+        body=body.replace(mark,'<section class="paper pad chapter" id="runtime"></section>\n '+mark)
+        need('id="runtime"' in body,'browser added')
+        js+='\n'+read('clock.js')
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -55,10 +55,12 @@ def main_tables(withFits=True):
     if withFits:
         z.update(pooled=rows('A11/contrasts'),actualPoints=rows('A11/points'),stability=load(P/'A11/stability.json'),
                  spread=rows('A11/histogram'))
+    z.update(clock=clock_rows(['A1','A2','A3a','A3b','A5a','A6','A7']+(['A10'] if withFits else [])))
     return z
 
 def data():
     z=main_tables()
+    z.update(clock=clock_rows(['A1','A2','A3a','A3b','A5a','A5b','A6','A7','A10']))
     del z['panels']['A5a']
     extra=z['panels'].pop('A6')
     z['panels']=dict(**z['panels'],

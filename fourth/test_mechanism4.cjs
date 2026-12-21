@@ -50,5 +50,13 @@ run("mechanism",async ctx=>{
   assert.equal(await page.locator("#accountTable tbody tr").count(),4);
   await inspect();
  }
+ if(await page.evaluate(()=>!!DATA.correlated)){
+  assert.equal(await page.locator("#donorPlot .dotrow:not(.key)").count(),12);
+  assert.equal(await page.locator("#donorPath tbody tr").count(),12);
+  const t=await page.locator("#kinPair option").count();
+  for(let i=0;i<t;i++)await page.selectOption("#kinPair",{index:i});
+  assert.equal(await page.locator("#kinRows tbody tr").count(),3);
+  await inspect();await snapshot("sequence","#sequence");
+ }
  return inspectPanel(ctx)
 }).catch(e=>{console.error(e);process.exitCode=1});

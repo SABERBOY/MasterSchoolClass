@@ -28,3 +28,13 @@
 .pairFields .fld span{min-width:72px}
 .pairFields select{min-width:0;flex:1}
 }
+
+@media(min-width:981px){.pairFields.clockFields{grid-template-columns:1fr 1.4fr .86fr 1fr}}
+#clockBody tbody th{font-weight:500}
+#runtime .fld{min-width:0}
+#clockBody{margin:16px 0}
+#clockBody tbody th:first-child{position:sticky;left:0;background:#f7f8f4}
+@media(max-width:720px){
+ #clockBody th,#clockBody td{font-size:13px;padding:9px 8px}
+ #clockBody tbody th:first-child{max-width:104px;white-space:normal}
+}

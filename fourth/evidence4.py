@@ -72,3 +72,41 @@ def matrix(stage_names):
         views[m]=dict(n=length,labels=labels,totals=total,pairs=pairs)
     need(not refs,'all group totals checked')
     return dict(stages=stage_names,cells=cond,metrics=KEYS,paired=PAIR_KEYS,profiles=views)
+
+# Shared timing browser. First actual use, post-switch events and per-step CPU have different denominators.
+BURDEN='steps ge_05 p50_ms p95_ms p99_ms max_ms within_target sd_seeds win_17 win_43 win_97'
+SEQUENCE='switched response_first recovery_first same only_response only_recovery neither'
+EVENTS='events censored observed_by_tau terminal_before_tau observed_fraction upper_if_unknown'
+TOTALS='games wins draws win_fraction issued accepted executed E1 E2 continued_bad eligible proposal_steps step_coverage invocations tokens not_used_tokens rejected_tokens rpc_ms tokens_game rapid_min actual_switches_min'
+def clock_rows(stages):
+    index='stage profile label lag'
+    fields=['median','exact_by3','legacy_changed',*EVENTS.split()]
+    cols=[*index.split(),*BURDEN.split(),*SEQUENCE.split(),*TOTALS.split(),*[a+'_'+f for a in ('response','recovery') for f in fields]]
+    require_equal(len(cols),len(set(cols)),'distinct columns')
+    body=[]
+    for stage in stages:
+        def key(r):return (r['profile'],r['label'],str(r['lag']))
+        m={};events={};detail={};timings={};totals={}
+        for v in rows('precision/'+stage+'/medians',where=lambda x:x['opponent']=='all'):
+            m[key(v),v['metric']]=v
+        for v in rows('timing/'+stage+'/events',where=lambda x:x['level']=='all'):
+            events[(v['profile'],v['label'],str(v['scope'])),v['metric']]=v
+        for v in rows('timing/'+stage+'/sequence'):detail[key(v)]=v
+        for v in rows('timing/'+stage+'/burden'):timings[key(v)]=v
+        for v in rows(stage+'/derived/groups')+rows(stage+'/derived/groups_lag'):
+            v.setdefault('lag','all');totals[key(v)]=v
+        require_equal(set(timings),set(detail),'sequence')
+        require_equal(set(timings),set(totals),'summary')
+        require_equal(len(totals)*2,len(m),'all medians')
+        for label,t in sorted(timings.items()):
+            seq=detail[label];s=totals[label]
+            require_equal((s['games'],s['cpu_ge_05']),(seq['games'],t['ge_05']),'CPU threshold')
+            require_equal(t['steps'],s['decisions'],'all controller intervals')
+            d={**t,**seq,**s}
+            for a in ('response','recovery'):
+                e=events.pop((label,a));r=m.pop((label,a))
+                require_equal((r['switched'],r['events'],r['censored']),(seq['switched'],e['events'],e['censored']),'event count')
+                for k in fields:d[a+'_'+k]=r[k] if k in ['median','exact_by3','legacy_changed'] else e[k]
+            body.append([round(d[k],9) if isinstance(d[k],float) else d[k] for k in cols])
+        need(not m and not events,'full linkage')
+    return dict(fields=cols,values=body,stages=stages)

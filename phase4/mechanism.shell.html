@@ -6,7 +6,7 @@
 <nav class="jumpbar" aria-label="本章内容">
  <a href="#prior">原始差距</a><a href="#selection">姿态与时机</a><a href="#factor">交叉对照</a>
  <a href="#sequence">固定与借序列</a><a href="#timing">时机复验</a><a href="#training">训练来源</a>
- <a href="#refits">训练波动</a><a href="#missing">同题不同解</a><a href="#comparison">自选配对</a>
+ <a href="#refits">训练波动</a><a href="#missing">同题不同解</a><a href="#runtime">响应与开销</a><a href="#comparison">自选配对</a>
 </nav>
 <div class="stack">
  <section id="summary" class="kpi4" aria-label="关键证据"></section>
@@ -61,7 +61,16 @@
   <div class="row"><h3>防护、原始伤害与控制分</h3><div id="fireFilter" class="buttons"></div></div>
   <div id="fireTable"></div>
   <p class="note">正值有利蓝方。伤害差取红方受伤减蓝方受伤，防护取蓝方减红方，过量修正处理超过剩余生命的部分。终局优势由三项和控制分相加得到，表内逐项舍入。高层姿态固定时，底层微策略、门控和紧急接管仍然有效。</p>
-  <div id="donorPlot"></div><p id="donorNote" class="note"></p>
+  <div id="donorResults">
+   <h3>把提议和当前局面拆开</h3>
+   <p class="note">五问校准与原始五问都实际调用模型。校准只用五个分值和二阶项，共 66 列，与 S0 的设计矩阵同宽。每一行都是 64 个开局的 2,304 对实战，12 个胜率比较合做 Holm 校正。</p>
+   <div id="donorPlot"></div><p id="donorNote" class="note"></p>
+   <details><summary>从提议到动作再到净胜的完整计数</summary><div id="donorPath"></div></details>
+   <div class="row"><h3>分差和胜负来自哪里？</h3>
+    <label class="fld"><span>实战比较</span><select id="kinPair"></select></label></div>
+   <div id="kinRows"></div><p id="kinCount" class="inset"></p>
+   <p class="note">分数按每局平均的新增量计算。五秒前结束的对局，后半段记零。净胜差的记账把两局的剩余生命和控制分按两种顺序替换后取平均，消灭结局优先。这项拆分没有模拟交换后的战场。</p>
+  </div>
   <details><summary>借序列保留了哪些信息</summary><p>从其他开发开局借来整条提议序列，保持原顺序，按微策略和延迟匹配。目标局若提前结束会少用后面的提议，若仍要继续，则重复最后一项。借序列组没有运行时问答，序列库本身来自历史记录。</p><div id="scriptTable"></div></details>
  </section>
  <section class="paper pad chapter" id="timing">

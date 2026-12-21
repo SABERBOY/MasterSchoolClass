@@ -236,3 +236,23 @@ function representView(){
  });
 }
 if(DATA.pooled)representView();else $("#margins").remove();
+
+function donorStudy(){
+ const series=DATA.a5.map(r=>({...winPoints(r),holm:pairFor(DATA.correlated,r.label,r.ref).holm}));
+ $("#donorPlot").innerHTML=dots(series);
+ const k=pairFor(DATA.a5,"ScorePair","v9e"),s=pairFor(DATA.a5,S0,"ScorePair");
+ const q=pairFor(DATA.a5,S1,"v9e"),p=pairFor(DATA.a1pairs,S1,S0);
+ if(k.gain-k.loss+s.gain-s.loss+p.gain-p.loss!==q.gain-q.loss)throw new Error("decomposition");
+ const f=r=>signed(r.gain-r.loss,0);
+ $("#donorNote").textContent=`从原始五问换成五问校准，净胜差 ${f(k)} 局。接着换成 S0，净胜差 ${f(s)} 局。最后加上规则得到 S+，净胜差 ${f(p)} 局。三项之和等于 S+ 相对原始五问的 ${f(q)} 局。该顺序是对照组间的算术分解，不能单独证明中介效应。`;
+ $("#donorPath").innerHTML=flowTable(DATA.donorDivergence);
+ chooseHook("#kinPair",DATA.wins.map((r,i)=>[i,curveLabel(r)]),v=>{
+  const r=DATA.wins[+v],p=DATA.physical.filter(x=>x.label===r.label&&x.ref===r.ref);
+  const t={full:"整场",early:"前 5 秒",late:"其后"};
+  $("#kinRows").innerHTML=table(["时间","原始伤害差","防护差","过量修正","控制分","平均优势差","蓝方受护次数差"],
+   p.map(x=>[t[x.phase],...[x.gross,x.absorption,x.overkill,x.control,x.advantage,x.blue_covered].map(y=>signed(y,3))]));
+  if(r.hp_net+r.control_net!==r.hits-r.base)throw new Error("winning identity");
+  $("#kinCount").textContent=`配对 ${n(r.n)} 局，转胜 ${n(r.gain)} 局，失胜 ${n(r.loss)} 局。净胜差 ${signed(r.hits-r.base,0)} 局中，生命结局贡献 ${signed(r.hp_net,1)}，控制分贡献 ${signed(r.control_net,1)}。交换次序影响其中 ${n(r.discordant_orders)} 局的归属。`;
+ },String(DATA.wins.findIndex(x=>x.label===S1&&x.ref==="v9e")));
+}
+if(DATA.correlated)donorStudy();else $("#donorResults").remove();
