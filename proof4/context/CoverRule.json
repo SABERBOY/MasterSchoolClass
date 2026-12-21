@@ -1,0 +1,6 @@
+{
+  "choice": "Select",
+  "trigger": "Cover",
+  "bonus": 0.02,
+  "backend": "hybrid"
+}

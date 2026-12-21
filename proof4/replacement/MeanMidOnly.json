@@ -1,0 +1,6 @@
+{
+  "choice": "Mean",
+  "trigger": "Mid",
+  "bonus": 0.0,
+  "backend": "local"
+}

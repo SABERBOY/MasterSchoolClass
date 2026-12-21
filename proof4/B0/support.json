@@ -1,0 +1,13 @@
+{
+  "n": 15418,
+  "selected": 7681,
+  "self_hits": 1,
+  "exact_vectors": 2,
+  "distinct_inputs": 10568,
+  "empirical": 10568,
+  "matched": 5716,
+  "source": "693bd4185ac6f4aa8299febceec8f1085c32b956d9c441e2c6f9fca020462fb3",
+  "pool": "8c8afbe3154e19a3c37159e140dab950ce70c782fc9a4fee5c18dc4aa6c9d15d",
+  "lex": "933b41719bda4f0d0fdfb93d4e734d8e7887221ec47ef071278b8a0481f03fed",
+  "placebo": "7c380512b02a43e97d9bd55f02bd6ae333c27e001438164bb5a461d083cfb0ba"
+}

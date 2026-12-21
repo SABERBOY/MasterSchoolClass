@@ -1,0 +1,10 @@
+{
+  "requests": 67918,
+  "fit_prompts": 10568,
+  "observations": 44809,
+  "prompts": 44809,
+  "duplicate_numerical": 0,
+  "different_raw": 0,
+  "variant_scores": 0,
+  "unexpected_text": 0
+}

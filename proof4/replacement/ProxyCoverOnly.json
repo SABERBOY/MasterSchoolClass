@@ -1,0 +1,6 @@
+{
+  "choice": "Proxy",
+  "trigger": "Cover",
+  "bonus": 0.0,
+  "backend": "local"
+}

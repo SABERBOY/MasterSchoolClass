@@ -1,0 +1,5 @@
+stage,method,requests,negative_zero,positive_zero,fit_seen,changed,inputs,unique_prompts,unique_fit_seen
+N0,v9e,26074,0,4729,16574,0,18609,18609,10568
+N2,Fusion,13928,0,2466,1838,9866,9023,9023,26
+N2,v9e,14009,0,2540,1838,0,10118,10118,26
+Z,Fusion,13907,0,2492,1908,9774,8987,8987,28

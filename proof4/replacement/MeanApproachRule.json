@@ -1,0 +1,6 @@
+{
+  "choice": "Mean",
+  "trigger": "Approach",
+  "bonus": 0.02,
+  "backend": "local"
+}

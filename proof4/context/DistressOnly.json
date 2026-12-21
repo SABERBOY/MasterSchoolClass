@@ -1,0 +1,6 @@
+{
+  "choice": "Select",
+  "trigger": "Distress",
+  "bonus": 0.0,
+  "backend": "hybrid"
+}

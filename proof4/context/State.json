@@ -1,0 +1,6 @@
+{
+  "choice": "State",
+  "trigger": "",
+  "bonus": 0.02,
+  "backend": "local"
+}
