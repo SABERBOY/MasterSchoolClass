@@ -137,6 +137,8 @@ def analyzed(dest,g,full=True):
 
 def counts(rs):
     return dict(pairs=len(rs),unexposed=sum(1-x['entered'] for x in rs),
+        received_games=sum(x['paid_received']>0 for x in rs),
+        dispatched_games=sum(x['paid_dispatched']>0 for x in rs),
         **{f:sum(x[f] for x in rs) for f in ('entered','paid','paid_received','paid_dispatched','paid_rejected',
                'paid_tokens','first_different','proposal_change','changed_world','win','ref_win','win_delta')},
         different_action=sum(x['first_action']>=0 for x in rs),

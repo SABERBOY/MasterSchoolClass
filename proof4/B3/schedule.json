@@ -1,0 +1,11594 @@
+[
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b01-s17-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b02-s43-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b03-s97-1031000",
+    "start": 1031000,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b04-s43-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b05-s17-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b06-s97-1031016",
+    "start": 1031016,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b07-s17-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b08-s97-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b09-s43-1031032",
+    "start": 1031032,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b10-s43-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b11-s97-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b12-s17-1031048",
+    "start": 1031048,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b13-s97-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b14-s17-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b15-s43-1031064",
+    "start": 1031064,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b16-s43-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 43,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      5,
+      15,
+      30
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b17-s97-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 97,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      15,
+      30,
+      5
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachOnly",
+    "kind": "ProxyApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverOnly",
+    "kind": "ProxyCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseOnly",
+    "kind": "ProxyCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidOnly",
+    "kind": "ProxyMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusionRule",
+    "kind": "ProxyFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressRule",
+    "kind": "ProxyDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadRule",
+    "kind": "ProxyLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyApproachRule",
+    "kind": "ProxyApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCoverRule",
+    "kind": "ProxyCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyCloseRule",
+    "kind": "ProxyCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyMidRule",
+    "kind": "ProxyMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusion",
+    "kind": "MeanFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressOnly",
+    "kind": "MeanDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadOnly",
+    "kind": "MeanLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachOnly",
+    "kind": "MeanApproachOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverOnly",
+    "kind": "MeanCoverOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseOnly",
+    "kind": "MeanCloseOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidOnly",
+    "kind": "MeanMidOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanFusionRule",
+    "kind": "MeanFusionRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanDistressRule",
+    "kind": "MeanDistressRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanLeadRule",
+    "kind": "MeanLeadRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanApproachRule",
+    "kind": "MeanApproachRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCoverRule",
+    "kind": "MeanCoverRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanCloseRule",
+    "kind": "MeanCloseRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "MeanMidRule",
+    "kind": "MeanMidRule",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyFusion",
+    "kind": "ProxyFusion",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyDistressOnly",
+    "kind": "ProxyDistressOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  },
+  {
+    "block": "b18-s17-1031080",
+    "start": 1031080,
+    "n": 16,
+    "seed": 17,
+    "stage": "B3",
+    "job": "ProxyLeadOnly",
+    "kind": "ProxyLeadOnly",
+    "profiles": [
+      "p16d90"
+    ],
+    "selectors": [
+      "Model"
+    ],
+    "lags": [
+      30,
+      5,
+      15
+    ],
+    "arms": [
+      "Shield"
+    ]
+  }
+]

@@ -1,0 +1,174 @@
+{
+  "plan": "54088a193e76e49838e43716362503e5bccf8ded8f6cfb7bb973f02fadd8ba3e",
+  "methods": {
+    "MeanFusion": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "769d9569f5125fb5b04d387aa32361bece9b28f7792ee104308963649de39c8c",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanDistressOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "3be05874ce70070685264849760094c98af0681e45468700c760b9930746af1b",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanLeadOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "d42aa91a4216e7f33b22841680fe4cc77b214d8eba116ff05abaa3e2b549fcd8",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanApproachOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "7af273738f578ac2fd47fd69874ef35c9a9ae9e3fa325bb060415e82ca6c677e",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanCoverOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "9c1b5b66e6507a8e71713e6129f0343e14f1416e0846147fc32cc442d0449216",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanCloseOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "b2b5fb824596f469217f568037d360ed09d0efe57babe2c05d3e2f971f5bc2cd",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanMidOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "154f10b0d7bbf844fc3ae16d68bdf12c8771dc04626b763708eeaee3d6eff5c1",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanFusionRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "6ecf83797085240d82b0c7242f3f4d31b2cdf2c72f0024763a6938a68bff854f",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanDistressRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "30a38ca903e2e524429d3d49e773c985d44063018018a39731ae9f0c78a1122e",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanLeadRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "4e2d68ec88b11f5468987143986893e9f505f0bd90d09ce152037dfc301f12bd",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanApproachRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "b5e0630dca1d35130ab88e8708b5a84aeaa2855a4711b344f7749afefdf98ad3",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanCoverRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "289b81768f1d351f4ce838cfcbf0922325b2c486ff11705a9ac80ed210ee0139",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanCloseRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "8b786989b88d62083b7ec506d3f9513629576386140e5126093c8e5d1a44642b",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "MeanMidRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "68803c0b648d52827331d5032ccbe614ed212f4f8deffdec6ebc5610c6f9a122",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyFusion": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "0f442ccff41a86364bac97a4772682f050a2e91859afcb678246e2428c4c6414",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyDistressOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "a8bd01ca74e672d229236d0651d696153f5248546a93d5e6258441c79ef3d45e",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyLeadOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "a1fafc56e1f48572703f6e6440fd2b953105f3e1c548b81e4ea00599df7ef3c6",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyApproachOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "f0a5c94b0b079bcf4733242f82cbe3c8f4f276c5c17fd17eb39bd83b31631ccf",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyCoverOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "b78a7aa00826e6c859ff1c441613ae1923ab34d9fd52e45feb396534a15dc76f",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyCloseOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "241d811c088169413fb2d7b41a7995733c48a24ffbe160435da0e14bd90b0b1c",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyMidOnly": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "38887fe874377e74254dea9fce4270a56b9cdc29df39ad57662fb24fa8b1d1ae",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyFusionRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "f0d4ca890d0be77b930e66ac84bc164c123d48afc9122a8278ee034728f234ee",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyDistressRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "40deba241c38f2e449f9ff9ad9e4e299508e6b2e07648bd5fb80c6fecf2002e3",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyLeadRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "ca21d7bf7f66b7b842c8d88cd94885e87f553e51a0e8919303494bfc3cb01c2f",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyApproachRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "3c0fb1b7380bc89ee2bf2a72d75e9a4fafc40455eebd889329bf35a4c9ff54fd",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyCoverRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "8e85b8c7e42cf092d9cd2cc3c8d02bfee2dea464e3afd5722656b3d00b2ed8c8",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyCloseRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "636872541ac596b596aa7dbb22e9572cfdc8c50b8f5a4732e3dd1f83855fef07",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    },
+    "ProxyMidRule": {
+      "backend": "local",
+      "model_revision": null,
+      "estimator": "f114d0d9c7a46060d5dd2fdf0cb0dcc9ba61678352314c74eba2127b9ccfed44",
+      "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40"
+    }
+  },
+  "binary": "f7a420402f1e0a6b2b83d6c5a7df1d3f4f4bea7a77c4a600bdd03d5246322c45"
+}

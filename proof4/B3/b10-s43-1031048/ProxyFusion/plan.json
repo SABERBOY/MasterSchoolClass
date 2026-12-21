@@ -1,0 +1,37 @@
+{
+  "kind": "ProxyFusion",
+  "start": 1031048,
+  "n": 16,
+  "seed": 43,
+  "profiles": [
+    "p16d90"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    5,
+    15,
+    30
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "d315c6c91b6b0a4bda5a0ef61ca2160c28d67585b4144e0c81694a175557c5f3",
+  "backend": "local",
+  "utc_start": "2026-12-21T06:56:25.670872Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 7431 MiB, 95 %",
+  "offload": 0,
+  "bridge": "f7a420402f1e0a6b2b83d6c5a7df1d3f4f4bea7a77c4a600bdd03d5246322c45",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b10-s43-1031048",
+  "stage": "B3",
+  "job": "ProxyFusion",
+  "estimator": "0f442ccff41a86364bac97a4772682f050a2e91859afcb678246e2428c4c6414",
+  "heads": "56afb60368da85db6e45b1705229e9398d83a406645f4e46dde6d3831a1ddf40",
+  "assembly": "0a5d57a90803fab7bb3e4e0f605926a12277735589333e78b71a3dca20deeff1"
+}

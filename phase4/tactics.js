@@ -29,9 +29,9 @@ function selected4(){
  replay.href=linked("replay",{stage:"B1",pair:k+"~"+DATA.states[bonus4],map:"p16d90"});
  $("#steps").innerHTML=[["全部配对",x.pairs],["实际触发",x.entered],["首份改选",x.first_different],
    ["任一次改选",x.proposal_change],["微动作变化",x.different_action],["胜与未胜互换",x.gain+x.loss]].map(([caption,amount])=>bar4(caption,amount,x.pairs)).join("");
- $("#impact").innerHTML=table(["转胜","失胜","全体胜率差","仅触发者差 [95% 区间]","提问次数","送达","实际首用","每局词元"],[
+ $("#impact").innerHTML=table(["转胜","失胜","全体胜率差","仅触发者差 [95% 区间]","五问请求","送达","实际首用","每局词元"],[
   [n(x.gain),n(x.loss),signedPoints(x.itt),range4(x.exposed_delta,x.lo,x.hi),n(x.paid),n(x.paid_received),n(x.paid_dispatched),fmt(x.paid_tokens/x.pairs,1)]
- ])+`<p class="note">${n(x.unexposed)} 局未触发。首份改选指第一次进入该情境便选了另一姿态。各条长度的分母一致。实际动作变化后，${n(x.changed_world)} 对在半秒采样的状态摘要中有差异。</p>`;
+ ])+`<p class="note">${n(x.unexposed)} 局未触发。${n(x.entered)} 局实际触发中，${n(x.received_games)} 局至少收到一份该情境的模型提议，${n(x.dispatched_games)} 局真正用过。每份五问请求对应五次生成。</p><p class="note">首份改选指第一次进入该情境便选了另一姿态。各条长度的分母一致。实际动作变化后，${n(x.changed_world)} 对在半秒采样的状态摘要中有差异。</p>`;
  stratified4();
 }
 function stratified4(){
@@ -40,8 +40,8 @@ function stratified4(){
  const name=v=>layer4==="lagged"?fmt(v/10,1)+" 秒":layer4==="foes"?enemyCN[v]:"权重 "+v;
  const rs=DATA[layer4].filter(x=>x.context===region4&&x.bonus===bonus4);
  const k=fields[layer4];if(k!=="opponent")rs.sort((a,b)=>a[k]-b[k]);
- $("#layers").innerHTML=table([title[layer4],"配对","触发","提问次数","改选局数","微动作差","转胜 / 失胜","胜率差，点","每局词元"],rs.map(t=>[
-    name(t[k]),n(t.pairs),n(t.entered),n(t.paid),n(t.proposal_change),n(t.different_action),n(t.gain)+" / "+n(t.loss),signedPoints(t.itt),fmt(t.paid_tokens/t.pairs,1)
+ $("#layers").innerHTML=table([title[layer4],"配对","触发局数","实际用到局数","五问请求","改选局数","微动作差","转胜 / 失胜","胜率差，点","每局词元"],rs.map(t=>[
+    name(t[k]),n(t.pairs),n(t.entered),n(t.dispatched_games),n(t.paid),n(t.proposal_change),n(t.different_action),n(t.gain)+" / "+n(t.loss),signedPoints(t.itt),fmt(t.paid_tokens/t.pairs,1)
  ]));
 }
 function compareCell(a,b){

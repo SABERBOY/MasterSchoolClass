@@ -25,13 +25,14 @@ def inspected():
         name=c+('Rule' if i else 'Only')
         g=counts[name,]
         need(r['unexposed']+r['entered']==r['pairs']==3456,'all contexts denominator')
+        need(0<=r['dispatched_games']<=r['received_games']<=r['entered'] and r['dispatched_games']<=r['paid_dispatched'],'dispatch in context')
         need(r['entered']>=r['proposal_change']>=r['different_action']>=r['changed_world']>=r['gain']+r['loss'],'opportunity accounting')
         require_equal([g['wins'],g['tokens'],g['invocations']],[r['win'],r['paid_tokens'],5*r['paid']],'linked call and game')
         require_equal(r['win_delta'],r['win']-r['ref_win'],'paired wins')
         need(abs(r['itt']-tests[name,'scene']['delta'])<1e-9,'intent-to-treat difference')
         for f in ('lagged','foes','actors'):
             q=[x for x in v[f] if x['context']==c and x['bonus']==i]
-            for field in ('entered','paid','pairs','gain','loss','win_delta','changed_world','different_action','paid_tokens'):
+            for field in ('entered','received_games','dispatched_games','paid','pairs','gain','loss','win_delta','changed_world','different_action','paid_tokens'):
                 require_equal(sum(x[field] for x in q),r[field],'sum '+f+' '+field)
     return v
 
@@ -59,6 +60,11 @@ def alternatives(v):
     v.update(localApps=rows('local_routes/B3/application')+rows('local_routes/B8/application'),
              localDetails=rows('local_routes/B3/routes')+rows('local_routes/B8/routes'))
     require_equal(len(v['localApps']),42,'all local B3 and B8 decisions')
+    for r in v['exposure']:
+        k=r['context']+('Rule' if r['bonus'] else 'Only')
+        for how in ('Mean','Proxy'):
+            used=next(z for z in v['localDetails'] if z['label']==how+k and z['source']==how)
+            require_equal(used['games'],r['entered'],'same number entering before first replacement')
     v.update(reuse=rows('B8reuse/volume'),vsProxy=rows('B3joint/tests'),vsBook=rows('B8joint/tests'),
         comparisons=rows('B9/comparisons'),best=rows('B9/best'),uncertainty=load(P/'B9/settings.json'))
     need(len(v['comparisons'])==60 and len(v['best'])==42 and v['uncertainty']['games']==214272,'full B9 coverage')
