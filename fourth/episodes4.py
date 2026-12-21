@@ -20,6 +20,7 @@ def scopes():
         yield Selection('A5',a,x,b,y,MAIN)
     yield Selection('A6','A6',FIRST,'A6',S1,MAIN)
     yield Selection('A7','A7','LocalMixRule','A6',S1,MAIN)
+    yield Selection('A10','A10','v16L0','A10','v16Q0',MAIN)
     for i in (0,1):
         for name in CONTEXTS:
             k=targeted(name,i)
@@ -61,6 +62,11 @@ def select(spec,stack):
         d=int(x[0]==1)-int(y[0]==1)
         category='gain' if d>0 else 'loss' if d<0 else 'equal' if x[1]==y[1] else 'changed'
         groups[category].append(ep)
+    if spec.stage=='A10':
+        ep='s17_1033030_0_p16d90_Model_Shield_5'
+        need(ep in groups['equal'],'recorded corner case')
+        return [dict(stage=spec.stage,label=spec.actor,ref=spec.control,profile=spec.map,episode=ep,
+              reason='edge',pool=1,total=len(a),exposed=len(a),sides=[(spec.left,ep,*a[ep]),(spec.right,ep,*b[ep])])]
     result=[]
     for direction in ('gain','loss','changed','equal'):
         if not groups[direction] or len(result)>=2:continue
@@ -135,6 +141,8 @@ def pack(groups,chosen):
         require_equal((p[0]['p'],p[0]['q']),(q[0]['p'],q[0]['q']),'same start')
         first=next((a['t'] for a,b in zip(p,q) if a.get('a')!=b.get('a')),-1)
         split=next((a['t'] for a,b in zip(p,q) if a['d']!=b['d']),-1)
+        if x['stage']=='A10':
+            require_equal((first,split,p[24]['a'],q[24]['a'],p[25]['d']),(120,-1,'00003','00004','7c27752223a21ba1'),'edge case')
         need(split<0 or 0<=first<split,'physical order')
         x.update(sides=sides,first=first,split=split,scene=int(scene),seed=int(seed[1:]),lag=int(lag),
              opponent=OPP[int(enemy)],key=keyhash(x['stage'],x['label'],x['ref'],ep))

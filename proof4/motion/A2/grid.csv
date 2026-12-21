@@ -1,0 +1,4 @@
+stage,profile,seed,cells,games,pairs,same,same_actions,converged,signatures,changes
+A2,p16d90,17,2304,13824,34560,6549,6549,0,0,0
+A2,p16d90,43,2304,13824,34560,7510,7510,0,0,0
+A2,p16d90,97,2304,13824,34560,7160,7160,0,0,0

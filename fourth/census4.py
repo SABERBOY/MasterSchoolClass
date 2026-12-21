@@ -67,6 +67,15 @@ def main(out,keep,preview):
     split.extend(dict(scope=k,**totals([r for r in rows if r['stage'][0]==k])) for k in 'ABC')
     table(out/'subsets.csv',split)
     if not preview:
+        from motion4 import BASE,PANELS
+        native=load(P/'C6/derived/summary.json')
+        for k in ('games','branches','attempts','checks','passed'):sums['native_'+k]=native[k]
+        for k in ('games','branches'):
+            require_equal(sum(int(r[k]) for r in records(P/'C6play','jobs')),native[k],'native replays')
+        signatures=[dict(study=k,**load(BASE/k/'summary.json')) for k in PANELS]
+        require_equal(sum(r['games'] for r in signatures),sums['games'],'all controlled games')
+        table(out/'movement.csv',signatures)
+        for k in ('pairs','same','converged','changes'):sums['motion_'+k]=sum(r[k] for r in signatures)
         require_equal(len(rows),len(STAGES),'complete census')
         config=load(P/'B4/session.json')
         require_equal(config['cases']*25,config['calls'],'wording counters')

@@ -20,6 +20,8 @@ for(let g=0;g<=24;g++)for(const c of [4,16])for(const d of [90,55]){
 }
 function label(k){
  if(k in shortLabels)return shortLabels[k];
+ const fit=k.match(/^v(\d\d)(L|Q)(0|1)$/);
+ if(fit)return (fit[2]==="Q"?"问答":"规则")+"历史 "+fit[1]+" · "+(fit[3]==="0"?"0":"+");
  for(const [a,b] of [["Proxy","代理 · "],["Mean","均值 · "],["Book","查表 · "]])if(k.startsWith(a))return b+label(k.slice(a.length));
  for(const c of Object.keys(contextCN)){
   if(k===c+"Only")return contextCN[c]+"五问 0";
