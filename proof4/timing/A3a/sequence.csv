@@ -1,0 +1,5 @@
+stage,profile,label,lag,games,switched,response_first,recovery_first,same,only_response,only_recovery,neither
+A3a,p16d90,SnapRule,all,2880,1388,652,574,95,25,33,9
+A3a,p16d90,SnapRule,5,960,466,188,222,34,13,4,5
+A3a,p16d90,SnapRule,15,960,461,138,265,38,8,12,0
+A3a,p16d90,SnapRule,30,960,461,326,87,23,4,17,4

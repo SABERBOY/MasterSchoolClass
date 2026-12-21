@@ -124,6 +124,8 @@ def review(stage,out,source,keep=False,trial=False):
        E2=sum(x['E2'] for x in g),continued_bad=sum(x['continued_bad'] for x in g)))
     if trial:
         print('TECHNICAL',stage,len(g),len(ev),len(cases),now(),flush=True);return
+    from controls3 import adaptation,variation
+    adaptation(dest,g);variation(dest,g)
     if stage=='C1':
         from c_fit import resolve
         resolve(out,cases,ev,live)

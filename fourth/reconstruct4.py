@@ -7,7 +7,7 @@ import os,subprocess,sys,time,json
 
 ROOT=Path(__file__).resolve().parents[1]
 GROUPS={
- 'setup':['test_a','test_b','test_c','test_information','third/confirm @ --source proof4/check1','bridge4 @ --offline','temporal dry @',
+ 'setup':['test_a','test_b','test_c','test_information','test_timepoints','third/confirm @ --source proof4/check1','bridge4 @ --offline','temporal dry @',
           'local_history prepare @','donors offline @','independence config @','atlas_check @','meter_build audit @',
           'geo_policy source @ --offline'],
  'A0':['prior_split @'],
@@ -31,6 +31,8 @@ GROUPS={
  'C4':['physical C3local @','physical C3real @','physical C4 @'],
  'independent':['raw_check4 '+x+' @' for x in ['A1','A2','A3a','A3b','A5a','A5b','A5','A6','A7','A7joint','B1',
           'B3','B3joint','C0','C1','C2','C3local','C3real','C3']],
+ 'timepoints':['training_time @']+[verb+' '+x+' @' for x in ('A1','A2','A3a','A3b','A5a','A5b','A6','A7',
+          'B1','B3','C0','C1','C2','C3local','C3real') for verb in ('timepoints','medians')],
  'playback':['playback4 @ --review']
 }
 QUICK=['setup','A0','A4']
