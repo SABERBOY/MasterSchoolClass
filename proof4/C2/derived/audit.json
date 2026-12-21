@@ -1,0 +1,12 @@
+{
+  "stage": "C2",
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624",
+  "receipt": "e92ce4d2e5443182a6537b80cce51fc70909b5990e5ca0781c74fc40dbf24a31",
+  "schedule": "071bf8da364e1bcfa4c930b39adf79f0bedee0eeb68f57b009e72b4af7461ebb",
+  "scenes": 32,
+  "preliminary": false,
+  "invocations": 0,
+  "tokens": 0,
+  "E2": 0,
+  "continued_bad": 0
+}

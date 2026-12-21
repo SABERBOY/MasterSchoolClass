@@ -1,0 +1,78 @@
+{
+  "chosen": "Strong",
+  "passed": true,
+  "criteria": [
+    {
+      "method": "Strong",
+      "eligible": true,
+      "net": {
+        "p16d90": 0,
+        "base": 130,
+        "thin": 43,
+        "p8d75Inner": 67,
+        "p4d70Bend": 36
+      },
+      "sample": 1152,
+      "mean": 0.04791666666666667,
+      "worst": 0.0,
+      "sum_wins": 276,
+      "worst_wins": 0,
+      "triggers": 5601,
+      "invalid": 0
+    },
+    {
+      "method": "Margin",
+      "eligible": true,
+      "net": {
+        "p16d90": 18,
+        "base": 130,
+        "thin": 43,
+        "p8d75Inner": 8,
+        "p4d70Bend": 33
+      },
+      "sample": 1152,
+      "mean": 0.04027777777777778,
+      "worst": 0.006944444444444444,
+      "sum_wins": 232,
+      "worst_wins": 8,
+      "triggers": 5872,
+      "invalid": 0
+    },
+    {
+      "method": "Extend",
+      "eligible": true,
+      "net": {
+        "p16d90": 0,
+        "base": 130,
+        "thin": 43,
+        "p8d75Inner": 67,
+        "p4d70Bend": 36
+      },
+      "sample": 1152,
+      "mean": 0.04791666666666667,
+      "worst": 0.0,
+      "sum_wins": 276,
+      "worst_wins": 0,
+      "triggers": 5708,
+      "invalid": 0
+    },
+    {
+      "method": "Forecast",
+      "eligible": true,
+      "net": {
+        "p16d90": 17,
+        "base": 132,
+        "thin": 42,
+        "p8d75Inner": 9,
+        "p4d70Bend": 33
+      },
+      "sample": 1152,
+      "mean": 0.04045138888888889,
+      "worst": 0.0078125,
+      "sum_wins": 233,
+      "worst_wins": 9,
+      "triggers": 6218,
+      "invalid": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "Resource",
+  "start": 1042000,
+  "n": 8,
+  "seed": 97,
+  "profiles": [
+    "thin",
+    "p8d75Inner",
+    "p4d70Bend",
+    "p16d90",
+    "base"
+  ],
+  "arms": [
+    "Shield"
+  ],
+  "lags": [
+    30,
+    5,
+    15
+  ],
+  "selectors": [
+    "Model"
+  ],
+  "clock": "controlled",
+  "wire": "shared",
+  "theta": 0.266,
+  "actor": "a2901f37c81c9ffb628ea8418ccfcd85de326e35fcfc6698d919ff569e38beba",
+  "backend": "local",
+  "utc_start": "2026-12-21T15:14:55.422303Z",
+  "model_revision": null,
+  "gpu": "name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]\r\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 7938 MiB, 0 %",
+  "offload": 0,
+  "bridge": "80117187ee070be2c6d23cbc2cda2f574669e0ebb6444ceb8013a955019cadde",
+  "launcher": "9a8d7be96fee7d0d9b3c7d5a81cb6bdf8f475c0c72167365b1e681bb0b4b5619",
+  "block": "b03-s97-1042000",
+  "stage": "C2",
+  "job": "Resource",
+  "estimator": "18b40b5e3d5f2a6b4588cfa38d2b2f5f81b9c29de5ebe965ad137555b6065685",
+  "assembly": "0ca11e99b817f4ff31f87fbca5aa621b15f9bce42e590128e9123977cd7bc624"
+}
